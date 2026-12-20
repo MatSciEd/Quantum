@@ -1,57 +1,153 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MatSciEd Quantum</title>
-<style>body{font-family:Georgia,serif;margin:0;line-height:1.6;color:#111;background:#fff}
-main,.credit{max-width:580px;margin:48px auto 0;padding:0 20px}
-h1,h2{font-family:Helvetica,Arial,sans-serif;letter-spacing:-.02em}h2{font-size:1.1rem;margin-top:2em;text-transform:uppercase;letter-spacing:.08em;color:#555}
-a{color:#00819F}li{margin:.6em 0}small{color:#666;font-size:.94rem}
-.ufbar{border-bottom:1px solid #ddd;padding:24px 20px}
-.ufbar-in{max-width:580px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.ufbar a{display:block;color:#38464B;text-decoration:none}
-.ufbar .college{flex:0 1 298px;min-width:0}
-.ufbar .college img{display:block;width:298px;max-width:100%;height:auto}
-.ufbar .qtp{display:flex;align-items:center;gap:12px;flex:none;font-family:Helvetica,Arial,sans-serif;font-weight:600;line-height:1.2}
-.ufbar .qtp img{display:block;width:47px;height:72px}
-@media (max-width:640px){.ufbar .qtp{display:none}}
-.credit{margin-top:56px;padding-bottom:60px;color:#555;font-size:.94rem}
-.credit::before{content:"";display:block;border-top:1px solid #ddd;margin-bottom:16px}
-.credit p{margin:0 0 6px}
-.credit nav{display:flex;flex-wrap:wrap;gap:2px 22px}
-.credit a{color:#38464B}</style></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive web modules on qubits, quantum computing, and quantum sensing, for high school, undergraduate, and engineering audiences. Everything runs in the browser.">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
 <body>
+<title>MatSciEd · Quantum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/quantum.css">
+<style>
+/* ---- index page only: the opening block and the module cards ---- */
+.hero.home{grid-template-columns:1fr;padding-block:56px 26px}
+.hero.home .stand{max-width:58ch}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:6px}
+.mod{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:border-color .13s}
+.mod:hover{border-color:var(--ink-2)}
+.mod .n{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--zero)}
+.mod .t{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:1.19rem;font-weight:600;line-height:1.25;letter-spacing:-.008em;color:var(--ink)}
+.mod .d{font-size:1rem;line-height:1.5;color:var(--muted)}
+.note a{color:var(--ink-2)}
+@media (max-width:880px){.hero.home{padding-block:40px 20px}}
+</style>
 <div class="ufbar">
   <div class="ufbar-in">
-    <a class="college" href="https://www.eng.ufl.edu/"><img src="assets/hwcoe-logo.png" width="298" height="72" alt="UF Herbert Wertheim College of Engineering, University of Florida"></a>
-    <a class="qtp" href="https://qtp.ufl.edu/"><img src="assets/qtp-logo.svg" width="47" height="72" alt=""><span>Quantum Theory<br>Project</span></a>
+    <a class="college" href="https://www.eng.ufl.edu/">
+      <img class="logo-light" src="assets/hwcoe-logo.png" width="298" height="72" alt="UF Herbert Wertheim College of Engineering, University of Florida">
+      <img class="logo-dark" src="assets/hwcoe-logo-white.png" width="298" height="72" alt="UF Herbert Wertheim College of Engineering, University of Florida">
+    </a>
+    <a class="qtp" href="https://qtp.ufl.edu/">
+      <img src="assets/qtp-logo.svg" width="47" height="72" alt="">
+      <span>Quantum Theory<br>Project</span>
+    </a>
   </div>
 </div>
-<main>
-<h1>MatSciEd &middot; Quantum</h1>
-<p>Interactive modules on quantum computing and quantum sensing. Everything runs in the browser, nothing to install.</p>
-<h2>For high school</h2>
-<ol>
-<li><a href="HS1_From_a_Bit_to_a_Qubit.html">From a Bit to a Qubit</a><br><small>Switches, coins, the qubit as an arrow, why looking changes it, turning it, and the hidden direction. Try-at-home experiments and teacher notes included.</small></li>
-<li><a href="HS2_Finding_an_Answer_with_Waves.html">Finding an Answer with Waves</a><br><small>Waves add and cancel, two roads to one detector, scores for every pattern, and the four-box search in one try.</small></li>
-<li><a href="HS3_A_Qubit_as_a_Sensor.html">A Qubit as a Sensor</a><br><small>A field turns the arrow like a clock hand, the stopwatch experiment, beating randomness by counting, and where quantum sensors are already in use.</small></li>
-</ol>
-<h2>For undergraduates</h2>
-<ol>
-<li><a href="How_Many_Bits_Fit_in_a_Qubit.html">How Many Bits Fit in a Qubit?</a><br><small>Starts from binary, walks a dial from two positions to a continuum, and answers the title question honestly.</small></li>
-<li><a href="Why_a_Qubit_Forgets.html">Why a Qubit Forgets</a><br><small>Decoherence. Neighbours, the wobbling clock, one flipping neighbour, the bell curve, motional narrowing, T&#8321; and T&#8322;, the echo, sweet spots, three platforms.</small></li>
-</ol>
-<h2>For engineers</h2>
-<ol>
-<li><a href="Bits_Qubits_and_Phase.html">Bits, Qubits, and Phase</a><br><small>Phasors, polarization, truth tables, gates as rotations, the Mach&ndash;Zehnder circuit, entanglement, Grover, Ramsey sensing.</small></li>
-</ol>
-<p><small>The companion Jupyter notebook lives in <code>notebooks/</code>.</small></p>
-</main>
-<footer class="credit">
-  <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
-  <nav aria-label="Affiliations and source">
-    <a href="https://www.ufl.edu/">University of Florida</a>
-    <a href="https://www.eng.ufl.edu/">Herbert Wertheim College of Engineering</a>
-    <a href="https://qtp.ufl.edu/">Quantum Theory Project</a>
-    <a href="https://github.com/MatSciEd/Quantum">Source on GitHub</a>
-  </nav>
+
+<div class="top">
+  <div class="topin">
+    <div class="brand"><b>MatSciEd · Quantum</b> &nbsp;/&nbsp; all modules</div>
+    <nav class="tocbar" aria-label="Sections"><a href="#hs">01 High school</a><a href="#fy">02 First-year college</a><a href="#qf">03 Quantum foundations</a><a href="#ug">04 Undergraduate</a><a href="#eng">05 Engineers</a></nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="hero home">
+  <div>
+    <div class="kicker">MatSciEd · Quantum</div>
+    <h1>Qubits, quantum computing, and quantum sensing</h1>
+    <p class="stand">Interactive modules that run in the browser, with nothing to install. Every figure is live, so you can drag it and change it. Pick the series that fits your background.</p>
+  </div>
+</header>
+
+<section id="hs">
+  <div class="shead">
+    <div class="snum">01</div>
+    <div>
+      <h2>For high school</h2>
+      <p class="sdek">A three-page series. All it assumes is counting in twos and a coin flip. Every page has try-at-home experiments and notes for teachers.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="mods">
+      <a class="mod" href="HS1_From_a_Bit_to_a_Qubit.html"><span class="n">Page 1 of 3</span><span class="t">From a Bit to a Qubit</span><span class="d">Switches, coins, the qubit as an arrow, why looking changes it, turning it, and the hidden direction.</span></a>
+      <a class="mod" href="HS2_Finding_an_Answer_with_Waves.html"><span class="n">Page 2 of 3</span><span class="t">Finding an Answer with Waves</span><span class="d">Waves add and cancel, two roads to one detector, scores for every pattern, and the four-box search in one try.</span></a>
+      <a class="mod" href="HS3_A_Qubit_as_a_Sensor.html"><span class="n">Page 3 of 3</span><span class="t">A Qubit as a Sensor</span><span class="d">A field turns the arrow like a clock hand, the stopwatch experiment, beating randomness by counting, and where quantum sensors are already in use.</span></a>
+    </div>
+  </div></div>
+</section>
+
+<section id="fy">
+  <div class="shead">
+    <div class="snum">02</div>
+    <div>
+      <h2>For first-year college</h2>
+      <p class="sdek">A slower two-page series for students with one semester of college physics and some calculus. Every term is defined where it first appears and collected in a glossary. Each section has worked examples and check-up questions.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="mods">
+      <a class="mod" href="FY1_The_Qubit_and_Measurement.html"><span class="n">Page 1 of 2</span><span class="t">The Qubit and Measurement</span><span class="d">Probability, polarized light and single photons, the state vector and the measurement rule, complex amplitudes and phase, the Bloch sphere.</span></a>
+      <a class="mod" href="FY2_Gates_and_Interference.html"><span class="n">Page 2 of 2</span><span class="t">Gates and Interference</span><span class="d">Wave plates as gates, X, Z, H and S, amplitudes that cancel, wave interference, a single-photon interferometer, reading a phase.</span></a>
+    </div>
+  </div></div>
+</section>
+
+<section id="qf">
+  <div class="shead">
+    <div class="snum">03</div>
+    <div>
+      <h2>Quantum foundations</h2>
+      <p class="sdek">A six-page series at the same first-year level, on the ideas underneath the qubit: wave-particle duality, the wave function, the uncertainty principle, the Schrödinger equation, tunneling, and the hydrogen atom. Calculus is used where it helps, with refreshers. More pages are on the way.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="mods">
+      <a class="mod" href="QF1_Particles_That_Act_Like_Waves.html"><span class="n">Page 1 of 6</span><span class="t">Particles That Act Like Waves</span><span class="d">The photoelectric effect and photons, de Broglie matter waves, electron diffraction from crystals, and the double slit one particle at a time.</span></a>
+    </div>
+  </div></div>
+</section>
+
+<section id="ug">
+  <div class="shead">
+    <div class="snum">04</div>
+    <div>
+      <h2>For undergraduates</h2>
+      <p class="sdek">Two modules for undergraduate students. The suggested order is How Many Bits, then Bits, Qubits, and Phase, then Why a Qubit Forgets.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="mods">
+      <a class="mod" href="How_Many_Bits_Fit_in_a_Qubit.html"><span class="n">Bits and information</span><span class="t">How Many Bits Fit in a Qubit?</span><span class="d">Starts from binary, walks a dial from two positions to a continuum, and answers the title question honestly.</span></a>
+      <a class="mod" href="Why_a_Qubit_Forgets.html"><span class="n">Decoherence</span><span class="t">Why a Qubit Forgets</span><span class="d">Neighbours, the wobbling clock, one flipping neighbour, the bell curve, motional narrowing, T&#8321; and T&#8322;, the echo, sweet spots, three platforms.</span></a>
+    </div>
+  </div></div>
+</section>
+
+<section id="eng">
+  <div class="shead">
+    <div class="snum">05</div>
+    <div>
+      <h2>For engineers</h2>
+      <p class="sdek">One denser page for electrical and computer engineers. It builds quantum computing and sensing from phasors, polarization, and truth tables.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="mods">
+      <a class="mod" href="Bits_Qubits_and_Phase.html"><span class="n">Gates, algorithms, sensing</span><span class="t">Bits, Qubits, and Phase</span><span class="d">Phasors, polarization, truth tables, gates as rotations, the Mach&ndash;Zehnder circuit, entanglement, Grover, Ramsey sensing.</span></a>
+    </div>
+    <p class="note"><b>Companion notebook.</b> The Jupyter notebook <a href="https://github.com/MatSciEd/Quantum/tree/main/notebooks">Qubits, Gates, and Sensing</a> is in the notebooks folder of the repository.</p>
+  </div></div>
+</section>
+
+<footer>
+  Interactive modules on qubits, quantum computing, and quantum sensing.<br>
+  All figures are computed live in the browser.
+  <div class="credit">
+    <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
+    <nav aria-label="Affiliations and source">
+      <a href="https://www.ufl.edu/">University of Florida</a>
+      <a href="https://www.eng.ufl.edu/">Herbert Wertheim College of Engineering</a>
+      <a href="https://qtp.ufl.edu/">Quantum Theory Project</a>
+      <a href="https://github.com/MatSciEd/Quantum">Source on GitHub</a>
+    </nav>
+  </div>
 </footer>
-</body></html>
+</div>
+</body>
+</html>

@@ -8,6 +8,8 @@
    data-page    id of the current page in MODULES
    data-base    optional prefix for links (the shared artifacts point at the live site)
    data-target  optional link target (the shared artifacts open pages in a new tab)
+   data-map     optional JSON {id: full URL} for modules that live somewhere else, used by
+                shared artifacts to link to each other before a page is on the live site
 */
 (function () {
   "use strict";
@@ -16,27 +18,36 @@
     { id: "hs1",     file: "HS1_From_a_Bit_to_a_Qubit.html",         title: "From a Bit to a Qubit",         group: "High school" },
     { id: "hs2",     file: "HS2_Finding_an_Answer_with_Waves.html",  title: "Finding an Answer with Waves",  group: "High school" },
     { id: "hs3",     file: "HS3_A_Qubit_as_a_Sensor.html",           title: "A Qubit as a Sensor",           group: "High school" },
+    { id: "fy1",     file: "FY1_The_Qubit_and_Measurement.html",     title: "The Qubit and Measurement",     group: "First-year college" },
+    { id: "fy2",     file: "FY2_Gates_and_Interference.html",        title: "Gates and Interference",        group: "First-year college" },
+    { id: "qf1",     file: "QF1_Particles_That_Act_Like_Waves.html",  title: "Particles That Act Like Waves", group: "Quantum foundations" },
     { id: "howmany", file: "How_Many_Bits_Fit_in_a_Qubit.html",      title: "How Many Bits Fit in a Qubit?", group: "Undergraduate" },
     { id: "forgets", file: "Why_a_Qubit_Forgets.html",               title: "Why a Qubit Forgets",           group: "Undergraduate" },
     { id: "bits",    file: "Bits_Qubits_and_Phase.html",             title: "Bits, Qubits, and Phase",       group: "Engineers" }
   ];
-  var GROUPS = ["High school", "Undergraduate", "Engineers"];
+  var GROUPS = ["High school", "First-year college", "Quantum foundations", "Undergraduate", "Engineers"];
   /* reading order within each series */
-  var SERIES = [["hs1", "hs2", "hs3"], ["howmany", "bits", "forgets"]];
+  var SERIES = [["hs1", "hs2", "hs3"], ["fy1", "fy2"], ["qf1"], ["howmany", "bits", "forgets"]];
   /* where to go after the last page of a series */
-  var FURTHER = { hs3: "howmany" };
+  var FURTHER = { hs3: "fy1", fy2: "howmany" };
   var HOME = { file: "index.html", title: "All Quantum modules" };
 
   var me = document.currentScript;
   var page = me ? me.getAttribute("data-page") : null;
   var base = (me && me.getAttribute("data-base")) || "";
   var target = me ? me.getAttribute("data-target") : null;
+  var map = {};
+  try { map = JSON.parse((me && me.getAttribute("data-map")) || "{}") || {}; } catch (e) { map = {}; }
+  function urlOf(file) {
+    for (var i = 0; i < MODULES.length; i++) if (MODULES[i].file === file && map[MODULES[i].id]) return map[MODULES[i].id];
+    return base + file;
+  }
 
   function byId(id) { for (var i = 0; i < MODULES.length; i++) if (MODULES[i].id === id) return MODULES[i]; return null; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
   function anchor(file, cls) {
     var a = el("a", cls);
-    a.href = base + file;
+    a.href = urlOf(file);
     if (target) { a.target = target; a.rel = "noopener"; }
     return a;
   }

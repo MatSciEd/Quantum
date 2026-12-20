@@ -1,0 +1,118 @@
+/* MatSciEd Quantum: the first-year college pages (FY1, FY2).
+   Slower pages for a reader with one semester of college physics and some calculus. They add
+   definitions on first use, math refreshers, worked examples, figure captions, a one-sentence
+   takeaway per section, and a glossary. Loaded after quantum.css and quantum-student.css. */
+
+body{font-size:1.15625rem;line-height:1.65}
+.prose{max-width:64ch}
+.prose p,.prose li{text-wrap:pretty}
+.prose ul,.prose ol{padding-left:1.25em}
+.prose li{margin:5px 0}
+.series{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.series b{color:var(--zero);font-weight:500}
+.goals{border:1px solid var(--rule);background:var(--surface);border-radius:4px;padding:16px 20px;margin-top:22px}
+.goals h4{margin-bottom:10px}
+.goals ol{margin:0;padding-left:1.2em;font-size:1rem;color:var(--ink-2)}
+.goals li{margin:5px 0}
+
+/* a term defined on first use */
+dfn{font-style:normal;font-weight:600;color:var(--ink);background:var(--zero-soft);padding:0 .14em;border-radius:2px;scroll-margin-top:70px}
+
+/* Greek letters keep their case inside upper-case labels (α must not become A) */
+.nocap{text-transform:none;letter-spacing:0}
+
+/* a boxed definition for the central words */
+.define{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline;margin:20px 0;padding:13px 18px;border:1px solid var(--rule);border-left:3px solid var(--zero);border-radius:0 4px 4px 0;background:var(--surface)}
+.define .lab{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--zero);white-space:nowrap}
+.define p{margin:0;font-size:1.04rem;color:var(--ink-2)}
+.define p+p{grid-column:2;margin-top:6px}
+.define b{color:var(--ink)}
+
+/* math refresher for things a reader may not have met, or may have forgotten */
+.refresh{margin:22px 0;padding:14px 18px 6px;border:1px dashed var(--rule-strong);border-radius:4px;background:var(--bench)}
+.refresh>.lab{display:block;font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--phase);margin-bottom:8px}
+.refresh p,.refresh li{font-size:1.02rem;color:var(--ink-2)}
+.refresh b{color:var(--ink)}
+.refresh .eq{background:var(--surface)}
+
+/* worked examples, shown in full */
+.worked{margin:26px 0;border:1px solid var(--rule);border-radius:4px;background:var(--surface);overflow:hidden}
+.worked>.wh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:9px 16px;background:var(--surface-2);border-bottom:1px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.worked>.wh b{color:var(--one);font-weight:500}
+.worked .wq{padding:14px 18px 4px;font-size:1.04rem;color:var(--ink)}
+.worked .wq p{margin:0 0 .6em}
+.worked ol.steps{list-style:none;counter-reset:st;margin:0;padding:4px 18px 6px}
+.worked ol.steps>li{counter-increment:st;position:relative;padding:8px 0 8px 40px;border-top:1px solid var(--rule);font-size:1.02rem;color:var(--ink-2)}
+.worked ol.steps>li::before{content:counter(st);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--one-soft);color:var(--one);font-family:"IBM Plex Mono",monospace;font-size:.85rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+.worked ol.steps>li b{color:var(--ink)}
+.worked .eq{margin:8px 0;background:var(--bench)}
+.worked .wa{margin:0;padding:11px 18px 13px;border-top:1px solid var(--rule);background:var(--bench);font-size:1.04rem;color:var(--ink)}
+.worked .wa::before{content:"Answer";display:inline-block;margin-right:10px;font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--zero)}
+
+/* one-sentence takeaway at the end of a section */
+.takeaway{margin:24px 0 0;padding:12px 18px;border-radius:4px;background:var(--zero-soft);color:var(--ink);font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.06rem;line-height:1.4}
+.takeaway::before{content:"In one sentence";display:block;margin-bottom:4px;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--zero)}
+
+/* static figures drawn in SVG; colours follow the page theme */
+figure.fig{margin:24px 0;padding:14px 14px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bench)}
+figure.fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;overflow:visible}
+figure.fig figcaption{margin-top:10px;font-size:.98rem;line-height:1.5;color:var(--muted)}
+figure.fig figcaption b{color:var(--ink-2)}
+.fig text{font-family:"IBM Plex Mono",monospace;font-size:15px;fill:var(--ink-2)}
+.fig text.big{font-size:18px}
+.fig text.small{font-size:13px;fill:var(--muted)}
+.fig .ink{stroke:var(--ink-2);fill:none}
+.fig .rule{stroke:var(--rule-strong);fill:none}
+.fig .grid{stroke:var(--grid);fill:none}
+.fig .zero{stroke:var(--zero);fill:none}
+.fig .one{stroke:var(--one);fill:none}
+.fig .phase{stroke:var(--phase);fill:none}
+.fig .fill-zero{fill:var(--zero);stroke:none}
+.fig .fill-one{fill:var(--one);stroke:none}
+.fig .fill-phase{fill:var(--phase);stroke:none}
+.fig .fill-ink{fill:var(--ink-2);stroke:none}
+.fig .fill-soft{fill:var(--zero-soft);stroke:none}
+.fig .fill-surface{fill:var(--surface);stroke:var(--rule-strong)}
+.fig text.t-zero{fill:var(--zero)}
+.fig text.t-one{fill:var(--one)}
+.fig text.t-phase{fill:var(--phase)}
+.fig text.t-muted{fill:var(--muted)}
+
+/* readouts and small widgets */
+.bigpct{font-family:Archivo,sans-serif;font-weight:700;font-size:2.3rem;letter-spacing:-.02em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.bigpct small{font-family:"IBM Plex Mono",monospace;font-size:.837rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px;font-weight:400}
+.coinrow{display:flex;flex-wrap:wrap;gap:4px}
+.coin{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:.8rem;font-weight:600;color:#fff;background:var(--faint)}
+.coin.z{background:var(--zero)}.coin.o{background:var(--one)}
+.stepper{display:flex;gap:6px;flex-wrap:wrap}
+.btn.big{font-size:1rem;padding:9px 15px}
+.amps{font-family:"IBM Plex Mono",monospace;font-size:1rem;line-height:1.8;font-variant-numeric:tabular-nums}
+.amps .k{color:var(--muted);margin-right:.6em}
+.amps .z{color:var(--zero)}.amps .o{color:var(--one)}.amps .p{color:var(--phase)}
+
+/* a small table of gates */
+.tablewrap{overflow-x:auto;margin:20px 0}
+.gtable{width:100%;border-collapse:collapse;font-size:1rem;min-width:520px}
+.gtable th{font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 12px 8px 0;border-bottom:2px solid var(--ink)}
+.gtable td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);color:var(--ink-2);vertical-align:top;line-height:1.5}
+.gtable td:nth-child(2){font-family:"IBM Plex Mono",monospace;font-size:.92rem;white-space:nowrap;color:var(--ink)}
+.gtable td.g{font-family:Archivo,sans-serif;font-weight:700;font-size:1.3rem;color:var(--zero)}
+
+/* the glossary at the end of the page */
+.glossary{display:grid;grid-template-columns:minmax(140px,max-content) minmax(0,1fr);gap:0;border-top:2px solid var(--ink);margin-top:8px}
+.glossary dt,.glossary dd{margin:0;padding:10px 0;border-bottom:1px solid var(--rule)}
+.glossary dt{padding-right:18px;font-family:Archivo,sans-serif;font-weight:600;font-size:1.02rem;color:var(--ink)}
+.glossary dd{font-size:1rem;color:var(--ink-2);line-height:1.5}
+.glossary dd a{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin-left:6px;white-space:nowrap}
+@media (max-width:640px){
+  .gtable{min-width:0}
+  .gtable thead{display:none}
+  .gtable tr{display:grid;grid-template-columns:44px minmax(0,1fr);border-bottom:1px solid var(--rule);padding:8px 0}
+  .gtable td{border:none;padding:2px 0}
+  .gtable td.g{grid-row:span 3}
+  .gtable td:nth-child(2){white-space:normal}
+  .glossary{grid-template-columns:1fr}
+  .glossary dt{border-bottom:none;padding-bottom:0}
+  .define{grid-template-columns:1fr}
+  .define p+p{grid-column:auto}
+}
