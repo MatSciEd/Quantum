@@ -20,14 +20,13 @@
     { id: "hs3",     file: "HS3_A_Qubit_as_a_Sensor.html",           title: "A Qubit as a Sensor",           group: "High school" },
     { id: "fy1",     file: "FY1_The_Qubit_and_Measurement.html",     title: "The Qubit and Measurement",     group: "First-year college" },
     { id: "fy2",     file: "FY2_Gates_and_Interference.html",        title: "Gates and Interference",        group: "First-year college" },
-    { id: "qf1",     file: "QF1_Particles_That_Act_Like_Waves.html",  title: "Particles That Act Like Waves", group: "Quantum foundations" },
     { id: "howmany", file: "How_Many_Bits_Fit_in_a_Qubit.html",      title: "How Many Bits Fit in a Qubit?", group: "Undergraduate" },
     { id: "forgets", file: "Why_a_Qubit_Forgets.html",               title: "Why a Qubit Forgets",           group: "Undergraduate" },
     { id: "bits",    file: "Bits_Qubits_and_Phase.html",             title: "Bits, Qubits, and Phase",       group: "Engineers" }
   ];
-  var GROUPS = ["High school", "First-year college", "Quantum foundations", "Undergraduate", "Engineers"];
+  var GROUPS = ["High school", "First-year college", "Undergraduate", "Engineers"];
   /* reading order within each series */
-  var SERIES = [["hs1", "hs2", "hs3"], ["fy1", "fy2"], ["qf1"], ["howmany", "bits", "forgets"]];
+  var SERIES = [["hs1", "hs2", "hs3"], ["fy1", "fy2"], ["howmany", "bits", "forgets"]];
   /* where to go after the last page of a series */
   var FURTHER = { hs3: "fy1", fy2: "howmany" };
   var HOME = { file: "index.html", title: "All Quantum modules" };
