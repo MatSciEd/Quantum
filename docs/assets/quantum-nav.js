@@ -86,6 +86,24 @@
     panel.addEventListener("click", function (e) { if (e.target.closest("a[href]")) setOpen(false); });
   }
 
+  /* ---------- the reading path: one mark per chapter, under the series line ---------- */
+  var series = document.querySelector(".series");
+  var here = indexOf(page);
+  if (series && here >= 0) {
+    var path = el("nav", "path");
+    path.setAttribute("aria-label", "Reading path, chapter " + (here + 1) + " of " + MODULES.length);
+    var grp = null, lp = 0;
+    MODULES.forEach(function (m, i) {
+      if (m.part !== lp) { grp = el("div", "pp"); path.appendChild(grp); lp = m.part; }
+      var a = anchor(m.file, i < here ? "done" : (i === here ? "here" : null));
+      a.title = (i + 1) + "  " + m.title;
+      a.setAttribute("aria-label", "Chapter " + (i + 1) + ", " + m.title);
+      if (i === here) a.setAttribute("aria-current", "page");
+      grp.appendChild(a);
+    });
+    series.parentNode.insertBefore(path, series.nextSibling);
+  }
+
   /* ---------- previous / next at the end of each chapter ---------- */
   var pager = document.querySelector(".pager");
   var at = indexOf(page);

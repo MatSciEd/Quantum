@@ -30,6 +30,8 @@ All fourteen chapters form one numbered path in four parts. The order lives in t
 
 The chapters are written like a textbook. Each one opens by saying what we did in the previous chapter and what we do in this one, and ends by saying what the next chapter does. "We" is used when we reason or build something together, and "you" when the reader acts, for example when dragging a slider or answering a check-up. A cross-reference reads "chapter 4, section 03". The unit of the path is always a chapter, and the four groups are parts.
 
+Besides the worked examples and check-ups, each chapter carries four kinds of box. An "In the real world" card ties the physics to something the reader has met. An analogy card ends with a "Where it breaks" line, so the analogy is never mistaken for the physics. A note from the history of physics tells how the idea was found, and a "Coming up" card at the end asks the question the next chapter answers. Their styles are in `docs/assets/quantum-firstyear.css`. The drawings in the real-world cards were made with `story_svg.py` and are inline in the chapter sources. The four photos in `docs/assets/img/` are public domain, with a credit line under each one.
+
 ## Adding a chapter
 
 1. Write `<id>_body.html` and `<id>.js`, and any figures in `figs_qf.py`.

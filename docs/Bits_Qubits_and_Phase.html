@@ -173,6 +173,7 @@
         <p>A pure state has <span class="inl">|r| = 1</span> and sits on the surface. Anything inside the ball is a mixture, a qubit prepared in different states on different runs. Averaged over the runs, its arrow is shorter than 1. Noise does this to a qubit, as we see in chapter 14, and section 06 shows that entanglement does it too.</p>
       </div>
     </details>
+    <aside class="real"><div class="pic"><img src="assets/img/ion-trap-qubits.jpg" alt="Five false-color camera images of glowing magnesium ions in a trap, holding 1, 2, 3, 6 and 12 ions" loading="lazy"></div><div class="txt"><div class="lab">In the real world</div><h4>Qubits you can see</h4><p>These are magnesium ions, atoms with one electron removed, held in a line by electric fields just above a flat chip trap at NIST in Boulder, Colorado. A laser makes each ion glow, so a camera can see it. From left, the trap holds 1, 2, 3, 6 and 12 ions, and the 12 push each other into a zigzag. Two energy levels of each ion serve as |0⟩ and |1⟩, and laser or microwave pulses turn its arrow.</p><p class="credit">Image: Signe Seidelin and John Chiaverini, NIST. Public domain.</p></div></aside>
     <div class="quiz" data-q="q2"></div>
   </div></div>
 </section>
@@ -339,6 +340,7 @@
       <p>Now the strange part. Run <span class="inl">H</span> on the first qubit and then <span class="inl">CNOT</span> onto the second. The pair is in a perfectly definite state. But look at either qubit on its own and the Bloch arrow has shrunk to nothing.</p>
     </div>
 
+    <aside class="analogy"><div class="lab">An analogy</div><p><b>A pair of gloves.</b> Put one glove of a pair into each of two boxes and send them to opposite ends of the world. Open one box, find a left glove, and you know at once that the other holds a right glove. Entangled qubits look like this when both are measured the same way. Their results are always linked, however far apart the qubits are.</p><p class="breaks"><b>Where it breaks.</b> The gloves were left and right all along, before anyone looked. In 1964 John Bell showed that no plan fixed in advance can reproduce what entangled qubits do when they are measured along different, tilted directions. Experiments since then, by John Clauser, Alain Aspect and Anton Zeilinger among others, side with quantum mechanics, and the three shared the 2022 Nobel Prize in Physics.</p></aside>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Two qubits, four amplitudes, two arrows</div>
       <div class="bbody">
@@ -414,6 +416,7 @@
       </div>
       <div class="bfoot"><b>How it scales.</b> Grover finds one item among N in about <span class="inl">(&pi;/4)&radic;N</span> queries instead of N/2. That is a quadratic speedup, not an exponential one. Shor's factoring algorithm is exponential, and it uses the same idea with a different interference pattern, built from the discrete Fourier transform you already know.</div>
     </div>
+    <aside class="history"><div class="yr">1994</div><div><div class="lab">From the history of physics</div><p>In 1994 Peter Shor, then at Bell Labs, found a quantum algorithm that factors large numbers far faster than any known method for an ordinary computer. Much of the encryption that protects the internet relies on factoring being hard. A large, reliable quantum computer would break it, so governments and companies have begun to switch to new encryption methods that resist quantum attack.</p></div></aside>
     <div class="quiz" data-q="q7"></div>
   </div></div>
 </section>
@@ -536,6 +539,7 @@
     <div class="prose" style="margin-top:22px">
       <div class="note"><b>A note on what was left out.</b> Measurement in the collapse sense, decoherence as entanglement with the environment, the full tensor product formalism, and the Fourier structure behind Shor's algorithm. We give decoherence its own chapter, the next one. None of these topics changes the four ideas above.</div>
     </div>
+    <aside class="nextup"><div class="lab">Coming up in chapter 14</div><p class="q">Why does a qubit forget, and what can we do about it?</p><p>In the next chapter we follow a qubit's phase as the charges and magnets around it push it around, and we meet the tricks that undo the damage.</p><a class="go" href="Why_a_Qubit_Forgets.html">Read chapter 14</a></aside>
   </div></div>
 </section>
 

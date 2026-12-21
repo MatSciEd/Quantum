@@ -1,20 +1,6 @@
-/* MatSciEd Quantum: components used only on pages 1 to 3, the hook and try-at-home boxes,
-   teacher notes and a few widgets. Type sizes and spacing come from the shared stylesheets,
+/* MatSciEd Quantum: components used only in chapters 1 to 3, the teacher notes and a few
+   widgets. The hook and try-at-home boxes moved to quantum-firstyear.css, since every chapter uses them. Type sizes and spacing come from the shared stylesheets,
    so these pages look like the others. Loaded last. */
-.hook{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;border:1px solid var(--rule);border-left:3px solid var(--one);background:var(--surface);border-radius:0 4px 4px 0;padding:16px 20px;margin:24px 0}
-.hook .hk{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.14em;text-transform:uppercase;color:var(--one);padding-top:4px;white-space:nowrap}
-.hook p{margin:0;font-size:1.02rem;color:var(--ink-2)}
-.hook p b{color:var(--ink)}
-.home{border:1px solid var(--rule);border-radius:4px;background:var(--surface);margin:26px 0;overflow:hidden}
-.home .hh{padding:10px 18px;background:var(--surface-2);border-bottom:1px solid var(--rule);font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.home .hh b{color:var(--ink);font-weight:500}
-.home .hb{padding:16px 18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:18px}
-.home h5{font-family:Archivo,sans-serif;font-size:.894rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
-.home ul,.home ol{margin:0;padding-left:1.15em;font-size:1rem;color:var(--ink-2)}
-.home li{margin:4px 0}
-.home .why{grid-column:1/-1;font-size:1rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:12px}
-.home .why b{color:var(--ink)}
-@media (max-width:700px){.home .hb{grid-template-columns:1fr}.hook{grid-template-columns:1fr;gap:6px}}
 details.teacher{margin:14px 0 0;border:1px dashed var(--rule-strong);border-radius:3px;background:transparent}
 details.teacher>summary{cursor:pointer;padding:7px 12px;font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);list-style:none;display:flex;gap:8px;align-items:center}
 details.teacher>summary::-webkit-details-marker{display:none}

@@ -85,6 +85,7 @@
       <p class="msg">Seen from above, a sideways arrow is a clock hand. The field sets how fast it goes round.</p>
       <p>The dial below is the sphere seen from the top, so you are watching the hidden direction directly. Turn up the field and the hand speeds up. Double the field and it goes round twice as fast. Every qubit does this, and the rate for a given field is a fixed number for each kind of qubit. That number is what turns a qubit into a ruler for fields.</p>
     </div>
+    <aside class="analogy"><div class="lab">An analogy</div><p><b>A spinning top.</b> Tilt a spinning top and gravity tries to pull it over. It does not fall. Its axis circles slowly around the vertical instead, a motion called precession. A qubit's arrow does the same in a magnetic field. The field tries to line the arrow up, and the arrow circles around the field direction instead.</p><p class="breaks"><b>Where it breaks.</b> A top precesses faster as its spin slows, and friction soon stops it. The rate at which a qubit's arrow turns is set only by the field and the kind of particle. What eventually spoils the turning is noise, the subject of chapter 14.</p></aside>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The clock hand</div>
       <div class="bbody">
@@ -147,6 +148,7 @@
       <div class="bfoot"><b>Why this is a sensor.</b> The probability depends on the field through the angle turned. If you can measure the probability, you can work backwards to the field. And measuring a probability is what the next section is about.</div>
     </div>
     <details class="teacher"><summary>For teachers</summary><div class="tb">This is the Ramsey sequence, a π/2 pulse, free evolution for τ, a second π/2 pulse, and a measurement. P(0) = cos²(γBτ/2) = (1 + cos γBτ)/2. It is the H · R<sub>z</sub>(φ) · H circuit of chapter 2, with a phase of size γBτ set by the environment. Its sign depends on conventions and does not change P. The cesium fountain clocks that define the second run exactly this sequence and adjust their oscillator until the fringe sits at its steepest point. Field units on the bench are relative. The footer of section 01 gives the real scale.</div></details>
+    <aside class="history"><div class="yr">1967</div><div><div class="lab">From the history of physics</div><p>Since 1967 the second has been defined by atoms. One second is the time of 9,192,631,770 turns of the hidden direction of a cesium-133 atom, and clocks count those turns with the start, wait, read sequence of this section. Norman Ramsey invented the sequence in 1949 and shared the 1989 Nobel Prize in Physics for it.</p></div></aside>
     <div class="quiz" data-q="q2"></div>
   </div></div>
 </section>
@@ -232,10 +234,10 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="uses">
-      <div class="use"><span class="n">Atomic clocks</span><b>GPS</b><small>Every GPS satellite carries atomic clocks. Their atoms are qubits whose clock hand turns billions of times a second, and the clock counts those turns. Your phone's location comes from comparing those clocks. An error of a millionth of a second would put you 300 meters off.</small></div>
-      <div class="use"><span class="n">MRI</span><b>Medical imaging</b><small>The hydrogen nuclei in your body are qubits. An MRI scanner tips them sideways, lets them turn in a strong field, and listens to the signal as they lose their direction. Different tissues forget at different rates, and that is the contrast in the picture.</small></div>
-      <div class="use"><span class="n">Diamond</span><b>Magnetometers</b><small>Electrons trapped at defects in diamond are qubits that work at room temperature. Sensors that use large numbers of them together have picked up the magnetic field of a firing nerve and of a beating heart.</small></div>
-      <div class="use"><span class="n">Navigation</span><b>Where GPS cannot reach</b><small>Submarines, and aircraft when GPS is jammed, are starting to navigate by measuring tiny changes in gravity and in the Earth's magnetic field with atom-based sensors.</small></div>
+      <div class="use"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="15" width="10" height="10" rx="1.5"/><rect x="2" y="16" width="11" height="8"/><rect x="27" y="16" width="11" height="8"/><path d="M20,25 V31 M15,34 Q20,29 25,34"/></svg><span class="n">Atomic clocks</span><b>GPS</b><small>Every GPS satellite carries atomic clocks. Their atoms are qubits whose clock hand turns billions of times a second, and the clock counts those turns. Your phone's location comes from comparing those clocks. An error of a millionth of a second would put you 300 meters off.</small></div>
+      <div class="use"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="18" r="13"/><circle cx="20" cy="18" r="6"/><path d="M4,34 H36 M14,24 V34 M26,24 V34"/></svg><span class="n">MRI</span><b>Medical imaging</b><small>The hydrogen nuclei in your body are qubits. An MRI scanner tips them sideways, lets them turn in a strong field, and listens to the signal as they lose their direction. Different tissues forget at different rates, and that is the contrast in the picture.</small></div>
+      <div class="use"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8,14 L14,7 H26 L32,14 L20,34 Z"/><path d="M8,14 H32 M14,7 L20,14 L26,7 M20,14 V34"/></svg><span class="n">Diamond</span><b>Magnetometers</b><small>Electrons trapped at defects in diamond are qubits that work at room temperature. Sensors that use large numbers of them together have picked up the magnetic field of a firing nerve and of a beating heart.</small></div>
+      <div class="use"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><path d="M20,8 L24,20 L20,32 L16,20 Z"/><path d="M20,8 L24,20 L16,20 Z" fill="currentColor"/></svg><span class="n">Navigation</span><b>Where GPS cannot reach</b><small>Submarines, and aircraft when GPS is jammed, are starting to navigate by measuring tiny changes in gravity and in the Earth's magnetic field with atom-based sensors.</small></div>
     </div>
     <div class="hook">
       <div class="hk">Why this matters</div>
@@ -254,8 +256,9 @@
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
     <div class="prose" style="margin-top:22px">
-      <p>That is the end of part 1. A bit is a switch. A qubit is an arrow with a hidden direction. Turn the direction on purpose and you can make wrong answers cancel, which is computing. Let the world turn it and read how far it went, which is sensing. In the next chapter, <em>The Qubit and Measurement</em>, we start part 2 and describe the same arrow with numbers.</p>
+      <p>That is the end of part 1. A bit is a switch. A qubit is an arrow with a hidden direction. Turn the direction on purpose and you can make wrong answers cancel, which is computing. Let the world turn it and read how far it went, which is sensing.</p>
     </div>
+    <aside class="nextup"><div class="lab">Coming up in chapter 4 · part 2 begins</div><p class="q">How do you write a qubit down with numbers?</p><p>In the next chapter, <em>The Qubit and Measurement</em>, we start part 2 and describe the same arrow with numbers, using single particles of light as our qubits.</p><a class="go" href="FY1_The_Qubit_and_Measurement.html">Read chapter 4</a></aside>
   </div></div>
 </section>
 

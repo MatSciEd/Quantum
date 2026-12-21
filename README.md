@@ -30,7 +30,9 @@ on parts 2 and 3.
 
 Every chapter has live figures and check-up questions with solutions. Chapters 1 to 3 add teacher notes
 and try-at-home experiments. Chapters 4, 5 and 7 to 12 add worked examples, a takeaway for each
-section and a glossary. Every numerical claim was checked against a direct calculation.
+section and a glossary. Every chapter also has real-world examples, analogies that say where they break, a note from the history
+of physics, and an end card that points to what comes next. Every numerical claim was checked against a direct calculation.
+The four photos in `docs/assets/img/` are public domain (NASA, ESA, NIST, Erwin Rossen), with credits under each photo.
 
 ## Notebook
 
