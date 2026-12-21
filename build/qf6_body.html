@@ -1,0 +1,293 @@
+<header class="hero">
+  <div>
+    <div class="series"><b>Part 3 · Quantum foundations</b> · page 12 of 14</div>
+    <div class="kicker">The simplest atom</div>
+    <h1>The hydrogen atom</h1>
+    <p class="stand">One electron held by one proton. Classical physics could not explain why this atom is stable, why it has the size it has, or why it glows only in a few sharp colors. The ideas of pages 7 to 11 explain all three. The uncertainty principle sets the size, the Schrödinger equation gives the energy levels, and jumps between levels give the colors. The page ends with the shapes of the orbitals that chemistry is built on. Every new word is defined where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
+    <div class="goals">
+      <h4>By the end of this page you can</h4>
+      <ol>
+        <li>Estimate the size and energy of a hydrogen atom from the uncertainty principle.</li>
+        <li>Use E<sub>n</sub> = −13.6 eV/n² to find energy levels and the wavelengths of the light hydrogen emits.</li>
+        <li>Explain why the electron is most likely found one Bohr radius from the proton, although its density is largest at the proton.</li>
+        <li>Name the orbitals by their quantum numbers and count their nodes.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What this page assumes</h4>
+      <ol>
+        <li><b>Pages 7 to 11.</b> Photons with E = hf, the wave function and the Born rule, the uncertainty principle, the Schrödinger equation and its levels.</li>
+        <li><b>Physics.</b> Coulomb's law for the force between two charges.</li>
+        <li><b>Calculus.</b> Derivatives, finding a minimum, and a table integral.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="herofig">
+    <div class="cvwrap">
+      <canvas id="heroH" width="330" height="330" aria-label="Dots appear one at a time where the electron of a hydrogen atom is found. Together they form a fuzzy ball around the proton."></canvas>
+      <div class="herohint">where the electron is found</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="s1" data-title="01 Size">
+  <div class="shead">
+    <div class="snum">01</div>
+    <div>
+      <h2>Why the atom does not collapse</h2>
+      <p class="sdek">The proton pulls the electron in. Squeezing the electron closer raises its kinetic energy. The balance between the two sets the size of the atom.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Confining the electron to a radius r costs kinetic energy of about ħ²/(2mr²). Adding the attraction −ke²/r and finding the minimum gives a radius of 0.053 nm and an energy of −13.6 eV.</p>
+      <p>The electron and the proton attract each other by Coulomb's law. The electron's potential energy at a distance r from the proton is</p>
+      <div class="eq">V(r) = −ke²/r, &nbsp;ke² = 1.44 eV·nm</div>
+      <p>where e is the charge of the proton and k is Coulomb's constant. V is negative, since the two charges attract, and it plunges without limit as r goes to zero. A classical electron circling the proton would radiate light, lose energy and spiral into the proton within about 10<sup>−11</sup> s. Atoms are stable, so something stops the fall.</p>
+      <p>The uncertainty principle of page 9 does. An electron held within a radius r has a momentum spread of about ħ/r, and so a kinetic energy of about ħ²/(2mr²), where m is the mass of the electron. This grows faster than the attraction as r shrinks. The total</p>
+      <div class="eq">E(r) ≈ ħ²/(2mr²) − ke²/r</div>
+      <p>has a minimum. Its position is the <dfn id="d-bohr">Bohr radius</dfn>, written a₀, named after Niels Bohr, whose 1913 model first got the hydrogen levels right.</p>
+    </div>
+    <div class="refresh">
+      <span class="lab">Refresher · finding a minimum</span>
+      <p>A smooth function has its minimum where its slope is zero. Set dE/dr = 0 and solve for r. The second derivative there is positive for a minimum.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_COULOMB}}
+      <figcaption><b>Figure 1.1 · The well of the proton.</b> The potential energy −ke²/r, drawn on both sides of the proton. Unlike the box of page 10 it has no flat floor. The first three levels are drawn out to the distance where each meets the curve.</figcaption>
+    </figure>
+    <div class="worked">
+      <div class="wh"><b>Worked example 1.1</b> The size and energy of hydrogen</div>
+      <div class="wq"><p>Minimize E(r) = ħ²/(2mr²) − ke²/r. Use ħ²/m = 0.0762 eV·nm² for the electron and ke² = 1.44 eV·nm.</p></div>
+      <ol class="steps">
+        <li>dE/dr = −ħ²/(mr³) + ke²/r² = 0 gives r = ħ²/(mke²).</li>
+        <li>r = 0.0762/1.44 nm = <b>0.0529 nm</b>, which is a₀.</li>
+        <li>At this r the kinetic energy ħ²/(2ma₀²) equals ke²/(2a₀), half the size of V. So E = ke²/(2a₀) − ke²/a₀ = −ke²/(2a₀) = −1.44/(2 × 0.0529) eV = <b>−13.6 eV</b>.</li>
+      </ol>
+      <p class="wa">a₀ = 0.0529 nm and E = −13.6 eV. This rough estimate happens to give the exact answers. Estimates of this kind are usually right only to within a factor of two or so.</p>
+    </div>
+    <div class="quiz" data-q="q1"></div>
+    <div class="quiz" data-q="q2"></div>
+    <p class="takeaway">The uncertainty principle makes squeezing the electron cost kinetic energy, and the balance with the proton's pull sets the size a₀ = 0.053 nm and the energy −13.6 eV.</p>
+  </div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" data-title="02 Levels">
+  <div class="shead">
+    <div class="snum">02</div>
+    <div>
+      <h2>The energy levels</h2>
+      <p class="sdek">Solving the Schrödinger equation for the proton's well gives one simple formula for all the allowed energies.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">The allowed energies of hydrogen are E<sub>n</sub> = −13.6 eV/n² with n = 1, 2, 3 and so on. They crowd together toward zero, where the electron breaks free.</p>
+      <p>The full solution in three dimensions takes longer than this page has room for. Its result for the energies is short.</p>
+      <div class="eq">E<sub>n</sub> = −13.6 eV / n², &nbsp;n = 1, 2, 3, …</div>
+      <p>The whole number n is the <dfn id="d-principal">principal quantum number</dfn>. The energies are negative, since the electron is bound. Unlike the box of page 10, whose levels spread apart as n², these crowd together as n grows, since the well of the proton widens as it gets shallower. Above E = 0 the electron is free and can have any energy.</p>
+      <p>To pull the electron out of the ground state takes 13.6 eV. This least energy needed to free an electron from an atom is its <dfn id="d-ionization">ionization energy</dfn>. It is to an atom what the work function of page 7 is to a metal.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_H_LEVELS}}
+      <figcaption><b>Figure 2.1 · The levels of hydrogen, to scale.</b> They crowd together below E = 0. Arrows show jumps down to n = 1, in the ultraviolet, to n = 2, in the visible, and to n = 3, in the infrared. Section 03 turns each jump into a wavelength.</figcaption>
+    </figure>
+    <div class="worked">
+      <div class="wh"><b>Worked example 2.1</b> The first four levels</div>
+      <div class="wq"><p>Find E₁ to E₄, and the energy needed to free an electron from n = 2.</p></div>
+      <ol class="steps">
+        <li>E₁ = −13.6 eV, E₂ = −13.6/4 = −3.40 eV, E₃ = −13.6/9 = −1.51 eV, E₄ = −13.6/16 = −0.850 eV.</li>
+        <li>From n = 2 the electron must be raised to E = 0, which takes 0 − (−3.40 eV) = <b>3.40 eV</b>.</li>
+      </ol>
+      <p class="wa">−13.6, −3.40, −1.51 and −0.850 eV. An electron already in n = 2 needs only 3.40 eV to escape.</p>
+    </div>
+    <div class="quiz" data-q="q3"></div>
+    <div class="quiz" data-q="q4"></div>
+    <p class="takeaway">Hydrogen's energies are −13.6 eV/n², crowding together toward zero, and 13.6 eV frees the electron from the ground state.</p>
+  </div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" data-title="03 Spectrum">
+  <div class="shead">
+    <div class="snum">03</div>
+    <div>
+      <h2>The colors of hydrogen</h2>
+      <p class="sdek">When the electron drops from one level to a lower one, a single photon carries away the difference. So hydrogen glows only at a few sharp wavelengths.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A drop from level n<sub>i</sub> to level n<sub>f</sub> emits a photon of energy 13.6 eV × (1/n<sub>f</sub>² − 1/n<sub>i</sub>²). The drops to n = 2 give hydrogen's four visible lines, at 656, 486, 434 and 410 nm.</p>
+      <p>Heat hydrogen gas or pass a spark through it, and collisions lift electrons into higher levels. Each electron then drops back, one level or several at a time. Every drop gives one photon, with the energy difference of page 10, section 05.</p>
+      <div class="eq">hf = E<sub>i</sub> − E<sub>f</sub><br>&nbsp;&nbsp;= 13.6 eV × (1/n<sub>f</sub>² − 1/n<sub>i</sub>²)</div>
+      <p>The set of wavelengths an atom emits or absorbs is its <dfn id="d-spectrum-atom">line spectrum</dfn>. The lines that end on the same lower level form a <dfn id="d-series">series</dfn>. Drops to n = 1 form the Lyman series in the ultraviolet. Drops to n = 2 form the Balmer series, four of whose lines are visible. Drops to n = 3 form the Paschen series in the infrared.</p>
+      <p>Measured in air, the visible lines are at 656.3, 486.1, 434.0 and 410.2 nm, in red, blue-green, blue and violet. In 1885 Johann Balmer, a teacher in Switzerland, found a formula that fits them, nearly thirty years before Bohr explained it. The red line at 656 nm, called H-alpha, gives much of the reddish glow of hydrogen clouds in space, such as the Orion Nebula.</p>
+      <p>Written as a spectroscopic wavenumber, as on page 11, the same formula reads 1/λ = R(1/n<sub>f</sub>² − 1/n<sub>i</sub>²). The <dfn id="d-rydberg">Rydberg constant</dfn> R = 13.6 eV/(hc) = 1.097 × 10<sup>7</sup> m<sup>−1</sup>, named after Johannes Rydberg, who generalized Balmer's formula in 1888.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Drop an electron and see the light</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="lnCv" width="640" height="290" aria-label="Left, the energy levels of hydrogen with an arrow for the chosen drop. Right, a spectrum from the ultraviolet to the infrared with the lines of the chosen series."></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label><span>From level <span class="nocap">n<sub>i</sub></span></span></label></div>
+            <div class="btnrow" id="lnI"></div>
+            <div class="ctrl" style="margin-top:10px"><label><span>To level <span class="nocap">n<sub>f</sub></span></span></label></div>
+            <div class="btnrow" id="lnF"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="lnRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Pick n<sub>f</sub> = 2</b> and step n<sub>i</sub> up from 3. The lines crowd toward 365 nm, the shortest Balmer wavelength, reached when the electron falls from E = 0. Switch to n<sub>f</sub> = 1 and every line moves into the ultraviolet.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 3.1</b> The red line and the strongest ultraviolet line</div>
+      <div class="wq"><p>Find the wavelengths for the drops from n = 3 to n = 2 and from n = 2 to n = 1.</p></div>
+      <ol class="steps">
+        <li>3 → 2. hf = 13.6 × (1/4 − 1/9) eV = 13.6 × 5/36 eV = 1.89 eV, so λ = 1240/1.89 nm = <b>656 nm</b>, red.</li>
+        <li>2 → 1. hf = 13.6 × (1 − 1/4) eV = 10.2 eV, so λ = 1240/10.2 nm = <b>122 nm</b>, far ultraviolet.</li>
+      </ol>
+      <p class="wa">656 nm and 122 nm. The first matches the measured 656.3 nm to 0.03%.</p>
+    </div>
+    <div class="quiz" data-q="q5"></div>
+    <div class="quiz" data-q="q6"></div>
+    <p class="takeaway">Each drop between levels emits one photon of energy 13.6 eV × (1/n<sub>f</sub>² − 1/n<sub>i</sub>²), which gives hydrogen its sharp line spectrum.</p>
+  </div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" data-title="04 Ground state">
+  <div class="shead">
+    <div class="snum">04</div>
+    <div>
+      <h2>The ground state wave function</h2>
+      <p class="sdek">The lowest state is a ball of probability that falls off exponentially from the proton. Its density is largest at the proton, but the most likely distance is a₀.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">The ground state is ψ = e<sup>−r/a₀</sup>/√(πa₀³). The probability of finding the electron at a distance between r and r + dr is 4πr²|ψ|²dr, which peaks at r = a₀.</p>
+      <p>In three dimensions the wave function depends on the position (x, y, z), and |ψ|² is a probability per unit volume. The ground state of hydrogen depends only on the distance r from the proton, so it looks the same in every direction.</p>
+      <div class="eq">ψ₁(r) = e<sup>−r/a₀</sup> / √(πa₀³)</div>
+      <p>For a wave function that depends only on r, the Schrödinger equation in three dimensions becomes a one-dimensional one for u = rψ. It reads −(ħ²/2m)u″ − (ke²/r)u = Eu. Worked example 4.1 checks that ψ₁ solves it.</p>
+      <p>|ψ|² is largest at the proton. Yet the electron is rarely found very close to it, since a thin shell of radius r and thickness dr has the volume 4πr²dr, which shrinks to zero at the center. The probability of finding the electron at a distance between r and r + dr is the <dfn id="d-radialprob">radial probability</dfn></p>
+      <div class="eq">P(r) dr = 4πr²|ψ|² dr</div>
+      <p>For the ground state it peaks exactly at a₀, which is why Bohr's model, with the electron on a circle of radius a₀, got the size right. The average distance is 1.5a₀.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_SHELL}}
+      <figcaption><b>Figure 4.1 · Density, shell area and radial probability.</b> The density |ψ|² falls from the proton, and the area 4πr² of a shell grows as r². Their product P(r) starts at zero and peaks at a₀. Each curve is scaled to fit.</figcaption>
+    </figure>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Find the electron, one measurement at a time</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="smCv" width="640" height="300" aria-label="Left, dots where the electron was found, seen from the side. Right, a histogram of the distances, with the radial probability curve on top."></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="btnrow" id="smO"></div>
+            <div class="btnrow" style="margin-top:8px"><button class="btn" id="smAdd">Measure 200</button><button class="btn" id="smAdd2">Measure 2000</button><button class="btn ghost" id="smClr">Clear</button></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="smRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Watch the histogram</b> fill in the curve P(r), as the dots on page 8 filled in |ψ|². The dots crowd toward the middle of the picture, but the histogram of distances is lowest near r = 0. The 2s and 2p states of the next section are farther out, and 2s has a node, a distance where the electron is never found.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 4.1</b> Checking the ground state</div>
+      <div class="wq"><p>Show that u = r e<sup>−r/a₀</sup> solves −(ħ²/2m)u″ − (ke²/r)u = Eu, and find a₀ and E.</p></div>
+      <ol class="steps">
+        <li>u′ = (1 − r/a₀)e<sup>−r/a₀</sup>, and u″ = (−2/a₀ + r/a₀²)e<sup>−r/a₀</sup>.</li>
+        <li>Divide each term by u = r e<sup>−r/a₀</sup>. The left side becomes ħ²/(ma₀r) − ħ²/(2ma₀²) − ke²/r.</li>
+        <li>This must equal the constant E for every r, so the two 1/r terms cancel. That needs ħ²/(ma₀) = ke², so a₀ = ħ²/(mke²), the radius of section 01.</li>
+        <li>What is left is E = −ħ²/(2ma₀²) = −ke²/(2a₀) = <b>−13.6 eV</b>.</li>
+      </ol>
+      <p class="wa">The exponential works, with the same a₀ and −13.6 eV that the estimate of section 01 gave.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 4.2</b> Where the radial probability peaks</div>
+      <div class="wq"><p>Check that ψ₁ is normalized, and find where P(r) is largest. A table gives ∫₀<sup>∞</sup> r² e<sup>−βr</sup> dr = 2/β³.</p></div>
+      <ol class="steps">
+        <li>∫ |ψ₁|² dV = ∫₀<sup>∞</sup> 4πr² e<sup>−2r/a₀</sup>/(πa₀³) dr = (4/a₀³) × 2/(2/a₀)³ = 1. It is normalized.</li>
+        <li>P(r) = (4/a₀³) r² e<sup>−2r/a₀</sup>. Its slope is (4/a₀³)(2r − 2r²/a₀)e<sup>−2r/a₀</sup>, which is zero at r = 0 and at <b>r = a₀</b>.</li>
+      </ol>
+      <p class="wa">The most likely distance is a₀ = 0.053 nm, although |ψ|² itself is largest at r = 0.</p>
+    </div>
+    <div class="quiz" data-q="q7"></div>
+    <p class="takeaway">The ground state is an exponential ball whose density peaks at the proton, while the most likely distance, set by 4πr²|ψ|², is a₀.</p>
+  </div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" data-title="05 Orbitals">
+  <div class="shead">
+    <div class="snum">05</div>
+    <div>
+      <h2>Orbitals and their shapes</h2>
+      <p class="sdek">Above the ground state each level has several states with the same energy but different shapes. These are the s, p and d orbitals of chemistry.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Each state of hydrogen is labeled by three whole numbers n, l and m<sub>l</sub>. Level n holds n² orbitals with the same energy, and every orbital has n − 1 nodes.</p>
+      <p>A wave function of an electron in an atom is called an <dfn id="d-orbital">orbital</dfn>. Three quantum numbers label it. The principal quantum number n sets the energy. The <dfn id="d-lnumber">orbital quantum number</dfn> l runs from 0 to n − 1. It sets the orbital's angular momentum and its shape. Chemists name the shapes by letters, s for l = 0, p for l = 1 and d for l = 2. The <dfn id="d-mnumber">magnetic quantum number</dfn> m<sub>l</sub> runs from −l to l and sets how the orbital is oriented.</p>
+      <p>So level 1 has only 1s. Level 2 has 2s and three 2p orbitals. Level 3 has 3s, three 3p and five 3d orbitals. In hydrogen all orbitals of the same n have the same energy, so level n holds n² of them.</p>
+      <p>A <dfn id="d-node">node</dfn> is a place where ψ is zero. Every orbital has n − 1 of them. l of these are planes or cones through the proton, which give the lobes of p and d orbitals. The other n − l − 1 are spheres, at distances where the electron is never found.</p>
+      <p>An electron also has <dfn id="d-spin">spin</dfn>, a built-in property with exactly two states. It is a natural qubit, like the polarization of <a href="FY1_The_Qubit_and_Measurement.html#s5">pages 4 and 5</a>. Two electrons can share an orbital only with opposite spins, a rule called the <dfn id="d-pauli">Pauli exclusion principle</dfn>. In atoms with more electrons the levels of the same n split apart in energy, but the shapes stay much the same. Filling the orbitals two electrons at a time builds the rows of the periodic table.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Look inside the orbitals</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap" style="flex:0 0 auto"><canvas id="orCv" width="320" height="320" aria-label="A slice through the chosen orbital. Brightness shows the probability density and the two colors show where the wave function is positive or negative."></canvas></div>
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="btnrow" id="orB"></div>
+            <div class="bigread" id="orRead" style="margin-top:10px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>A slice through the proton.</b> Brightness grows with |ψ|². The two colors show where ψ is positive and where it is negative, with a node between them. The picture zooms out for larger n, since the orbitals grow roughly as n².</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 5.1</b> Counting the states of level 2</div>
+      <div class="wq"><p>List the orbitals of n = 2 and count their nodes.</p></div>
+      <ol class="steps">
+        <li>l can be 0 or 1. For l = 0, m<sub>l</sub> = 0, one orbital, 2s. For l = 1, m<sub>l</sub> = −1, 0 or 1, three orbitals, the 2p.</li>
+        <li>That makes 1 + 3 = 4 = n² orbitals, all at E₂ = −3.40 eV.</li>
+        <li>Each has n − 1 = 1 node. For 2s it is a sphere, at r = 2a₀. For each 2p it is a plane through the proton.</li>
+      </ol>
+      <p class="wa">Four orbitals, each with one node. With two spins each, level 2 holds 8 electrons, the length of the second row of the periodic table.</p>
+    </div>
+    <div class="quiz" data-q="q8"></div>
+    <div class="quiz" data-q="q9"></div>
+    <p class="takeaway">Hydrogen's states are labeled by n, l and m<sub>l</sub>, level n holds n² orbitals of the same energy, and each orbital has n − 1 nodes that give it its shape.</p>
+  </div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" data-title="06 Summary">
+  <div class="shead">
+    <div class="snum">06</div>
+    <div>
+      <h2>The rules on one card</h2>
+      <p class="sdek">Five lines, and the end of part 3. Page 13 puts two-state systems such as the electron spin to work in computers and sensors.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="answer">
+      <div class="line"><div class="q">Size</div><div class="v">a₀ = ħ²/(mke²) = 0.0529 nm<small>Set by the balance between the proton's pull and the cost of confinement.</small></div></div>
+      <div class="line"><div class="q">Levels</div><div class="v">E<sub>n</sub> = −13.6 eV/n²<small>Crowding toward 0. The ionization energy is 13.6 eV.</small></div></div>
+      <div class="line"><div class="q">Light</div><div class="v">hf = 13.6 eV × (1/n<sub>f</sub>² − 1/n<sub>i</sub>²)<small>Balmer lines at 656, 486, 434 and 410 nm.</small></div></div>
+      <div class="line"><div class="q">Ground state</div><div class="v">ψ₁ = e<sup>−r/a₀</sup>/√(πa₀³)<small>P(r) = 4πr²|ψ|² peaks at a₀.</small></div></div>
+      <div class="line"><div class="q">Orbitals</div><div class="v">n, l = 0 … n − 1, m<sub>l</sub> = −l … l<small>n² orbitals per level, n − 1 nodes each, two electrons per orbital.</small></div></div>
+    </div>
+    <div class="verdict" id="quizTally" style="margin-top:22px"></div>
+    <h3 style="margin-top:34px">Glossary</h3>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined on this page, in alphabetical order. The link after each one jumps to where it is first explained.</p>
+    <dl class="glossary" id="glossary">
+      {{GLOSSARY}}
+    </dl>
+  </div></div>
+</section>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="An interactive module that builds quantum computing and quantum sensing from phasors, polarization, and truth tables, for electrical and computer engineers.">
+<meta name="description" content="Page 13 of 14, part 4: builds quantum computing and quantum sensing from phasors, polarization, and truth tables, in the language of engineering.">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
+<link rel="stylesheet" href="assets/quantum-student.css">
+<link rel="stylesheet" href="assets/quantum-firstyear.css">
 <div class="ufbar">
   <div class="ufbar-in">
     <a class="college" href="https://www.eng.ufl.edu/">
@@ -27,9 +29,9 @@
 
 <div class="top">
   <div class="topin">
-    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All modules"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Modules</span></button>
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All pages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Pages</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>Bits, Qubits, Phase</b> &nbsp;/&nbsp; for engineers</div>
+    <div class="brand"><b>Bits, Qubits, and Phase</b> &nbsp;/&nbsp; page 13 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -39,13 +41,30 @@
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div>
+    <div class="series"><b>Part 4 · Quantum technology</b> · page 13 of 14</div>
     <div class="kicker">A working model for electrical and computer engineers</div>
-    <h1>A qubit is a phasor you are allowed to rotate but not to read.</h1>
-    <p class="stand">Everything strange about quantum computing and quantum sensing follows from that one sentence. This page builds it up from things you already use. Complex amplitudes. Phase. Interference. Truth tables. Every figure below is live, so drag it and change it.</p>
+    <h1>Bits, qubits, and phase</h1>
+    <p class="stand">A qubit is a phasor you are allowed to rotate but not to read. A phasor is the complex arrow of page 4, section 07, the number that engineers use for the amplitude and phase of a wave. Everything strange about quantum computing and quantum sensing follows from that one sentence. This page builds it up from things you already use. Complex amplitudes. Phase. Interference. Truth tables. Every figure below is live, so drag it and change it.</p>
     <div class="claims">
       <div class="claim"><span class="n">THE OBJECT</span><span class="t">A normalized pair of complex amplitudes. Two real degrees of freedom. A point on a sphere.</span></div>
       <div class="claim"><span class="n">THE OPERATION</span><span class="t">A rotation of that sphere. Reversible by construction, which is why <span class="inl">AND</span> has no direct quantum twin.</span></div>
       <div class="claim"><span class="n">THE PAYOFF</span><span class="t">Phase you cannot read directly, but can convert into a measurable outcome by interference.</span></div>
+    </div>
+    <div class="goals">
+      <h4>By the end of this page you can</h4>
+      <ol>
+        <li>Explain why most classical gates lose information and quantum gates cannot.</li>
+        <li>Write a qubit as two complex amplitudes and place it on the Bloch sphere.</li>
+        <li>Treat gates as rotations, and an interferometer as the circuit H, phase, H.</li>
+        <li>Explain entanglement, Grover's search and the best waiting time of a quantum sensor.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What this page assumes</h4>
+      <ol>
+        <li><b>Pages 4 to 6.</b> The state a|0⟩ + b|1⟩, the measurement rule, the Bloch sphere, the X, Z and H gates, and interference.</li>
+        <li><b>Matrices.</b> A 2 × 2 matrix acting on a column of two numbers, as in the matrix box of page 5, section 03.</li>
+      </ol>
     </div>
   </div>
   <div class="herofig">
@@ -62,17 +81,17 @@
     <div class="snum">01</div>
     <div>
       <h2>The bit, and the cost of forgetting</h2>
-      <p class="sdek">Start where the audience already lives. A classical gate throws information away, and that is the hinge the whole quantum story turns on.</p>
+      <p class="sdek">Start with something every engineer knows. A classical gate throws information away, and a quantum gate cannot.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p>A bit is a switch. A classical gate is a lookup table on switches. Nothing here is mysterious, but one property of these tables is easy to miss because it is so familiar.</p>
+      <p>A bit is a switch. A classical gate is a lookup table on switches. Nothing here is mysterious, but one property of these tables is easy to miss since it is so familiar.</p>
       <p><strong>Most classical gates destroy information.</strong> An <span class="inl">AND</span> gate takes two bits in and returns one bit out. If the output is 0 you cannot say which of three inputs produced it. The gate is a one way street. Run the table below and watch the count of inputs that collapse onto each output.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 01</b> &nbsp;Truth tables and information loss</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Truth tables and information loss</div>
       <div class="bbody">
         <div class="btnrow" id="clgates" role="group" aria-label="Choose a classical gate"></div>
         <div class="row" style="margin-top:16px">
@@ -85,11 +104,11 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Landauer's principle.</b> Erasing one bit of information must dump at least <span class="inl">kT ln2</span> of heat, about 2.9 zJ or 18 meV at 300 K. Real CMOS burns roughly a million times that per operation, so this is not yet an engineering constraint. It is a clue. It says that irreversibility is a physical act, not a bookkeeping convenience.</div>
+      <div class="bfoot"><b>Landauer's principle.</b> Erasing one bit of information must dump at least <span class="inl">k<sub>B</sub>T ln2</span> of heat, where k<sub>B</sub> is Boltzmann's constant and T the temperature. That is about 2.9 zJ or 18 meV at 300 K. Today's chips burn roughly a million times that per operation, so this is not yet an engineering constraint. It is a clue. It says that irreversibility is a physical act, not a bookkeeping convenience.</div>
     </div>
 
     <div class="prose">
-      <p>Hold onto the reversible entries in that list. <span class="inl">NOT</span> and <span class="inl">CNOT</span> lose nothing. You can run them backwards and recover the input exactly. Every quantum gate has that property, and not by choice. It is forced by the physics.</p>
+      <p>Hold onto the reversible entries in that list. <span class="inl">NOT</span> and <span class="inl">CNOT</span>, the controlled NOT of section 05, which flips a second bit when the first is 1, lose nothing. You can run them backwards and recover the input exactly. Every quantum gate has that property, and not by choice. It is forced by the physics.</p>
     </div>
     <div class="quiz" data-q="q1"></div>
   </div></div>
@@ -101,25 +120,25 @@
     <div class="snum">02</div>
     <div>
       <h2>A qubit is a normalized phasor pair</h2>
-      <p class="sdek">You already carry the right mental object. It is the Jones vector of a polarized wave, and the sphere it lives on is the Poincar&eacute; sphere under a different name.</p>
+      <p class="sdek">Optics already has the right object. It is the pair of complex numbers that describes a polarized wave, called its Jones vector, and the sphere it lives on is the one optics calls the Poincar&eacute; sphere.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p>Take a plane wave travelling toward you. Its electric field has two orthogonal components, horizontal and vertical. Each carries an amplitude and a phase, so each is a complex number. Stack them and you get two complex numbers describing one wave.</p>
-      <p>That is a qubit. Rename the horizontal component &alpha; and call it the amplitude on <span class="inl">|0&#10217;</span>. Rename the vertical component &beta; and call it the amplitude on <span class="inl">|1&#10217;</span>.</p>
+      <p>Take a plane wave traveling toward you. Its electric field has two orthogonal components, horizontal and vertical. Each carries an amplitude and a phase, so each is a complex number. Stack them and you get two complex numbers describing one wave.</p>
+      <p>That is a qubit. Rename the horizontal component a and call it the amplitude on <span class="inl">|0&#10217;</span>. Rename the vertical component b and call it the amplitude on <span class="inl">|1&#10217;</span>. These are the a and b of page 4, where the horizontal and vertical polarizations of a photon were |0⟩ and |1⟩.</p>
 
-      <div class="eq">|&psi;&#10217; = &alpha;|0&#10217; + &beta;|1&#10217; <span class="c">&nbsp;&nbsp;with&nbsp;&nbsp;</span> |&alpha;|<sup>2</sup> + |&beta;|<sup>2</sup> = 1</div>
+      <div class="eq">|&psi;&#10217; = a|0&#10217; + b|1&#10217;<br><span class="c">with</span>&nbsp; |a|<sup>2</sup> + |b|<sup>2</sup> = 1</div>
 
       <p>Two complex numbers is four real numbers. Two constraints remove two of them. Normalization fixes the total power to one. Global phase is unobservable, exactly as the choice of time origin for a phasor is unobservable. Four minus two is two, and two real parameters is the surface of a sphere.</p>
 
-      <div class="eq">|&psi;&#10217; = cos(&theta;/2)&nbsp;|0&#10217; &nbsp;+&nbsp; e<sup>i&phi;</sup>&nbsp;sin(&theta;/2)&nbsp;|1&#10217;</div>
+      <div class="eq">|&psi;&#10217; = cos(&theta;/2)&nbsp;|0&#10217;<br>&nbsp;&nbsp;+ e<sup>i&phi;</sup>&nbsp;sin(&theta;/2)&nbsp;|1&#10217;</div>
 
-      <p><strong>Latitude sets the odds. Longitude sets the phase.</strong> The polar angle &theta; controls how the probability splits between 0 and 1. The azimuth &phi; is the relative phase between the two amplitudes. Measurement is blind to &phi;, and yet &phi; is where every quantum advantage comes from. Move both sliders and watch the polarization ellipse on the right respond.</p>
+      <p><strong>Latitude sets the probabilities. Longitude sets the phase.</strong> The polar angle &theta; controls how the probability splits between 0 and 1. The azimuthal angle &phi; is the relative phase between the two amplitudes. Measurement is blind to &phi;, and yet &phi; is where every quantum advantage comes from. Move both sliders and watch the polarization ellipse on the right respond.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 02</b> &nbsp;One qubit, three equivalent pictures</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;One qubit, three equivalent pictures</div>
       <div class="bbody">
         <div class="row">
           <div class="cvwrap" style="flex:0 0 auto">
@@ -137,7 +156,7 @@
         </div>
         <div class="ctrls" style="margin-top:18px">
           <div class="ctrl"><label for="q1theta">Polar angle &theta; <span class="v" id="q1thetaV"></span></label><input type="range" id="q1theta" min="0" max="180" value="58" step="1"></div>
-          <div class="ctrl"><label for="q1phi">Azimuth &phi; <span class="v" id="q1phiV"></span></label><input type="range" id="q1phi" min="0" max="360" value="42" step="1"></div>
+          <div class="ctrl"><label for="q1phi">Azimuthal angle &phi; <span class="v" id="q1phiV"></span></label><input type="range" id="q1phi" min="0" max="360" value="42" step="1"></div>
           <div class="btnrow" id="q1presets"></div>
         </div>
       </div>
@@ -147,11 +166,11 @@
     <details class="math">
       <summary>The same thing in matrix form</summary>
       <div class="mathbody">
-        <p>Write the state as a column vector and the measurement as a projector. The probability of reading 0 is the squared overlap with the <span class="inl">|0&#10217;</span> axis.</p>
-        <div class="eq">P(0) = |&#10216;0|&psi;&#10217;|<sup>2</sup> = |&alpha;|<sup>2</sup> = cos<sup>2</sup>(&theta;/2) &nbsp;&nbsp;<span class="c">and</span>&nbsp;&nbsp; P(1) = sin<sup>2</sup>(&theta;/2)</div>
-        <p>The Bloch vector is the expectation of the three Pauli operators. It is the Stokes vector of the polarization picture, component for component.</p>
-        <div class="eq">r = ( &#10216;X&#10217;, &#10216;Y&#10217;, &#10216;Z&#10217; ) = ( sin&theta; cos&phi;, &nbsp;sin&theta; sin&phi;, &nbsp;cos&theta; )</div>
-        <p>A pure state has <span class="inl">|r| = 1</span> and sits on the surface. Anything inside the ball is a statistical mixture, which is what noise does to a qubit. Section 06 puts that to work.</p>
+        <p>Write the state as a column vector (a, b). The probability of reading 0 is the squared overlap with the <span class="inl">|0&#10217;</span> axis. The overlap is written &#10216;0|&psi;&#10217;, and it is simply the amplitude a.</p>
+        <div class="eq">P(0) = |&#10216;0|&psi;&#10217;|<sup>2</sup> = |a|<sup>2</sup><br>&nbsp;&nbsp;= cos<sup>2</sup>(&theta;/2)<br>P(1) = sin<sup>2</sup>(&theta;/2)</div>
+        <p>The three Pauli operators are the X and Z gates of page 5 and a third, Y, a half turn about the y axis. Each one, used as a measurement, gives +1 or &minus;1. Its expectation, written &#10216;Z&#10217; for example, is the average outcome over many runs, so &#10216;Z&#10217; = P(0) &minus; P(1), the height of the arrow. The three averages together are the Bloch vector. Optics calls the same three numbers the Stokes vector.</p>
+        <div class="eq">r = ( &#10216;X&#10217;, &#10216;Y&#10217;, &#10216;Z&#10217; )<br>&nbsp;&nbsp;= ( sin&theta; cos&phi;, sin&theta; sin&phi;,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cos&theta; )</div>
+        <p>A pure state has <span class="inl">|r| = 1</span> and sits on the surface. Anything inside the ball is a mixture, a qubit prepared in different states on different runs. Averaged over the runs, its arrow is shorter than 1. Noise does this to a qubit, as page 14 shows, and section 06 shows that entanglement does it too.</p>
       </div>
     </details>
     <div class="quiz" data-q="q2"></div>
@@ -170,13 +189,13 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p>A gate has to preserve total probability, so it has to preserve the length of the state vector. A length preserving linear map on a sphere is a rotation. That is the whole classification.</p>
-      <p><span class="inl">X</span> is a half turn about the x axis, which swaps the poles, so it is the quantum <span class="inl">NOT</span>. <span class="inl">Z</span> is a half turn about the vertical axis. It leaves both poles alone and leaves every measurement probability untouched, which makes it look like it does nothing. It flips the sign of &beta;. Section 04 shows how much that matters.</p>
-      <p><span class="inl">H</span>, the Hadamard, is a half turn about the tilted axis halfway between x and z. It carries a pole to the equator. It is the gate that creates superposition, and it is the exact analogue of a 50:50 coupler.</p>
+      <p><span class="inl">X</span> is a half turn about the x axis, which swaps the poles, so it is the quantum <span class="inl">NOT</span>. <span class="inl">Z</span> is a half turn about the vertical axis. It leaves both poles alone and leaves every measurement probability untouched, which makes it look like it does nothing. It flips the sign of b. Section 04 shows how much that matters.</p>
+      <p><span class="inl">H</span>, the Hadamard, is a half turn about the tilted axis halfway between x and z. It carries a pole to the equator. It is the gate that creates superposition, and it does for the two states what a beam splitter does for two light paths.</p>
       <p>Build a sequence below. The dashed line shows the rotation axis of the gate as it runs.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 03</b> &nbsp;Gate sandbox</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Gate sandbox</div>
       <div class="bbody">
         <div class="row">
           <div class="cvwrap" style="flex:0 0 auto">
@@ -204,13 +223,13 @@
     </div>
 
     <details class="math">
-      <summary>The matrices, and why a rotation is a unitary</summary>
+      <summary>The matrices, and why a rotation is unitary</summary>
       <div class="mathbody">
-        <p>A rotation by angle &gamma; about the unit axis <b>n</b> is generated by the Pauli operators.</p>
-        <div class="eq">R<sub>n</sub>(&gamma;) = cos(&gamma;/2)&nbsp;I &minus; i&nbsp;sin(&gamma;/2)&nbsp;(n<sub>x</sub>X + n<sub>y</sub>Y + n<sub>z</sub>Z)</div>
+        <p>A matrix is unitary when it keeps the length of every state vector, which makes it the matrix form of a rotation. A rotation by angle &gamma; about the unit axis <b>n</b> is built from the Pauli operators.</p>
+        <div class="eq">R<sub>n</sub>(&gamma;) = cos(&gamma;/2)&nbsp;I<br>&nbsp;&nbsp;&minus; i&nbsp;sin(&gamma;/2)&nbsp;(n<sub>x</sub>X + n<sub>y</sub>Y + n<sub>z</sub>Z)</div>
         <p>The half angle is not a typo. The state lives on a sphere of directions, and a 360&deg; rotation of that sphere returns the state to minus itself. That sign is a global phase, so it is invisible, which is why the two pictures stay consistent.</p>
         <p>Setting &gamma; = &pi; recovers the familiar gates up to a global phase.</p>
-        <div class="eq">X = <span class="c">i</span>R<sub>x</sub>(&pi;)&nbsp;&nbsp;&nbsp;Y = <span class="c">i</span>R<sub>y</sub>(&pi;)&nbsp;&nbsp;&nbsp;Z = <span class="c">i</span>R<sub>z</sub>(&pi;)&nbsp;&nbsp;&nbsp;H = <span class="c">i</span>R<sub>(x+z)/&radic;2</sub>(&pi;)</div>
+        <div class="eq">X = <span class="c">i</span>R<sub>x</sub>(&pi;)&nbsp;&nbsp;&nbsp;Y = <span class="c">i</span>R<sub>y</sub>(&pi;)<br>Z = <span class="c">i</span>R<sub>z</sub>(&pi;)&nbsp;&nbsp;&nbsp;H = <span class="c">i</span>R<sub>(x+z)/&radic;2</sub>(&pi;)</div>
         <p>Accumulated unitary for the current sequence, to three decimals:</p>
         <div id="gmatrix" style="margin-top:10px"></div>
       </div>
@@ -230,14 +249,14 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p>Split a signal into two arms with a 3 dB coupler. Delay one arm. Recombine with a second coupler. Which detector lights up depends entirely on the relative phase between the arms. No engineer finds that surprising.</p>
-      <p><strong>Now replace the two arms with the two states of one qubit.</strong> The first <span class="inl">H</span> is the input coupler. The phase shifter is <span class="inl">R<sub>z</sub>(&phi;)</span>. The second <span class="inl">H</span> is the output coupler. The detector is the measurement.</p>
+      <p>Split a signal into two arms with a beam splitter, which fiber optics calls a 3 dB coupler. Delay one arm. Recombine with a second beam splitter. Which detector lights up depends entirely on the relative phase between the arms. Page 5, section 06 sent single photons through the same device.</p>
+      <p><strong>Now replace the two arms with the two states of one qubit.</strong> The first <span class="inl">H</span> is the input beam splitter. The phase shifter is <span class="inl">R<sub>z</sub>(&phi;)</span>. The second <span class="inl">H</span> is the output beam splitter. The detector is the measurement.</p>
       <div class="eq">P(1) = sin<sup>2</sup>(&phi;/2) = (1 &minus; cos&phi;) / 2</div>
       <p>This single result is the engine of both halves of the field. Quantum computing arranges &phi; so that wrong answers cancel. Quantum sensing lets the world set &phi; and then reads it off the fringe.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 04</b> &nbsp;The interferometer and the circuit are the same device</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The interferometer and the circuit are the same device</div>
       <div class="bbody">
         <div class="cvwrap">
           <canvas id="mzCanvas" width="780" height="230" aria-label="Mach-Zehnder interferometer schematic with the equivalent quantum circuit"></canvas>
@@ -279,11 +298,11 @@
     <div class="prose">
       <p>A rotation can always be undone by rotating back. So every quantum gate is invertible, and an invertible map needs as many outputs as inputs. A two in, one out <span class="inl">AND</span> gate cannot be a rotation of anything.</p>
       <p>The fix is old and it is classical. Keep the inputs and write the answer onto a spare wire. <span class="inl">CNOT</span> does this for <span class="inl">XOR</span>. The Toffoli gate, a doubly controlled <span class="inl">NOT</span>, does it for <span class="inl">AND</span>.</p>
-      <p>Because <span class="inl">NAND</span> is universal for classical logic and Toffoli gives you <span class="inl">NAND</span> for free, <strong>any classical circuit can be run on a quantum computer.</strong> Flip the inputs below and watch the third wire.</p>
+      <p>Since <span class="inl">NAND</span> is universal for classical logic and Toffoli gives you <span class="inl">NAND</span> for free, <strong>any classical circuit can be run on a quantum computer.</strong> Flip the inputs below and watch the third wire.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 05</b> &nbsp;Reversible logic</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Reversible logic</div>
       <div class="bbody">
         <div class="row">
           <div class="grow" style="flex:1 1 330px">
@@ -316,12 +335,12 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p>Two bits have four possible values. Two qubits carry four complex amplitudes, one for each of those values. Ten qubits carry 1024 amplitudes. Fifty qubits carry more than a quadrillion, which is why simulating them on a classical machine is hopeless.</p>
-      <p>The trap is to imagine those amplitudes as a warehouse of parallel answers. They are not. <strong>Measuring n qubits returns exactly n bits.</strong> The amplitudes are not an output, they are an internal ledger, and the only way to profit is to arrange for the unwanted entries to cancel.</p>
+      <p>The trap is to imagine those amplitudes as a warehouse of parallel answers. They are not. <strong>Measuring n qubits returns exactly n bits.</strong> The amplitudes are not an output. They are an internal ledger, and the only way to profit is to arrange for the unwanted entries to cancel.</p>
       <p>Now the strange part. Run <span class="inl">H</span> on the first qubit and then <span class="inl">CNOT</span> onto the second. The pair is in a perfectly definite state. But look at either qubit on its own and the Bloch arrow has shrunk to nothing.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 06</b> &nbsp;Two qubits, four amplitudes, two arrows</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Two qubits, four amplitudes, two arrows</div>
       <div class="bbody">
         <div class="btnrow" id="e2pal" style="margin-bottom:14px"></div>
         <div class="circ" id="e2circ" style="margin-bottom:14px"></div>
@@ -369,12 +388,12 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p>Four boxes. One has a prize. Classically you open boxes until you find it, which takes 2.25 tries on average. Quantum mechanically you need one query, and the answer is certain rather than probable.</p>
-      <p>The trick has two moves. The oracle flips the <em>sign</em> of the marked amplitude, which no probability could ever do because probabilities cannot be negative. Then the diffusion step reflects every amplitude about their mean. The marked entry was below the mean, so it is thrown far above it. The other three land on zero.</p>
-      <p>Step through it. Watch the bars go below the axis. That is the whole reason quantum computing works.</p>
+      <p>The trick has two moves. The oracle flips the <em>sign</em> of the marked amplitude, which no probability could ever do since probabilities cannot be negative. Then the diffusion step reflects every amplitude about their mean. The marked entry was below the mean, so it is thrown far above it. The other three land on zero.</p>
+      <p>Step through it. Watch the bars go below the axis. Negative amplitudes, and the way they cancel, are what quantum algorithms use. Page 2, section 05 told the same story with scores.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 07</b> &nbsp;Grover search on four items</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Grover search on four items</div>
       <div class="bbody">
         <div class="row" style="align-items:flex-start">
           <div class="cvwrap grow" style="flex:1 1 400px">
@@ -393,7 +412,7 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Scaling, honestly.</b> Grover finds one item among N in about <span class="inl">(&pi;/4)&radic;N</span> queries instead of N/2. That is a quadratic speedup, not an exponential one. Shor's factoring algorithm is exponential, and it uses the same idea with a different interference pattern, built from the discrete Fourier transform you already know.</div>
+      <div class="bfoot"><b>How it scales.</b> Grover finds one item among N in about <span class="inl">(&pi;/4)&radic;N</span> queries instead of N/2. That is a quadratic speedup, not an exponential one. Shor's factoring algorithm is exponential, and it uses the same idea with a different interference pattern, built from the discrete Fourier transform you already know.</div>
     </div>
     <div class="quiz" data-q="q7"></div>
   </div></div>
@@ -404,20 +423,20 @@
   <div class="shead">
     <div class="snum">08</div>
     <div>
-      <h2>Quantum sensing: stop computing the phase and measure it</h2>
+      <h2>Quantum sensing measures the phase instead of computing with it</h2>
       <p class="sdek">Same interferometer. Same fringe. This time the world supplies the phase shift and you want to know what it was.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p>Put a qubit on the equator with an <span class="inl">H</span>. Now leave it alone for a time &tau;. If the qubit has a magnetic moment and sits in a field B, it precesses about the vertical axis at the Larmor rate. It accumulates phase.</p>
-      <div class="eq">&phi; = &gamma; B &tau;<br><span class="c">a second H turns that phase into an outcome</span><br>P(1) = &frac12;&nbsp;(1 &minus; e<sup>&minus;&tau;/T&#8322;</sup> cos &phi;)</div>
-      <p>This is a Ramsey sequence, and it is the backbone of atomic clocks, magnetometers with nitrogen vacancy centers in diamond, and molecular spin qubits. <strong>The qubit is a lock-in amplifier whose reference oscillator is itself.</strong></p>
-      <p>Two things fight each other. Longer &tau; accumulates more phase per unit of field, so sensitivity improves. But the environment scrambles the phase, and the fringe contrast decays as <span class="inl">exp(&minus;&tau;/T&#8322;)</span>. The optimum is not at the coherence time. It sits at exactly half of it.</p>
+      <p>Put a qubit on the equator with an <span class="inl">H</span>. Now leave it alone for a time &tau;. If the qubit has a magnetic moment and sits in a field B, it precesses about the vertical axis at the Larmor rate and accumulates a phase of size &gamma;B&tau;. The sign of the phase depends on conventions and does not change P, which depends only on cos &phi;.</p>
+      <div class="eq">|&phi;| = &gamma; B &tau;<br><span class="c">a second H turns that phase<br>into an outcome</span><br>P(1) = &frac12;&nbsp;(1 &minus; e<sup>&minus;&tau;/T&#8322;*</sup> cos &phi;)</div>
+      <p>This is a Ramsey sequence, the stopwatch experiment of page 3. It is the backbone of atomic clocks, of magnetometers made from nitrogen-vacancy defects in diamond, and of molecular spin qubits. <strong>The qubit works like a lock-in amplifier whose reference oscillator is the qubit itself.</strong></p>
+      <p>Two things fight each other. Longer &tau; accumulates more phase per unit of field, so sensitivity improves. But the environment scrambles the phase, and the fringe contrast decays as <span class="inl">exp(&minus;&tau;/T&#8322;*)</span>. T&#8322;* is the coherence time without an echo (page 14, section 07). The optimum is not at the coherence time. It sits at exactly half of it.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 08</b> &nbsp;Ramsey interferometry</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Ramsey interferometry</div>
       <div class="bbody">
         <div class="circ" id="rmcirc" style="margin-bottom:14px"></div>
         <div class="row">
@@ -432,7 +451,7 @@
         <div class="ctrls" style="margin-top:16px">
           <div class="ctrl"><label for="rmB">Field &gamma;B <span class="v" id="rmBV"></span></label><input type="range" id="rmB" min="20" max="300" value="120" step="1"></div>
           <div class="ctrl"><label for="rmTau">Free evolution &tau; <span class="v" id="rmTauV"></span></label><input type="range" id="rmTau" min="0" max="400" value="95" step="1"></div>
-          <div class="ctrl"><label for="rmT2">Coherence time T&#8322; <span class="v" id="rmT2V"></span></label><input type="range" id="rmT2" min="20" max="400" value="190" step="1"></div>
+          <div class="ctrl"><label for="rmT2">Coherence time T&#8322;* <span class="v" id="rmT2V"></span></label><input type="range" id="rmT2" min="20" max="400" value="190" step="1"></div>
           <button class="btn" id="rmplay">Run the sequence</button>
         </div>
         <div class="row" style="margin-top:16px">
@@ -445,7 +464,7 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>The design rule that falls out.</b> Minimum detectable field goes as <span class="inl">1/(&gamma;&radic;&tau;&nbsp;e<sup>&minus;&tau;/T&#8322;</sup>)</span>. Differentiate and the best interrogation time is <span class="inl">&tau; = T&#8322;/2</span>, whatever the material. So every hour spent doubling T&#8322; buys a factor of <span class="inl">&radic;2</span> in sensitivity. That is why coherence time is the number that materials people chase.</div>
+      <div class="bfoot"><b>The design rule that falls out.</b> Minimum detectable field goes as <span class="inl">1/(&gamma;&radic;&tau;&nbsp;e<sup>&minus;&tau;/T&#8322;*</sup>)</span>. Differentiate and the best interrogation time is <span class="inl">&tau; = T&#8322;*/2</span>. A Gaussian decay gives the same optimum. So every hour spent doubling T&#8322;* buys a factor of <span class="inl">&radic;2</span> in sensitivity. That is why coherence time is the number that materials people chase.</div>
     </div>
     <div class="quiz" data-q="q8"></div>
   </div></div>
@@ -463,12 +482,12 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p>Every measurement of a qubit is one coin flip. Repeat with N independent qubits and the phase uncertainty falls as <span class="inl">1/&radic;N</span>. Engineers know this as shot noise. In this field it is called the standard quantum limit, and it is not a law of nature. It is the law for uncorrelated probes.</p>
-      <p>Entangle the N qubits into a GHZ state and the accumulated phase is <span class="inl">N&phi;</span> instead of &phi;. The fringe gets N times finer, and the uncertainty falls as <span class="inl">1/N</span>. That is the Heisenberg limit, and the gain over shot noise is <span class="inl">&radic;N</span>.</p>
-      <p><strong>The catch.</strong> A GHZ state also decoheres about N times faster. With realistic noise much of the advantage is eaten, and the honest engineering answer is that entangled sensing wins in narrow regimes rather than everywhere. Toggle the noise below and watch the crossover appear.</p>
+      <p>Entangle the N qubits into a GHZ state, (|00&hellip;0&#10217; + |11&hellip;1&#10217;)/&radic;2, named after Greenberger, Horne and Zeilinger, and the accumulated phase is <span class="inl">N&phi;</span> instead of &phi;. The fringe gets N times finer, and the uncertainty falls as <span class="inl">1/N</span>. That is the Heisenberg limit, and the gain over shot noise is <span class="inl">&radic;N</span>.</p>
+      <p><strong>The catch.</strong> A GHZ state also decoheres about N times faster. With realistic noise much of the advantage is eaten, and in practice entangled sensing wins only in narrow regimes. Toggle the noise below and watch the crossover appear.</p>
     </div>
 
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Bench 09</b> &nbsp;Shot noise against the Heisenberg limit</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Shot noise against the Heisenberg limit</div>
       <div class="bbody">
         <div class="row">
           <div class="cvwrap grow" style="flex:1 1 400px">
@@ -508,14 +527,14 @@
     <div class="roles">
       <div class="role"><span class="n">CONTROL</span><h5>Microwave and pulse engineering</h5><p>Gates are shaped pulses. Amplitude and phase errors of a fraction of a percent are the difference between a working and a useless processor.</p></div>
       <div class="role"><span class="n">SIGNAL CHAIN</span><h5>Cryogenic electronics</h5><p>Attenuation, filtering, and heat budgets between 300 K and 10 mK. A microwatt in the wrong place ends the experiment.</p></div>
-      <div class="role"><span class="n">FEEDBACK</span><h5>Real time classical compute</h5><p>Error correction needs syndrome decoding inside the coherence time. That is an FPGA and latency problem with a hard deadline.</p></div>
-      <div class="role"><span class="n">CODING</span><h5>Error correction</h5><p>Surface codes are linear codes over GF(2) with a geometric constraint. Anyone comfortable with LDPC decoding is already most of the way there.</p></div>
-      <div class="role"><span class="n">MATERIALS</span><h5>Coherence by design</h5><p>T&#8322; is set by two level defects, surface chemistry, and dielectric loss. Section 08 showed why every factor of two here is worth chasing.</p></div>
+      <div class="role"><span class="n">FEEDBACK</span><h5>Real time classical compute</h5><p>Error correction needs syndrome decoding inside the coherence time. That is a problem for fast programmable electronics, with a hard deadline.</p></div>
+      <div class="role"><span class="n">CODING</span><h5>Error correction</h5><p>Surface codes are linear codes on bits, with arithmetic modulo 2 and a geometric constraint. Anyone who knows the error-correcting codes of communications is most of the way there.</p></div>
+      <div class="role"><span class="n">MATERIALS</span><h5>Coherence by design</h5><p>Coherence times are set by two-level defects, surface chemistry, and dielectric loss. Section 08 showed why every factor of two here is worth chasing.</p></div>
       <div class="role"><span class="n">METROLOGY</span><h5>Calibration and characterization</h5><p>Tomography, randomized benchmarking, and drift tracking. This is instrumentation engineering with a quantum readout.</p></div>
     </div>
     <div class="verdict" id="quizTally" style="margin-top:26px"></div>
     <div class="prose" style="margin-top:22px">
-      <div class="note"><b>A note on what was left out.</b> Measurement in the collapse sense, decoherence as entanglement with the environment, the full tensor product formalism, and the Fourier structure behind Shor's algorithm. Each deserves its own page. None of them changes the four ideas above.</div>
+      <div class="note"><b>A note on what was left out.</b> Measurement in the collapse sense, decoherence as entanglement with the environment, the full tensor product formalism, and the Fourier structure behind Shor's algorithm. Decoherence has its own page, page 14, which comes next. None of these topics changes the four ideas above.</div>
     </div>
   </div></div>
 </section>
@@ -523,7 +542,7 @@
 <nav class="pager" aria-label="Previous and next module"></nav>
 
 <footer>
-  Built for workforce education in quantum computing and quantum sensing.<br>
+  MatSciEd Quantum · page 13 of 14 · part 4, Quantum technology.<br>
   All figures are computed live in the browser. Every numerical claim here was verified against a direct linear algebra calculation.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
@@ -917,8 +936,8 @@ function axisText(g,txt,x,y,align,base,col,size){
     document.getElementById("q1phiV").textContent=ph.value+"°";
     const a=v[0],b=v[1];
     document.getElementById("q1read").innerHTML=
-      '<span class="k">α =</span> <span class="z">'+fmt(a.re)+'</span><br>'+
-      '<span class="k">β =</span> <span class="o">'+fmt(b.re)+(b.im<0?" − ":" + ")+fmt(Math.abs(b.im))+'i</span><br>'+
+      '<span class="k">a =</span> <span class="z">'+fmt(a.re)+'</span><br>'+
+      '<span class="k">b =</span> <span class="o">'+fmt(b.re)+(b.im<0?" − ":" + ")+fmt(Math.abs(b.im))+'i</span><br>'+
       '<span class="k">&nbsp;&nbsp;=</span> <span class="o">'+fmt(Math.hypot(b.re,b.im))+'</span> <span class="k">· e^(i</span><span class="p">'+fmt(carg(b)*180/Math.PI,1)+'°</span><span class="k">)</span><br>'+
       '<span class="k">r  =</span> ('+fmt(r[0],2)+", "+fmt(r[1],2)+", "+fmt(r[2],2)+")";
     bars(document.getElementById("q1bars"),cabs2(a),cabs2(b));
@@ -994,8 +1013,8 @@ function axisText(g,txt,x,y,align,base,col,size){
     const a=st[0],b=st[1],p0=cabs2(a),p1=cabs2(b);
     const rel=carg(b)-carg(a);
     document.getElementById("gread").innerHTML=
-      '<span class="k">α =</span> <span class="z">'+fmt(a.re)+(a.im<0?" − ":" + ")+fmt(Math.abs(a.im))+'i</span>&nbsp;&nbsp;'+
-      '<span class="k">β =</span> <span class="o">'+fmt(b.re)+(b.im<0?" − ":" + ")+fmt(Math.abs(b.im))+'i</span><br>'+
+      '<span class="k">a =</span> <span class="z">'+fmt(a.re)+(a.im<0?" − ":" + ")+fmt(Math.abs(a.im))+'i</span>&nbsp;&nbsp;'+
+      '<span class="k">b =</span> <span class="o">'+fmt(b.re)+(b.im<0?" − ":" + ")+fmt(Math.abs(b.im))+'i</span><br>'+
       '<span class="k">relative phase =</span> <span class="p">'+fmt(((rel*180/Math.PI)%360+360)%360,1)+'°</span>'+
       '&nbsp;&nbsp;<span class="k">|r| =</span> '+fmt(Math.hypot(r[0],r[1],r[2]),3);
     bars(document.getElementById("gbars"),p0,p1);
@@ -1434,7 +1453,7 @@ function axisText(g,txt,x,y,align,base,col,size){
     gs.stroke();
     const xb=A.l+A.w*best/TMAX;
     dash(gs,[4,3]);line(gs,xb,A.t,xb,A.b,C("phase"),1.4);dash(gs);
-    axisText(gs,"τ = T₂/2",xb+5,A.t+8,"left","middle",C("phase"),9.5);
+    axisText(gs,"τ = T₂*/2",xb+5,A.t+8,"left","middle",C("phase"),9.5);
     const t=+TAU.value, xm=A.l+A.w*t/TMAX, ym=A.b-A.h*Math.min(f(t)/fb,4)/4.2;
     gs.fillStyle=C("bench");gs.beginPath();gs.arc(xm,ym,5.4,0,7);gs.fill();
     gs.fillStyle=C("zero");gs.beginPath();gs.arc(xm,ym,3.6,0,7);gs.fill();
@@ -1454,8 +1473,8 @@ function axisText(g,txt,x,y,align,base,col,size){
     const best=T/2;
     v.className="verdict "+(Math.abs(t-best)<T*0.12?"good":"");
     v.innerHTML="<b>Accumulated phase "+(phi*180/Math.PI).toFixed(0)+"°. Fringe contrast "+(c*100).toFixed(1)+"%.</b><br>"+
-      (c<0.1?"The arrow has almost collapsed to the centre. The environment has scrambled the phase and the fringe is gone."
-       :Math.abs(t-best)<T*0.12?"Close to the optimum at τ = T₂/2 = "+best.toFixed(0)+" ns. This is the best trade between phase accumulated and coherence left."
+      (c<0.1?"The arrow has almost collapsed to the center. The environment has scrambled the phase and the fringe is gone."
+       :Math.abs(t-best)<T*0.12?"Close to the optimum at τ = T₂*/2 = "+best.toFixed(0)+" ns. This is the best trade between phase accumulated and coherence left."
        :t<best?"Shorter than optimal. The arrow is still long, but it has not accumulated much phase per unit of field."
        :"Longer than optimal. Plenty of phase, but the contrast has decayed faster than the signal grew.");
     const fs=x=>1/(Math.sqrt(Math.max(x,1e-6))*Math.exp(-x/T));
@@ -1697,20 +1716,20 @@ quizEngine([
   {id:"q1",sec:"01",type:"num",unit:"bits erased",
    q:"An <span class='inl'>OR</span> gate with uniform random inputs. How many bits of information does it erase?",
    ok:v=>v>=1.15&&v<=1.22,
-   hint:v=>Math.abs(v-1)<0.02?"That is the XOR figure. OR has an unbalanced output: three of four inputs give 1."
+   hint:v=>Math.abs(v-1)<0.02?"That is the XOR figure. OR has an unbalanced output, since three of four inputs give 1."
           :Math.abs(v-2)<0.02?"Two bits go in, but the output still carries some information. Subtract H(output) from 2."
           :Math.abs(v-0.81)<0.03?"0.811 is the entropy of the output. The question asks for what was lost: H(in) minus H(out)."
-          :"H(in) = 2 bits. The output is 1 three times out of four, so H(out) = h(¼). Erased = 2 − h(¼).",
-   sol:"The output is 1 for three of the four inputs, so H(out) = h(¼) = 0.811 bits and the gate erases 2 − 0.811 = <b>1.189 bits</b>. Exactly the same as AND, by symmetry of 0 and 1. XOR erases only 1 bit because its output is balanced."},
+          :"H(in) = 2 bits. The output is 1 three times out of four, so its entropy is −¾ log₂(¾) − ¼ log₂(¼). Erased = 2 minus that.",
+   sol:"The output is 1 for three of the four inputs. The information it still carries is its entropy, −¾ log₂(¾) − ¼ log₂(¼) = 0.811 bits, so the gate erases 2 − 0.811 = <b>1.189 bits</b>. Exactly the same as AND, by symmetry of 0 and 1. XOR erases only 1 bit since its output is balanced."},
   {id:"q2",sec:"02",type:"mc",
    q:"A qubit sits at θ = 60° and φ = 90° on the Bloch sphere. What is P(1)?",
    opts:[
-     ["0.50, because φ = 90° puts it on the equator","φ is longitude and never touches the probabilities. Latitude alone sets them, and θ = 60° is well above the equator."],
+     ["0.50, since φ = 90° puts it on the equator","φ is longitude and never touches the probabilities. Latitude alone sets them, and θ = 60° is well above the equator."],
      ["0.25",null],
      ["0.75","That is P(0) = cos²(30°). The question asks for P(1)."],
      ["sin²(60°) = 0.75","Watch the half angle. The probability uses θ/2, so sin²(30°), not sin²(60°)."]],
    ans:1,
-   sol:"P(1) = sin<sup>2</sup>(θ/2) = sin<sup>2</sup>(30°) = <b>0.25</b>. The phase φ changes the polarization ellipse and the direction of the Bloch vector, but not the odds of 0 and 1."},
+   sol:"P(1) = sin<sup>2</sup>(θ/2) = sin<sup>2</sup>(30°) = <b>0.25</b>. The phase φ changes the polarization ellipse and the direction of the Bloch vector, but not the probabilities of 0 and 1."},
   {id:"q3",sec:"03",type:"mc",
    q:"Which gate leaves P(0) and P(1) unchanged for <em>every</em> input state?",
    opts:[
@@ -1727,7 +1746,7 @@ quizEngine([
           :Math.abs(v-120)<=2?"120° gives sin²(60°) = 0.75, which is P(1) = 75%."
           :Math.abs(v-90)<=2?"90° is the 50/50 point, the steepest part of the fringe."
           :"P(1) = sin²(φ/2). Set it equal to 0.25 and solve for φ.",
-   sol:"P(1) = sin<sup>2</sup>(φ/2) = 0.25 gives φ/2 = 30°, so <b>φ = 60°</b> (or 300°, the same fringe on the way back down). You can check it on the bench above: drag the phase slider to 60° and read port 1."},
+   sol:"P(1) = sin<sup>2</sup>(φ/2) = 0.25 gives φ/2 = 30°, so <b>φ = 60°</b> (or 300°, the same fringe on the way back down). You can check it on the bench above. Drag the phase slider to 60° and read port 1."},
   {id:"q5",sec:"05",type:"mc",
    q:"A Toffoli gate with the third wire set to c = 1. What function appears on that wire afterwards?",
    opts:[
@@ -1741,9 +1760,9 @@ quizEngine([
    q:"Two qubits are in the state (|00⟩ + |01⟩)/√2. How long is qubit A's Bloch vector?",
    ok:v=>Math.abs(v-1)<0.02,
    hint:v=>Math.abs(v)<0.02?"It looks like a Bell state, but check which bit differs between the two terms. Can the state be factored?"
-          :Math.abs(v-0.707)<0.03?"0.707 is the amplitude of each term, not a Bloch vector length. Try writing the state as (something for A) ⊗ (something for B)."
+          :Math.abs(v-0.707)<0.03?"0.707 is the amplitude of each term, not a Bloch vector length. Try writing the state as (a state of A) times (a state of B)."
           :"Try to factor the state into a part for A and a part for B. If it factors, each arrow has full length.",
-   sol:"(|00⟩ + |01⟩)/√2 = |0⟩ ⊗ (|0⟩ + |1⟩)/√2. It factors, so it is a product state. Qubit A is simply |0⟩ with <b>|r| = 1</b>, qubit B is |+⟩ with |r| = 1, and the concurrence is 0. Only when the two terms differ in <em>both</em> bits, as in (|00⟩ + |11⟩)/√2, do the arrows shrink."},
+   sol:"(|00⟩ + |01⟩)/√2 is |0⟩ for A times (|0⟩ + |1⟩)/√2 for B. It factors into a state of each qubit, so it is not entangled. Qubit A is simply |0⟩ with <b>|r| = 1</b>, and qubit B is |+⟩ with |r| = 1. Only when the two terms differ in <em>both</em> bits, as in (|00⟩ + |11⟩)/√2, do the arrows shrink."},
   {id:"q7",sec:"07",type:"num",unit:"iterations",
    q:"Grover's search on N = 64 items with one marked. How many iterations should you run before measuring?",
    ok:v=>v===6,
@@ -1751,14 +1770,14 @@ quizEngine([
           :v===8?"8 is √64. Multiply by π/4 and round down."
           :v===7||v===5?"Close. The optimum is ⌊(π/4)√N⌋ = ⌊6.28⌋."
           :"The optimal count is ⌊(π/4)√N⌋.",
-   sol:"⌊(π/4)√64⌋ = ⌊6.28⌋ = <b>6 iterations</b>, giving P(success) = 0.9966. Running 7 or more overshoots, because each iteration is a rotation by a fixed angle and the state keeps turning past the marked item."},
+   sol:"⌊(π/4)√64⌋ = ⌊6.28⌋ = <b>6 iterations</b>, giving P(success) = 0.9966. Running 7 or more overshoots, since each iteration is a rotation by a fixed angle and the state keeps turning past the marked item."},
   {id:"q8",sec:"08",type:"num",unit:"ns",
-   q:"A spin qubit has T₂ = 300 ns. What interrogation time τ gives the best field sensitivity?",
+   q:"A spin qubit has T₂* = 300 ns. What interrogation time τ gives the best field sensitivity?",
    ok:v=>v>=140&&v<=160,
-   hint:v=>Math.abs(v-300)<=10?"Waiting the full T₂ leaves only e⁻¹ = 37% of the contrast. The optimum is earlier."
-          :v>300?"Longer than T₂ the fringe has almost vanished. More phase is useless without contrast."
-          :"Minimum detectable field ∝ 1/(√τ · e^(−τ/T₂)). Differentiate, or read the minimum off the bench.",
-   sol:"The sensitivity figure of merit is √τ · e<sup>−τ/T₂</sup>, and its maximum sits at τ = T₂/2, so <b>150 ns</b>. This holds for every material. Doubling T₂ moves the optimum to 300 ns and buys a factor of √2 in sensitivity."},
+   hint:v=>Math.abs(v-300)<=10?"Waiting the full T₂* leaves only e⁻¹ = 37% of the contrast. The optimum is earlier."
+          :v>300?"Longer than T₂* the fringe has almost vanished. More phase is useless without contrast."
+          :"Minimum detectable field ∝ 1/(√τ · e^(−τ/T₂*)). Differentiate, or read the minimum off the bench.",
+   sol:"The sensitivity figure of merit is √τ · e<sup>−τ/T₂*</sup>, and its maximum sits at τ = T₂*/2, so <b>150 ns</b>. The same optimum holds for a Gaussian decay. Doubling T₂* moves the optimum to 300 ns and buys a factor of √2 in sensitivity."},
   {id:"q9",sec:"09",type:"mc",
    q:"You have 100 independent probe qubits instead of one. Roughly how much finer is your phase resolution?",
    opts:[

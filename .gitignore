@@ -4,3 +4,10 @@ __pycache__/
 *.pyc
 .venv/
 publish_to_github.sh
+
+# build/ outputs that are not part of the site
+build/art/
+build/site/
+
+# files the Claude desktop app saves into this folder
+Claude outputs/

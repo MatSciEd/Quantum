@@ -1,0 +1,345 @@
+<header class="hero">
+  <div>
+    <div class="series"><b>Part 3 · Quantum foundations</b> · page 8 of 14</div>
+    <div class="kicker">One amplitude for every place</div>
+    <h1>The wave function</h1>
+    <p class="stand">Page 7 ended with a rule. A particle is detected at one place, and the probability of each place comes from adding amplitudes and squaring. This page gives that amplitude a name, the wave function ψ(x), and shows how to get numbers out of it. Probabilities become areas under a curve, and averages become integrals. Every new word is defined where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
+    <div class="goals">
+      <h4>By the end of this page you can</h4>
+      <ol>
+        <li>Turn a wave function into a probability density and find the probability of a region by integrating.</li>
+        <li>Normalize a wave function.</li>
+        <li>Compute the average position and the spread of a particle.</li>
+        <li>Connect the wavelength of a complex wave function to the particle's momentum.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What this page assumes</h4>
+      <ol>
+        <li><b>Page 7.</b> Wave-particle duality and the de Broglie wavelength, λ = h/p.</li>
+        <li><b>Calculus 1 and some of Calculus 2.</b> A definite integral as an area, and integrals of powers, exponentials, sine and cosine. Refresher boxes cover what is used.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="herofig">
+    <div class="cvwrap">
+      <canvas id="heroWF" width="330" height="330" aria-label="A wave function. Its real part wiggles inside an envelope, and the shaded hump underneath is the probability density."></canvas>
+      <div class="herohint">the wiggles turn, the shaded density stays put</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="s1" data-title="01 Wave function">
+  <div class="shead">
+    <div class="snum">01</div>
+    <div>
+      <h2>An amplitude at every place</h2>
+      <p class="sdek">For a <a href="FY1_The_Qubit_and_Measurement.html#s5">qubit</a> there were two amplitudes, a and b. A particle moving along a line can be found at any position, so it needs an amplitude for every position.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">The wave function ψ(x) gives an amplitude at each position x. Its square |ψ(x)|² is a probability density. Multiply it by a small length dx to get the probability of finding the particle there.</p>
+      <p>Think of a particle that can only move along a line, such as an electron in a thin wire. Its state is described by a function, written ψ(x) and read "psi of x". This is the <dfn id="d-wavefunction">wave function</dfn>. At each position x it gives one amplitude, which can be a complex number, just as a and b could be for a qubit.</p>
+      <p>There is a catch. A line has infinitely many points, so the probability of finding the particle at one exact point is zero. What makes sense is the probability of finding it in a small stretch from x to x + dx. That probability is |ψ(x)|² dx. So |ψ(x)|² is a probability per unit length, called a <dfn id="d-density">probability density</dfn>. This rule, that the squared magnitude of the wave function gives the probability density, is the <dfn id="d-born">Born rule</dfn>, after Max Born, who proposed it in 1926.</p>
+    </div>
+    <div class="refresh">
+      <span class="lab">Refresher · densities from Physics 1</span>
+      <p>A thin rod whose mass is not spread evenly has a mass per unit length, μ(x), in kg/m. A short piece of length dx has mass μ(x) dx. The whole rod has mass ∫ μ(x) dx. A probability density works the same way. Replace "mass" by "probability" and the total must be 1, since the particle is certainly somewhere.</p>
+      <p>The units follow. |ψ|² is a probability per meter, so ψ itself has units of 1/√m. In this page we measure lengths in nanometers, so ψ is in nm<sup>−1/2</sup>.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_DENSITY}}
+      <figcaption><b>Figure 1.1 · Reading a probability density.</b> The curve is |ψ(x)|². The thin strip of width dx at x has area |ψ(x)|² dx, the probability of finding the particle in that strip. The shaded area between a and b is the probability of finding it anywhere between a and b.</figcaption>
+    </figure>
+    <div class="worked">
+      <div class="wh"><b>Worked example 1.1</b> A thin strip</div>
+      <div class="wq"><p>At x = 0.30 nm an electron's probability density is |ψ|² = 1.6 nm<sup>−1</sup>. What is the probability of finding it between 0.30 nm and 0.31 nm?</p></div>
+      <ol class="steps">
+        <li>The strip is narrow, dx = 0.01 nm, so the density is about constant across it.</li>
+        <li>P ≈ |ψ|² dx = 1.6 nm<sup>−1</sup> × 0.01 nm = <b>0.016</b>.</li>
+      </ol>
+      <p class="wa">About 1.6%. The units cancel, as a probability must have none.</p>
+    </div>
+    <div class="quiz" data-q="q1"></div>
+    <p class="takeaway">The wave function ψ(x) is an amplitude at each place, and |ψ(x)|² dx is the probability of finding the particle in a stretch dx.</p>
+  </div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" data-title="02 Areas">
+  <div class="shead">
+    <div class="snum">02</div>
+    <div>
+      <h2>Probabilities are areas</h2>
+      <p class="sdek">Adding up many thin strips is exactly what an integral does. So the probability of a region is an integral of |ψ|², and the integral over everything must be 1.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">P(a &lt; x &lt; b) is the area under |ψ(x)|² from a to b. A wave function is normalized when the total area is 1.</p>
+      <div class="eq">P(a &lt; x &lt; b) = ∫<sub>a</sub><sup>b</sup> |ψ(x)|² dx<br>∫ |ψ(x)|² dx = 1</div>
+      <p>The second condition is called <dfn id="d-normalization">normalization</dfn>, as for the qubit, where |a|² + |b|² = 1. The integral runs over every place the particle could be. Often you are handed a wave function with an unknown constant in front. Normalization fixes the constant, as the worked examples show.</p>
+    </div>
+    <div class="refresh">
+      <span class="lab">Refresher · what an integral is, and two used below</span>
+      <p>The integral ∫<sub>a</sub><sup>b</sup> f(x) dx is the area under f between a and b, the sum of many thin strips of height f(x) and width dx. If F is a function whose derivative is f, the area is F(b) − F(a). For example, the derivative of e<sup>cx</sup>/c is e<sup>cx</sup>, for any constant c.</p>
+      <p>An integral of a constant over a length is the constant times the length, ∫<sub>0</sub><sup>L</sup> A² dx = A²L.</p>
+      <p>For an exponential, ∫<sub>0</sub><sup>∞</sup> e<sup>−x/s</sup> dx = s. And ∫<sub>0</sub><sup>b</sup> e<sup>−x/s</sup> dx = s(1 − e<sup>−b/s</sup>).</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The area under the density curve</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="arCv" width="640" height="250" aria-label="A probability density curve with the region between a and b shaded and its area shown"></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="btnrow" id="arShape"></div>
+            <div class="ctrl"><label for="arA"><span>Left edge a</span> <span class="v" id="arAV"></span></label><input type="range" id="arA" min="0" max="1" value="0.2" step="0.01"></div>
+            <div class="ctrl"><label for="arB"><span>Right edge b</span> <span class="v" id="arBV"></span></label><input type="range" id="arB" min="0" max="1" value="0.5" step="0.01"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="arRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Check two things.</b> Drag a to 0 and b to 1. The area is always 1, since each wave function here is normalized. For the "flat" shape, the probability is just the width b − a, since |ψ|² = 1 everywhere.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 2.1</b> A particle spread evenly</div>
+      <div class="wq"><p>A particle is equally likely to be anywhere between x = 0 and x = L, and never outside. So ψ(x) = A for 0 &lt; x &lt; L and 0 elsewhere. Find A, and the probability of finding the particle in the first quarter.</p></div>
+      <ol class="steps">
+        <li>Normalize: ∫<sub>0</sub><sup>L</sup> A² dx = A²L = 1, so <b>A = 1/√L</b>.</li>
+        <li>First quarter: ∫<sub>0</sub><sup>L/4</sup> (1/L) dx = (1/L)(L/4) = <b>1/4</b>.</li>
+      </ol>
+      <p class="wa">A = 1/√L, and P = 0.25, as common sense says.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 2.2</b> An electron held by a single point</div>
+      <div class="wq"><p>An electron bound to a point at x = 0 has ψ(x) = A e<sup>−|x|/a</sup>, with a = 0.2 nm. Find A, and the probability of finding the electron within a distance a of the point.</p></div>
+      <ol class="steps">
+        <li>|ψ|² = A² e<sup>−2|x|/a</sup>. The two sides, x &gt; 0 and x &lt; 0, give equal areas, so ∫ |ψ|² dx = 2A² ∫<sub>0</sub><sup>∞</sup> e<sup>−2x/a</sup> dx = 2A² (a/2) = A²a.</li>
+        <li>Normalize: A²a = 1, so A = 1/√a = 1/√0.2 = <b>2.24 nm<sup>−1/2</sup></b>.</li>
+        <li>Within distance a: P = 2A² ∫<sub>0</sub><sup>a</sup> e<sup>−2x/a</sup> dx = 2A² (a/2)(1 − e<sup>−2</sup>) = 1 − e<sup>−2</sup> = <b>0.865</b>.</li>
+      </ol>
+      <p class="wa">A = 2.24 nm<sup>−1/2</sup>. The electron is within 0.2 nm of the point 86.5% of the time.</p>
+    </div>
+    <div class="quiz" data-q="q2"></div>
+    <div class="quiz" data-q="q3"></div>
+    <p class="takeaway">The probability of a region is the area under |ψ|² over that region, and normalization makes the total area 1.</p>
+  </div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" data-title="03 Averages">
+  <div class="shead">
+    <div class="snum">03</div>
+    <div>
+      <h2>Average position and spread</h2>
+      <p class="sdek">Prepare the same wave function many times and measure the position each time. The results scatter. Their average and their spread can be computed from ψ in advance.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">The average of many position measurements is ⟨x⟩ = ∫ x |ψ|² dx. The spread is Δx = √(⟨x²⟩ − ⟨x⟩²).</p>
+      <p>Each measurement of position gives one number. Repeat it on many copies of the same state and the results pile up into a histogram shaped like |ψ(x)|², just as the dots on page 7 piled up into fringes. The average of all those results is called the <dfn id="d-expectation">expectation value</dfn> of x, written ⟨x⟩. The typical distance of a result from that average is the <dfn id="d-uncertainty">uncertainty</dfn> Δx, which is the standard deviation, or spread, of <a href="FY1_The_Qubit_and_Measurement.html#s2">page 4, section 02</a>.</p>
+    </div>
+    <div class="refresh">
+      <span class="lab">Refresher · averages from a distribution</span>
+      <p>If a die shows face x<sub>i</sub> with probability P<sub>i</sub>, the average is Σ x<sub>i</sub> P<sub>i</sub>. For a continuous position, P<sub>i</sub> becomes |ψ(x)|² dx and the sum becomes an integral.</p>
+      <div class="eq">⟨x⟩ = ∫ x |ψ(x)|² dx<br>⟨x²⟩ = ∫ x² |ψ(x)|² dx</div>
+      <p>The spread is the square root of the average squared distance from the mean. Expanding the square gives ⟨(x − ⟨x⟩)²⟩ = ⟨x²⟩ − 2⟨x⟩⟨x⟩ + ⟨x⟩² = ⟨x²⟩ − ⟨x⟩², so Δx = √(⟨x²⟩ − ⟨x⟩²).</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Measure the position many times</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="smCv" width="640" height="250" aria-label="A histogram of measured positions building up toward the probability density"></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="btnrow" id="smShape"></div>
+            <div class="btnrow"><button class="btn" id="sm10">Measure 10</button><button class="btn" id="sm100">Measure 100</button><button class="btn" id="sm1000">Measure 1000</button><button class="btn ghost" id="smReset">Start over</button></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="smRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Try "two bumps".</b> The average lands in the middle, where the particle is almost never found. An expectation value is an average over many measurements, not a prediction of any single one.</div>
+    </div>
+    <figure class="fig">
+      {{FIG_TWO_BUMPS}}
+      <figcaption><b>Figure 3.1 · The average need not be likely.</b> With two bumps, measurements land near one bump or the other. Their average falls in the gap between them.</figcaption>
+    </figure>
+    <div class="worked">
+      <div class="wh"><b>Worked example 3.1</b> The evenly spread particle</div>
+      <div class="wq"><p>For ψ = 1/√L on 0 &lt; x &lt; L (worked example 2.1), find ⟨x⟩ and Δx.</p></div>
+      <ol class="steps">
+        <li>⟨x⟩ = ∫<sub>0</sub><sup>L</sup> x (1/L) dx = (1/L)(L²/2) = <b>L/2</b>, the middle, as expected.</li>
+        <li>⟨x²⟩ = ∫<sub>0</sub><sup>L</sup> x² (1/L) dx = (1/L)(L³/3) = L²/3.</li>
+        <li>Δx = √(L²/3 − L²/4) = √(L²/12) = L/√12 = <b>0.289 L</b>.</li>
+      </ol>
+      <p class="wa">⟨x⟩ = L/2 and Δx = 0.289 L.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 3.2</b> An electron in a thin wire</div>
+      <div class="wq"><p>An electron in a wire of length L has ψ(x) = √(2/L) sin(πx/L). Page 10 shows where this comes from. Find ⟨x⟩ and Δx.</p></div>
+      <ol class="steps">
+        <li>|ψ|² is symmetric about the middle of the wire, so <b>⟨x⟩ = L/2</b>.</li>
+        <li>⟨x²⟩ = (2/L) ∫<sub>0</sub><sup>L</sup> x² sin²(πx/L) dx. The integral ∫<sub>0</sub><sup>L</sup> x² sin²(πx/L) dx = L³(1/6 − 1/(4π²)) can be looked up in a table of integrals, or found by integrating by parts twice. So ⟨x²⟩ = L²(1/3 − 1/(2π²)) = 0.2827 L².</li>
+        <li>Δx = √(0.2827 L² − 0.25 L²) = √(0.0327) L = <b>0.181 L</b>.</li>
+      </ol>
+      <p class="wa">⟨x⟩ = L/2 and Δx = 0.181 L, narrower than the even spread, since this ψ is small near the ends.</p>
+    </div>
+    <div class="quiz" data-q="q4"></div>
+    <div class="quiz" data-q="q5"></div>
+    <p class="takeaway">From ψ you can predict the average ⟨x⟩ and the spread Δx of many position measurements, but not the result of a single one.</p>
+  </div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" data-title="04 Momentum">
+  <div class="shead">
+    <div class="snum">04</div>
+    <div>
+      <h2>Complex wave functions and momentum</h2>
+      <p class="sdek">Where does the de Broglie wavelength live in ψ? In how fast its phase turns as you move along x.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">The wave function e<sup>ikx</sup> describes a particle with definite momentum p = ħk. Its phase turns once every wavelength, and its density is the same everywhere.</p>
+      <p>A wave function can be complex. Then the density uses the magnitude squared, |ψ|² = ψ*ψ. The star marks the <dfn id="d-conjugate">complex conjugate</dfn>, the same number with i replaced by −i. For z = x + iy, z*z = x² + y², which is |z|², the squared length of its arrow.</p>
+    </div>
+    <div class="refresh">
+      <span class="lab">Refresher · Euler's formula, now with Calculus 2</span>
+      <p>Pages 4 and 5 used e<sup>iθ</sup> as a name for the arrow of length 1 at angle θ. With power series we can now show why. The series e<sup>u</sup> = 1 + u + u²/2! + u³/3! + … holds for any number u. Put u = iθ and use i² = −1, i³ = −i, i⁴ = 1. The real terms are 1 − θ²/2! + θ⁴/4! − …, the series for cos θ. The imaginary terms are θ − θ³/3! + …, the series for sin θ.</p>
+      <div class="eq">e<sup>iθ</sup> = cos θ + i sin θ</div>
+    </div>
+    <div class="prose">
+      <p>Now take ψ(x) = A e<sup>ikx</sup>, a <dfn id="d-planewave">plane wave</dfn>. At each x it is an arrow of length A at angle kx. Moving along x turns the arrow. It makes one full turn, 2π, when x grows by 2π/k. So the wavelength is λ = 2π/k. The number k is the <dfn id="d-wavenumber">wave number</dfn>, measured in radians per meter. With de Broglie's p = h/λ this gives</p>
+      <div class="eq">p = h/λ = (h/2π) k = ħ k</div>
+      <p>The combination ħ = h/2π = 1.055 × 10<sup>−34</sup> J·s is called <dfn id="d-hbar">h-bar</dfn>. It appears so often that physicists hardly ever write h alone. Notice that |A e<sup>ikx</sup>|² = A² is the same everywhere. A particle with an exactly known momentum could be anywhere. Page 9 makes this trade-off precise.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_PHASOR}}
+      <figcaption><b>Figure 4.1 · A plane wave.</b> At each place ψ is an arrow of the same length, turned by an angle kx. One full turn takes one wavelength. The real part, below, is a cosine. The density |ψ|², the arrow's length squared, is the same everywhere.</figcaption>
+    </figure>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A plane wave as turning arrows</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="pwCv" width="640" height="230" aria-label="Arrows along x turning with position and time, with the real part drawn as a wave"></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="pwK"><span>Wave number <span class="nocap">k</span></span> <span class="v" id="pwKV"></span></label><input type="range" id="pwK" min="-3" max="3" value="1" step="0.25"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="pwRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Notice.</b> A larger k packs more turns into the same length, so a shorter wavelength and a larger momentum. A negative k turns the other way, and the crests move to the left. The momentum points left.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 4.1</b> The Davisson and Germer electron again</div>
+      <div class="wq"><p>The 54 eV electron of page 7 has λ = 0.167 nm. Find its wave number and check that ħk gives the momentum found there, 3.97 × 10<sup>−24</sup> kg·m/s.</p></div>
+      <ol class="steps">
+        <li>k = 2π/λ = 2π/(1.67 × 10<sup>−10</sup> m) = <b>3.76 × 10<sup>10</sup> m<sup>−1</sup></b>.</li>
+        <li>p = ħk = 1.055 × 10<sup>−34</sup> × 3.76 × 10<sup>10</sup> = <b>3.97 × 10<sup>−24</sup> kg·m/s</b>. It matches.</li>
+      </ol>
+      <p class="wa">k = 3.76 × 10<sup>10</sup> m<sup>−1</sup>, which is 37.6 radians per nanometer. The arrow makes about 6 full turns in each nanometer.</p>
+    </div>
+    <div class="quiz" data-q="q6"></div>
+    <div class="quiz" data-q="q7"></div>
+    <p class="takeaway">In e<sup>ikx</sup> the phase turns once per wavelength, and the rate of turning k gives the momentum p = ħk.</p>
+  </div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" data-title="05 Superposition">
+  <div class="shead">
+    <div class="snum">05</div>
+    <div>
+      <h2>Adding two wave functions</h2>
+      <p class="sdek">Wave functions add, like the amplitudes of a qubit. Two plane waves added together make a density with stripes, the same stripes as the double slit.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">The sum of two plane waves has a density that rises and falls in stripes with period 2π/|k₁ − k₂|. The relative phase slides the stripes sideways.</p>
+      <p>If ψ₁ and ψ₂ are possible wave functions, so is their sum. That is the <dfn id="d-superposition-wf">superposition principle</dfn> for wave functions. The density of the sum is not the sum of the densities, since the cross terms add to it.</p>
+      <div class="eq">|ψ₁ + ψ₂|²<br>= |ψ₁|² + |ψ₂|² + 2 Re(ψ₁*ψ₂)</div>
+      <p>The last term is the interference term, where "Re" means the real part. For ψ₁ = e<sup>ik₁x</sup> and ψ₂ = e<sup>ik₂x</sup> it gives</p>
+      <div class="eq">|ψ|² = 2 + 2 cos((k₁ − k₂) x)</div>
+      <p>This is a stripe pattern with period 2π/|k₁ − k₂|. Two slits on page 7 sent waves toward the screen at two slightly different angles, so with two slightly different k along the screen. These are the same stripes.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Two plane waves</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="twCv" width="640" height="290" aria-label="The real parts of two plane waves, the real part of their sum, and the density of the sum"></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="twK1"><span class="nocap">k₁</span> <span class="v" id="twK1V"></span></label><input type="range" id="twK1" min="0" max="6" value="3" step="0.25"></div>
+            <div class="ctrl"><label for="twK2"><span class="nocap">k₂</span> <span class="v" id="twK2V"></span></label><input type="range" id="twK2" min="0" max="6" value="4" step="0.25"></div>
+            <div class="ctrl"><label for="twP"><span>Relative phase</span> <span class="v" id="twPV"></span></label><input type="range" id="twP" min="0" max="360" value="0" step="5"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="twRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Try this.</b> Make k₁ and k₂ equal. The stripes disappear and the density is flat. Pull them apart and the stripes crowd together. Change only the relative phase and the stripes slide without changing their spacing.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 5.1</b> Stripe spacing</div>
+      <div class="wq"><p>Two plane waves have k₁ = 10.0 nm<sup>−1</sup> and k₂ = 10.5 nm<sup>−1</sup>. How far apart are the bright stripes of the density?</p></div>
+      <ol class="steps">
+        <li>|k₁ − k₂| = 0.5 nm<sup>−1</sup>.</li>
+        <li>Period: 2π/0.5 = <b>12.6 nm</b>.</li>
+        <li>Each wave alone has a wavelength of only about 0.6 nm. The stripes are twenty times longer, since they come from the small <em>difference</em> in k.</li>
+      </ol>
+      <p class="wa">12.6 nm between bright stripes.</p>
+    </div>
+    <div class="quiz" data-q="q8"></div>
+    <div class="quiz" data-q="q9"></div>
+    <p class="takeaway">Wave functions add, and the density of a sum has interference stripes set by the difference of the wave numbers.</p>
+  </div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" data-title="06 Measuring">
+  <div class="shead">
+    <div class="snum">06</div>
+    <div>
+      <h2>Measuring position changes ψ</h2>
+      <p class="sdek">The qubit collapsed to the outcome you measured. A wave function does the same, onto the place where the particle was found.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">After a position measurement, ψ is squeezed into a narrow peak at the place found. A second measurement right away finds the particle there again.</p>
+      <p>Suppose a detector finds the electron near x₀, within its resolution of, say, 0.01 nm. Right afterwards, the wave function is no longer the broad one you started with. It is a narrow peak around x₀, about as wide as the detector's resolution. This is the same <dfn id="d-collapse">collapse</dfn> as for a qubit on page 4. Measure again at once and you find the electron near x₀ again. Wait, and the narrow peak spreads out, as page 9 explains.</p>
+      <p>Two warnings help avoid common confusions. First, ψ is not a cloud of electron material. A single electron is always detected whole, at one place. Second, ψ is not merely our ignorance of where a definite particle already sits. The interference stripes of section 05 and of the double slit show that the amplitudes from different places combine before anything is measured.</p>
+    </div>
+    <div class="quiz" data-q="q10"></div>
+    <div class="quiz" data-q="q11"></div>
+    <p class="takeaway">A position measurement collapses ψ to a narrow peak at the place found, so an immediate repeat gives the same place.</p>
+  </div></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" data-title="07 Summary">
+  <div class="shead">
+    <div class="snum">07</div>
+    <div>
+      <h2>The rules on one card</h2>
+      <p class="sdek">Five lines. Page 9 builds a particle that is both localized and moving by adding many plane waves.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="answer">
+      <div class="line"><div class="q">Born rule</div><div class="v">|ψ(x)|² dx = probability in a stretch dx<small>|ψ|² is a probability per unit length. ψ has units of 1/√length.</small></div></div>
+      <div class="line"><div class="q">Areas</div><div class="v">P(a &lt; x &lt; b) = ∫<sub>a</sub><sup>b</sup> |ψ|² dx, and ∫ |ψ|² dx = 1<small>Normalization fixes the constant in front of ψ.</small></div></div>
+      <div class="line"><div class="q">Average and spread</div><div class="v">⟨x⟩ = ∫ x|ψ|² dx, Δx = √(⟨x²⟩ − ⟨x⟩²)<small>Averages over many measurements, not predictions of one.</small></div></div>
+      <div class="line"><div class="q">Momentum</div><div class="v">e<sup>ikx</sup> has p = ħk, with λ = 2π/k<small>Definite momentum, but equally likely to be anywhere.</small></div></div>
+      <div class="line"><div class="q">Superposition</div><div class="v">ψ₁ + ψ₂ gives stripes with period 2π/|k₁ − k₂|<small>Measuring position collapses ψ to the place found.</small></div></div>
+    </div>
+    <div class="verdict" id="quizTally" style="margin-top:22px"></div>
+    <h3 style="margin-top:34px">Glossary</h3>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined on this page, in alphabetical order. The link after each one jumps to where it is first explained.</p>
+    <dl class="glossary" id="glossary">
+      {{GLOSSARY}}
+    </dl>
+  </div></div>
+</section>

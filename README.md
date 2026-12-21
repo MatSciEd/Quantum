@@ -1,38 +1,48 @@
 # Quantum
 
-Interactive web modules on qubits, quantum computing, and quantum sensing, for three
-audiences. Everything runs in the browser. Nothing to install.
+Fourteen interactive pages on qubits and quantum physics, in one reading path that starts
+from high-school math and physics. Everything runs in the browser. Nothing to install.
 
 **Live site:** https://matscied.github.io/Quantum/
 
-## The pages
+## The reading path
 
-| Audience | Page | What it covers |
-|---|---|---|
-| High school | [From a Bit to a Qubit](docs/HS1_From_a_Bit_to_a_Qubit.html) | Switches, coins, the qubit as an arrow, why looking changes it, turning it, the hidden direction |
-| High school | [Finding an Answer with Waves](docs/HS2_Finding_an_Answer_with_Waves.html) | Waves add and cancel, two roads to one detector, scores for every pattern, the four-box search |
-| High school | [A Qubit as a Sensor](docs/HS3_A_Qubit_as_a_Sensor.html) | A field turns the arrow like a clock hand, the stopwatch experiment, counting beats randomness |
-| Undergraduate | [How Many Bits Fit in a Qubit?](docs/How_Many_Bits_Fit_in_a_Qubit.html) | From binary to a dial to the continuum, the guessing game, Holevo, Helstrom, superdense coding |
-| Undergraduate | [Why a Qubit Forgets](docs/Why_a_Qubit_Forgets.html) | Decoherence from nearby charges and magnets, fast vs slow noise, T1 and T2, the echo, sweet spots |
-| Engineers | [Bits, Qubits, and Phase](docs/Bits_Qubits_and_Phase.html) | Phasors, polarization, gates as rotations, the Mach–Zehnder circuit, entanglement, Grover, Ramsey sensing |
+| Page | Part | Title | What it covers |
+|---|---|---|---|
+| 1 | 1 · A first look | [From a Bit to a Qubit](https://matscied.github.io/Quantum/HS1_From_a_Bit_to_a_Qubit.html) | Switches, coins, the qubit as an arrow, why looking changes it, turning it, the hidden direction |
+| 2 | 1 · A first look | [Finding an Answer with Waves](https://matscied.github.io/Quantum/HS2_Finding_an_Answer_with_Waves.html) | Waves add and cancel, two roads to one detector, scores for every pattern, the four-box search |
+| 3 | 1 · A first look | [A Qubit as a Sensor](https://matscied.github.io/Quantum/HS3_A_Qubit_as_a_Sensor.html) | A field turns the arrow like a clock hand, the stopwatch experiment, counting beats randomness |
+| 4 | 2 · The qubit in detail | [The Qubit and Measurement](https://matscied.github.io/Quantum/FY1_The_Qubit_and_Measurement.html) | Probability, polarized light and single photons, the state and the measurement rule, phase, the Bloch sphere |
+| 5 | 2 · The qubit in detail | [Gates and Interference](https://matscied.github.io/Quantum/FY2_Gates_and_Interference.html) | Wave plates as gates, X, Z, H and S, amplitudes that cancel, a single-photon interferometer |
+| 6 | 2 · The qubit in detail | [How Many Bits Fit in a Qubit?](https://matscied.github.io/Quantum/How_Many_Bits_Fit_in_a_Qubit.html) | From binary to a dial to a sphere, the guessing game, Holevo, Helstrom, superdense coding |
+| 7 | 3 · Quantum foundations | [Particles That Act Like Waves](https://matscied.github.io/Quantum/QF1_Particles_That_Act_Like_Waves.html) | Photoelectric effect, de Broglie waves, electron diffraction, the double slit one particle at a time |
+| 8 | 3 · Quantum foundations | [The Wave Function](https://matscied.github.io/Quantum/QF2_The_Wave_Function.html) | The Born rule, normalization, average position and spread, plane waves and momentum, superposition |
+| 9 | 3 · Quantum foundations | [Wave Packets and Uncertainty](https://matscied.github.io/Quantum/QF3_Wave_Packets_and_Uncertainty.html) | Packets from plane waves, the Fourier transform, the uncertainty principle, free spreading |
+| 10 | 3 · Quantum foundations | [The Schrödinger Equation](https://matscied.github.io/Quantum/QF4_The_Schrodinger_Equation.html) | Energy for a wave, the particle in a box, quantum dots, two levels that slosh |
+| 11 | 3 · Quantum foundations | [Tunneling and Zero-Point Motion](https://matscied.github.io/Quantum/QF5_Tunneling_and_Zero_Point_Motion.html) | Leaking into walls, tunneling, the scanning tunneling microscope, the oscillator, HCl and DCl |
+| 12 | 3 · Quantum foundations | [The Hydrogen Atom](https://matscied.github.io/Quantum/QF6_The_Hydrogen_Atom.html) | Atomic size from uncertainty, levels and spectral lines, the ground state, orbitals |
+| 13 | 4 · Quantum technology | [Bits, Qubits, and Phase](https://matscied.github.io/Quantum/Bits_Qubits_and_Phase.html) | Reversible logic, gates as rotations, the interferometer as a circuit, entanglement, Grover, Ramsey sensing |
+| 14 | 4 · Quantum technology | [Why a Qubit Forgets](https://matscied.github.io/Quantum/Why_a_Qubit_Forgets.html) | Decoherence from nearby charges and magnets, fast and slow noise, T1 and T2, the echo, sweet spots |
 
-The links above open the source on GitHub. To use the pages, visit the live site or open
-the files in `docs/` in a browser.
+Part 1 needs only high-school math. Part 2 introduces trigonometry, vectors and complex numbers
+where they are needed. Part 3 uses calculus from page 8 on, with refresher boxes. Part 4 builds
+on parts 2 and 3.
 
-Each page has live figures, answer-first quick checks, and (for the high-school pages)
-teacher notes and try-at-home experiments. Every numerical claim was checked against a direct
-calculation before it was written down.
+Every page has live figures and check-up questions with solutions. Pages 1 to 3 add teacher notes
+and try-at-home experiments. Pages 4, 5 and 7 to 12 add worked examples, a takeaway for each
+section and a glossary. Every numerical claim was checked against a direct calculation.
 
 ## Notebook
 
-`notebooks/Qubits_Gates_and_Sensing.ipynb` is the companion to *Bits, Qubits, and Phase*, in
-the MatSciEd house style. It runs on numpy and matplotlib and falls back gracefully if
+`notebooks/Qubits_Gates_and_Sensing.ipynb` is the companion to page 13, *Bits, Qubits, and Phase*,
+in the MatSciEd house style. It runs on numpy and matplotlib and falls back gracefully if
 `matscied-tools` or `ipywidgets` are not installed.
 
 ## Layout
 
 ```
-docs/          the web modules and index.html, served by GitHub Pages
+docs/          the 14 pages and index.html, served by GitHub Pages
+build/         sources for pages 4, 5 and 7 to 12 (python3 build.py repo writes them into docs/)
 notebooks/     Jupyter notebooks
 ```
 

@@ -1,0 +1,403 @@
+<header class="hero">
+  <div>
+    <div class="series"><b>Part 3 · Quantum foundations</b> · page 7 of 14</div>
+    <div class="kicker">Light comes in lumps, and matter makes waves</div>
+    <h1>Particles that act like waves</h1>
+    <p class="stand">Pages 4 to 6 described a qubit by two amplitudes. Part 3 asks where amplitudes come from, starting with light and electrons. Around 1900 physics had two clean categories. Light was a wave and electrons were particles. Within thirty years both pictures broke. Light turned out to arrive in lumps, and electrons turned out to interfere like waves. This page follows the experiments that forced the change and ends with the idea that replaced both pictures. Every new word is defined where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
+    <div class="goals">
+      <h4>By the end of this page you can</h4>
+      <ol>
+        <li>Use E = hf to explain the photoelectric effect and to compute photon energies.</li>
+        <li>Compute the de Broglie wavelength of an electron and compare it with the spacing of atoms.</li>
+        <li>Predict where the bright spots of a diffraction or double-slit pattern fall.</li>
+        <li>Say what "a particle that acts like a wave" means, in terms of what a detector records.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What this page assumes</h4>
+      <ol>
+        <li><b>Physics 1.</b> Kinetic energy ½mv<sup>2</sup>, momentum mv, and the idea of a voltage as energy per charge.</li>
+        <li><b>Algebra and trigonometry.</b> Powers of ten, square roots, and sine. Calculus is not needed on this page. It comes in on page 8.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="herofig">
+    <div class="cvwrap">
+      <canvas id="heroDS" width="330" height="330" aria-label="Single particles landing one at a time on a screen. Slowly they build up bright and dark stripes."></canvas>
+      <div class="herohint">one particle at a time, stripes appear</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="s1" data-title="01 Waves">
+  <div class="shead">
+    <div class="snum">01</div>
+    <div>
+      <h2>Four words for describing a wave</h2>
+      <p class="sdek">The whole page compares things to waves, so we start by fixing the vocabulary.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A wave is described by its wavelength, its frequency, its speed and its amplitude. For light, speed = frequency × wavelength.</p>
+      <p>A <dfn id="d-wave">wave</dfn> is a pattern that repeats in space and time while it travels. Picture a long rope that you shake up and down. The distance from one crest to the next is the <dfn id="d-wavelength">wavelength</dfn>, written λ (lambda). The number of crests that pass a fixed point each second is the <dfn id="d-frequency">frequency</dfn>, written f and measured in hertz (Hz), which means "per second". The height of a crest above the middle line is the <dfn id="d-amplitude-wave">amplitude</dfn>.</p>
+      <p>In one second, f crests pass you, each one λ behind the last. So the wave moves a distance f × λ each second, which is its speed. Light in empty space always moves at c = 3.00 × 10<sup>8</sup> m/s.</p>
+      <div class="eq">c = f λ</div>
+      <p>Visible light has wavelengths from about 400 nm (violet) to 700 nm (red). One nanometer, 1 nm, is 10<sup>−9</sup> m. Shorter than 400 nm is ultraviolet, which our eyes cannot see.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_WAVE_TERMS}}
+      <figcaption><b>Figure 1.1 · The words for a wave.</b> The wavelength λ is the distance between crests. The amplitude A is the height of a crest. The frequency f counts how many crests pass a point each second.</figcaption>
+    </figure>
+    <div class="worked">
+      <div class="wh"><b>Worked example 1.1</b> The frequency of red light</div>
+      <div class="wq"><p>A red laser has a wavelength of 650 nm. What is its frequency?</p></div>
+      <ol class="steps">
+        <li>Rearrange c = fλ to f = c/λ.</li>
+        <li>Write λ in meters: 650 nm = 650 × 10<sup>−9</sup> m = 6.50 × 10<sup>−7</sup> m.</li>
+        <li>f = (3.00 × 10<sup>8</sup>)/(6.50 × 10<sup>−7</sup>) = <b>4.62 × 10<sup>14</sup> Hz</b>.</li>
+      </ol>
+      <p class="wa">About 4.6 × 10<sup>14</sup> crests pass each second.</p>
+    </div>
+    <div class="quiz" data-q="q1"></div>
+    <p class="takeaway">A wave has a wavelength, a frequency, a speed and an amplitude, and for light c = fλ.</p>
+  </div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" data-title="02 Photoelectric">
+  <div class="shead">
+    <div class="snum">02</div>
+    <div>
+      <h2>The photoelectric effect</h2>
+      <p class="sdek">Shine light on a metal and electrons fly out. The details of how they fly out could not be explained if light were only a wave.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Light delivers energy in lumps of size hf. One lump frees one electron, and the electron keeps whatever the metal did not take.</p>
+      <p>Electrons are held inside a metal, but not very tightly. Shining light on a clean metal surface can knock some of them out. This is the <dfn id="d-photoelectric">photoelectric effect</dfn>. In the experiment of Figure 2.1, the freed electrons cross an empty tube to a collector and are counted as an electric current. A battery can be set to push them back. The smallest voltage that stops even the fastest electron is the <dfn id="d-stopping">stopping voltage</dfn>. It measures the largest kinetic energy an electron leaves with.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_PHOTOELECTRIC}}
+      <figcaption><b>Figure 2.1 · The photoelectric experiment.</b> Light falls on a metal plate in a tube with no air. Electrons that are knocked out fly to the collector. The battery pushes back on them, and its voltage is raised until no electron arrives.</figcaption>
+    </figure>
+    <div class="refresh">
+      <span class="lab">Refresher · the electron volt</span>
+      <p>An electron that crosses a voltage of 1 volt gains or loses an energy of 1.602 × 10<sup>−19</sup> J. This amount is called one <dfn id="d-ev">electron volt</dfn>, 1 eV. It is the natural unit for single atoms and electrons. So an electron stopped by a voltage V had a kinetic energy of exactly V electron volts.</p>
+    </div>
+    <div class="prose">
+      <p>If light were only a wave, a brighter light would shake the electrons harder and throw them out faster. Dim light would need time to build up enough energy before any electron escaped. Experiments found neither. Three facts came out instead.</p>
+      <ol>
+        <li>The fastest electron's energy depends on the light's <em>frequency</em>, not on how bright it is.</li>
+        <li>Below a certain frequency, called the <dfn id="d-threshold">threshold frequency</dfn>, no electrons come out at all, however bright the light.</li>
+        <li>Above it, electrons come out at once, even in very dim light. Brighter light gives more electrons, not faster ones.</li>
+      </ol>
+      <p>In 1905 Albert Einstein proposed that light carries energy in lumps. Each lump, later called a <dfn id="d-photon">photon</dfn>, carries an energy set by the frequency.</p>
+      <div class="eq">E = h f</div>
+      <p>The constant h is <dfn id="d-planck">Planck's constant</dfn>, 6.626 × 10<sup>−34</sup> J·s, or 4.136 × 10<sup>−15</sup> eV·s. One photon gives all its energy to one electron. Part of it pays to get the electron out of the metal. That smallest exit cost is the metal's <dfn id="d-workfunction">work function</dfn> W. The electron keeps the rest as kinetic energy.</p>
+      <div class="eq">KE<sub>max</sub> = h f − W</div>
+      <p>This explains all three facts. Brighter light means more photons, so more electrons, each with the same energy. A photon with hf below W cannot free anyone, however many arrive. Robert Millikan tested the formula carefully in 1916. Plotting KE<sub>max</sub> against f gives a straight line whose slope is h, the same for every metal.</p>
+    </div>
+    <div class="refresh">
+      <span class="lab">A handy shortcut · E from wavelength</span>
+      <p>Since f = c/λ, a photon's energy is E = hc/λ. With E in eV and λ in nm, hc = 1240 eV·nm.</p>
+      <div class="eq">E (in eV) = 1240 / λ (in nm)</div>
+      <p>So a 620 nm photon carries 2.00 eV, and a 400 nm photon carries 3.10 eV.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_KE_VS_F}}
+      <figcaption><b>Figure 2.2 · The photoelectric law.</b> For each metal the fastest electron's energy rises in a straight line with frequency. The lines start at the threshold frequency, f<sub>0</sub> = W/h, and have the same slope, Planck's constant h.</figcaption>
+    </figure>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Light on a metal</div>
+      <div class="bbody">
+        <div class="row" style="align-items:flex-start">
+          <div class="cvwrap" style="flex:0 0 auto"><canvas id="peCv" width="340" height="250" aria-label="Light falling on a metal plate, with electrons leaving when the photons have enough energy"></canvas></div>
+          <div class="cvwrap grow" style="flex:1 1 280px"><canvas id="pePlot" width="320" height="250" aria-label="The fastest electron's energy against frequency for the chosen metal, with the current light marked"></canvas></div>
+        </div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="peL"><span>Wavelength <span class="nocap">λ</span></span> <span class="v" id="peLV"></span></label><input type="range" id="peL" min="200" max="700" value="400" step="1"></div>
+            <div class="ctrl"><label for="peI"><span>Brightness</span> <span class="v" id="peIV"></span></label><input type="range" id="peI" min="0" max="100" value="50" step="1"></div>
+            <div class="btnrow" id="peMetal"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="peRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Try this.</b> Pick sodium and slide the wavelength from violet toward red. The electrons stop at about 540 nm, whatever the brightness. Then set 400 nm and change only the brightness. The number of electrons changes, but their top speed does not.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 2.1</b> Violet light on sodium</div>
+      <div class="wq"><p>Light of wavelength 400 nm falls on sodium, whose work function is 2.3 eV. What is the largest kinetic energy of an emitted electron, and what stopping voltage is needed?</p></div>
+      <ol class="steps">
+        <li>Photon energy: E = 1240/400 = <b>3.10 eV</b>.</li>
+        <li>Largest kinetic energy: KE<sub>max</sub> = 3.10 − 2.3 = <b>0.80 eV</b>.</li>
+        <li>An electron with 0.80 eV is stopped by 0.80 V, so the stopping voltage is <b>0.80 V</b>.</li>
+      </ol>
+      <p class="wa">0.80 eV, stopped by 0.80 V.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 2.2</b> The longest wavelength that works</div>
+      <div class="wq"><p>What is the longest wavelength that can free electrons from sodium?</p></div>
+      <ol class="steps">
+        <li>At the threshold the photon has just enough energy, so hc/λ = W.</li>
+        <li>λ = 1240/W = 1240/2.3 = <b>539 nm</b>, which is green light.</li>
+        <li>Red light at 650 nm carries only 1240/650 = 1.91 eV, less than 2.3 eV. It frees no electrons, however bright.</li>
+      </ol>
+      <p class="wa">About 540 nm. Anything redder does nothing.</p>
+    </div>
+    <div class="quiz" data-q="q2"></div>
+    <div class="quiz" data-q="q3"></div>
+    <div class="quiz" data-q="q4"></div>
+    <p class="takeaway">Light gives its energy to electrons in lumps of hf, so the frequency sets each electron's energy and the brightness sets how many there are.</p>
+  </div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" data-title="03 Photons">
+  <div class="shead">
+    <div class="snum">03</div>
+    <div>
+      <h2>How many photons, and what they carry</h2>
+      <p class="sdek">Photons are small enough that ordinary light contains enormous numbers of them. They carry momentum as well as energy.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A photon of wavelength λ carries energy hc/λ and momentum h/λ. Everyday light is a flood of them.</p>
+      <p>The power of a light beam, in watts, is energy per second. Divide it by the energy of one photon and you get the number of photons per second. Photons also carry <dfn id="d-momentum">momentum</dfn>, the quantity mv from Physics 1 that measures how hard something pushes when it is stopped. Light has no mass, so mv does not apply. Instead, a photon's momentum is its energy divided by c.</p>
+      <div class="eq">p = E/c = h/λ</div>
+      <p>This momentum is tiny, but real. Sunlight pushes on a solar sail, and lasers can slow atoms down. Keep p = h/λ in mind. Section 04 turns it around.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 3.1</b> Photons from a laser pointer</div>
+      <div class="wq"><p>A red laser pointer puts out 1.0 mW of light at 650 nm. How many photons leave it each second?</p></div>
+      <ol class="steps">
+        <li>Energy of one photon: 1240/650 = 1.91 eV. In joules, 1.91 × 1.602 × 10<sup>−19</sup> = 3.06 × 10<sup>−19</sup> J.</li>
+        <li>Power: 1.0 mW = 1.0 × 10<sup>−3</sup> J each second.</li>
+        <li>Photons per second: (1.0 × 10<sup>−3</sup>)/(3.06 × 10<sup>−19</sup>) = <b>3.3 × 10<sup>15</sup></b>.</li>
+      </ol>
+      <p class="wa">About three million billion photons every second. That is why light looks smooth.</p>
+    </div>
+    <div class="quiz" data-q="q5"></div>
+    <p class="takeaway">Each photon carries energy hc/λ and momentum h/λ, and ordinary light contains so many that the lumps are invisible.</p>
+  </div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" data-title="04 Matter waves">
+  <div class="shead">
+    <div class="snum">04</div>
+    <div>
+      <h2>Matter waves</h2>
+      <p class="sdek">If waves of light can behave like particles, can particles behave like waves? Louis de Broglie guessed yes, and gave the wavelength.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Every moving particle has a wavelength, λ = h/p. For electrons it is about the size of an atom. For anything we can hold it is far too small to notice.</p>
+      <p>In 1924 Louis de Broglie turned the photon rule around. A photon with wavelength λ has momentum h/λ. So, he proposed, a particle with momentum p should have a wavelength h/p. This is the <dfn id="d-debroglie">de Broglie wavelength</dfn>, and the wave that goes with a moving particle is called a <dfn id="d-matterwave">matter wave</dfn>.</p>
+      <div class="eq">λ = h / p = h / (m v)</div>
+    </div>
+    <div class="refresh">
+      <span class="lab">Refresher · momentum from kinetic energy</span>
+      <p>The <dfn id="d-kinetic">kinetic energy</dfn> of a mass m moving at speed v is KE = ½mv<sup>2</sup>, and its momentum is p = mv. Square p and divide by 2m. You get p<sup>2</sup>/(2m) = ½mv<sup>2</sup>. So KE = p<sup>2</sup>/(2m), and therefore</p>
+      <div class="eq">p = √(2 m KE)</div>
+      <p>An electron that starts at rest and is pulled through a voltage V gains KE = V electron volts. Putting in the electron's mass gives a formula worth remembering, with V in volts.</p>
+      <div class="eq">λ = 1.226 nm / √V</div>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;How long is the wave?</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="dbCv" width="640" height="200" aria-label="A ruler of lengths from the very small to the everyday, with the particle's de Broglie wavelength marked"></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="btnrow" id="dbPart"></div>
+            <div class="ctrl"><label for="dbV"><span>Speed</span> <span class="v" id="dbVV"></span></label><input type="range" id="dbV" min="0" max="1000" value="948" step="1"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="dbRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Compare.</b> An electron at a few million meters per second has a wavelength close to the spacing of atoms in a solid, about 0.2 nm. A baseball's wavelength is more than twenty powers of ten smaller than an atomic nucleus.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 4.1</b> An electron pulled through 54 volts</div>
+      <div class="wq"><p>An electron is accelerated from rest through 54 V. Find its de Broglie wavelength.</p></div>
+      <ol class="steps">
+        <li>Kinetic energy: 54 eV = 54 × 1.602 × 10<sup>−19</sup> J = 8.65 × 10<sup>−18</sup> J.</li>
+        <li>Momentum: p = √(2 × 9.11 × 10<sup>−31</sup> × 8.65 × 10<sup>−18</sup>) = 3.97 × 10<sup>−24</sup> kg·m/s.</li>
+        <li>Wavelength: λ = (6.626 × 10<sup>−34</sup>)/(3.97 × 10<sup>−24</sup>) = 1.67 × 10<sup>−10</sup> m = <b>0.167 nm</b>.</li>
+        <li>Check with the shortcut: 1.226/√54 = 1.226/7.35 = 0.167 nm.</li>
+      </ol>
+      <p class="wa">0.167 nm, about the distance between atoms in a metal.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 4.2</b> The wavelength of a baseball</div>
+      <div class="wq"><p>A 0.145 kg baseball flies at 40 m/s. What is its de Broglie wavelength?</p></div>
+      <ol class="steps">
+        <li>p = mv = 0.145 × 40 = 5.8 kg·m/s.</li>
+        <li>λ = (6.626 × 10<sup>−34</sup>)/5.8 = <b>1.1 × 10<sup>−34</sup> m</b>.</li>
+        <li>A proton is about 10<sup>−15</sup> m across, so this wavelength is about 10<sup>19</sup> times smaller still. No slit or crystal could ever reveal it.</li>
+      </ol>
+      <p class="wa">About 10<sup>−34</sup> m. Waves are there in principle but invisible in practice.</p>
+    </div>
+    <div class="quiz" data-q="q6"></div>
+    <div class="quiz" data-q="q7"></div>
+    <p class="takeaway">A particle of momentum p has wavelength h/p, which matters for electrons and atoms and is hopelessly small for anything everyday.</p>
+  </div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" data-title="05 Diffraction">
+  <div class="shead">
+    <div class="snum">05</div>
+    <div>
+      <h2>Electrons diffract from crystals</h2>
+      <p class="sdek">A crystal is a regular array of atoms. To an electron wave of the right size it works like a grating, and the electrons bounce off only in special directions.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Waves scattered by a regular row of atoms reinforce only in directions where d sin θ is a whole number of wavelengths. Electrons show exactly this pattern.</p>
+      <p>When a wave meets an obstacle about as large as its wavelength, it spreads out behind it. That spreading is called <dfn id="d-diffraction">diffraction</dfn>. A <dfn id="d-crystal">crystal</dfn> is a solid whose atoms sit in a regular, repeating pattern, with a fixed spacing d between neighbors. Each atom scatters a little of an incoming wave. In most directions the little waves arrive out of step and cancel, as on <a href="FY2_Gates_and_Interference.html#s5">page 5</a>. In a few directions they arrive in step and add up.</p>
+      <p>Figure 5.1 shows when. Waves leaving two neighboring atoms at angle θ differ in path by d sin θ. If that extra path is one whole wavelength, or two, or three, every atom's wave arrives in step.</p>
+      <div class="eq">d sin θ = n λ &nbsp;&nbsp;&nbsp; n = 1, 2, 3 …</div>
+    </div>
+    <figure class="fig">
+      {{FIG_ROWS}}
+      <figcaption><b>Figure 5.1 · Scattering from a row of atoms.</b> An electron beam comes straight down onto a row of atoms with spacing d. Waves leaving neighboring atoms at angle θ from the beam travel different distances. The thick segment is the extra path, d sin θ.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>In 1927 Clinton Davisson and Lester Germer, at Bell Labs, fired 54 eV electrons at a nickel crystal. They found a strong beam of electrons coming back at 50°. The rows of atoms on that nickel surface are 0.215 nm apart. Worked example 5.1 shows that de Broglie's wavelength predicts the angle. In the same year George Paget Thomson saw rings of diffracted electrons through thin metal foils. Today electron diffraction is a standard tool of materials science. Electron microscopes use it to identify crystal structures from a pattern of spots.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Electrons off a row of nickel atoms</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="dfCv" width="640" height="240" aria-label="Scattered intensity against angle for electrons hitting a row of atoms"></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="dfV"><span>Accelerating voltage</span> <span class="v" id="dfVV"></span></label><input type="range" id="dfV" min="10" max="300" value="54" step="1"></div>
+            <div class="btnrow"><button class="btn" id="df54">Davisson and Germer, 54 V</button></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="dfRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Watch the peaks move.</b> Raise the voltage and the wavelength shrinks, so the bright directions move toward small angles. Below about 32 V the wavelength is longer than d and there is no peak at all.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 5.1</b> The Davisson and Germer angle</div>
+      <div class="wq"><p>Electrons of 54 eV hit a row of nickel atoms with spacing 0.215 nm. At what angle is the first bright direction?</p></div>
+      <ol class="steps">
+        <li>Wavelength, from worked example 4.1: λ = 0.167 nm.</li>
+        <li>First peak, n = 1: sin θ = λ/d = 0.167/0.215 = 0.777.</li>
+        <li>θ = <b>51°</b>. Davisson and Germer measured 50°.</li>
+      </ol>
+      <p class="wa">51°, within a degree of the measurement.</p>
+    </div>
+    <div class="quiz" data-q="q8"></div>
+    <p class="takeaway">A crystal's regular rows send electron waves out only where d sin θ = nλ, which is how electron diffraction proved that matter waves are real.</p>
+  </div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" data-title="06 Double slit">
+  <div class="shead">
+    <div class="snum">06</div>
+    <div>
+      <h2>The double slit, one particle at a time</h2>
+      <p class="sdek">The cleanest test of all. Send particles at two narrow slits so slowly that only one is ever on its way. Each lands as a single dot, and the dots build up a wave pattern.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Each particle lands at one spot. Where it lands is random, but the probabilities follow the interference pattern of a wave going through both slits.</p>
+      <p>Light passing two narrow slits a distance d apart makes bright and dark stripes on a screen, called <dfn id="d-fringe">fringes</dfn>. Bright fringes appear where the paths from the two slits differ by a whole number of wavelengths. On a screen a distance L away, neighboring bright fringes are separated by</p>
+      <div class="eq">Δy = λ L / d</div>
+      <p>This formula needs the screen to be far away compared with d, and it holds for small angles, so near the center of the pattern. Further out, the bright fringes still sit where d sin θ = nλ, but they are no longer evenly spaced.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_DOUBLE_SLIT}}
+      <figcaption><b>Figure 6.1 · The double slit.</b> Waves from the two slits reach each point of the screen by two paths. Where the paths differ by a whole number of wavelengths the waves add, and the screen is bright. The bright fringes are Δy = λL/d apart.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Now replace the light with electrons, and turn the source down until only one electron is in the apparatus at a time. In 1989 Akira Tonomura and his team at Hitachi did this, using an electron biprism, a device that splits an electron wave in two just as two slits do. Each electron arrived as a single dot at one place on the detector. The first few hundred dots looked scattered at random. After tens of thousands, the dots formed the fringes of a wave that had gone through both slits. Since then the same pattern has been seen with neutrons, with atoms, and with molecules of more than 2000 atoms.</p>
+      <p>One more twist. Put a detector at the slits that tells you which slit each electron went through. Then the fringes vanish, and the dots fill in a single smooth hump. Information about the path is called <dfn id="d-whichpath">which-path information</dfn>. Having it destroys the interference, exactly as blocking one path did in the <a href="FY2_Gates_and_Interference.html#s6">interferometer of page 5</a>.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Build the pattern one particle at a time</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="dsCv" width="640" height="300" aria-label="Particles going through two slits and landing as dots on a screen, with a running histogram of where they landed"></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="btnrow"><button class="btn" id="ds1">Send 1</button><button class="btn" id="ds10">Send 10</button><button class="btn" id="ds100">Send 100</button><button class="btn" id="ds1000">Send 1000</button><button class="btn ghost" id="dsReset">Clear screen</button></div>
+            <label class="swrap"><input type="checkbox" id="dsWatch"> watch which slit each particle goes through</label>
+            <div class="ctrl"><label for="dsD"><span>Slit separation</span> <span class="v" id="dsDV"></span></label><input type="range" id="dsD" min="2" max="8" value="4" step="0.5"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="dsRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Try this.</b> Send 1 a few times. Nothing looks like a wave. Then send 1000 and watch the fringes appear. Clear the screen, tick "watch which slit", and send 1000 again. The fringes are gone.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 6.1</b> Fringe spacing for laser light</div>
+      <div class="wq"><p>Light of wavelength 633 nm passes two slits 0.25 mm apart. How far apart are the bright fringes on a screen 1.0 m away?</p></div>
+      <ol class="steps">
+        <li>Write everything in meters: λ = 6.33 × 10<sup>−7</sup> m, d = 2.5 × 10<sup>−4</sup> m, L = 1.0 m.</li>
+        <li>Δy = λL/d = (6.33 × 10<sup>−7</sup> × 1.0)/(2.5 × 10<sup>−4</sup>) = 2.5 × 10<sup>−3</sup> m = <b>2.5 mm</b>.</li>
+      </ol>
+      <p class="wa">2.5 mm, easy to see on a wall. Electron fringes are far finer and need an electron microscope to magnify them.</p>
+    </div>
+    <div class="quiz" data-q="q9"></div>
+    <div class="quiz" data-q="q10"></div>
+    <div class="quiz" data-q="q11"></div>
+    <p class="takeaway">Particles land one dot at a time, but the dots pile up into a two-slit interference pattern, unless you find out which slit each one used.</p>
+  </div></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" data-title="07 Duality">
+  <div class="shead">
+    <div class="snum">07</div>
+    <div>
+      <h2>Wave and particle, together</h2>
+      <p class="sdek">Neither word alone describes an electron or a photon. Here is the rule that does, and the question it leaves for page 8.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A quantum object is detected as a particle, at one place. The probability of where follows from adding wave amplitudes and then squaring.</p>
+      <p>The name for the fact that light and matter show both behaviors is <dfn id="d-duality">wave-particle duality</dfn>. It does not mean an electron is sometimes a wave and sometimes a particle. It means one rule covers both. Every detection is a particle event, one click, one dot, one whole electron. The <em>probability</em> of a detection at each place is computed like the intensity of a wave. Add the contributions from every path, then take the square of the total. Each contribution is called a <dfn id="d-probamp">probability amplitude</dfn>. It plays the role of a wave's amplitude, but its square gives a probability instead of an intensity. The amplitudes a and b of <a href="FY1_The_Qubit_and_Measurement.html#s5">pages 4 and 5</a> are the same idea for a system with two outcomes.</p>
+      <p>That raises a question. If an electron has an amplitude at every point, what is that amplitude, and how does it change in time? The amplitude as a function of position is called the wave function, and it is the subject of page 8.</p>
+    </div>
+    <div class="quiz" data-q="q12"></div>
+    <p class="takeaway">Quantum objects arrive as particles but spread their probabilities like waves, so you add amplitudes over the paths and then square.</p>
+  </div></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8" data-title="08 Summary">
+  <div class="shead">
+    <div class="snum">08</div>
+    <div>
+      <h2>The rules on one card</h2>
+      <p class="sdek">Five equations carry this page. Page 8 starts from the last line.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="answer">
+      <div class="line"><div class="q">Photon energy</div><div class="v">E = hf = hc/λ<small>E in eV = 1240/λ in nm. Brightness counts photons and does not change their energy.</small></div></div>
+      <div class="line"><div class="q">Photoelectric</div><div class="v">KE<sub>max</sub> = hf − W<small>Below the threshold frequency W/h, no electrons, however bright the light.</small></div></div>
+      <div class="line"><div class="q">Matter waves</div><div class="v">λ = h/p<small>For an electron through V volts, λ = 1.226 nm/√V.</small></div></div>
+      <div class="line"><div class="q">Bright directions</div><div class="v">d sin θ = nλ, and Δy = λL/d for two slits<small>Waves from many sources reinforce where the paths differ by whole wavelengths.</small></div></div>
+      <div class="line"><div class="q">Duality</div><div class="v">Detected as particles, distributed as waves<small>Add the amplitudes for every path, then square to get the probability.</small></div></div>
+    </div>
+    <div class="verdict" id="quizTally" style="margin-top:22px"></div>
+    <h3 style="margin-top:34px">Glossary</h3>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined on this page, in alphabetical order. The link after each one jumps to where it is first explained.</p>
+    <dl class="glossary" id="glossary">
+      {{GLOSSARY}}
+    </dl>
+  </div></div>
+</section>

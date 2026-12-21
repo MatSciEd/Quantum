@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Interactive web modules on qubits, quantum computing, and quantum sensing, for high school, undergraduate, and engineering audiences. Everything runs in the browser.">
+<meta name="description" content="Fourteen interactive pages on qubits and quantum physics, in one reading path that starts from high-school math and physics. Everything runs in the browser.">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -12,6 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
+<link rel="stylesheet" href="assets/quantum-student.css">
+<link rel="stylesheet" href="assets/quantum-firstyear.css">
 <style>
 /* ---- index page only: the opening block and the module cards ---- */
 .hero.home{grid-template-columns:1fr;padding-block:56px 26px}
@@ -23,6 +25,9 @@
 .mod .t{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:1.19rem;font-weight:600;line-height:1.25;letter-spacing:-.008em;color:var(--ink)}
 .mod .d{font-size:1rem;line-height:1.5;color:var(--muted)}
 .note a{color:var(--ink-2)}
+.mod.start{border-color:var(--zero)}
+.need{font-size:1rem;color:var(--ink-2);margin:18px 0 0;max-width:58ch}
+.need b{color:var(--ink)}
 @media (max-width:880px){.hero.home{padding-block:40px 20px}}
 </style>
 <div class="ufbar">
@@ -40,8 +45,8 @@
 
 <div class="top">
   <div class="topin">
-    <div class="brand"><b>MatSciEd · Quantum</b> &nbsp;/&nbsp; all modules</div>
-    <nav class="tocbar" aria-label="Sections"><a href="#hs">01 High school</a><a href="#fy">02 First-year college</a><a href="#ug">03 Undergraduate</a><a href="#eng">04 Engineers</a></nav>
+    <div class="brand"><b>MatSciEd · Quantum</b> &nbsp;/&nbsp; all pages</div>
+    <nav class="tocbar" aria-label="Parts"><a href="#p1">Part 1</a><a href="#p2">Part 2</a><a href="#p3">Part 3</a><a href="#p4">Part 4</a></nav>
   </div>
 </div>
 
@@ -50,78 +55,85 @@
 <header class="hero home">
   <div>
     <div class="kicker">MatSciEd · Quantum</div>
-    <h1>Qubits, quantum computing, and quantum sensing</h1>
-    <p class="stand">Interactive modules that run in the browser, with nothing to install. Every figure is live, so you can drag it and change it. Pick the series that fits your background.</p>
+    <h1>Qubits and quantum physics, step by step</h1>
+    <p class="stand">Fourteen interactive pages in one reading path. The path starts from high-school math and physics and ends with quantum computers and sensors. Every figure is live, so you can drag it and change it, and nothing needs to be installed.</p>
+    <p class="need"><b>Start with page 1</b> if you are new to quantum physics. Each part says which math it uses, so you can also start later. The Pages menu at the top of every page and the links at the bottom of every page follow the same order.</p>
   </div>
 </header>
 
-<section id="hs">
+<section id="p1">
   <div class="shead">
     <div class="snum">01</div>
     <div>
-      <h2>For high school</h2>
-      <p class="sdek">A three-page series. All it assumes is counting in twos and a coin flip. Every page has try-at-home experiments and notes for teachers.</p>
+      <h2>Part 1 · A first look</h2>
+      <p class="sdek">Three short pages that need only high-school math. A qubit is drawn as an arrow, and every idea is tried out on a live figure. Each page has an experiment to try at home and notes for teachers.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="mods">
-      <a class="mod" href="HS1_From_a_Bit_to_a_Qubit.html"><span class="n">Page 1 of 3</span><span class="t">From a Bit to a Qubit</span><span class="d">Switches, coins, the qubit as an arrow, why looking changes it, turning it, and the hidden direction.</span></a>
-      <a class="mod" href="HS2_Finding_an_Answer_with_Waves.html"><span class="n">Page 2 of 3</span><span class="t">Finding an Answer with Waves</span><span class="d">Waves add and cancel, two roads to one detector, scores for every pattern, and the four-box search in one try.</span></a>
-      <a class="mod" href="HS3_A_Qubit_as_a_Sensor.html"><span class="n">Page 3 of 3</span><span class="t">A Qubit as a Sensor</span><span class="d">A field turns the arrow like a clock hand, the stopwatch experiment, beating randomness by counting, and where quantum sensors are already in use.</span></a>
+      <a class="mod start" href="HS1_From_a_Bit_to_a_Qubit.html"><span class="n">Page 1 of 14 · start here</span><span class="t">From a Bit to a Qubit</span><span class="d">Switches and coins, the qubit as an arrow, why looking changes it, turning it, and the direction a look cannot see.</span></a>
+      <a class="mod" href="HS2_Finding_an_Answer_with_Waves.html"><span class="n">Page 2 of 14</span><span class="t">Finding an Answer with Waves</span><span class="d">Waves that add and cancel, two roads to one detector, a score for every pattern, and a search that finds one box of four in a single try.</span></a>
+      <a class="mod" href="HS3_A_Qubit_as_a_Sensor.html"><span class="n">Page 3 of 14</span><span class="t">A Qubit as a Sensor</span><span class="d">A field turns the arrow like a clock hand, the stopwatch experiment, beating randomness by counting, and sensors already in use.</span></a>
     </div>
   </div></div>
 </section>
 
-<section id="fy">
+<section id="p2">
   <div class="shead">
     <div class="snum">02</div>
     <div>
-      <h2>For first-year college</h2>
-      <p class="sdek">A slower two-page series for students with one semester of college physics and some calculus. Every term is defined where it first appears and collected in a glossary. Each section has worked examples and check-up questions.</p>
+      <h2>Part 2 · The qubit in detail</h2>
+      <p class="sdek">The same ideas with numbers. Trigonometry, vectors and complex numbers are introduced where they are needed, with worked examples and check-up questions.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="mods">
-      <a class="mod" href="FY1_The_Qubit_and_Measurement.html"><span class="n">Page 1 of 2</span><span class="t">The Qubit and Measurement</span><span class="d">Probability, polarized light and single photons, the state vector and the measurement rule, complex amplitudes and phase, the Bloch sphere.</span></a>
-      <a class="mod" href="FY2_Gates_and_Interference.html"><span class="n">Page 2 of 2</span><span class="t">Gates and Interference</span><span class="d">Wave plates as gates, X, Z, H and S, amplitudes that cancel, wave interference, a single-photon interferometer, reading a phase.</span></a>
+      <a class="mod" href="FY1_The_Qubit_and_Measurement.html"><span class="n">Page 4 of 14</span><span class="t">The Qubit and Measurement</span><span class="d">Probability, polarized light and single photons, the state and the measurement rule, complex amplitudes and phase, the Bloch sphere.</span></a>
+      <a class="mod" href="FY2_Gates_and_Interference.html"><span class="n">Page 5 of 14</span><span class="t">Gates and Interference</span><span class="d">Wave plates as gates, the X, Z, H and S gates, amplitudes that cancel, a single-photon interferometer, and reading a phase.</span></a>
+      <a class="mod" href="How_Many_Bits_Fit_in_a_Qubit.html"><span class="n">Page 6 of 14</span><span class="t">How Many Bits Fit in a Qubit?</span><span class="d">From a switch to a dial to a sphere. A qubit holds a continuum, gives back one bit when read, and two with a shared entangled pair.</span></a>
     </div>
   </div></div>
 </section>
 
-<section id="ug">
+<section id="p3">
   <div class="shead">
     <div class="snum">03</div>
     <div>
-      <h2>For undergraduates</h2>
-      <p class="sdek">Two modules for undergraduate students. The suggested order is How Many Bits, then Bits, Qubits, and Phase, then Why a Qubit Forgets.</p>
+      <h2>Part 3 · Quantum foundations</h2>
+      <p class="sdek">What lies underneath the qubit. Photons and matter waves, the wave function, the uncertainty principle, the Schrödinger equation, tunneling and the hydrogen atom. Calculus is used from page 8 on, with refresher boxes.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="mods">
-      <a class="mod" href="How_Many_Bits_Fit_in_a_Qubit.html"><span class="n">Bits and information</span><span class="t">How Many Bits Fit in a Qubit?</span><span class="d">Starts from binary, walks a dial from two positions to a continuum, and answers the title question honestly.</span></a>
-      <a class="mod" href="Why_a_Qubit_Forgets.html"><span class="n">Decoherence</span><span class="t">Why a Qubit Forgets</span><span class="d">Neighbours, the wobbling clock, one flipping neighbour, the bell curve, motional narrowing, T&#8321; and T&#8322;, the echo, sweet spots, three platforms.</span></a>
+      <a class="mod" href="QF1_Particles_That_Act_Like_Waves.html"><span class="n">Page 7 of 14</span><span class="t">Particles That Act Like Waves</span><span class="d">The photoelectric effect and photons, de Broglie matter waves, electron diffraction from crystals, and the double slit one particle at a time.</span></a>
+      <a class="mod" href="QF2_The_Wave_Function.html"><span class="n">Page 8 of 14</span><span class="t">The Wave Function</span><span class="d">The Born rule, probabilities as areas, normalization, average position and spread, plane waves and momentum, superposition.</span></a>
+      <a class="mod" href="QF3_Wave_Packets_and_Uncertainty.html"><span class="n">Page 9 of 14</span><span class="t">Wave Packets and Uncertainty</span><span class="d">Building packets from plane waves, the Fourier transform, the uncertainty principle, single-slit diffraction, and how a free packet spreads.</span></a>
+      <a class="mod" href="QF4_The_Schrodinger_Equation.html"><span class="n">Page 10 of 14</span><span class="t">The Schrödinger Equation</span><span class="d">Energy written for a wave, how ψ bends, the particle in a box, quantum dots and their colors, and two levels that slosh.</span></a>
+      <a class="mod" href="QF5_Tunneling_and_Zero_Point_Motion.html"><span class="n">Page 11 of 14</span><span class="t">Tunneling and Zero-Point Motion</span><span class="d">Wave functions that leak into walls, tunneling through barriers, the scanning tunneling microscope, a particle on a spring, and the vibrations of HCl.</span></a>
+      <a class="mod" href="QF6_The_Hydrogen_Atom.html"><span class="n">Page 12 of 14</span><span class="t">The Hydrogen Atom</span><span class="d">Why the atom does not collapse, its energy levels and the colors it emits, the ground state wave function, and the shapes of s, p and d orbitals.</span></a>
     </div>
   </div></div>
 </section>
 
-<section id="eng">
+<section id="p4">
   <div class="shead">
     <div class="snum">04</div>
     <div>
-      <h2>For engineers</h2>
-      <p class="sdek">One denser page for electrical and computer engineers. It builds quantum computing and sensing from phasors, polarization, and truth tables.</p>
+      <h2>Part 4 · Quantum technology</h2>
+      <p class="sdek">Two pages that put parts 2 and 3 to work. They are denser, and they use the language of engineering.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="mods">
-      <a class="mod" href="Bits_Qubits_and_Phase.html"><span class="n">Gates, algorithms, sensing</span><span class="t">Bits, Qubits, and Phase</span><span class="d">Phasors, polarization, truth tables, gates as rotations, the Mach&ndash;Zehnder circuit, entanglement, Grover, Ramsey sensing.</span></a>
+      <a class="mod" href="Bits_Qubits_and_Phase.html"><span class="n">Page 13 of 14</span><span class="t">Bits, Qubits, and Phase</span><span class="d">Reversible logic, gates as rotations, the interferometer as a circuit, entanglement, Grover's search, and quantum sensing, in the language of engineering.</span></a>
+      <a class="mod" href="Why_a_Qubit_Forgets.html"><span class="n">Page 14 of 14</span><span class="t">Why a Qubit Forgets</span><span class="d">Neighbors that wobble, fast and slow noise, T<sub>1</sub> and T<sub>2</sub>, the echo, sweet spots, and three kinds of qubit hardware.</span></a>
     </div>
     <p class="note"><b>Companion notebook.</b> The Jupyter notebook <a href="https://github.com/MatSciEd/Quantum/tree/main/notebooks">Qubits, Gates, and Sensing</a> is in the notebooks folder of the repository.</p>
   </div></div>
 </section>
 
 <footer>
-  Interactive modules on qubits, quantum computing, and quantum sensing.<br>
+  Fourteen interactive pages on qubits and quantum physics, in one reading path.<br>
   All figures are computed live in the browser.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>

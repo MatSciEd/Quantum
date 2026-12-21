@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Page 11 of 14, part 3, quantum foundations: wave functions leaking into walls, tunneling through barriers, the scanning tunneling microscope, the harmonic oscillator and zero-point energy, and molecular vibrations of HCl and DCl. Worked examples and check-up questions throughout.">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Tunneling and Zero-Point Motion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/quantum.css">
+<link rel="stylesheet" href="assets/quantum-student.css">
+<link rel="stylesheet" href="assets/quantum-firstyear.css">
+<div class="ufbar">
+  <div class="ufbar-in">
+    <a class="college" href="https://www.eng.ufl.edu/">
+      <img class="logo-light" src="assets/hwcoe-logo.png" width="298" height="72" alt="UF Herbert Wertheim College of Engineering, University of Florida">
+      <img class="logo-dark" src="assets/hwcoe-logo-white.png" width="298" height="72" alt="UF Herbert Wertheim College of Engineering, University of Florida">
+    </a>
+    <a class="qtp" href="https://qtp.ufl.edu/">
+      <img src="assets/qtp-logo.svg" width="47" height="72" alt="">
+      <span>Quantum Theory<br>Project</span>
+    </a>
+  </div>
+</div>
+
+<div class="top">
+  <div class="topin">
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All pages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Pages</span></button>
+    <div class="qnav-panel" id="qnav-panel" hidden></div>
+    <div class="brand"><b>Tunneling and Zero-Point Motion</b> &nbsp;/&nbsp; page 11 of 14</div>
+    <nav class="tocbar" id="toc" aria-label="Sections"></nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <div class="series"><b>Part 3 · Quantum foundations</b> · page 11 of 14</div>
+    <div class="kicker">Leaking through walls, and never sitting still</div>
+    <h1>Tunneling and zero-point motion</h1>
+    <p class="stand">Page 10 put a particle in a box with walls it could never pass. Real walls have a finite height. A wave function then leaks into them, and if a wall is thin enough, part of the wave comes out on the other side. This is tunneling, and it lets a microscope see single atoms. The second half of the page holds a particle on a spring. It can never sit perfectly still, and that leftover motion shows up in the infrared light that molecules absorb. Every new word is defined where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
+    <div class="goals">
+      <h4>By the end of this page you can</h4>
+      <ol>
+        <li>Find how far a wave function leaks into a wall that a classical particle could not enter.</li>
+        <li>Estimate the probability that a particle tunnels through a barrier, and explain why it depends so steeply on the barrier's width.</li>
+        <li>Explain how a scanning tunneling microscope sees single atoms.</li>
+        <li>Use the energy levels of a spring to explain zero-point energy and the infrared lines of molecules such as HCl.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What this page assumes</h4>
+      <ol>
+        <li><b>Page 10.</b> The Schrödinger equation, how ψ bends where E is above or below V, and the particle in a box.</li>
+        <li><b>Page 9.</b> The uncertainty principle and the Gaussian packet.</li>
+        <li><b>Calculus.</b> Exponentials and second derivatives.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="herofig">
+    <div class="cvwrap">
+      <canvas id="heroTun" width="330" height="330" aria-label="A wave meets a barrier. Most of it bounces back, and a smaller wave leaves on the far side."></canvas>
+      <div class="herohint">part of the wave gets through</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="s1" data-title="01 Finite well">
+  <div class="shead">
+    <div class="snum">01</div>
+    <div>
+      <h2>Leaking into the walls</h2>
+      <p class="sdek">Page 10's walls were infinitely high. Real walls are not. Then the wave function does not stop at a wall but leaks a short way into it.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Inside a wall of height V₀, ψ dies off as e<sup>−κx</sup> with κ = √(2m(V₀ − E))/ħ. It reaches a depth of about 1/κ, a fraction of a nanometer for an electron.</p>
+      <p>Take the box of page 10 and lower its walls to a finite height V₀. The result is called a <dfn id="d-finitewell">finite well</dfn>. A particle with energy E below V₀ is trapped in it, and its state is called a <dfn id="d-bound">bound state</dfn>. Inside the walls E &lt; V, the region page 10 called classically forbidden. There the Schrödinger equation reads ψ″ = κ²ψ, with</p>
+      <div class="eq">κ = √(2m(V₀ − E)) / ħ</div>
+      <p>The number κ, the Greek letter kappa, is the <dfn id="d-decay">decay constant</dfn>. The wall goes on forever, so only the decaying solution is allowed in it, as on page 10. Measured from the edge of the well, ψ in the right wall is its value at the edge times e<sup>−κx</sup>.</p>
+      <p>Over a distance 1/κ the wave function falls to 1/e, about 37% of its value at the edge, and the probability density falls to 1/e², about 14%. This distance is the <dfn id="d-penetration">penetration depth</dfn>. For an electron a handy form is κ = 5.12 nm<sup>−1</sup> × √(V₀ − E), with V₀ − E in eV.</p>
+      <p>Leaking changes the energies too. The wave function has a little more room than in the box, so it bends less and its kinetic energy is lower. Every level of a finite well sits below the matching level of a box with infinite walls. A finite well also holds only a limited number of bound states, since a level above V₀ is no longer trapped.</p>
+    </div>
+    <div class="refresh">
+      <span class="lab">Refresher · the exponential e<span class="nocap">−κx</span></span>
+      <p>Its second derivative is κ²e<sup>−κx</sup>, with the same sign as the function. That is the bending away from the axis that page 10 found where E &lt; V. Each step of 1/κ multiplies it by 1/e ≈ 0.37, so after 0, 1, 2 and 3 steps it is 1, 0.37, 0.14 and 0.05. Squaring doubles the rate, so |ψ|² falls as e<sup>−2κx</sup>.</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 280" role="img" aria-label="A well with walls of finite height. Inside, the wave function oscillates. It does not stop at the walls but leaks into them with tails that decay over a length of about one over kappa"><path class="ink" stroke-width="2" d="M40,60 L220,60 L220,250 L440,250 L440,60 L620,60"/><text x="60.0" y="46.0" text-anchor="start" dominant-baseline="middle">V₀</text><line class="rule" x1="40.0" y1="180.0" x2="620.0" y2="180.0" stroke-width="1" stroke-dasharray="5 4"/><text class="small" x="612.0" y="168.0" text-anchor="end" dominant-baseline="middle">energy E</text><path class="zero" stroke-width="2.6" d="M60.0,179.8 L61.8,179.8 L63.6,179.8 L65.4,179.8 L67.2,179.8 L69.0,179.7 L70.8,179.7 L72.6,179.7 L74.4,179.7 L76.2,179.7 L78.0,179.7 L79.8,179.6 L81.6,179.6 L83.4,179.6 L85.2,179.6 L87.0,179.6 L88.8,179.5 L90.6,179.5 L92.4,179.5 L94.2,179.5 L96.0,179.4 L97.8,179.4 L99.6,179.4 L101.4,179.3 L103.2,179.3 L105.0,179.3 L106.8,179.2 L108.6,179.2 L110.4,179.1 L112.2,179.1 L114.0,179.0 L115.8,179.0 L117.6,178.9 L119.4,178.9 L121.2,178.8 L123.0,178.8 L124.8,178.7 L126.6,178.6 L128.4,178.5 L130.2,178.5 L132.0,178.4 L133.8,178.3 L135.6,178.2 L137.4,178.1 L139.2,178.0 L141.0,177.9 L142.8,177.8 L144.6,177.6 L146.4,177.5 L148.2,177.4 L150.0,177.2 L151.8,177.1 L153.6,176.9 L155.4,176.8 L157.2,176.6 L159.0,176.4 L160.8,176.2 L162.6,176.0 L164.4,175.8 L166.2,175.6 L168.0,175.3 L169.8,175.1 L171.6,174.8 L173.4,174.5 L175.2,174.2 L177.0,173.9 L178.8,173.6 L180.6,173.2 L182.4,172.8 L184.2,172.5 L186.0,172.0 L187.8,171.6 L189.6,171.2 L191.4,170.7 L193.2,170.2 L195.0,169.6 L196.8,169.1 L198.6,168.5 L200.4,167.8 L202.2,167.2 L204.0,166.5 L205.8,165.8 L207.6,165.0 L209.4,164.2 L211.2,163.3 L213.0,162.4 L214.8,161.4 L216.6,160.4 L218.4,159.4 L220.2,158.2 L222.0,156.9 L223.8,155.5 L225.6,154.2 L227.4,152.8 L229.2,151.5 L231.0,150.2 L232.8,148.9 L234.6,147.6 L236.4,146.3 L238.2,145.1 L240.0,143.9 L241.8,142.6 L243.6,141.4 L245.4,140.2 L247.2,139.0 L249.0,137.9 L250.8,136.7 L252.6,135.6 L254.4,134.5 L256.2,133.4 L258.0,132.4 L259.8,131.3 L261.6,130.3 L263.4,129.3 L265.2,128.3 L267.0,127.4 L268.8,126.4 L270.6,125.5 L272.4,124.6 L274.2,123.7 L276.0,122.9 L277.8,122.1 L279.6,121.3 L281.4,120.5 L283.2,119.8 L285.0,119.0 L286.8,118.4 L288.6,117.7 L290.4,117.0 L292.2,116.4 L294.0,115.8 L295.8,115.3 L297.6,114.7 L299.4,114.2 L301.2,113.8 L303.0,113.3 L304.8,112.9 L306.6,112.5 L308.4,112.1 L310.2,111.8 L312.0,111.5 L313.8,111.2 L315.6,110.9 L317.4,110.7 L319.2,110.5 L321.0,110.4 L322.8,110.2 L324.6,110.1 L326.4,110.1 L328.2,110.0 L330.0,110.0 L331.8,110.0 L333.6,110.1 L335.4,110.1 L337.2,110.2 L339.0,110.4 L340.8,110.5 L342.6,110.7 L344.4,110.9 L346.2,111.2 L348.0,111.5 L349.8,111.8 L351.6,112.1 L353.4,112.5 L355.2,112.9 L357.0,113.3 L358.8,113.8 L360.6,114.2 L362.4,114.7 L364.2,115.3 L366.0,115.8 L367.8,116.4 L369.6,117.0 L371.4,117.7 L373.2,118.4 L375.0,119.0 L376.8,119.8 L378.6,120.5 L380.4,121.3 L382.2,122.1 L384.0,122.9 L385.8,123.7 L387.6,124.6 L389.4,125.5 L391.2,126.4 L393.0,127.4 L394.8,128.3 L396.6,129.3 L398.4,130.3 L400.2,131.3 L402.0,132.4 L403.8,133.4 L405.6,134.5 L407.4,135.6 L409.2,136.7 L411.0,137.9 L412.8,139.0 L414.6,140.2 L416.4,141.4 L418.2,142.6 L420.0,143.9 L421.8,145.1 L423.6,146.3 L425.4,147.6 L427.2,148.9 L429.0,150.2 L430.8,151.5 L432.6,152.8 L434.4,154.2 L436.2,155.5 L438.0,156.9 L439.8,158.2 L441.6,159.4 L443.4,160.4 L445.2,161.4 L447.0,162.4 L448.8,163.3 L450.6,164.2 L452.4,165.0 L454.2,165.8 L456.0,166.5 L457.8,167.2 L459.6,167.8 L461.4,168.5 L463.2,169.1 L465.0,169.6 L466.8,170.2 L468.6,170.7 L470.4,171.2 L472.2,171.6 L474.0,172.0 L475.8,172.5 L477.6,172.8 L479.4,173.2 L481.2,173.6 L483.0,173.9 L484.8,174.2 L486.6,174.5 L488.4,174.8 L490.2,175.1 L492.0,175.3 L493.8,175.6 L495.6,175.8 L497.4,176.0 L499.2,176.2 L501.0,176.4 L502.8,176.6 L504.6,176.8 L506.4,176.9 L508.2,177.1 L510.0,177.2 L511.8,177.4 L513.6,177.5 L515.4,177.6 L517.2,177.8 L519.0,177.9 L520.8,178.0 L522.6,178.1 L524.4,178.2 L526.2,178.3 L528.0,178.4 L529.8,178.5 L531.6,178.5 L533.4,178.6 L535.2,178.7 L537.0,178.8 L538.8,178.8 L540.6,178.9 L542.4,178.9 L544.2,179.0 L546.0,179.0 L547.8,179.1 L549.6,179.1 L551.4,179.2 L553.2,179.2 L555.0,179.3 L556.8,179.3 L558.6,179.3 L560.4,179.4 L562.2,179.4 L564.0,179.4 L565.8,179.5 L567.6,179.5 L569.4,179.5 L571.2,179.5 L573.0,179.6 L574.8,179.6 L576.6,179.6 L578.4,179.6 L580.2,179.6 L582.0,179.7 L583.8,179.7 L585.6,179.7 L587.4,179.7 L589.2,179.7 L591.0,179.7 L592.8,179.8 L594.6,179.8 L596.4,179.8 L598.2,179.8 L600.0,179.8"/><text class="t-zero small" x="150.0" y="140.0" text-anchor="middle" dominant-baseline="middle">decaying tail</text><text class="t-zero small" x="510.0" y="140.0" text-anchor="middle" dominant-baseline="middle">decaying tail</text><line class="ink" x1="440.0" y1="214.0" x2="474.0" y2="214.0" stroke-width="1.4"/><line class="ink" x1="440.0" y1="207.0" x2="440.0" y2="221.0" stroke-width="1.4"/><line class="ink" x1="474.0" y1="207.0" x2="474.0" y2="221.0" stroke-width="1.4"/><text class="small" x="482.0" y="214.0" text-anchor="start" dominant-baseline="middle">1/κ, the penetration depth</text><text class="small" x="330.0" y="268.0" text-anchor="middle" dominant-baseline="middle">inside the well E > V, so ψ oscillates</text></svg>
+      <figcaption><b>Figure 1.1 · A well with walls of finite height.</b> Inside the well E &gt; V and ψ oscillates. In the walls E &lt; V and ψ dies off over a distance of about 1/κ. A box with infinite walls would force ψ to zero at its edges.</figcaption>
+    </figure>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Lower the walls of a 1 nm well</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="fwCv" width="640" height="280" aria-label="An electron in a well 1 nm wide with walls of adjustable height. Each bound state is drawn on the line of its energy, with tails leaking into the walls."></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="fwV"><span>Wall height <span class="nocap">V₀</span></span> <span class="v" id="fwVV"></span></label><input type="range" id="fwV" min="0.2" max="10" value="2" step="0.05"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="fwRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Lower the walls</b> and watch the levels sink and the tails grow longer. Levels disappear one by one as V₀ drops below them, but even a very shallow well keeps one bound state. Raise the walls to 10 eV and the ground state creeps up toward the 0.376 eV of page 10's box.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 1.1</b> How far does an electron leak?</div>
+      <div class="wq"><p>An electron in a well has an energy 1.0 eV below the top of the walls. Find its penetration depth.</p></div>
+      <ol class="steps">
+        <li>V₀ − E = 1.0 eV = 1.602 × 10<sup>−19</sup> J.</li>
+        <li>κ = √(2 × 9.11 × 10<sup>−31</sup> × 1.602 × 10<sup>−19</sup>)/(1.055 × 10<sup>−34</sup>) = 5.12 × 10<sup>9</sup> m<sup>−1</sup> = 5.12 nm<sup>−1</sup>.</li>
+        <li>1/κ = 1/5.12 nm<sup>−1</sup> = <b>0.195 nm</b>.</li>
+      </ol>
+      <p class="wa">About 0.2 nm, roughly the size of an atom.</p>
+    </div>
+    <div class="quiz" data-q="q1"></div>
+    <div class="quiz" data-q="q2"></div>
+    <p class="takeaway">A wall of finite height lets ψ leak in over a depth of about 1/κ, and the extra room lowers every energy level.</p>
+  </div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" data-title="02 Tunneling">
+  <div class="shead">
+    <div class="snum">02</div>
+    <div>
+      <h2>Tunneling through a barrier</h2>
+      <p class="sdek">Make the wall thin, and the leaking wave function reaches the other side. A particle without enough energy to climb over a barrier can still get through.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A particle can pass a barrier it could not climb classically. The probability is about e<sup>−2κa</sup>, which falls exponentially with the barrier's width a.</p>
+      <p>A <dfn id="d-barrier">barrier</dfn> is a region of high potential energy with a finite width. Here it is a step of height V₀ from x = 0 to x = a. A classical ball with energy E below V₀ rolls up, stops and rolls back every time. A quantum particle sometimes appears on the far side. This is called <dfn id="d-tunneling">tunneling</dfn>, and the fraction of particles that get through is the <dfn id="d-transmission">transmission probability</dfn> T.</p>
+      <p>Figure 2.1 shows the wave function. On the left the incoming wave e<sup>ikx</sup> and a reflected wave r e<sup>−ikx</sup> overlap. Inside the barrier E &lt; V₀, so ψ is built from exponentials. Since the barrier ends, the growing one is allowed too, and both are needed.</p>
+      <div class="eq">ψ = C e<sup>−κx</sup> + D e<sup>κx</sup> &nbsp;inside</div>
+      <p>The decaying part carries the wave in from the left. The growing part starts out tiny, and by the far side it has grown to the same size as the decaying part. Together they match a smaller wave t e<sup>ikx</sup> that leaves on the right. The numbers r and t are amplitudes, like those of page 8, and T = |t|².</p>
+      <p>When κa is well above 1, the decaying part sets the size of ψ. Across the width a, ψ falls by about e<sup>−κa</sup>, and the probability by the square of that.</p>
+      <div class="eq">T ≈ e<sup>−2κa</sup></div>
+      <p>The full calculation puts a factor 16(E/V₀)(1 − E/V₀) in front, which is never more than 4. It matters far less than the exponential, which can easily be 10<sup>−10</sup>.</p>
+      <p>Tunneling is part of everyday technology. Flash memory, in phones and USB sticks, writes and erases its bits by making electrons tunnel through a thin insulating layer.</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 680 338" role="img" aria-label="Top: a snapshot of the wave function meeting a barrier. On the left the incoming and reflected waves overlap. Inside the barrier the wave function falls off. On the right a smaller wave leaves. Bottom: the barrier of height V naught and width a, with the particle's energy E below its top"><rect class="fill-soft" x="270" y="8" width="140" height="210"/><line class="grid" x1="40.0" y1="122.0" x2="640.0" y2="122.0" stroke-width="1"/><path class="zero" stroke-width="2.4" d="M40.0,86.8 L41.0,90.7 L42.0,94.7 L43.0,98.9 L44.0,103.2 L45.0,107.7 L46.0,112.2 L47.0,116.9 L48.0,121.5 L49.0,126.1 L50.0,130.7 L51.0,135.3 L52.0,139.8 L53.0,144.1 L54.0,148.4 L55.0,152.4 L56.0,156.3 L57.0,160.0 L58.0,163.4 L59.0,166.6 L60.0,169.5 L61.0,172.1 L62.0,174.4 L63.0,176.4 L64.0,178.1 L65.0,179.3 L66.0,180.3 L67.0,180.9 L68.0,181.1 L69.0,181.0 L70.0,180.5 L71.0,179.6 L72.0,178.4 L73.0,176.8 L74.0,174.9 L75.0,172.7 L76.0,170.1 L77.0,167.3 L78.0,164.2 L79.0,160.8 L80.0,157.2 L81.0,153.3 L82.0,149.3 L83.0,145.1 L84.0,140.8 L85.0,136.3 L86.0,131.8 L87.0,127.1 L88.0,122.5 L89.0,117.9 L90.0,113.3 L91.0,108.7 L92.0,104.2 L93.0,99.9 L94.0,95.6 L95.0,91.6 L96.0,87.7 L97.0,84.0 L98.0,80.6 L99.0,77.4 L100.0,74.5 L101.0,71.9 L102.0,69.6 L103.0,67.6 L104.0,65.9 L105.0,64.7 L106.0,63.7 L107.0,63.1 L108.0,62.9 L109.0,63.0 L110.0,63.5 L111.0,64.4 L112.0,65.6 L113.0,67.2 L114.0,69.1 L115.0,71.3 L116.0,73.9 L117.0,76.7 L118.0,79.8 L119.0,83.2 L120.0,86.8 L121.0,90.7 L122.0,94.7 L123.0,98.9 L124.0,103.2 L125.0,107.7 L126.0,112.2 L127.0,116.9 L128.0,121.5 L129.0,126.1 L130.0,130.7 L131.0,135.3 L132.0,139.8 L133.0,144.1 L134.0,148.4 L135.0,152.4 L136.0,156.3 L137.0,160.0 L138.0,163.4 L139.0,166.6 L140.0,169.5 L141.0,172.1 L142.0,174.4 L143.0,176.4 L144.0,178.1 L145.0,179.3 L146.0,180.3 L147.0,180.9 L148.0,181.1 L149.0,181.0 L150.0,180.5 L151.0,179.6 L152.0,178.4 L153.0,176.8 L154.0,174.9 L155.0,172.7 L156.0,170.1 L157.0,167.3 L158.0,164.2 L159.0,160.8 L160.0,157.2 L161.0,153.3 L162.0,149.3 L163.0,145.1 L164.0,140.8 L165.0,136.3 L166.0,131.8 L167.0,127.1 L168.0,122.5 L169.0,117.9 L170.0,113.3 L171.0,108.7 L172.0,104.2 L173.0,99.9 L174.0,95.6 L175.0,91.6 L176.0,87.7 L177.0,84.0 L178.0,80.6 L179.0,77.4 L180.0,74.5 L181.0,71.9 L182.0,69.6 L183.0,67.6 L184.0,65.9 L185.0,64.7 L186.0,63.7 L187.0,63.1 L188.0,62.9 L189.0,63.0 L190.0,63.5 L191.0,64.4 L192.0,65.6 L193.0,67.2 L194.0,69.1 L195.0,71.3 L196.0,73.9 L197.0,76.7 L198.0,79.8 L199.0,83.2 L200.0,86.8 L201.0,90.7 L202.0,94.7 L203.0,98.9 L204.0,103.2 L205.0,107.7 L206.0,112.2 L207.0,116.9 L208.0,121.5 L209.0,126.1 L210.0,130.7 L211.0,135.3 L212.0,139.8 L213.0,144.1 L214.0,148.4 L215.0,152.4 L216.0,156.3 L217.0,160.0 L218.0,163.4 L219.0,166.6 L220.0,169.5 L221.0,172.1 L222.0,174.4 L223.0,176.4 L224.0,178.1 L225.0,179.3 L226.0,180.3 L227.0,180.9 L228.0,181.1 L229.0,181.0 L230.0,180.5 L231.0,179.6 L232.0,178.4 L233.0,176.8 L234.0,174.9 L235.0,172.7 L236.0,170.1 L237.0,167.3 L238.0,164.2 L239.0,160.8 L240.0,157.2 L241.0,153.3 L242.0,149.3 L243.0,145.1 L244.0,140.8 L245.0,136.3 L246.0,131.8 L247.0,127.1 L248.0,122.5 L249.0,117.9 L250.0,113.3 L251.0,108.7 L252.0,104.2 L253.0,99.9 L254.0,95.6 L255.0,91.6 L256.0,87.7 L257.0,84.0 L258.0,80.6 L259.0,77.4 L260.0,74.5 L261.0,71.9 L262.0,69.6 L263.0,67.6 L264.0,65.9 L265.0,64.7 L266.0,63.7 L267.0,63.1 L268.0,62.9 L269.0,63.0 L270.0,63.5 L271.0,64.2 L272.0,64.9 L273.0,65.6 L274.0,66.2 L275.0,66.9 L276.0,67.5 L277.0,68.2 L278.0,68.8 L279.0,69.5 L280.0,70.1 L281.0,70.7 L282.0,71.3 L283.0,71.9 L284.0,72.5 L285.0,73.1 L286.0,73.7 L287.0,74.3 L288.0,74.9 L289.0,75.5 L290.0,76.0 L291.0,76.6 L292.0,77.2 L293.0,77.7 L294.0,78.3 L295.0,78.8 L296.0,79.3 L297.0,79.9 L298.0,80.4 L299.0,80.9 L300.0,81.4 L301.0,82.0 L302.0,82.5 L303.0,83.0 L304.0,83.5 L305.0,84.0 L306.0,84.5 L307.0,85.0 L308.0,85.4 L309.0,85.9 L310.0,86.4 L311.0,86.9 L312.0,87.3 L313.0,87.8 L314.0,88.3 L315.0,88.7 L316.0,89.2 L317.0,89.6 L318.0,90.1 L319.0,90.5 L320.0,90.9 L321.0,91.4 L322.0,91.8 L323.0,92.2 L324.0,92.7 L325.0,93.1 L326.0,93.5 L327.0,93.9 L328.0,94.3 L329.0,94.7 L330.0,95.1 L331.0,95.5 L332.0,95.9 L333.0,96.3 L334.0,96.7 L335.0,97.1 L336.0,97.5 L337.0,97.9 L338.0,98.2 L339.0,98.6 L340.0,99.0 L341.0,99.4 L342.0,99.7 L343.0,100.1 L344.0,100.5 L345.0,100.8 L346.0,101.2 L347.0,101.6 L348.0,101.9 L349.0,102.3 L350.0,102.6 L351.0,103.0 L352.0,103.3 L353.0,103.7 L354.0,104.0 L355.0,104.3 L356.0,104.7 L357.0,105.0 L358.0,105.3 L359.0,105.7 L360.0,106.0 L361.0,106.3 L362.0,106.7 L363.0,107.0 L364.0,107.3 L365.0,107.6 L366.0,107.9 L367.0,108.3 L368.0,108.6 L369.0,108.9 L370.0,109.2 L371.0,109.5 L372.0,109.8 L373.0,110.1 L374.0,110.4 L375.0,110.8 L376.0,111.1 L377.0,111.4 L378.0,111.7 L379.0,112.0 L380.0,112.3 L381.0,112.6 L382.0,112.9 L383.0,113.2 L384.0,113.5 L385.0,113.7 L386.0,114.0 L387.0,114.3 L388.0,114.6 L389.0,114.9 L390.0,115.2 L391.0,115.5 L392.0,115.8 L393.0,116.1 L394.0,116.4 L395.0,116.7 L396.0,116.9 L397.0,117.2 L398.0,117.5 L399.0,117.8 L400.0,118.1 L401.0,118.4 L402.0,118.6 L403.0,118.9 L404.0,119.2 L405.0,119.5 L406.0,119.8 L407.0,120.1 L408.0,120.3 L409.0,120.6 L410.0,120.9 L411.0,121.2 L412.0,121.5 L413.0,121.8 L414.0,122.1 L415.0,122.4 L416.0,122.6 L417.0,122.9 L418.0,123.2 L419.0,123.5 L420.0,123.8 L421.0,124.0 L422.0,124.2 L423.0,124.5 L424.0,124.7 L425.0,124.9 L426.0,125.1 L427.0,125.2 L428.0,125.4 L429.0,125.5 L430.0,125.6 L431.0,125.7 L432.0,125.7 L433.0,125.7 L434.0,125.7 L435.0,125.7 L436.0,125.7 L437.0,125.6 L438.0,125.5 L439.0,125.4 L440.0,125.3 L441.0,125.2 L442.0,125.0 L443.0,124.8 L444.0,124.6 L445.0,124.4 L446.0,124.2 L447.0,123.9 L448.0,123.6 L449.0,123.4 L450.0,123.1 L451.0,122.8 L452.0,122.5 L453.0,122.2 L454.0,121.9 L455.0,121.6 L456.0,121.4 L457.0,121.1 L458.0,120.8 L459.0,120.5 L460.0,120.2 L461.0,120.0 L462.0,119.8 L463.0,119.5 L464.0,119.3 L465.0,119.1 L466.0,118.9 L467.0,118.8 L468.0,118.6 L469.0,118.5 L470.0,118.4 L471.0,118.3 L472.0,118.3 L473.0,118.3 L474.0,118.3 L475.0,118.3 L476.0,118.3 L477.0,118.4 L478.0,118.5 L479.0,118.6 L480.0,118.7 L481.0,118.8 L482.0,119.0 L483.0,119.2 L484.0,119.4 L485.0,119.6 L486.0,119.8 L487.0,120.1 L488.0,120.4 L489.0,120.6 L490.0,120.9 L491.0,121.2 L492.0,121.5 L493.0,121.8 L494.0,122.1 L495.0,122.4 L496.0,122.6 L497.0,122.9 L498.0,123.2 L499.0,123.5 L500.0,123.8 L501.0,124.0 L502.0,124.2 L503.0,124.5 L504.0,124.7 L505.0,124.9 L506.0,125.1 L507.0,125.2 L508.0,125.4 L509.0,125.5 L510.0,125.6 L511.0,125.7 L512.0,125.7 L513.0,125.7 L514.0,125.7 L515.0,125.7 L516.0,125.7 L517.0,125.6 L518.0,125.5 L519.0,125.4 L520.0,125.3 L521.0,125.2 L522.0,125.0 L523.0,124.8 L524.0,124.6 L525.0,124.4 L526.0,124.2 L527.0,123.9 L528.0,123.6 L529.0,123.4 L530.0,123.1 L531.0,122.8 L532.0,122.5 L533.0,122.2 L534.0,121.9 L535.0,121.6 L536.0,121.4 L537.0,121.1 L538.0,120.8 L539.0,120.5 L540.0,120.2 L541.0,120.0 L542.0,119.8 L543.0,119.5 L544.0,119.3 L545.0,119.1 L546.0,118.9 L547.0,118.8 L548.0,118.6 L549.0,118.5 L550.0,118.4 L551.0,118.3 L552.0,118.3 L553.0,118.3 L554.0,118.3 L555.0,118.3 L556.0,118.3 L557.0,118.4 L558.0,118.5 L559.0,118.6 L560.0,118.7 L561.0,118.8 L562.0,119.0 L563.0,119.2 L564.0,119.4 L565.0,119.6 L566.0,119.8 L567.0,120.1 L568.0,120.4 L569.0,120.6 L570.0,120.9 L571.0,121.2 L572.0,121.5 L573.0,121.8 L574.0,122.1 L575.0,122.4 L576.0,122.6 L577.0,122.9 L578.0,123.2 L579.0,123.5 L580.0,123.8 L581.0,124.0 L582.0,124.2 L583.0,124.5 L584.0,124.7 L585.0,124.9 L586.0,125.1 L587.0,125.2 L588.0,125.4 L589.0,125.5 L590.0,125.6 L591.0,125.7 L592.0,125.7 L593.0,125.7 L594.0,125.7 L595.0,125.7 L596.0,125.7 L597.0,125.6 L598.0,125.5 L599.0,125.4 L600.0,125.3 L601.0,125.2 L602.0,125.0 L603.0,124.8 L604.0,124.6 L605.0,124.4 L606.0,124.2 L607.0,123.9 L608.0,123.6 L609.0,123.4 L610.0,123.1 L611.0,122.8 L612.0,122.5 L613.0,122.2 L614.0,121.9 L615.0,121.6 L616.0,121.4 L617.0,121.1 L618.0,120.8 L619.0,120.5 L620.0,120.2 L621.0,120.0 L622.0,119.8 L623.0,119.5 L624.0,119.3 L625.0,119.1 L626.0,118.9 L627.0,118.8 L628.0,118.6 L629.0,118.5 L630.0,118.4 L631.0,118.3 L632.0,118.3 L633.0,118.3 L634.0,118.3 L635.0,118.3 L636.0,118.3 L637.0,118.4 L638.0,118.5 L639.0,118.6 L640.0,118.7"/><path class="one" stroke-width="1.4" stroke-dasharray="4 4" d="M40.0,86.5 L42.0,94.4 L44.0,103.1 L46.0,112.2 L48.0,121.5 L50.0,113.1 L52.0,104.0 L54.0,95.3 L56.0,87.3 L58.0,80.1 L60.0,73.9 L62.0,69.0 L64.0,65.3 L66.0,63.0 L68.0,62.2 L70.0,62.9 L72.0,65.0 L74.0,68.5 L76.0,73.4 L78.0,79.4 L80.0,86.5 L82.0,94.4 L84.0,103.1 L86.0,112.2 L88.0,121.5 L90.0,113.1 L92.0,104.0 L94.0,95.3 L96.0,87.3 L98.0,80.1 L100.0,73.9 L102.0,69.0 L104.0,65.3 L106.0,63.0 L108.0,62.2 L110.0,62.9 L112.0,65.0 L114.0,68.5 L116.0,73.4 L118.0,79.4 L120.0,86.5 L122.0,94.4 L124.0,103.1 L126.0,112.2 L128.0,121.5 L130.0,113.1 L132.0,104.0 L134.0,95.3 L136.0,87.3 L138.0,80.1 L140.0,73.9 L142.0,69.0 L144.0,65.3 L146.0,63.0 L148.0,62.2 L150.0,62.9 L152.0,65.0 L154.0,68.5 L156.0,73.4 L158.0,79.4 L160.0,86.5 L162.0,94.4 L164.0,103.1 L166.0,112.2 L168.0,121.5 L170.0,113.1 L172.0,104.0 L174.0,95.3 L176.0,87.3 L178.0,80.1 L180.0,73.9 L182.0,69.0 L184.0,65.3 L186.0,63.0 L188.0,62.2 L190.0,62.9 L192.0,65.0 L194.0,68.5 L196.0,73.4 L198.0,79.4 L200.0,86.5 L202.0,94.4 L204.0,103.1 L206.0,112.2 L208.0,121.5 L210.0,113.1 L212.0,104.0 L214.0,95.3 L216.0,87.3 L218.0,80.1 L220.0,73.9 L222.0,69.0 L224.0,65.3 L226.0,63.0 L228.0,62.2 L230.0,62.9 L232.0,65.0 L234.0,68.5 L236.0,73.4 L238.0,79.4 L240.0,86.5 L242.0,94.4 L244.0,103.1 L246.0,112.2 L248.0,121.5 L250.0,113.1 L252.0,104.0 L254.0,95.3 L256.0,87.3 L258.0,80.1 L260.0,73.9 L262.0,69.0 L264.0,65.3 L266.0,63.0 L268.0,62.2 L270.0,62.9 L272.0,64.3 L274.0,65.6 L276.0,67.0 L278.0,68.3 L280.0,69.5 L282.0,70.8 L284.0,72.0 L286.0,73.2 L288.0,74.4 L290.0,75.6 L292.0,76.7 L294.0,77.8 L296.0,78.9 L298.0,80.0 L300.0,81.1 L302.0,82.1 L304.0,83.1 L306.0,84.2 L308.0,85.1 L310.0,86.1 L312.0,87.1 L314.0,88.0 L316.0,88.9 L318.0,89.8 L320.0,90.7 L322.0,91.6 L324.0,92.5 L326.0,93.3 L328.0,94.2 L330.0,95.0 L332.0,95.8 L334.0,96.6 L336.0,97.4 L338.0,98.2 L340.0,98.9 L342.0,99.7 L344.0,100.4 L346.0,101.1 L348.0,101.9 L350.0,102.6 L352.0,103.3 L354.0,104.0 L356.0,104.7 L358.0,105.3 L360.0,106.0 L362.0,106.7 L364.0,107.3 L366.0,107.9 L368.0,108.6 L370.0,109.2 L372.0,109.8 L374.0,110.4 L376.0,111.0 L378.0,111.6 L380.0,112.2 L382.0,112.8 L384.0,113.3 L386.0,113.9 L388.0,114.4 L390.0,114.9 L392.0,115.4 L394.0,115.9 L396.0,116.4 L398.0,116.8 L400.0,117.2 L402.0,117.6 L404.0,117.9 L406.0,118.1 L408.0,118.2 L410.0,118.3 L412.0,118.3 L414.0,118.3 L416.0,118.3 L418.0,118.3 L420.0,118.3 L422.0,118.3 L424.0,118.3 L426.0,118.3 L428.0,118.3 L430.0,118.3 L432.0,118.3 L434.0,118.3 L436.0,118.3 L438.0,118.3 L440.0,118.3 L442.0,118.3 L444.0,118.3 L446.0,118.3 L448.0,118.3 L450.0,118.3 L452.0,118.3 L454.0,118.3 L456.0,118.3 L458.0,118.3 L460.0,118.3 L462.0,118.3 L464.0,118.3 L466.0,118.3 L468.0,118.3 L470.0,118.3 L472.0,118.3 L474.0,118.3 L476.0,118.3 L478.0,118.3 L480.0,118.3 L482.0,118.3 L484.0,118.3 L486.0,118.3 L488.0,118.3 L490.0,118.3 L492.0,118.3 L494.0,118.3 L496.0,118.3 L498.0,118.3 L500.0,118.3 L502.0,118.3 L504.0,118.3 L506.0,118.3 L508.0,118.3 L510.0,118.3 L512.0,118.3 L514.0,118.3 L516.0,118.3 L518.0,118.3 L520.0,118.3 L522.0,118.3 L524.0,118.3 L526.0,118.3 L528.0,118.3 L530.0,118.3 L532.0,118.3 L534.0,118.3 L536.0,118.3 L538.0,118.3 L540.0,118.3 L542.0,118.3 L544.0,118.3 L546.0,118.3 L548.0,118.3 L550.0,118.3 L552.0,118.3 L554.0,118.3 L556.0,118.3 L558.0,118.3 L560.0,118.3 L562.0,118.3 L564.0,118.3 L566.0,118.3 L568.0,118.3 L570.0,118.3 L572.0,118.3 L574.0,118.3 L576.0,118.3 L578.0,118.3 L580.0,118.3 L582.0,118.3 L584.0,118.3 L586.0,118.3 L588.0,118.3 L590.0,118.3 L592.0,118.3 L594.0,118.3 L596.0,118.3 L598.0,118.3 L600.0,118.3 L602.0,118.3 L604.0,118.3 L606.0,118.3 L608.0,118.3 L610.0,118.3 L612.0,118.3 L614.0,118.3 L616.0,118.3 L618.0,118.3 L620.0,118.3 L622.0,118.3 L624.0,118.3 L626.0,118.3 L628.0,118.3 L630.0,118.3 L632.0,118.3 L634.0,118.3 L636.0,118.3 L638.0,118.3 L640.0,118.3"/><text class="t-zero small" x="150.0" y="24.0" text-anchor="middle" dominant-baseline="middle">e^(ikx) + r e^(−ikx)</text><text class="t-zero small" x="340.0" y="24.0" text-anchor="middle" dominant-baseline="middle">C e^(−κx) + D e^(κx)</text><text class="t-zero small" x="540.0" y="24.0" text-anchor="middle" dominant-baseline="middle">t e^(ikx)</text><text class="small" x="150.0" y="204.0" text-anchor="middle" dominant-baseline="middle">incoming + reflected</text><text class="small" x="340.0" y="204.0" text-anchor="middle" dominant-baseline="middle">inside</text><text class="small" x="540.0" y="204.0" text-anchor="middle" dominant-baseline="middle">transmitted</text><text class="t-one small" x="636.0" y="84.0" text-anchor="end" dominant-baseline="middle">|ψ|</text><path class="ink" stroke-width="2" d="M40,300 L270,300 L270,238 L410,238 L410,300 L640,300"/><line class="rule" x1="40.0" y1="266.0" x2="640.0" y2="266.0" stroke-width="1.2" stroke-dasharray="5 4"/><text class="small" x="40.0" y="254.0" text-anchor="start" dominant-baseline="middle">energy E</text><text x="418.0" y="238.0" text-anchor="start" dominant-baseline="middle">V₀</text><text class="small" x="264.0" y="288.0" text-anchor="end" dominant-baseline="middle">V = 0</text><line class="ink" x1="270.0" y1="314.0" x2="410.0" y2="314.0" stroke-width="1.2"/><text class="small" x="340.0" y="328.0" text-anchor="middle" dominant-baseline="middle">width a</text></svg>
+      <figcaption><b>Figure 2.1 · A wave meets a barrier.</b> Top, a snapshot of the real part of ψ, with |ψ| dashed. On the left the incoming and reflected waves overlap. Inside the barrier ψ falls off. A smaller wave leaves on the right. Bottom, the barrier, with the particle's energy E below its top.</figcaption>
+    </figure>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Send an electron at a 3 eV barrier</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="tbCv" width="640" height="260" aria-label="The probability density of an electron meeting a barrier, on the left, inside and on the right of the barrier"></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="tbA"><span>Barrier width <span class="nocap">a</span></span> <span class="v" id="tbAV"></span></label><input type="range" id="tbA" min="0.1" max="1.5" value="0.4" step="0.01"></div>
+            <div class="ctrl"><label for="tbE"><span>Electron energy <span class="nocap">E</span></span> <span class="v" id="tbEV"></span></label><input type="range" id="tbE" min="0.2" max="2.8" value="1" step="0.01"></div>
+            <div class="btnrow"><button class="btn" id="tbLog">Log scale</button></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="tbRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Widen the barrier</b> and T falls by the same factor for every extra step of width. On the log scale the density inside the barrier is close to a straight line, which is how an exponential looks there. Raise the energy toward the top and κ shrinks, so more gets through.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 2.1</b> A thin barrier and one twice as wide</div>
+      <div class="wq"><p>An electron with E = 1.0 eV meets a barrier of height V₀ = 2.0 eV. Estimate T for a width of 0.50 nm and for 1.0 nm.</p></div>
+      <ol class="steps">
+        <li>V₀ − E = 1.0 eV, so κ = 5.12 nm<sup>−1</sup>, as in worked example 1.1.</li>
+        <li>For a = 0.50 nm, 2κa = 5.12, so T ≈ e<sup>−5.12</sup> = <b>0.0060</b>.</li>
+        <li>For a = 1.0 nm, 2κa = 10.2, so T ≈ e<sup>−10.2</sup> = <b>3.5 × 10<sup>−5</sup></b>.</li>
+      </ol>
+      <p class="wa">Twice the width, about 170 times less. The full formula gives 0.024 and 0.00014, each four times larger, with nearly the same ratio.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 2.2</b> A proton instead of an electron</div>
+      <div class="wq"><p>A proton, 1836 times heavier than an electron, meets the 0.50 nm barrier, 1.0 eV above its energy. Estimate T.</p></div>
+      <ol class="steps">
+        <li>κ grows as √m, so κ = 5.12 nm<sup>−1</sup> × √1836 = 5.12 × 42.8 = 219 nm<sup>−1</sup>.</li>
+        <li>2κa = 2 × 219 × 0.50 = 219, so T ≈ e<sup>−219</sup> ≈ <b>10<sup>−95</sup></b>.</li>
+      </ol>
+      <p class="wa">Never, in practice. Mass enters the exponent, which is why tunneling across nanometers is something electrons do. Protons tunnel only through much thinner barriers, as in some chemical reactions that move a hydrogen atom by about 0.05 nm.</p>
+    </div>
+    <div class="quiz" data-q="q3"></div>
+    <div class="quiz" data-q="q4"></div>
+    <div class="quiz" data-q="q5"></div>
+    <p class="takeaway">A particle tunnels through a barrier it cannot climb with probability about e<sup>−2κa</sup>, which falls steeply with the barrier's width and with the particle's mass.</p>
+  </div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" data-title="03 STM">
+  <div class="shead">
+    <div class="snum">03</div>
+    <div>
+      <h2>Seeing atoms by tunneling</h2>
+      <p class="sdek">Bring a sharp metal tip within a nanometer of a surface, and electrons tunnel across the gap. The current is so sensitive to the gap that it maps single atoms.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">In a scanning tunneling microscope the current changes about tenfold for every 0.1 nm of gap. Moving the tip across a surface and watching the current shows the surface atom by atom.</p>
+      <p>To leave a metal, an electron needs the work function W, about 4.5 eV for many metals (<a href="QF1_Particles_That_Act_Like_Waves.html#s2">page 7, section 02</a>). So the empty gap between a metal tip and a metal surface is a barrier about W high. A small voltage between them, a volt or less, pushes electrons across in one direction. For a gap d the tunneling current is</p>
+      <div class="eq">I ∝ e<sup>−2κd</sup>, &nbsp;κ = √(2mW)/ħ</div>
+      <p>For W = 4.5 eV, κ = 10.9 nm<sup>−1</sup>. Each extra 0.1 nm of gap multiplies the current by e<sup>−2.2</sup> ≈ 0.11, roughly a factor of ten.</p>
+      <p>The <dfn id="d-stm">scanning tunneling microscope</dfn>, or STM, uses this. Its tip is sharpened until a single atom sits at the end. Almost all of the current flows through that atom, since the atoms behind it are about 0.2 nm farther from the surface and carry some 80 times less current. Crystals that stretch or shrink by tiny amounts when a voltage is applied move the tip across the surface. As the tip passes over an atom, the gap shrinks and the current jumps. In practice an electronic circuit moves the tip up and down to keep the current constant, and the record of the tip's height is a map of the surface.</p>
+      <p>Gerd Binnig and Heinrich Rohrer built the first STM at IBM in Zurich in 1981. They shared the 1986 Nobel Prize in Physics with Ernst Ruska, who had built the first electron microscope. Chemists and materials scientists now use STMs to see single atoms and molecules on surfaces, and even to push atoms around one at a time.</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 660 284" role="img" aria-label="A scanning tunneling microscope. A sharp metal tip sits less than a nanometer above a row of surface atoms, and electrons tunnel across the gap"><path class="fill-ink" d="M300,20 L380,20 L345,150 L335,150 Z"/><circle class="fill-ink" cx="340" cy="152" r="6"/><text class="small" x="392.0" y="40.0" text-anchor="start" dominant-baseline="middle">sharp metal tip</text><circle class="fill-soft" cx="100" cy="222" r="28"/><circle class="zero" cx="100" cy="222" r="28" stroke-width="1.3"/><circle class="fill-soft" cx="160" cy="222" r="28"/><circle class="zero" cx="160" cy="222" r="28" stroke-width="1.3"/><circle class="fill-soft" cx="220" cy="222" r="28"/><circle class="zero" cx="220" cy="222" r="28" stroke-width="1.3"/><circle class="fill-soft" cx="280" cy="222" r="28"/><circle class="zero" cx="280" cy="222" r="28" stroke-width="1.3"/><circle class="fill-soft" cx="340" cy="222" r="28"/><circle class="zero" cx="340" cy="222" r="28" stroke-width="1.3"/><circle class="fill-soft" cx="400" cy="222" r="28"/><circle class="zero" cx="400" cy="222" r="28" stroke-width="1.3"/><circle class="fill-soft" cx="460" cy="222" r="28"/><circle class="zero" cx="460" cy="222" r="28" stroke-width="1.3"/><circle class="fill-soft" cx="520" cy="222" r="28"/><circle class="zero" cx="520" cy="222" r="28" stroke-width="1.3"/><circle class="fill-soft" cx="580" cy="222" r="28"/><circle class="zero" cx="580" cy="222" r="28" stroke-width="1.3"/><text class="small" x="340.0" y="268.0" text-anchor="middle" dominant-baseline="middle">atoms of the surface</text><line class="ink" x1="352.0" y1="158.0" x2="352.0" y2="192.0" stroke-width="1.2"/><line class="ink" x1="346.0" y1="158.0" x2="358.0" y2="158.0" stroke-width="1.2"/><line class="ink" x1="346.0" y1="194.0" x2="358.0" y2="194.0" stroke-width="1.2"/><text class="small" x="362.0" y="176.0" text-anchor="start" dominant-baseline="middle">gap d, under 1 nm</text><line class="one" x1="334.0" y1="162.0" x2="334.0" y2="183.0" stroke-width="1.3"/><path class="fill-one" d="M334.0,190.0 L329.7,179.9 L338.3,179.9 Z"/><line class="one" x1="340.0" y1="162.0" x2="340.0" y2="183.0" stroke-width="1.3"/><path class="fill-one" d="M340.0,190.0 L335.7,179.9 L344.3,179.9 Z"/><line class="one" x1="346.0" y1="162.0" x2="346.0" y2="183.0" stroke-width="1.3"/><path class="fill-one" d="M346.0,190.0 L341.7,179.9 L350.3,179.9 Z"/><text class="t-one small" x="200.0" y="150.0" text-anchor="middle" dominant-baseline="middle">electrons tunnel across the gap</text><text class="t-one small" x="200.0" y="166.0" text-anchor="middle" dominant-baseline="middle">current ∝ e^(−2κd)</text></svg>
+      <figcaption><b>Figure 3.1 · A scanning tunneling microscope.</b> A sharp metal tip hovers less than a nanometer above the surface atoms. Electrons tunnel across the gap, and the current falls as e<sup>−2κd</sup> with the gap d.</figcaption>
+    </figure>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Scan a tip across a row of atoms</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="stCv" width="640" height="320" aria-label="A tip moves at a fixed height across a row of atoms. Below, the tunneling current rises each time the tip passes over an atom."></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="stD"><span>Gap above the atoms <span class="nocap">d</span></span> <span class="v" id="stDV"></span></label><input type="range" id="stD" min="0.5" max="0.9" value="0.5" step="0.01"></div>
+            <div class="ctrl"><label for="stW"><span>Work function <span class="nocap">W</span></span> <span class="v" id="stWV"></span></label><input type="range" id="stW" min="3" max="6" value="4.5" step="0.1"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="stRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Raise the tip by 0.1 nm</b> and the whole trace drops to about a tenth. In this model the surface is 0.03 nm higher over each atom than between atoms, and the exponential turns that small step into a large change in current. The drawing is not to scale.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 3.1</b> How sensitive is an STM?</div>
+      <div class="wq"><p>The work function is 4.5 eV. By what factor does the current change when the gap grows by 0.10 nm? By 0.010 nm?</p></div>
+      <ol class="steps">
+        <li>κ = 5.12 nm<sup>−1</sup> × √4.5 = 10.9 nm<sup>−1</sup>.</li>
+        <li>For 0.10 nm the factor is e<sup>−2 × 10.9 × 0.10</sup> = e<sup>−2.17</sup> = <b>0.11</b>.</li>
+        <li>For 0.010 nm it is e<sup>−0.217</sup> = <b>0.80</b>.</li>
+      </ol>
+      <p class="wa">A tenth of a nanometer cuts the current to about a ninth. Even 0.01 nm, a few percent of an atom's diameter, changes it by 20%, which is easy to measure.</p>
+    </div>
+    <div class="quiz" data-q="q6"></div>
+    <p class="takeaway">Tunneling current falls about tenfold for every 0.1 nm of gap, which lets a scanning tip map single atoms.</p>
+  </div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" data-title="04 Oscillator">
+  <div class="shead">
+    <div class="snum">04</div>
+    <div>
+      <h2>A particle on a spring</h2>
+      <p class="sdek">The potential of a spring traps a particle too. Its levels are equally spaced, and the lowest one sits half a step above the bottom.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A particle on a spring has the energies E<sub>n</sub> = (n + ½)hf, with n = 0, 1, 2 and so on. Even the ground state keeps the energy ½hf, the zero-point energy.</p>
+      <p>Hooke's law from Physics 1 says a spring pulls back with the force F = −k<sub>s</sub>x, where x is the stretch and k<sub>s</sub> the <dfn id="d-springconst">spring constant</dfn>. The potential energy is V = ½k<sub>s</sub>x². A mass m on the spring swings back and forth with the frequency f = (1/2π)√(k<sub>s</sub>/m), the same for any size of swing. This system is called the <dfn id="d-oscillator">harmonic oscillator</dfn>. It matters far beyond springs, since near the bottom of almost any well the potential has the shape of a parabola.</p>
+      <p>Solving the Schrödinger equation with V = ½k<sub>s</sub>x² takes longer than the box, so here is the result.</p>
+      <div class="eq">E<sub>n</sub> = (n + ½) hf, &nbsp;n = 0, 1, 2, …</div>
+      <p>The levels are equally spaced by hf, unlike the levels of the box, which spread apart as n². The lowest energy is ½hf, not zero. This leftover is called the <dfn id="d-zpe">zero-point energy</dfn>. A particle on a spring can never sit still at the bottom.</p>
+      <p>The uncertainty principle of page 9 explains why. Sitting still at the bottom would need Δx = 0 and Δp = 0 at once. Squeezing Δx lowers the average potential energy, ½k<sub>s</sub>(Δx)², but raises the average kinetic energy, (Δp)²/(2m). The best compromise has Δx Δp = ħ/2, which is a Gaussian with all its waves in step, and its energy is exactly ½hf.</p>
+      <p>A classical particle with energy E swings between the two <dfn id="d-turning">turning points</dfn>, where V = E and it stops for an instant. Beyond them lies a forbidden region, as in section 01, and ψ leaks into it. In the ground state the particle is found beyond the turning points about 16% of the time.</p>
+      <p>Zero-point motion has visible effects. Helium atoms are light and attract each other only weakly. Their zero-point motion keeps them from locking into a crystal, so helium stays liquid down to absolute zero unless it is squeezed at about 25 times atmospheric pressure.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The levels of a spring</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="hoCv" width="640" height="300" aria-label="A parabola-shaped well with equally spaced energy levels. The chosen level's wave function is drawn on its line, with the regions beyond the turning points shaded."></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="btnrow" id="hoN"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="hoRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Count the nodes</b>, the places where ψ crosses zero. Level n has n of them. As n grows, the share of ψ beyond the turning points shrinks, and the particle is most likely to be found near the turning points, where a classical one moves slowest.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 4.1</b> Checking the ground state</div>
+      <div class="wq"><p>With ω = 2πf, write the potential as V = ½mω²x². Show that ψ₀ = e<sup>−x²/(2b²)</sup> with b² = ħ/(mω) solves the Schrödinger equation, and find its energy.</p></div>
+      <ol class="steps">
+        <li>ψ₀′ = −(x/b²)ψ₀, and ψ₀″ = (x²/b⁴ − 1/b²)ψ₀.</li>
+        <li>−(ħ²/2m)ψ₀″ = (ħ²/(2mb²) − ħ²x²/(2mb⁴))ψ₀.</li>
+        <li>With b² = ħ/(mω), ħ²/(2mb⁴) = ½mω². So the x² part is −½mω²x²ψ₀, which cancels the potential term +½mω²x²ψ₀.</li>
+        <li>What is left is Eψ₀ with E = ħ²/(2mb²) = <b>½ħω = ½hf</b>.</li>
+      </ol>
+      <p class="wa">The Gaussian works, and its energy is the zero-point energy ½hf.</p>
+    </div>
+    <div class="quiz" data-q="q7"></div>
+    <div class="quiz" data-q="q8"></div>
+    <p class="takeaway">A spring's levels are equally spaced by hf, and even the lowest one keeps the zero-point energy ½hf.</p>
+  </div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" data-title="05 Vibrations">
+  <div class="shead">
+    <div class="snum">05</div>
+    <div>
+      <h2>Molecules as springs</h2>
+      <p class="sdek">The bond between two atoms acts like a spring. Its levels set the infrared light a molecule absorbs, and swapping in a heavier isotope shifts them just as the spring model predicts.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A molecule of two atoms vibrates with f = (1/2π)√(k<sub>s</sub>/μ), where μ is the reduced mass. Replacing H by D in HCl lowers f by a factor of about √2, and the spring model predicts the measured line of DCl within 1%.</p>
+      <p>Pull the two atoms of a hydrogen chloride molecule, HCl, apart, and the bond pulls them back. Near its preferred length the bond acts like a spring. Both atoms move, the light H much more than the heavy Cl, and together they move like a single particle of the <dfn id="d-reducedmass">reduced mass</dfn></p>
+      <div class="eq">μ = m₁m₂/(m₁ + m₂)</div>
+      <p>on the same spring. Atomic masses are given in u, the atomic mass unit, 1.661 × 10<sup>−27</sup> kg. For HCl, μ = 0.980 u, a little less than the mass of H alone, since Cl hardly moves.</p>
+      <p>Absorbing one photon of energy hf lifts the molecule from n = 0 to n = 1. For molecular vibrations this light is <dfn id="d-infrared">infrared</dfn>, with wavelengths of a few micrometers. Spectroscopists describe it by 1/λ, the number of wavelengths per centimeter, in units of cm<sup>−1</sup>. This number is called the <dfn id="d-specwavenumber">spectroscopic wavenumber</dfn>. It is the wave number k of page 8 divided by 2π. A photon's energy is hc × (1/λ), with hc = 1.240 × 10<sup>−4</sup> eV·cm. The step from n = 0 to n = 1 of HCl is measured at 2886 cm<sup>−1</sup>.</p>
+      <p>An <dfn id="d-isotope">isotope</dfn> of an element has the same number of protons and electrons but a different number of neutrons. Its chemistry is almost the same, but its mass is different. Deuterium, D, is hydrogen with one extra neutron and about twice the mass. In DCl the electrons, and so the spring constant, are the same as in HCl. Only μ changes, so f changes as 1/√μ.</p>
+      <p>The zero-point energy changes too. DCl sits about 0.05 eV lower in the same well than HCl, so it takes a little more energy to pull apart. Chemists use this to find which bond breaks in a reaction. A reaction that breaks a C–H bond slows down noticeably when that H is replaced by D. This is called the <dfn id="d-kie">kinetic isotope effect</dfn>.</p>
+      <p>A real bond is not a perfect spring. Stretched far, it weakens and finally breaks, so its upper levels crowd together. That is why the simple model misses DCl's line by 1% in worked example 5.2.</p>
+    </div>
+    <figure class="fig">
+      <svg viewBox="0 0 680 270" role="img" aria-label="Left: an HCl molecule, with its bond drawn as a spring. Right: its vibrational levels, equally spaced by h f, with the lowest level half a step above the bottom of the well"><circle class="fill-soft" cx="90" cy="120" r="22"/><circle class="zero" cx="90" cy="120" r="22" stroke-width="1.4"/><text class="big" x="90.0" y="120.0" text-anchor="middle" dominant-baseline="middle">H</text><circle class="fill-soft" cx="250" cy="120" r="40"/><circle class="one" cx="250" cy="120" r="40" stroke-width="1.4"/><text class="big" x="250.0" y="120.0" text-anchor="middle" dominant-baseline="middle">Cl</text><path class="ink" stroke-width="1.8" d="M112.0,120.0 L112.8,123.7 L113.6,127.1 L114.5,129.7 L115.3,131.4 L116.1,132.0 L116.9,131.4 L117.7,129.7 L118.5,127.1 L119.3,123.7 L120.2,120.0 L121.0,116.3 L121.8,112.9 L122.6,110.3 L123.4,108.6 L124.2,108.0 L125.1,108.6 L125.9,110.3 L126.7,112.9 L127.5,116.3 L128.3,120.0 L129.2,123.7 L130.0,127.1 L130.8,129.7 L131.6,131.4 L132.4,132.0 L133.2,131.4 L134.1,129.7 L134.9,127.1 L135.7,123.7 L136.5,120.0 L137.3,116.3 L138.1,112.9 L138.9,110.3 L139.8,108.6 L140.6,108.0 L141.4,108.6 L142.2,110.3 L143.0,112.9 L143.8,116.3 L144.7,120.0 L145.5,123.7 L146.3,127.1 L147.1,129.7 L147.9,131.4 L148.8,132.0 L149.6,131.4 L150.4,129.7 L151.2,127.1 L152.0,123.7 L152.8,120.0 L153.7,116.3 L154.5,112.9 L155.3,110.3 L156.1,108.6 L156.9,108.0 L157.7,108.6 L158.6,110.3 L159.4,112.9 L160.2,116.3 L161.0,120.0 L161.8,123.7 L162.6,127.1 L163.4,129.7 L164.3,131.4 L165.1,132.0 L165.9,131.4 L166.7,129.7 L167.5,127.1 L168.3,123.7 L169.2,120.0 L170.0,116.3 L170.8,112.9 L171.6,110.3 L172.4,108.6 L173.2,108.0 L174.1,108.6 L174.9,110.3 L175.7,112.9 L176.5,116.3 L177.3,120.0 L178.2,123.7 L179.0,127.1 L179.8,129.7 L180.6,131.4 L181.4,132.0 L182.2,131.4 L183.1,129.7 L183.9,127.1 L184.7,123.7 L185.5,120.0 L186.3,116.3 L187.1,112.9 L187.9,110.3 L188.8,108.6 L189.6,108.0 L190.4,108.6 L191.2,110.3 L192.0,112.9 L192.8,116.3 L193.7,120.0 L194.5,123.7 L195.3,127.1 L196.1,129.7 L196.9,131.4 L197.8,132.0 L198.6,131.4 L199.4,129.7 L200.2,127.1 L201.0,123.7 L201.8,120.0 L202.7,116.3 L203.5,112.9 L204.3,110.3 L205.1,108.6 L205.9,108.0 L206.7,108.6 L207.6,110.3 L208.4,112.9 L209.2,116.3 L210.0,120.0"/><text class="small" x="170.0" y="160.0" text-anchor="middle" dominant-baseline="middle">the bond acts like a spring</text><line class="zero" x1="380.0" y1="228.0" x2="600.0" y2="228.0" stroke-width="2"/><text class="small" x="608.0" y="228.0" text-anchor="start" dominant-baseline="middle">n = 0</text><line class="rule" x1="380.0" y1="186.0" x2="600.0" y2="186.0" stroke-width="1.4"/><text class="small" x="608.0" y="186.0" text-anchor="start" dominant-baseline="middle">n = 1</text><line class="rule" x1="380.0" y1="144.0" x2="600.0" y2="144.0" stroke-width="1.4"/><text class="small" x="608.0" y="144.0" text-anchor="start" dominant-baseline="middle">n = 2</text><line class="rule" x1="380.0" y1="102.0" x2="600.0" y2="102.0" stroke-width="1.4"/><text class="small" x="608.0" y="102.0" text-anchor="start" dominant-baseline="middle">n = 3</text><line class="rule" x1="380.0" y1="60.0" x2="600.0" y2="60.0" stroke-width="1.4"/><text class="small" x="608.0" y="60.0" text-anchor="start" dominant-baseline="middle">n = 4</text><line class="ink" x1="380.0" y1="250.0" x2="600.0" y2="250.0" stroke-width="1" stroke-dasharray="4 4"/><text class="small" x="374.0" y="250.0" text-anchor="end" dominant-baseline="middle">bottom of the well</text><text class="t-zero small" x="374.0" y="228.0" text-anchor="end" dominant-baseline="middle">½hf above it</text><line class="phase" x1="490.0" y1="228.0" x2="490.0" y2="193.0" stroke-width="2.2"/><path class="fill-phase" d="M490.0,186.0 L494.3,196.1 L485.7,196.1 Z"/><text class="t-phase small" x="500.0" y="206.0" text-anchor="start" dominant-baseline="middle">one infrared photon, hf</text></svg>
+      <figcaption><b>Figure 5.1 · HCl as a mass on a spring.</b> Left, the bond acts as a spring between H and Cl. Right, the vibrational levels are equally spaced by hf, and the lowest is ½hf above the bottom of the well. One infrared photon lifts the molecule one step.</figcaption>
+    </figure>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Swap isotopes on the same spring</div>
+      <div class="bbody">
+        <div class="cvwrap"><canvas id="isCv" width="640" height="200" aria-label="Two atoms joined by a spring, vibrating. The lighter atom moves farther."></canvas></div>
+        <div class="row" style="margin-top:12px;align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="btnrow" id="isA"></div>
+            <div class="btnrow" id="isB" style="margin-top:8px"></div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="isRead"></div></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Same spring, different masses.</b> The spring constant stays at the value from HCl's line, about 480 N/m. Changing H to D shifts the line by almost 30%. Changing <sup>35</sup>Cl to <sup>37</sup>Cl shifts it by only 2 cm<sup>−1</sup>, since Cl hardly moves. Natural chlorine is about three quarters <sup>35</sup>Cl and one quarter <sup>37</sup>Cl, so the infrared lines of HCl come in close pairs. The motion is slowed down a hundred trillion times for drawing.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 5.1</b> The HCl line</div>
+      <div class="wq"><p>The step from n = 0 to n = 1 of HCl is at 1/λ = 2886 cm<sup>−1</sup>. Find the photon energy, its wavelength, the zero-point energy and the spring constant.</p></div>
+      <ol class="steps">
+        <li>hf = 1.240 × 10<sup>−4</sup> eV·cm × 2886 cm<sup>−1</sup> = <b>0.358 eV</b>, and λ = 1/(2886 cm<sup>−1</sup>) = 3.47 × 10<sup>−4</sup> cm = <b>3.47 μm</b>.</li>
+        <li>The zero-point energy is ½hf = <b>0.179 eV</b>.</li>
+        <li>f = c/λ = 3.00 × 10<sup>10</sup> cm/s × 2886 cm<sup>−1</sup> = 8.65 × 10<sup>13</sup> Hz, so ω = 2πf = 5.44 × 10<sup>14</sup> s<sup>−1</sup>.</li>
+        <li>k<sub>s</sub> = μω² = (0.980 × 1.661 × 10<sup>−27</sup> kg)(5.44 × 10<sup>14</sup> s<sup>−1</sup>)² = <b>482 N/m</b>.</li>
+      </ol>
+      <p class="wa">0.358 eV, 3.47 μm in the infrared, 0.18 eV of zero-point energy, and a spring constant of about 480 N/m.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Worked example 5.2</b> Predicting DCl</div>
+      <div class="wq"><p>Use the spring of HCl to predict the line of DCl. The masses are 1.008 u for H, 2.014 u for D and 34.97 u for <sup>35</sup>Cl.</p></div>
+      <ol class="steps">
+        <li>μ(HCl) = 1.008 × 34.97/(1.008 + 34.97) = 0.980 u, and μ(DCl) = 2.014 × 34.97/(2.014 + 34.97) = 1.904 u.</li>
+        <li>f changes as 1/√μ, so 1/λ(DCl) = 2886 cm<sup>−1</sup> × √(0.980/1.904) = 2886 × 0.717 = <b>2070 cm<sup>−1</sup></b>.</li>
+        <li>The measured line is at 2091 cm<sup>−1</sup>, so the prediction is 1% low.</li>
+      </ol>
+      <p class="wa">About 2070 cm<sup>−1</sup>, against 2091 cm<sup>−1</sup> measured. One number taken from HCl gets DCl within 1%. The measured lines of both molecules follow from the constants listed in the <a href="https://cccbdb.nist.gov/expdiatomicsx.asp" target="_blank" rel="noopener">NIST Computational Chemistry Comparison and Benchmark Database</a>.</p>
+    </div>
+    <div class="quiz" data-q="q9"></div>
+    <div class="quiz" data-q="q10"></div>
+    <p class="takeaway">A bond acts as a spring with f = (1/2π)√(k<sub>s</sub>/μ), so infrared lines measure bond stiffness and shift predictably with isotope mass.</p>
+  </div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" data-title="06 Summary">
+  <div class="shead">
+    <div class="snum">06</div>
+    <div>
+      <h2>The rules on one card</h2>
+      <p class="sdek">Five lines. Page 12 replaces the spring with the pull of a proton on an electron, and the hydrogen atom appears.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="answer">
+      <div class="line"><div class="q">Leaking</div><div class="v">ψ ∝ e<sup>−κx</sup>, κ = √(2m(V₀ − E))/ħ<small>Penetration depth 1/κ, about 0.2 nm for an electron 1 eV below the top.</small></div></div>
+      <div class="line"><div class="q">Tunneling</div><div class="v">T ≈ e<sup>−2κa</sup><small>Exponential in the width a, and in √m through κ.</small></div></div>
+      <div class="line"><div class="q">STM</div><div class="v">I ∝ e<sup>−2κd</sup><small>About tenfold per 0.1 nm of gap, enough to see single atoms.</small></div></div>
+      <div class="line"><div class="q">Spring</div><div class="v">E<sub>n</sub> = (n + ½)hf<small>Equally spaced levels. The ground state keeps the zero-point energy ½hf.</small></div></div>
+      <div class="line"><div class="q">Molecules</div><div class="v">f = (1/2π)√(k<sub>s</sub>/μ)<small>HCl absorbs at 2886 cm<sup>−1</sup>, DCl at 2091 cm<sup>−1</sup>.</small></div></div>
+    </div>
+    <div class="verdict" id="quizTally" style="margin-top:22px"></div>
+    <h3 style="margin-top:34px">Glossary</h3>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined on this page, in alphabetical order. The link after each one jumps to where it is first explained.</p>
+    <dl class="glossary" id="glossary">
+      <dt>barrier</dt><dd>A region of high potential energy with a finite width. <a href="#d-barrier">section 02</a></dd>
+      <dt>bound state</dt><dd>A state of a particle trapped in a well, with an energy below the top of the walls. <a href="#d-bound">section 01</a></dd>
+      <dt>decay constant κ</dt><dd>How fast ψ dies off where E &lt; V, κ = √(2m(V − E))/ħ. <a href="#d-decay">section 01</a></dd>
+      <dt>finite well</dt><dd>A well whose walls have a finite height V₀, so the wave function leaks into them. <a href="#d-finitewell">section 01</a></dd>
+      <dt>harmonic oscillator</dt><dd>A particle in the potential ½k<sub>s</sub>x² of a spring. It swings with f = (1/2π)√(k<sub>s</sub>/m) whatever the size of the swing. <a href="#d-oscillator">section 04</a></dd>
+      <dt>infrared</dt><dd>Light with wavelengths longer than red light. Molecular vibrations absorb infrared light of a few micrometers. <a href="#d-infrared">section 05</a></dd>
+      <dt>isotope</dt><dd>A form of an element with the same number of protons and electrons but a different number of neutrons, and so a different mass. <a href="#d-isotope">section 05</a></dd>
+      <dt>kinetic isotope effect</dt><dd>The change in a reaction's rate when an atom is replaced by a heavier isotope, such as H by D. <a href="#d-kie">section 05</a></dd>
+      <dt>penetration depth</dt><dd>The distance 1/κ over which ψ falls to 1/e of its value at the edge of a forbidden region. <a href="#d-penetration">section 01</a></dd>
+      <dt>reduced mass μ</dt><dd>μ = m₁m₂/(m₁ + m₂). Two atoms joined by a spring vibrate like one particle of this mass. <a href="#d-reducedmass">section 05</a></dd>
+      <dt>scanning tunneling microscope (STM)</dt><dd>A microscope that maps a surface atom by atom using the tunneling current between the surface and a sharp metal tip. <a href="#d-stm">section 03</a></dd>
+      <dt>spectroscopic wavenumber 1/λ</dt><dd>The number of wavelengths per centimeter, in cm⁻¹. It equals k/2π. <a href="#d-specwavenumber">section 05</a></dd>
+      <dt>spring constant k<sub>s</sub></dt><dd>The stiffness of a spring, the restoring force per unit stretch, F = −k<sub>s</sub>x. <a href="#d-springconst">section 04</a></dd>
+      <dt>transmission probability T</dt><dd>The fraction of particles that get through a barrier, T ≈ e<sup>−2κa</sup> for a wide one. <a href="#d-transmission">section 02</a></dd>
+      <dt>tunneling</dt><dd>A particle passing through a barrier that is higher than its energy. <a href="#d-tunneling">section 02</a></dd>
+      <dt>turning points</dt><dd>The positions where V = E, at which a classical particle stops and turns back. <a href="#d-turning">section 04</a></dd>
+      <dt>zero-point energy</dt><dd>The energy ½hf that an oscillator keeps in its ground state, above the bottom of the well. <a href="#d-zpe">section 04</a></dd>
+    </dl>
+  </div></div>
+</section>
+
+<nav class="pager" aria-label="Previous and next module"></nav>
+
+<footer>
+  MatSciEd Quantum · page 11 of 14 · part 3, Quantum foundations.<br>
+  The interactive figures are computed live in the browser.
+  <div class="credit">
+    <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
+    <nav aria-label="Affiliations and source">
+      <a href="https://www.ufl.edu/">University of Florida</a>
+      <a href="https://www.eng.ufl.edu/">Herbert Wertheim College of Engineering</a>
+      <a href="https://qtp.ufl.edu/">Quantum Theory Project</a>
+      <a href="https://github.com/MatSciEd/Quantum">Source on GitHub</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="assets/quantum-nav.js" data-page="qf5"></script>
+<script src="assets/quantum-core.js"></script>
+<script>
+(function(){
+"use strict";
+const {quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,REDUCED}=QC;
+const $=id=>document.getElementById(id);
+const K0=5.12317;          /* κ in nm⁻¹ for an electron 1 eV below the top, √(2 m_e · 1 eV)/ħ */
+const HC_EVCM=1.239842e-4; /* hc in eV·cm */
+function animWhenVisible(el,step){
+  let vis=false,raf=0,last=0;
+  function loop(t){if(!vis){raf=0;return;}const dt=last?Math.min(0.05,(t-last)/1000):0;last=t;step(dt);raf=requestAnimationFrame(loop);}
+  if(!("IntersectionObserver" in window)){vis=true;raf=requestAnimationFrame(loop);return;}
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
+}
+function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)));}}
+const fmt=v=>{if(v>=0.01)return v.toPrecision(2);const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return m.toFixed(1)+" × 10<sup>−"+(-e)+"</sup>";};
+const SUP={"0":"⁰","2":"²","4":"⁴","6":"⁶","8":"⁸"};
+
+/* ---- a rectangular barrier from x = 0 to a, wave coming in from the left with amplitude 1 ----
+   inside, ψ = C e^(−κx) + D e^(κx); anchored on the right as e^(ik(x − a)) and then divided by A */
+function barrier(k,kap,a){
+  const cr=0.5,ci=-0.5*k/kap,dr=0.5,di=0.5*k/kap,eP=Math.exp(kap*a),eM=Math.exp(-kap*a);
+  const p0r=cr*eP+dr*eM,p0i=ci*eP+di*eM;
+  const d0r=kap*(-cr*eP+dr*eM),d0i=kap*(-ci*eP+di*eM);
+  /* d0/(ik) = −i d0/k */
+  const qr=d0i/k,qi=-d0r/k;
+  const Ar=(p0r+qr)/2,Ai=(p0i+qi)/2,Br=(p0r-qr)/2,Bi=(p0i-qi)/2,A2=Ar*Ar+Ai*Ai;
+  const div=(xr,xi)=>[(xr*Ar+xi*Ai)/A2,(xi*Ar-xr*Ai)/A2];
+  const [rr,ri]=div(Br,Bi);
+  function psi(x){
+    if(x<0){const c=Math.cos(k*x),s=Math.sin(k*x);return [c+rr*c+ri*s, s-rr*s+ri*c];}
+    if(x>a){const c=Math.cos(k*(x-a)),s=Math.sin(k*(x-a));return div(c,s);}
+    const u=x-a,em=Math.exp(-kap*u),ep=Math.exp(kap*u);return div(cr*em+dr*ep,ci*em+di*ep);
+  }
+  return {psi,T:1/A2};
+}
+
+/* ================= hero: a wave meeting a barrier ================= */
+(function(){
+  const cv=$("heroTun"),g=setup(cv);let t=0;
+  const k=2*Math.PI/0.9,kap=2.4,a=0.5,B=barrier(k,kap,a),x0=-1.6,x1=2.1;
+  function draw(){
+    const W=cv._w,H=cv._h,X=x=>12+(W-24)*(x-x0)/(x1-x0),yc=H/2+10,A=H*0.2;
+    clear(g,cv,null);
+    g.fillStyle=hex(C("one"),0.16);g.fillRect(X(0),40,X(a)-X(0),H-90);
+    line(g,X(0)-2,yc,X(a)+2,yc,C("rule-strong"),1);
+    line(g,12,yc,W-12,yc,C("grid"),1);
+    const c=Math.cos(t),s=Math.sin(t);
+    dash(g,[3,4]);g.strokeStyle=C("faint");g.lineWidth=1.2;
+    plotCurve(g,x=>{const p=B.psi(x);return Math.hypot(p[0],p[1]);},x0,x1,X,v=>yc-A*v,300);g.stroke();dash(g);
+    g.strokeStyle=C("zero");g.lineWidth=2.4;
+    plotCurve(g,x=>{const p=B.psi(x);return p[0]*c+p[1]*s;},x0,x1,X,v=>yc-A*v,400);g.stroke();
+    txt(g,"barrier",X(a/2),30,C("one"),9.5,"center","middle",600);
+    txt(g,"in",X(-1.2),H-26,C("muted"),9.5);txt(g,"out",X(1.6),H-26,C("muted"),9.5);
+  }
+  draw();redraws.push(draw);
+  if(!REDUCED)animWhenVisible(cv,dt=>{t+=dt*3;draw();});
+})();
+
+/* ================= 01 finite well, 1 nm wide ================= */
+(function(){
+  const cv=$("fwCv"),g=setup(cv),V=$("fwV"),L=1.0;
+  function levels(V0){
+    const z0=L/2*K0*Math.sqrt(V0),out=[];
+    for(let j=0;j<40;j++){
+      const lo=j*Math.PI/2;if(lo>=z0)break;
+      const hi=Math.min((j+1)*Math.PI/2-1e-9,z0);
+      const f=j%2===0?z=>z*Math.tan(z)-Math.sqrt(Math.max(0,z0*z0-z*z)):z=>-z/Math.tan(z)-Math.sqrt(Math.max(0,z0*z0-z*z));
+      let a=lo+1e-9,b=hi;for(let i=0;i<80;i++){const m=(a+b)/2;if(f(m)>0)b=m;else a=m;}
+      const z=(a+b)/2,kk=2*z/L,E=Math.pow(kk/K0,2);out.push({E,k:kk,kap:K0*Math.sqrt(Math.max(V0-E,1e-9)),odd:j%2===1});
+    }
+    return out;
+  }
+  function wf(s,x){ /* x measured from the center of the well, in nm */
+    const h=L/2,ax=Math.abs(x);
+    if(ax<=h)return s.odd?Math.sin(s.k*x):Math.cos(s.k*x);
+    const edge=s.odd?Math.sin(s.k*h)*Math.sign(x):Math.cos(s.k*h);
+    return edge*Math.exp(-s.kap*(ax-h));
+  }
+  function draw(){
+    const W=cv._w,H=cv._h,V0=+V.value,lv=levels(V0),xl=-1.4,xr=1.4;
+    const X=x=>30+(W-60)*(x-xl)/(xr-xl),Emax=V0*1.15,Y=E=>H-24-(H-50)*E/Emax;
+    clear(g,cv,C("bench"));
+    g.fillStyle=hex(C("ink-2"),0.08);g.fillRect(X(xl),Y(V0),X(-L/2)-X(xl),Y(0)-Y(V0));g.fillRect(X(L/2),Y(V0),X(xr)-X(L/2),Y(0)-Y(V0));
+    g.strokeStyle=C("ink-2");g.lineWidth=2;g.beginPath();g.moveTo(X(xl),Y(V0));g.lineTo(X(-L/2),Y(V0));g.lineTo(X(-L/2),Y(0));g.lineTo(X(L/2),Y(0));g.lineTo(X(L/2),Y(V0));g.lineTo(X(xr),Y(V0));g.stroke();
+    const amp=Math.min(26,(Y(0)-Y(V0))/(2.4*Math.max(1,lv.length)));
+    const cols=[C("zero"),C("one"),C("phase")];
+    lv.forEach((s,i)=>{
+      const y=Y(s.E);dash(g,[3,4]);line(g,X(xl),y,X(xr),y,C("rule-strong"),1);dash(g);
+      let m=0;for(let j=0;j<=200;j++)m=Math.max(m,Math.abs(wf(s,xl+(xr-xl)*j/200)));
+      g.strokeStyle=cols[i%3];g.lineWidth=2.2;plotCurve(g,x=>wf(s,x)/m,xl,xr,X,v=>y-amp*v,300);g.stroke();
+      const lab=s.E.toFixed(2)+" eV";mono(g,9,600);const tw=g.measureText(lab).width;
+      g.fillStyle=C("bench");g.fillRect(X(xr)-tw-6,y-17,tw+6,14);txt(g,lab,X(xr)-2,y-10,cols[i%3],9,"right","middle",600);
+    });
+    txt(g,"V₀ = "+V0.toFixed(2)+" eV",X(xl)+4,Y(V0)-12,C("ink-2"),9.5,"left");
+    txt(g,"well, 1 nm",X(0),H-10,C("muted"),9);
+  }
+  function upd(){
+    const V0=+V.value,lv=levels(V0),g0=lv[0];
+    $("fwVV").innerHTML='<span class="nocap">'+V0.toFixed(2)+' eV</span>';
+    $("fwRead").innerHTML='<span class="k">bound states</span>'+lv.length+
+      '<br><span class="k">ground state energy</span><span class="z">'+g0.E.toFixed(3)+' eV</span> (infinite walls 0.376 eV)'+
+      '<br><span class="k">penetration depth <span class="nocap">1/κ</span>, ground state</span>'+(1/g0.kap).toFixed(3)+' nm';
+    draw();
+  }
+  V.oninput=upd;redraws.push(draw);upd();
+})();
+
+/* ================= 02 tunneling through a 3 eV barrier ================= */
+(function(){
+  const cv=$("tbCv"),g=setup(cv),Aw=$("tbA"),Ee=$("tbE"),V0=3;let logS=false;
+  function draw(){
+    const W=cv._w,H=cv._h,a=+Aw.value,E=+Ee.value,k=K0*Math.sqrt(E),kap=K0*Math.sqrt(V0-E),B=barrier(k,kap,a);
+    const xl=-1.5,xr=3.0,X=x=>30+(W-50)*(x-xl)/(xr-xl),yb=H-26,yt=18;
+    const Y=logS?(v=>{const l=Math.log10(Math.max(v,1e-10));return yb-(yb-yt)*(l+8)/9;}):(v=>yb-(yb-yt)*v/4.2);
+    clear(g,cv,C("bench"));
+    g.fillStyle=hex(C("one"),0.16);g.fillRect(X(0),yt-6,X(a)-X(0),yb-yt+6);
+    line(g,X(xl),yb,X(xr),yb,C("rule-strong"),1);
+    if(logS){[0,-2,-4,-6,-8].forEach(l=>{const y=yb-(yb-yt)*(l+8)/9;dash(g,[2,4]);line(g,X(xl),y,X(xr),y,C("grid"),1);dash(g);txt(g,l===0?"1":"10⁻"+SUP[String(-l)],X(xl)-2,y,C("faint"),8,"right");});}
+    else{[1,2,3,4].forEach(v=>{const y=Y(v);dash(g,[2,4]);line(g,X(xl),y,X(xr),y,C("grid"),1);dash(g);txt(g,String(v),X(xl)-4,y,C("faint"),8,"right");});}
+    const dens=x=>{const p=B.psi(x);return p[0]*p[0]+p[1]*p[1];};
+    g.strokeStyle=C("zero");g.lineWidth=2.4;plotCurve(g,dens,xl,xr,X,Y,500);g.stroke();
+    txt(g,"|ψ|²"+(logS?", log scale":""),X(xl)+6,yt+4,C("muted"),9,"left");
+    txt(g,"barrier",(X(0)+X(a))/2,yb+12,C("one"),9,"center","middle",600);
+    txt(g,"0",X(0),yb+12,C("muted"),8.5,"right");
+  }
+  function upd(){
+    const a=+Aw.value,E=+Ee.value,kap=K0*Math.sqrt(V0-E),B=barrier(K0*Math.sqrt(E),kap,a),est=Math.exp(-2*kap*a);
+    $("tbAV").innerHTML='<span class="nocap">'+a.toFixed(2)+' nm</span>';
+    $("tbEV").innerHTML='<span class="nocap">'+E.toFixed(2)+' eV</span>';
+    $("tbRead").innerHTML='<span class="k"><span class="nocap">κ</span> inside</span>'+kap.toFixed(2)+' nm<sup>−1</sup>, 2κa = '+(2*kap*a).toFixed(2)+
+      '<br><span class="k">transmission T, full calculation</span><span class="p">'+fmt(B.T)+'</span>'+
+      '<br><span class="k">estimate <span class="nocap">e<sup>−2κa</sup></span></span>'+fmt(est);
+    draw();
+  }
+  $("tbLog").onclick=function(){logS=!logS;this.classList.toggle("on",logS);draw();};
+  Aw.oninput=upd;Ee.oninput=upd;redraws.push(draw);upd();
+})();
+
+/* ================= 03 STM scan ================= */
+(function(){
+  const cv=$("stCv"),g=setup(cv),D=$("stD"),Wf=$("stW"),P=0.3,H0=0.03;let xt=0,dir=1;
+  const kapOf=()=>K0*Math.sqrt(+Wf.value);
+  const bump=x=>H0*Math.pow(Math.cos(Math.PI*x/P),2);          /* surface height in nm, highest over each atom */
+  const cur=x=>Math.exp(-2*kapOf()*(+D.value+H0-bump(x)-0.5));  /* current compared with a 0.5 nm gap over an atom */
+  function draw(){
+    const W=cv._w,H=cv._h,x0=-1.35,x1=1.35,X=x=>20+(W-40)*(x-x0)/(x1-x0),ya=150,r=24,yt=222,yb=H-12;
+    clear(g,cv,C("bench"));
+    for(let n=-5;n<=5;n++){const x=n*P;if(x<x0-0.2||x>x1+0.2)continue;
+      g.fillStyle=hex(C("zero"),0.22);g.beginPath();g.arc(X(x),ya,r,0,7);g.fill();g.strokeStyle=C("zero");g.lineWidth=1.2;g.stroke();}
+    const apex=ya-r-(+D.value)*100;
+    g.fillStyle=C("ink-2");g.beginPath();g.moveTo(X(xt)-30,0);g.lineTo(X(xt)+30,0);g.lineTo(X(xt)+3,apex-4);g.lineTo(X(xt)-3,apex-4);g.closePath();g.fill();
+    g.beginPath();g.arc(X(xt),apex-4,4,0,7);g.fill();
+    dash(g,[2,3]);line(g,X(xt),apex,X(xt),ya-r-H0*100*(bump(xt)/H0),C("one"),1.4);dash(g);
+    txt(g,"tip",X(xt)+38,14,C("ink-2"),9,"left");
+    line(g,X(x0),yb,X(x1),yb,C("rule-strong"),1);
+    const Y=v=>yb-(yb-yt)*Math.min(v,1.15)/1.15;
+    dash(g,[2,4]);line(g,X(x0),Y(1),X(x1),Y(1),C("grid"),1);dash(g);
+    txt(g,"current",X(x0)+2,yt-8,C("muted"),9,"left");txt(g,"1 = over an atom at 0.5 nm",X(x1),yt-8,C("faint"),8.5,"right");
+    g.strokeStyle=hex(C("phase"),0.35);g.lineWidth=1.4;plotCurve(g,cur,x0,x1,X,Y,400);g.stroke();
+    const xs=dir>0?x0:xt,xe=dir>0?xt:x1;
+    g.strokeStyle=C("phase");g.lineWidth=2.4;plotCurve(g,cur,xs,xe,X,Y,200);g.stroke();
+    g.fillStyle=C("phase");g.beginPath();g.arc(X(xt),Y(cur(xt)),4,0,7);g.fill();
+  }
+  function upd(){
+    const d=+D.value,kap=kapOf();
+    $("stDV").innerHTML='<span class="nocap">'+d.toFixed(2)+' nm</span>';
+    $("stWV").innerHTML='<span class="nocap">'+(+Wf.value).toFixed(1)+' eV</span>';
+    $("stRead").innerHTML='<span class="k">decay constant <span class="nocap">κ</span></span>'+kap.toFixed(1)+' nm<sup>−1</sup>'+
+      '<br><span class="k">factor per extra 0.1 nm of gap</span><span class="p">'+Math.exp(-0.2*kap).toFixed(3)+'</span>'+
+      '<br><span class="k">current over an atom, compared with 0.5 nm</span>'+fmt(Math.exp(-2*kap*(d-0.5)));
+    draw();
+  }
+  D.oninput=upd;Wf.oninput=upd;redraws.push(draw);upd();
+  animWhenVisible(cv,dt=>{if(REDUCED)return;xt+=dir*dt*0.35;if(xt>1.3){xt=1.3;dir=-1;}if(xt<-1.3){xt=-1.3;dir=1;}draw();});
+})();
+
+/* ================= 04 harmonic oscillator ================= */
+(function(){
+  const cv=$("hoCv"),g=setup(cv);let n=0;const NMAX=5;
+  function psi(m,u){ /* normalized oscillator functions in units of b */
+    let p0=Math.pow(Math.PI,-0.25)*Math.exp(-u*u/2);if(m===0)return p0;
+    let p1=Math.SQRT2*u*p0;for(let j=1;j<m;j++){const p2=Math.sqrt(2/(j+1))*u*p1-Math.sqrt(j/(j+1))*p0;p0=p1;p1=p2;}return p1;
+  }
+  const outside=[];
+  for(let m=0;m<=NMAX;m++){const ut=Math.sqrt(2*m+1);let s=0;const N=4000,du=(8-ut)/N;for(let i=0;i<N;i++){const u=ut+(i+0.5)*du;s+=psi(m,u)*psi(m,u)*du;}outside.push(2*s);}
+  for(let m=0;m<=NMAX;m++){const b=document.createElement("button");b.className="btn gate";b.textContent="n = "+m;b.onclick=()=>{n=m;upd();};$("hoN").appendChild(b);}
+  function draw(){
+    const W=cv._w,H=cv._h,u0=-5.6,u1=5.6,X=u=>30+(W-60)*(u-u0)/(u1-u0),Emax=6.4,Y=E=>H-20-(H-34)*E/Emax;
+    clear(g,cv,C("bench"));
+    const ut=Math.sqrt(2*n+1),yE=Y(n+0.5);
+    g.fillStyle=hex(C("one"),0.10);g.fillRect(X(u0),14,X(-ut)-X(u0),H-34);g.fillRect(X(ut),14,X(u1)-X(ut),H-34);
+    g.strokeStyle=C("ink-2");g.lineWidth=2;plotCurve(g,u=>u*u/2,-Math.sqrt(2*Emax),Math.sqrt(2*Emax),X,Y,200);g.stroke();
+    for(let m=0;m<=NMAX;m++){const t=Math.sqrt(2*m+1),y=Y(m+0.5);dash(g,[3,4]);line(g,X(-t),y,X(t),y,m===n?C("one"):C("rule-strong"),m===n?1.4:1);dash(g);}
+    let mx=0;for(let i=0;i<=200;i++)mx=Math.max(mx,Math.abs(psi(n,u0+(u1-u0)*i/200)));
+    g.strokeStyle=C("zero");g.lineWidth=2.6;plotCurve(g,u=>psi(n,u)/mx,u0,u1,X,v=>yE-30*v,400);g.stroke();
+    for(let m=0;m<=NMAX;m++){const y=Y(m+0.5),lab=(m+0.5)+" hf";mono(g,9,m===n?600:400);const tw=g.measureText(lab).width;
+      g.fillStyle=C("bench");g.fillRect(X(u1)-tw-6,y+3,tw+6,14);txt(g,lab,X(u1)-2,y+10,m===n?C("one"):C("muted"),9,"right","middle",m===n?600:400);}
+    txt(g,"forbidden",X(u0)+6,24,C("one"),9,"left");txt(g,"forbidden",X(u1)-6,24,C("one"),9,"right");
+    txt(g,"0",X(0),H-8,C("muted"),9);
+  }
+  function upd(){
+    [...$("hoN").children].forEach((b,i)=>b.classList.toggle("on",i===n));
+    $("hoRead").innerHTML='<span class="k">energy</span><span class="z">E<sub>'+n+'</sub> = ('+n+' + ½)hf = '+(n+0.5)+' hf</span>'+
+      '<br><span class="k">nodes</span>'+n+
+      '<br><span class="k">found beyond the turning points</span><span class="o">'+(100*outside[n]).toFixed(1)+'%</span>';
+    draw();
+  }
+  redraws.push(draw);upd();
+})();
+
+/* ================= 05 isotopes on the HCl spring ================= */
+(function(){
+  const cv=$("isCv"),g=setup(cv);let t=0;
+  const AT={H:1.007825,D:2.014102,T:3.016049},BT={"³⁵Cl":34.968853,"³⁷Cl":36.965903};
+  const MEAS={"H³⁵Cl":2886,"D³⁵Cl":2091};
+  const mu=(a,b)=>a*b/(a+b),MU0=mu(AT.H,BT["³⁵Cl"]),NU0=2886;
+  let A="H",B="³⁵Cl";
+  function mk(box,list,get,set){Object.keys(list).forEach(k=>{const b=document.createElement("button");b.className="btn gate";b.textContent=k;b.onclick=()=>{set(k);upd();};$(box).appendChild(b);});}
+  mk("isA",AT,()=>A,k=>{A=k;});mk("isB",BT,()=>B,k=>{B=k;});
+  const nu=()=>NU0*Math.sqrt(MU0/mu(AT[A],BT[B]));
+  function spring(x0,x1,y,col){const n=14,amp=8;g.strokeStyle=col;g.lineWidth=1.8;g.beginPath();g.moveTo(x0,y);for(let i=1;i<n;i++){g.lineTo(x0+(x1-x0)*i/n,y+(i%2?-amp:amp));}g.lineTo(x1,y);g.stroke();}
+  function draw(){
+    const W=cv._w,H=cv._h,m1=AT[A],m2=BT[B],s=40*Math.sin(t),cx=W/2,y=H/2,L0=180;
+    const x1=cx-L0*m2/(m1+m2)-s*m2/(m1+m2),x2=cx+L0*m1/(m1+m2)+s*m1/(m1+m2);
+    clear(g,cv,C("bench"));
+    const r1=12+5*Math.cbrt(m1),r2=9+3.4*Math.cbrt(m2);
+    spring(x1+r1,x2-r2,y,C("ink-2"));
+    g.fillStyle=C("zero");g.beginPath();g.arc(x1,y,r1,0,7);g.fill();
+    g.fillStyle=C("one");g.beginPath();g.arc(x2,y,r2,0,7);g.fill();
+    txt(g,A,x1,y,"#fff",11,"center","middle",600);txt(g,"Cl",x2,y,"#fff",11,"center","middle",600);
+    dash(g,[2,4]);line(g,cx,y-56,cx,y+56,C("rule-strong"),1);dash(g);
+    txt(g,"center of mass stays put",cx,H-12,C("faint"),8.5);
+  }
+  function upd(){
+    [...$("isA").children].forEach(b=>b.classList.toggle("on",b.textContent===A));
+    [...$("isB").children].forEach(b=>b.classList.toggle("on",b.textContent===B));
+    const m=mu(AT[A],BT[B]),v=nu(),name=A+B,ms=MEAS[name];
+    $("isRead").innerHTML='<span class="k">reduced mass <span class="nocap">μ</span></span>'+m.toFixed(3)+' u'+
+      '<br><span class="k">spring model, line at</span><span class="p">'+Math.round(v)+' cm<sup>−1</sup></span>, λ = '+(1e4/v).toFixed(2)+' μm'+
+      '<br><span class="k">zero-point energy <span class="nocap">½hf</span></span>'+(HC_EVCM*v/2).toFixed(3)+' eV'+
+      '<br><span class="k">measured</span>'+(ms?ms+' cm<sup>−1</sup>':'not listed here');
+    draw();
+  }
+  redraws.push(draw);upd();
+  animWhenVisible(cv,dt=>{if(REDUCED)return;t+=dt*2*Math.PI*nu()*2.99792458e10/1e14;draw();});
+})();
+
+/* ================= check-ups ================= */
+const near=(v,x,tol)=>Math.abs(v-x)<=tol;
+quizEngine([
+  {id:"q1",sec:"01",type:"num",unit:"nm",q:"An electron in a well has an energy 4.0 eV below the top of the walls. What is its penetration depth 1/κ, in nm?",
+   ok:v=>v>=0.094&&v<=0.101,
+   hint:v=>near(v,0.049,0.003)?"κ grows as √(V₀ − E), not as V₀ − E. Four times the energy gap gives twice κ.":near(v,0.39,0.01)?"A larger energy gap gives a larger κ and so a shorter depth, not a longer one.":near(v,0.195,0.005)?"0.195 nm is for an electron 1 eV below the top.":"κ = 5.12 nm⁻¹ × √4.0 = 10.2 nm⁻¹. Then take 1/κ.",
+   sol:"κ = 5.12 nm⁻¹ × √4.0 = 10.2 nm⁻¹, so 1/κ = 0.098 nm, half the depth for a 1 eV gap."},
+  {id:"q2",sec:"01",type:"mc",q:"A finite well and a box with infinite walls have the same width. How does the ground state energy of the finite well compare?",
+   opts:[["It is higher, since the walls push harder","A lower wall pushes less, not more."],
+         ["It is lower, since ψ leaks into the walls and bends less",null],
+         ["It is the same, since the width is the same","The leak gives ψ more room than the width alone."],
+         ["It is zero","A trapped particle always has some kinetic energy, as on page 10."]],
+   ans:1,
+   sol:"The wave function spreads into the walls, so it has more room and bends less. Less curvature means less kinetic energy, so every level of the finite well sits below the matching level of the box."},
+  {id:"q3",sec:"02",type:"mc",q:"Inside a barrier of finite width, with E below V₀, which form does the wave function have?",
+   opts:[["A sine wave, like inside a box","A sine needs E > V. Inside the barrier E < V."],
+         ["Only the decaying exponential e^(−κx)","That holds only when the forbidden region goes on forever. This barrier ends."],
+         ["A combination C e^(−κx) + D e^(κx) of a decaying and a growing exponential",null],
+         ["Exactly zero","ψ is zero only inside a wall of infinite height."]],
+   ans:2,
+   sol:"Where E < V, ψ″ = κ²ψ, whose solutions are e^(−κx) and e^(κx). A finite barrier has a far side, so the growing part is allowed and is needed to match the wave that leaves."},
+  {id:"q4",sec:"02",type:"num",unit:"",q:"A barrier lets through T = 0.01 of the particles, and T ≈ e^(−2κa) holds. Estimate T for a barrier of the same height but twice as wide. Give a decimal.",
+   ok:v=>v>=0.00009&&v<=0.00011,
+   hint:v=>near(v,0.005,0.0005)?"T is not proportional to 1/a. The exponent doubles, so T is squared.":near(v,0.1,0.01)?"A wider barrier lets fewer particles through, not more.":"Doubling a doubles the exponent, and e^(−2x) = (e^(−x))².",
+   sol:"e^(−2κ · 2a) = (e^(−2κa))² = 0.01² = 0.0001."},
+  {id:"q5",sec:"02",type:"mc",q:"An electron and a proton have the same energy and meet the same barrier. Why does the proton almost never tunnel?",
+   opts:[["The proton has a positive charge","Charge does not appear in κ for a given barrier."],
+         ["κ grows as √m, and the proton is 1836 times heavier, so its exponent is 43 times larger",null],
+         ["The proton is too big to fit through","The barrier is a region of high energy, not a hole of some size."],
+         ["Only electrons are described by wave functions","Protons, atoms and molecules all have wave functions."]],
+   ans:1,
+   sol:"κ = √(2m(V₀ − E))/ħ, so κ is √1836 ≈ 43 times larger for the proton. The exponent 2κa is 43 times larger, and e^(−2κa) is fantastically smaller."},
+  {id:"q6",sec:"03",type:"num",unit:"",q:"An STM tip with W = 4.5 eV is pulled back by 0.20 nm. What fraction of the current is left? Give a decimal.",
+   ok:v=>v>=0.009&&v<=0.015,
+   hint:v=>near(v,0.11,0.01)?"That is one step of 0.1 nm. The gap grew by two such steps.":(v>0.15&&v<1)?"The current falls exponentially with the gap, not in proportion to it.":"Each 0.1 nm multiplies the current by about 0.11. Apply that twice.",
+   sol:"e^(−2 × 10.9 × 0.20) = e^(−4.3) = 0.013, about 1/77. The rule of thumb, ten times per 0.1 nm, gives 0.01."},
+  {id:"q7",sec:"04",type:"num",unit:"eV",q:"The levels of an oscillator are 0.36 eV apart. How far above the bottom of the well is its ground state, in eV?",
+   ok:v=>v>=0.175&&v<=0.185,
+   hint:v=>near(v,0,0.01)?"The ground state is not at the bottom. That is the point of zero-point energy.":near(v,0.36,0.01)?"0.36 eV is the step between levels. The ground state is half a step up.":near(v,0.54,0.01)?"0.54 eV is level n = 1.":"Use E₀ = ½hf with hf = 0.36 eV.",
+   sol:"E₀ = ½hf = ½ × 0.36 eV = 0.18 eV, the zero-point energy. This is close to HCl."},
+  {id:"q8",sec:"04",type:"mc",q:"Why can a particle on a spring not sit perfectly still at the bottom of the well?",
+   opts:[["The spring always shakes it","An ideal spring adds no shaking. The reason is the particle's own wave nature."],
+         ["Sitting still would need Δx = 0 and Δp = 0 at once, which the uncertainty principle forbids",null],
+         ["The bottom is a forbidden region","At the bottom V = 0, below any allowed energy, so it is not forbidden."],
+         ["It could, but only at high temperature","Zero-point energy remains even at absolute zero."]],
+   ans:1,
+   sol:"Δx Δp ≥ ħ/2. Squeezing Δx raises (Δp)²/(2m), and the best balance between kinetic and potential energy is the Gaussian ground state with E₀ = ½hf."},
+  {id:"q9",sec:"05",type:"num",unit:"",q:"By what factor is the vibrational frequency of DCl smaller than that of HCl? Use μ(HCl) = 0.980 u and μ(DCl) = 1.904 u, and give f(DCl)/f(HCl).",
+   ok:v=>v>=0.70&&v<=0.73,
+   hint:v=>near(v,0.515,0.02)?"f changes as 1/√μ, not as 1/μ. Take the square root.":near(v,1.39,0.03)?"DCl is heavier, so its frequency is lower. Take the ratio the other way.":"f(DCl)/f(HCl) = √(μ(HCl)/μ(DCl)).",
+   sol:"√(0.980/1.904) = 0.717. Using the H and D masses alone gives 1/√2 = 0.707, close since Cl hardly moves."},
+  {id:"q10",sec:"05",type:"mc",q:"HCl and DCl share the same bond and the same well. Which takes more energy to pull apart from its lowest level?",
+   opts:[["HCl, since H is lighter","Lighter means more zero-point energy, so HCl starts higher in the well and needs less."],
+         ["DCl, since its smaller zero-point energy leaves it lower in the well",null],
+         ["Both the same, since the well is the same","The well is the same, but the levels start at different heights."],
+         ["Neither can be pulled apart","Enough energy breaks any bond."]],
+   ans:1,
+   sol:"½hf is about 0.05 eV smaller for DCl, so it sits lower and needs that much more energy to reach the top of the well. This is the origin of the kinetic isotope effect."}
+],"qf5-quiz-v1");
+
+tocBuild();
+})();
+
+</script>
+
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Quantum foundations, first-year college page 1 of 6: the photoelectric effect and photons, de Broglie matter waves, electron diffraction from crystals, and the double slit one particle at a time. Worked examples and check-up questions throughout.">
+<meta name="description" content="Page 7 of 14, part 3, quantum foundations: the photoelectric effect and photons, de Broglie matter waves, electron diffraction from crystals, and the double slit one particle at a time. Worked examples and check-up questions throughout.">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -29,9 +29,9 @@
 
 <div class="top">
   <div class="topin">
-    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All modules"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Modules</span></button>
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All pages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Pages</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>Particles That Act Like Waves</b> &nbsp;/&nbsp; first-year college</div>
+    <div class="brand"><b>Particles That Act Like Waves</b> &nbsp;/&nbsp; page 7 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -40,10 +40,10 @@
 
 <header class="hero">
   <div>
-    <div class="series"><b>Quantum foundations for first-year college</b> · page 1 of 6</div>
+    <div class="series"><b>Part 3 · Quantum foundations</b> · page 7 of 14</div>
     <div class="kicker">Light comes in lumps, and matter makes waves</div>
     <h1>Particles that act like waves</h1>
-    <p class="stand">Around 1900 physics had two clean categories. Light was a wave and electrons were particles. Within thirty years both pictures broke. Light turned out to arrive in lumps, and electrons turned out to interfere like waves. This page follows the experiments that forced the change and ends with the idea that replaced both pictures. Every new word is defined where it first appears, and each section has a worked example and a check-up.</p>
+    <p class="stand">Pages 4 to 6 described a qubit by two amplitudes. Part 3 asks where amplitudes come from, starting with light and electrons. Around 1900 physics had two clean categories. Light was a wave and electrons were particles. Within thirty years both pictures broke. Light turned out to arrive in lumps, and electrons turned out to interfere like waves. This page follows the experiments that forced the change and ends with the idea that replaced both pictures. Every new word is defined where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
     <div class="goals">
       <h4>By the end of this page you can</h4>
       <ol>
@@ -57,7 +57,7 @@
       <h4>What this page assumes</h4>
       <ol>
         <li><b>Physics 1.</b> Kinetic energy ½mv<sup>2</sup>, momentum mv, and the idea of a voltage as energy per charge.</li>
-        <li><b>Algebra and trigonometry.</b> Powers of ten, square roots, and sine. Calculus is not needed on this page. It comes in on page 2.</li>
+        <li><b>Algebra and trigonometry.</b> Powers of ten, square roots, and sine. Calculus is not needed on this page. It comes in on page 8.</li>
       </ol>
     </div>
   </div>
@@ -84,7 +84,7 @@
       <p>A <dfn id="d-wave">wave</dfn> is a pattern that repeats in space and time while it travels. Picture a long rope that you shake up and down. The distance from one crest to the next is the <dfn id="d-wavelength">wavelength</dfn>, written λ (lambda). The number of crests that pass a fixed point each second is the <dfn id="d-frequency">frequency</dfn>, written f and measured in hertz (Hz), which means "per second". The height of a crest above the middle line is the <dfn id="d-amplitude-wave">amplitude</dfn>.</p>
       <p>In one second, f crests pass you, each one λ behind the last. So the wave moves a distance f × λ each second, which is its speed. Light in empty space always moves at c = 3.00 × 10<sup>8</sup> m/s.</p>
       <div class="eq">c = f λ</div>
-      <p>Visible light has wavelengths from about 400 nm (violet) to 700 nm (red). One nanometre, 1 nm, is 10<sup>−9</sup> m. Shorter than 400 nm is ultraviolet, which our eyes cannot see.</p>
+      <p>Visible light has wavelengths from about 400 nm (violet) to 700 nm (red). One nanometer, 1 nm, is 10<sup>−9</sup> m. Shorter than 400 nm is ultraviolet, which our eyes cannot see.</p>
     </div>
     <figure class="fig">
       <svg viewBox="0 0 640 200" role="img" aria-label="A sine wave with its wavelength marked between two crests and its amplitude marked as the height of a crest"><line class="grid" x1="40.0" y1="120.0" x2="610.0" y2="120.0" stroke-width="1.2"/><path class="zero" stroke-width="2.6" d="M40.0,120.0 L43.5,114.1 L47.0,108.3 L50.5,102.6 L54.0,97.0 L57.5,91.7 L61.0,86.7 L64.5,81.9 L68.0,77.6 L71.5,73.6 L75.0,70.1 L78.5,67.1 L82.0,64.6 L85.5,62.6 L89.0,61.2 L92.5,60.3 L96.0,60.0 L99.5,60.3 L103.0,61.2 L106.5,62.6 L110.0,64.6 L113.5,67.1 L117.0,70.1 L120.5,73.6 L124.0,77.6 L127.5,81.9 L131.0,86.7 L134.5,91.7 L138.0,97.0 L141.5,102.6 L145.0,108.3 L148.5,114.1 L152.0,120.0 L155.5,125.9 L159.0,131.7 L162.5,137.4 L166.0,143.0 L169.5,148.3 L173.0,153.3 L176.5,158.1 L180.0,162.4 L183.5,166.4 L187.0,169.9 L190.5,172.9 L194.0,175.4 L197.5,177.4 L201.0,178.8 L204.5,179.7 L208.0,180.0 L211.5,179.7 L215.0,178.8 L218.5,177.4 L222.0,175.4 L225.5,172.9 L229.0,169.9 L232.5,166.4 L236.0,162.4 L239.5,158.1 L243.0,153.3 L246.5,148.3 L250.0,143.0 L253.5,137.4 L257.0,131.7 L260.5,125.9 L264.0,120.0 L267.5,114.1 L271.0,108.3 L274.5,102.6 L278.0,97.0 L281.5,91.7 L285.0,86.7 L288.5,81.9 L292.0,77.6 L295.5,73.6 L299.0,70.1 L302.5,67.1 L306.0,64.6 L309.5,62.6 L313.0,61.2 L316.5,60.3 L320.0,60.0 L323.5,60.3 L327.0,61.2 L330.5,62.6 L334.0,64.6 L337.5,67.1 L341.0,70.1 L344.5,73.6 L348.0,77.6 L351.5,81.9 L355.0,86.7 L358.5,91.7 L362.0,97.0 L365.5,102.6 L369.0,108.3 L372.5,114.1 L376.0,120.0 L379.5,125.9 L383.0,131.7 L386.5,137.4 L390.0,143.0 L393.5,148.3 L397.0,153.3 L400.5,158.1 L404.0,162.4 L407.5,166.4 L411.0,169.9 L414.5,172.9 L418.0,175.4 L421.5,177.4 L425.0,178.8 L428.5,179.7 L432.0,180.0 L435.5,179.7 L439.0,178.8 L442.5,177.4 L446.0,175.4 L449.5,172.9 L453.0,169.9 L456.5,166.4 L460.0,162.4 L463.5,158.1 L467.0,153.3 L470.5,148.3 L474.0,143.0 L477.5,137.4 L481.0,131.7 L484.5,125.9 L488.0,120.0 L491.5,114.1 L495.0,108.3 L498.5,102.6 L502.0,97.0 L505.5,91.7 L509.0,86.7 L512.5,81.9 L516.0,77.6 L519.5,73.6 L523.0,70.1 L526.5,67.1 L530.0,64.6 L533.5,62.6 L537.0,61.2 L540.5,60.3 L544.0,60.0 L547.5,60.3 L551.0,61.2 L554.5,62.6 L558.0,64.6 L561.5,67.1 L565.0,70.1 L568.5,73.6 L572.0,77.6 L575.5,81.9 L579.0,86.7 L582.5,91.7 L586.0,97.0 L589.5,102.6 L593.0,108.3 L596.5,114.1 L600.0,120.0"/><line class="ink" x1="96.0" y1="54.0" x2="96.0" y2="26.0" stroke-width="1.2"/><line class="ink" x1="320.0" y1="54.0" x2="320.0" y2="26.0" stroke-width="1.2"/><line class="ink" x1="208.0" y1="36.0" x2="313.0" y2="36.0" stroke-width="1.6"/><path class="fill-ink" d="M320.0,36.0 L309.9,40.3 L309.9,31.7 Z"/><line class="ink" x1="208.0" y1="36.0" x2="103.0" y2="36.0" stroke-width="1.6"/><path class="fill-ink" d="M96.0,36.0 L106.1,31.7 L106.1,40.3 Z"/><text x="208.0" y="20.0" text-anchor="middle" dominant-baseline="middle">wavelength λ</text><line class="one" x1="544.0" y1="120.0" x2="544.0" y2="69.0" stroke-width="1.8"/><path class="fill-one" d="M544.0,62.0 L548.3,72.1 L539.7,72.1 Z"/><text class="t-one" x="554.0" y="90.0" text-anchor="start" dominant-baseline="middle">amplitude A</text><text class="small" x="614.0" y="138.0" text-anchor="end" dominant-baseline="middle">position</text></svg>
@@ -95,7 +95,7 @@
       <div class="wq"><p>A red laser has a wavelength of 650 nm. What is its frequency?</p></div>
       <ol class="steps">
         <li>Rearrange c = fλ to f = c/λ.</li>
-        <li>Write λ in metres: 650 nm = 650 × 10<sup>−9</sup> m = 6.50 × 10<sup>−7</sup> m.</li>
+        <li>Write λ in meters: 650 nm = 650 × 10<sup>−9</sup> m = 6.50 × 10<sup>−7</sup> m.</li>
         <li>f = (3.00 × 10<sup>8</sup>)/(6.50 × 10<sup>−7</sup>) = <b>4.62 × 10<sup>14</sup> Hz</b>.</li>
       </ol>
       <p class="wa">About 4.6 × 10<sup>14</sup> crests pass each second.</p>
@@ -260,7 +260,7 @@
           <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="dbRead"></div></div>
         </div>
       </div>
-      <div class="bfoot"><b>Compare.</b> An electron at a few million metres per second has a wavelength close to the spacing of atoms in a solid, about 0.2 nm. A baseball's wavelength is more than twenty powers of ten smaller than an atomic nucleus.</div>
+      <div class="bfoot"><b>Compare.</b> An electron at a few million meters per second has a wavelength close to the spacing of atoms in a solid, about 0.2 nm. A baseball's wavelength is more than twenty powers of ten smaller than an atomic nucleus.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Worked example 4.1</b> An electron pulled through 54 volts</div>
@@ -301,13 +301,13 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Waves scattered by a regular row of atoms reinforce only in directions where d sin θ is a whole number of wavelengths. Electrons show exactly this pattern.</p>
-      <p>When a wave meets an obstacle about as large as its wavelength, it spreads out behind it. That spreading is called <dfn id="d-diffraction">diffraction</dfn>. A <dfn id="d-crystal">crystal</dfn> is a solid whose atoms sit in a regular, repeating pattern, with a fixed spacing d between neighbours. Each atom scatters a little of an incoming wave. In most directions the little waves arrive out of step and cancel, as on <a href="FY2_Gates_and_Interference.html#s5">page 2 of the qubit series</a>. In a few directions they arrive in step and add up.</p>
-      <p>Figure 5.1 shows when. Waves leaving two neighbouring atoms at angle θ differ in path by d sin θ. If that extra path is one whole wavelength, or two, or three, every atom's wave arrives in step.</p>
+      <p>When a wave meets an obstacle about as large as its wavelength, it spreads out behind it. That spreading is called <dfn id="d-diffraction">diffraction</dfn>. A <dfn id="d-crystal">crystal</dfn> is a solid whose atoms sit in a regular, repeating pattern, with a fixed spacing d between neighbors. Each atom scatters a little of an incoming wave. In most directions the little waves arrive out of step and cancel, as on <a href="FY2_Gates_and_Interference.html#s5">page 5</a>. In a few directions they arrive in step and add up.</p>
+      <p>Figure 5.1 shows when. Waves leaving two neighboring atoms at angle θ differ in path by d sin θ. If that extra path is one whole wavelength, or two, or three, every atom's wave arrives in step.</p>
       <div class="eq">d sin θ = n λ &nbsp;&nbsp;&nbsp; n = 1, 2, 3 …</div>
     </div>
     <figure class="fig">
-      <svg viewBox="0 0 640 262" role="img" aria-label="Electrons fall on a row of atoms. Waves leaving two neighbouring atoms at angle theta differ in path by d sin theta"><circle class="fill-soft" cx="120" cy="200" r="16"/><circle class="zero" cx="120" cy="200" r="16" stroke-width="1.4"/><circle class="fill-soft" cx="210" cy="200" r="16"/><circle class="zero" cx="210" cy="200" r="16" stroke-width="1.4"/><circle class="fill-soft" cx="300" cy="200" r="16"/><circle class="zero" cx="300" cy="200" r="16" stroke-width="1.4"/><circle class="fill-soft" cx="390" cy="200" r="16"/><circle class="zero" cx="390" cy="200" r="16" stroke-width="1.4"/><circle class="fill-soft" cx="480" cy="200" r="16"/><circle class="zero" cx="480" cy="200" r="16" stroke-width="1.4"/><line class="ink" x1="210.0" y1="230.0" x2="300.0" y2="230.0" stroke-width="1.2"/><line class="ink" x1="210.0" y1="224.0" x2="210.0" y2="236.0" stroke-width="1.2"/><line class="ink" x1="300.0" y1="224.0" x2="300.0" y2="236.0" stroke-width="1.2"/><text class="small" x="255.0" y="248.0" text-anchor="middle" dominant-baseline="middle">atom spacing d</text><line class="phase" x1="210.0" y1="30.0" x2="210.0" y2="173.0" stroke-width="1.8"/><path class="fill-phase" d="M210.0,180.0 L205.7,169.9 L214.3,169.9 Z"/><line class="phase" x1="300.0" y1="30.0" x2="300.0" y2="173.0" stroke-width="1.8"/><path class="fill-phase" d="M300.0,180.0 L295.7,169.9 L304.3,169.9 Z"/><text class="t-phase small" x="310.0" y="36.0" text-anchor="start" dominant-baseline="middle">electron beam in</text><line class="one" x1="210.0" y1="182.0" x2="118.1" y2="72.5" stroke-width="2"/><path class="fill-one" d="M113.6,67.1 L123.4,72.1 L116.8,77.6 Z"/><line class="one" x1="300.0" y1="182.0" x2="208.1" y2="72.5" stroke-width="2"/><path class="fill-one" d="M203.6,67.1 L213.4,72.1 L206.8,77.6 Z"/><line class="ink" x1="210.0" y1="182.0" x2="262.8" y2="137.7" stroke-width="1.2" stroke-dasharray="4 3"/><line class="ink" x1="300.0" y1="182.0" x2="262.8" y2="137.7" stroke-width="4"/><text class="small" x="302.8" y="163.7" text-anchor="start" dominant-baseline="middle">extra path d sin θ</text><path class="phase" stroke-width="1.6" d="M300.0,136.0 A46,46 0 0 0 270.4,146.8"/><text class="t-phase big" x="280.0" y="120.0" text-anchor="middle" dominant-baseline="middle">θ</text></svg>
-      <figcaption><b>Figure 5.1 · Scattering from a row of atoms.</b> An electron beam comes straight down onto a row of atoms with spacing d. Waves leaving neighbouring atoms at angle θ from the beam travel different distances. The thick segment is the extra path, d sin θ.</figcaption>
+      <svg viewBox="0 0 640 262" role="img" aria-label="Electrons fall on a row of atoms. Waves leaving two neighboring atoms at angle theta differ in path by d sin theta"><circle class="fill-soft" cx="120" cy="200" r="16"/><circle class="zero" cx="120" cy="200" r="16" stroke-width="1.4"/><circle class="fill-soft" cx="210" cy="200" r="16"/><circle class="zero" cx="210" cy="200" r="16" stroke-width="1.4"/><circle class="fill-soft" cx="300" cy="200" r="16"/><circle class="zero" cx="300" cy="200" r="16" stroke-width="1.4"/><circle class="fill-soft" cx="390" cy="200" r="16"/><circle class="zero" cx="390" cy="200" r="16" stroke-width="1.4"/><circle class="fill-soft" cx="480" cy="200" r="16"/><circle class="zero" cx="480" cy="200" r="16" stroke-width="1.4"/><line class="ink" x1="210.0" y1="230.0" x2="300.0" y2="230.0" stroke-width="1.2"/><line class="ink" x1="210.0" y1="224.0" x2="210.0" y2="236.0" stroke-width="1.2"/><line class="ink" x1="300.0" y1="224.0" x2="300.0" y2="236.0" stroke-width="1.2"/><text class="small" x="255.0" y="248.0" text-anchor="middle" dominant-baseline="middle">atom spacing d</text><line class="phase" x1="210.0" y1="30.0" x2="210.0" y2="173.0" stroke-width="1.8"/><path class="fill-phase" d="M210.0,180.0 L205.7,169.9 L214.3,169.9 Z"/><line class="phase" x1="300.0" y1="30.0" x2="300.0" y2="173.0" stroke-width="1.8"/><path class="fill-phase" d="M300.0,180.0 L295.7,169.9 L304.3,169.9 Z"/><text class="t-phase small" x="310.0" y="36.0" text-anchor="start" dominant-baseline="middle">electron beam in</text><line class="one" x1="210.0" y1="182.0" x2="118.1" y2="72.5" stroke-width="2"/><path class="fill-one" d="M113.6,67.1 L123.4,72.1 L116.8,77.6 Z"/><line class="one" x1="300.0" y1="182.0" x2="208.1" y2="72.5" stroke-width="2"/><path class="fill-one" d="M203.6,67.1 L213.4,72.1 L206.8,77.6 Z"/><line class="ink" x1="210.0" y1="182.0" x2="262.8" y2="137.7" stroke-width="1.2" stroke-dasharray="4 3"/><line class="ink" x1="300.0" y1="182.0" x2="262.8" y2="137.7" stroke-width="4"/><text class="small" x="302.8" y="163.7" text-anchor="start" dominant-baseline="middle">extra path d sin θ</text><path class="phase" stroke-width="1.6" d="M300.0,136.0 A46,46 0 0 0 270.4,146.8"/><text class="t-phase big" x="280.0" y="120.0" text-anchor="middle" dominant-baseline="middle">θ</text></svg>
+      <figcaption><b>Figure 5.1 · Scattering from a row of atoms.</b> An electron beam comes straight down onto a row of atoms with spacing d. Waves leaving neighboring atoms at angle θ from the beam travel different distances. The thick segment is the extra path, d sin θ.</figcaption>
     </figure>
     <div class="prose">
       <p>In 1927 Clinton Davisson and Lester Germer, at Bell Labs, fired 54 eV electrons at a nickel crystal. They found a strong beam of electrons coming back at 50°. The rows of atoms on that nickel surface are 0.215 nm apart. Worked example 5.1 shows that de Broglie's wavelength predicts the angle. In the same year George Paget Thomson saw rings of diffracted electrons through thin metal foils. Today electron diffraction is a standard tool of materials science. Electron microscopes use it to identify crystal structures from a pattern of spots.</p>
@@ -352,10 +352,10 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">Each particle lands at one spot. Where it lands is random, but the odds follow the interference pattern of a wave going through both slits.</p>
-      <p>Light passing two narrow slits a distance d apart makes bright and dark stripes on a screen, called <dfn id="d-fringe">fringes</dfn>. Bright fringes appear where the paths from the two slits differ by a whole number of wavelengths. On a screen a distance L away, neighbouring bright fringes are separated by</p>
+      <p class="msg">Each particle lands at one spot. Where it lands is random, but the probabilities follow the interference pattern of a wave going through both slits.</p>
+      <p>Light passing two narrow slits a distance d apart makes bright and dark stripes on a screen, called <dfn id="d-fringe">fringes</dfn>. Bright fringes appear where the paths from the two slits differ by a whole number of wavelengths. On a screen a distance L away, neighboring bright fringes are separated by</p>
       <div class="eq">Δy = λ L / d</div>
-      <p>This formula holds when L is much larger than d, which is always the case in practice.</p>
+      <p>This formula needs the screen to be far away compared with d, and it holds for small angles, so near the center of the pattern. Further out, the bright fringes still sit where d sin θ = nλ, but they are no longer evenly spaced.</p>
     </div>
     <figure class="fig">
       <svg viewBox="0 0 680 322" role="img" aria-label="A source, a barrier with two slits a distance d apart, and a screen a distance L away. The pattern on the screen has bright bands spaced by delta y"><circle class="fill-zero" cx="50" cy="150" r="7"/><text class="small" x="50.0" y="176.0" text-anchor="middle" dominant-baseline="middle">source</text><rect class="fill-ink" x="196" y="30" width="8" height="88"/><rect class="fill-ink" x="196" y="132" width="8" height="36"/><rect class="fill-ink" x="196" y="182" width="8" height="88"/><line class="ink" x1="216.0" y1="125.0" x2="216.0" y2="175.0" stroke-width="1.2"/><line class="ink" x1="210.0" y1="125.0" x2="222.0" y2="125.0" stroke-width="1.2"/><line class="ink" x1="210.0" y1="175.0" x2="222.0" y2="175.0" stroke-width="1.2"/><text x="226.0" y="150.0" text-anchor="start" dominant-baseline="middle">d</text><line class="phase" x1="60.0" y1="150.0" x2="194.0" y2="125.0" stroke-width="1.4" stroke-dasharray="5 4"/><line class="phase" x1="60.0" y1="150.0" x2="194.0" y2="175.0" stroke-width="1.4" stroke-dasharray="5 4"/><line class="one" x1="204.0" y1="125.0" x2="560.0" y2="80.0" stroke-width="1.6"/><line class="one" x1="204.0" y1="175.0" x2="560.0" y2="80.0" stroke-width="1.6"/><rect class="fill-surface" x="560" y="20" width="14" height="260" stroke-width="1.4"/><path class="zero" stroke-width="2" d="M582.5,20.0 L582.6,22.2 L582.0,24.3 L580.9,26.5 L579.5,28.7 L578.4,30.8 L578.0,33.0 L578.5,35.2 L580.1,37.3 L582.5,39.5 L585.2,41.7 L587.5,43.8 L588.9,46.0 L588.8,48.2 L587.3,50.3 L584.6,52.5 L581.5,54.7 L579.0,56.8 L578.0,59.0 L579.1,61.2 L582.4,63.3 L587.3,65.5 L592.6,67.7 L597.2,69.8 L599.6,72.0 L599.1,74.2 L595.8,76.3 L590.4,78.5 L584.5,80.7 L579.8,82.8 L578.0,85.0 L580.0,87.2 L585.6,89.3 L593.9,91.5 L602.7,93.7 L609.8,95.8 L613.2,98.0 L611.9,100.2 L606.1,102.3 L597.3,104.5 L587.9,106.7 L580.7,108.8 L578.0,111.0 L580.9,113.2 L588.9,115.3 L600.3,117.5 L612.1,119.7 L621.3,121.8 L625.2,124.0 L622.7,126.2 L614.4,128.3 L602.6,130.5 L590.4,132.7 L581.4,134.8 L578.0,137.0 L581.4,139.2 L590.9,141.3 L603.8,143.5 L616.9,145.7 L626.5,147.8 L630.0,150.0 L626.5,152.2 L616.9,154.3 L603.8,156.5 L590.9,158.7 L581.4,160.8 L578.0,163.0 L581.4,165.2 L590.4,167.3 L602.6,169.5 L614.4,171.7 L622.7,173.8 L625.2,176.0 L621.3,178.2 L612.1,180.3 L600.3,182.5 L588.9,184.7 L580.9,186.8 L578.0,189.0 L580.7,191.2 L587.9,193.3 L597.3,195.5 L606.1,197.7 L611.9,199.8 L613.2,202.0 L609.8,204.2 L602.7,206.3 L593.9,208.5 L585.6,210.7 L580.0,212.8 L578.0,215.0 L579.8,217.2 L584.5,219.3 L590.4,221.5 L595.8,223.7 L599.1,225.8 L599.6,228.0 L597.2,230.2 L592.6,232.3 L587.3,234.5 L582.4,236.7 L579.1,238.8 L578.0,241.0 L579.0,243.2 L581.5,245.3 L584.6,247.5 L587.3,249.7 L588.8,251.8 L588.9,254.0 L587.5,256.2 L585.2,258.3 L582.5,260.5 L580.1,262.7 L578.5,264.8 L578.0,267.0 L578.4,269.2 L579.5,271.3 L580.9,273.5 L582.0,275.7 L582.6,277.8 L582.5,280.0"/><line class="ink" x1="642.0" y1="150.0" x2="642.0" y2="176.0" stroke-width="1.2"/><line class="ink" x1="636.0" y1="150.0" x2="648.0" y2="150.0" stroke-width="1.2"/><line class="ink" x1="636.0" y1="176.0" x2="648.0" y2="176.0" stroke-width="1.2"/><text x="652.0" y="163.0" text-anchor="start" dominant-baseline="middle">Δy</text><line class="ink" x1="200.0" y1="296.0" x2="560.0" y2="296.0" stroke-width="1.2"/><line class="ink" x1="200.0" y1="290.0" x2="200.0" y2="302.0" stroke-width="1.2"/><line class="ink" x1="560.0" y1="290.0" x2="560.0" y2="302.0" stroke-width="1.2"/><text class="small" x="380.0" y="312.0" text-anchor="middle" dominant-baseline="middle">distance to the screen L</text><text class="small" x="567.0" y="12.0" text-anchor="middle" dominant-baseline="middle">screen</text></svg>
@@ -363,7 +363,7 @@
     </figure>
     <div class="prose">
       <p>Now replace the light with electrons, and turn the source down until only one electron is in the apparatus at a time. In 1989 Akira Tonomura and his team at Hitachi did this, using an electron biprism, a device that splits an electron wave in two just as two slits do. Each electron arrived as a single dot at one place on the detector. The first few hundred dots looked scattered at random. After tens of thousands, the dots formed the fringes of a wave that had gone through both slits. Since then the same pattern has been seen with neutrons, with atoms, and with molecules of more than 2000 atoms.</p>
-      <p>One more twist. Put a detector at the slits that tells you which slit each electron went through. Then the fringes vanish, and the dots fill in a single smooth hump. Information about the path is called <dfn id="d-whichpath">which-path information</dfn>. Having it destroys the interference, exactly as blocking one path did in the <a href="FY2_Gates_and_Interference.html#s6">interferometer on page 2 of the qubit series</a>.</p>
+      <p>One more twist. Put a detector at the slits that tells you which slit each electron went through. Then the fringes vanish, and the dots fill in a single smooth hump. Information about the path is called <dfn id="d-whichpath">which-path information</dfn>. Having it destroys the interference, exactly as blocking one path did in the <a href="FY2_Gates_and_Interference.html#s6">interferometer of page 5</a>.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Build the pattern one particle at a time</div>
@@ -384,7 +384,7 @@
       <div class="wh"><b>Worked example 6.1</b> Fringe spacing for laser light</div>
       <div class="wq"><p>Light of wavelength 633 nm passes two slits 0.25 mm apart. How far apart are the bright fringes on a screen 1.0 m away?</p></div>
       <ol class="steps">
-        <li>Write everything in metres: λ = 6.33 × 10<sup>−7</sup> m, d = 2.5 × 10<sup>−4</sup> m, L = 1.0 m.</li>
+        <li>Write everything in meters: λ = 6.33 × 10<sup>−7</sup> m, d = 2.5 × 10<sup>−4</sup> m, L = 1.0 m.</li>
         <li>Δy = λL/d = (6.33 × 10<sup>−7</sup> × 1.0)/(2.5 × 10<sup>−4</sup>) = 2.5 × 10<sup>−3</sup> m = <b>2.5 mm</b>.</li>
       </ol>
       <p class="wa">2.5 mm, easy to see on a wall. Electron fringes are far finer and need an electron microscope to magnify them.</p>
@@ -402,17 +402,17 @@
     <div class="snum">07</div>
     <div>
       <h2>Wave and particle, together</h2>
-      <p class="sdek">Neither word alone describes an electron or a photon. Here is the rule that does, and the question it leaves for page 2.</p>
+      <p class="sdek">Neither word alone describes an electron or a photon. Here is the rule that does, and the question it leaves for page 8.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">A quantum object is detected as a particle, at one place. The odds of where follow from adding wave amplitudes and then squaring.</p>
-      <p>The name for the fact that light and matter show both behaviours is <dfn id="d-duality">wave-particle duality</dfn>. It does not mean an electron is sometimes a wave and sometimes a particle. It means one rule covers both. Every detection is a particle event: one click, one dot, one whole electron. The <em>probability</em> of a detection at each place is computed like the intensity of a wave. Add the contributions from every path, then take the square of the total. This is the same rule as the amplitudes a and b of the qubit pages, now applied to every point of space.</p>
-      <p>That raises a question. If an electron has an amplitude at every point, what is that amplitude, and how does it change in time? The amplitude as a function of position is called the wave function, and it is the subject of page 2.</p>
+      <p class="msg">A quantum object is detected as a particle, at one place. The probability of where follows from adding wave amplitudes and then squaring.</p>
+      <p>The name for the fact that light and matter show both behaviors is <dfn id="d-duality">wave-particle duality</dfn>. It does not mean an electron is sometimes a wave and sometimes a particle. It means one rule covers both. Every detection is a particle event, one click, one dot, one whole electron. The <em>probability</em> of a detection at each place is computed like the intensity of a wave. Add the contributions from every path, then take the square of the total. Each contribution is called a <dfn id="d-probamp">probability amplitude</dfn>. It plays the role of a wave's amplitude, but its square gives a probability instead of an intensity. The amplitudes a and b of <a href="FY1_The_Qubit_and_Measurement.html#s5">pages 4 and 5</a> are the same idea for a system with two outcomes.</p>
+      <p>That raises a question. If an electron has an amplitude at every point, what is that amplitude, and how does it change in time? The amplitude as a function of position is called the wave function, and it is the subject of page 8.</p>
     </div>
     <div class="quiz" data-q="q12"></div>
-    <p class="takeaway">Quantum objects arrive as particles but spread their odds like waves, so you add amplitudes over the paths and then square.</p>
+    <p class="takeaway">Quantum objects arrive as particles but spread their probabilities like waves, so you add amplitudes over the paths and then square.</p>
   </div></div>
 </section>
 
@@ -422,7 +422,7 @@
     <div class="snum">08</div>
     <div>
       <h2>The rules on one card</h2>
-      <p class="sdek">Five equations carry this page. Page 2 starts from the last line.</p>
+      <p class="sdek">Five equations carry this page. Page 8 starts from the last line.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
@@ -450,6 +450,7 @@
       <dt>photoelectric effect</dt><dd>Light knocking electrons out of a metal surface. <a href="#d-photoelectric">section 02</a></dd>
       <dt>photon</dt><dd>An indivisible lump of light energy. <a href="#d-photon">section 02</a></dd>
       <dt>Planck's constant</dt><dd>The constant h = 6.626 × 10⁻³⁴ J·s that links a photon's energy to its frequency, E = hf. <a href="#d-planck">section 02</a></dd>
+      <dt>probability amplitude</dt><dd>A contribution to the amplitude for an outcome. Contributions are added, and the square of the total gives the probability. <a href="#d-probamp">section 07</a></dd>
       <dt>stopping voltage</dt><dd>The voltage that just stops the fastest electrons freed by light. In volts it equals their energy in eV. <a href="#d-stopping">section 02</a></dd>
       <dt>threshold frequency</dt><dd>The lowest light frequency that frees electrons from a metal, f₀ = W/h. <a href="#d-threshold">section 02</a></dd>
       <dt>wave</dt><dd>A pattern that repeats in space and time while it travels. <a href="#d-wave">section 01</a></dd>
@@ -464,7 +465,7 @@
 <nav class="pager" aria-label="Previous and next module"></nav>
 
 <footer>
-  Page 1 of a six-page introduction to the foundations of quantum mechanics for first-year college students.<br>
+  MatSciEd Quantum · page 7 of 14 · part 3, Quantum foundations.<br>
   The interactive figures are computed live in the browser.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
@@ -501,7 +502,7 @@ function sci(v,d){if(v===0)return "0";const e=Math.floor(Math.log10(Math.abs(v))
   if(e>=-2&&e<=3)return String(+v.toPrecision(d||3));return m.toFixed((d||3)-1)+" × 10<sup>"+(e<0?"−":"")+Math.abs(e)+"</sup>";}
 function sciPlain(v,d){if(v===0)return "0";const e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);
   if(e>=-2&&e<=3)return v.toPrecision(d||3);const sup="⁰¹²³⁴⁵⁶⁷⁸⁹";return m.toFixed((d||3)-1)+"×10"+(e<0?"⁻":"")+String(Math.abs(e)).split("").map(c=>sup[+c]).join("");}
-/* colour of visible light, roughly */
+/* color of visible light, roughly */
 function lightColor(nm){
   let r=0,g=0,b=0;
   if(nm<380)return "rgb(150,120,200)";
@@ -510,7 +511,7 @@ function lightColor(nm){
   const k=nm>680?0.3+0.7*(700-nm)/20:nm<420?0.3+0.7*(nm-380)/40:1;
   return "rgb("+Math.round(255*Math.pow(r*k,0.8))+","+Math.round(255*Math.pow(g*k,0.8))+","+Math.round(255*Math.pow(b*k,0.8))+")";
 }
-/* two-slit probability density on the screen, y in px from the centre */
+/* two-slit probability density on the screen, y in px from the center */
 function slitP(y,fringe,watch){const env=y===0?1:Math.pow(Math.sin(Math.PI*y/130)/(Math.PI*y/130),2);return watch?env:env*Math.pow(Math.cos(Math.PI*y/fringe),2);}
 function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.random()<slitP(y,fringe,watch))return y;}}
 
@@ -605,7 +606,7 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 (function(){
   const cv=$("dbCv"),g=setup(cv),V=$("dbV");
   const PARTS=[["electron",9.109e-31],["neutron",1.675e-27],["C₆₀ molecule",1.197e-24],["dust grain, 1 µg",1e-9],["baseball",0.145]];let pi=0;
-  const REFS=[[1e-15,"proton"],[2.15e-10,"atom spacing"],[5e-7,"visible light"],[1e-4,"human hair"],[1,"one metre"]];
+  const REFS=[[1e-15,"proton"],[2.15e-10,"atom spacing"],[5e-7,"visible light"],[1e-4,"human hair"],[1,"one meter"]];
   const btn=PARTS.map((p,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=p[0];b.onclick=()=>{pi=i;upd();};$("dbPart").appendChild(b);return b;});
   const speed=()=>Math.pow(10,7*(+V.value)/1000);
   function draw(lam){
@@ -719,15 +720,15 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 /* ================= check-ups ================= */
 const near=(v,x,tol)=>Math.abs(v-x)<=tol;
 quizEngine([
-  {id:"q1",sec:"01",type:"num",unit:"nm",q:"A light wave has a frequency of 5.0 × 10¹⁴ Hz. What is its wavelength, in nanometres?",
+  {id:"q1",sec:"01",type:"num",unit:"nm",q:"A light wave has a frequency of 5.0 × 10¹⁴ Hz. What is its wavelength, in nanometers?",
    ok:v=>near(v,600,3),
-   hint:v=>near(v,6e-7,1e-8)?"That is the right answer in metres. Convert to nanometres, where 1 nm = 10⁻⁹ m.":"Use λ = c/f with c = 3.00 × 10⁸ m/s, then convert metres to nanometres.",
+   hint:v=>near(v,6e-7,1e-8)?"That is the right answer in meters. Convert to nanometers, where 1 nm = 10⁻⁹ m.":"Use λ = c/f with c = 3.00 × 10⁸ m/s, then convert meters to nanometers.",
    sol:"λ = (3.00 × 10⁸)/(5.0 × 10¹⁴) = 6.0 × 10⁻⁷ m = 600 nm. That is orange light."},
   {id:"q2",sec:"02",type:"num",unit:"eV",q:"What is the energy of one photon of wavelength 620 nm, in electron volts?",
    ok:v=>near(v,2.00,0.02),
    hint:v=>near(v,0.5,0.01)?"You divided the wavelength by 1240. It goes the other way, E = 1240/λ.":"Use E (in eV) = 1240/λ (in nm).",
    sol:"E = 1240/620 = 2.00 eV."},
-  {id:"q3",sec:"02",type:"mc",q:"Light above the threshold frequency shines on a metal. You double the brightness and keep the colour. What happens?",
+  {id:"q3",sec:"02",type:"mc",q:"Light above the threshold frequency shines on a metal. You double the brightness and keep the color. What happens?",
    opts:[["The electrons come out twice as fast","Each electron still gets one photon of the same energy hf, so its top energy is unchanged."],
          ["Twice as many electrons come out, with the same top energy",null],
          ["The top energy of the electrons doubles","KE_max = hf − W depends on the frequency only. Brightness does not appear in it."],
@@ -742,7 +743,7 @@ quizEngine([
    ok:v=>v>=13&&v<=13.8,
    hint:v=>near(v,1.34,0.05)?"Right digits, wrong power of ten. The question asks in units of 10¹⁵.":near(v,2.33,0.05)?"2.33 eV is the energy of one photon. Convert it to joules and divide the power by it.":"Photon energy 1240/532 eV, times 1.602 × 10⁻¹⁹ J per eV. Then divide 5.0 × 10⁻³ J/s by it.",
    sol:"One photon: 1240/532 = 2.33 eV = 3.73 × 10⁻¹⁹ J. Photons per second: (5.0 × 10⁻³)/(3.73 × 10⁻¹⁹) = 1.34 × 10¹⁶, which is 13.4 × 10¹⁵."},
-  {id:"q6",sec:"04",type:"num",unit:"nm",q:"An electron is accelerated from rest through 150 V. What is its de Broglie wavelength, in nanometres?",
+  {id:"q6",sec:"04",type:"num",unit:"nm",q:"An electron is accelerated from rest through 150 V. What is its de Broglie wavelength, in nanometers?",
    ok:v=>near(v,0.100,0.002),
    hint:v=>near(v,0.0082,0.0005)?"You divided by 150 instead of by √150.":"Use λ = 1.226 nm/√V.",
    sol:"λ = 1.226/√150 = 1.226/12.25 = 0.100 nm."},
@@ -757,9 +758,9 @@ quizEngine([
    ok:v=>v>=27&&v<=28.5,
    hint:v=>near(v,0.465,0.01)?"0.465 is sin θ. Take the inverse sine to get the angle.":near(v,62.3,1)?"That is 90° minus the answer. θ is measured from the incoming beam, with sin θ = λ/d.":"Use sin θ = λ/d for n = 1.",
    sol:"sin θ = 0.100/0.215 = 0.465, so θ = 27.7°. Compared with 54 V, the faster electrons have a shorter wavelength and scatter to a smaller angle."},
-  {id:"q9",sec:"06",type:"num",unit:"mm",q:"Light of wavelength 500 nm passes two slits 0.20 mm apart. How far apart are the bright fringes on a screen 2.0 m away, in millimetres?",
+  {id:"q9",sec:"06",type:"num",unit:"mm",q:"Light of wavelength 500 nm passes two slits 0.20 mm apart. How far apart are the bright fringes on a screen 2.0 m away, in millimeters?",
    ok:v=>near(v,5.0,0.05),
-   hint:v=>near(v,0.005,0.0002)?"That is the answer in metres. Convert to millimetres.":"Use Δy = λL/d, with every length in metres.",
+   hint:v=>near(v,0.005,0.0002)?"That is the answer in meters. Convert to millimeters.":"Use Δy = λL/d, with every length in meters.",
    sol:"Δy = (5.00 × 10⁻⁷ × 2.0)/(2.0 × 10⁻⁴) = 5.0 × 10⁻³ m = 5.0 mm."},
   {id:"q10",sec:"06",type:"mc",q:"You add detectors that record which slit each electron passes through. What happens to the pattern on the screen?",
    opts:[["The fringes stay, but each electron is recorded twice","Each electron is recorded at one slit only. It never splits."],
@@ -772,16 +773,16 @@ quizEngine([
    opts:[["A faint copy of the full fringe pattern","A single electron is never spread out on the screen. It makes one dot."],
          ["One dot, at a place that cannot be predicted, though some places are more likely than others",null],
          ["Two dots, one behind each slit","One electron makes one dot, and not necessarily behind a slit."],
-         ["One dot, always at the centre","The centre is the most likely place, but the dot can land anywhere the pattern is not zero."]],
+         ["One dot, always at the center","The center is the most likely place, but the dot can land anywhere the pattern is not zero."]],
    ans:1,
-   sol:"Each electron is detected whole, at one place. Where is random. The pattern only shows up as the shape of the pile of many dots, just like the probabilities on the qubit pages."},
+   sol:"Each electron is detected whole, at one place. Where is random. The pattern only shows up as the shape of the pile of many dots, just like the probabilities on pages 4 and 5."},
   {id:"q12",sec:"07",type:"mc",q:"Which statement best describes wave-particle duality?",
    opts:[["An electron is a particle that rides on a wave","There is no separate wave carrying a particle along. There is one object, described by amplitudes."],
          ["Electrons are waves while moving and particles when they stop","In the double slit the electrons are moving the whole time, yet each one is detected as a single dot."],
-         ["Each detection happens at one place, and the odds of where are found by adding amplitudes and squaring",null],
+         ["Each detection happens at one place, and the probability of where is found by adding amplitudes and squaring",null],
          ["Whether something is a wave or a particle depends on its mass","Mass sets how big the wavelength is, but every object follows the same rule."]],
    ans:2,
-   sol:"Detections are always particle events, one click or one dot. The probability of each detection follows wave rules. You add the amplitudes for every path and then square. Page 2 calls the amplitude at each place the wave function."}
+   sol:"Detections are always particle events, one click or one dot. The probability of each detection follows wave rules. You add the amplitudes for every path and then square. Page 8 calls the amplitude at each place the wave function."}
 ],"qf1-quiz-v1");
 
 tocBuild();

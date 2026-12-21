@@ -1,18 +1,6 @@
-/* MatSciEd Quantum: the three high-school modules. Friendlier density, the hook and
-   try-at-home boxes, teacher notes, and a few components used only there. */
-body{font-size:1.156rem;line-height:1.62}
-.prose{max-width:60ch}
-h2{font-size:clamp(1.55rem,3.2vw,2.1rem)}
-.msg{font-size:1.28rem}
-.sdek{font-size:1.04rem}
-.bench .bbody{padding:20px 18px}
-.btn{font-size:.917rem;padding:8px 13px}
-.btn.big{font-size:1rem;padding:10px 16px}
-.ctrl > label{font-size:.837rem}
-input[type=range]::-webkit-slider-thumb{width:18px;height:18px;margin-top:-7.5px}
-input[type=range]::-moz-range-thumb{width:16px;height:16px}
-.series{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
-.series b{color:var(--zero);font-weight:500}
+/* MatSciEd Quantum: components used only on pages 1 to 3, the hook and try-at-home boxes,
+   teacher notes and a few widgets. Type sizes and spacing come from the shared stylesheets,
+   so these pages look like the others. Loaded last. */
 .hook{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 18px;align-items:start;border:1px solid var(--rule);border-left:3px solid var(--one);background:var(--surface);border-radius:0 4px 4px 0;padding:16px 20px;margin:24px 0}
 .hook .hk{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.14em;text-transform:uppercase;color:var(--one);padding-top:4px;white-space:nowrap}
 .hook p{margin:0;font-size:1.02rem;color:var(--ink-2)}

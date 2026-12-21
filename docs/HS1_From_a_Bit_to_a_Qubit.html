@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="High-school page 1 of 3: switches, coins, the qubit as an arrow with a height rule, why looking changes it, turning it, and the hidden direction.">
+<meta name="description" content="Page 1 of 14, part 1: switches, coins, the qubit as an arrow with a height rule, why looking changes it, turning it, and the hidden direction.">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
+<link rel="stylesheet" href="assets/quantum-firstyear.css">
 <link rel="stylesheet" href="assets/quantum-highschool.css">
 <div class="ufbar">
   <div class="ufbar-in">
@@ -29,9 +30,9 @@
 
 <div class="top">
   <div class="topin">
-    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All modules"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Modules</span></button>
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All pages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Pages</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>From a Bit to a Qubit</b> &nbsp;/&nbsp; high school</div>
+    <div class="brand"><b>From a Bit to a Qubit</b> &nbsp;/&nbsp; page 1 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -40,12 +41,21 @@
 
 <header class="hero">
   <div>
-    <div class="series"><b>Quantum for high school</b> · page 1 of 3</div>
+    <div class="series"><b>Part 1 · A first look</b> · page 1 of 14</div>
     <div class="kicker">Start with something you already know</div>
     <h1>From a bit to a qubit</h1>
     <p class="stand">Every photo, song, and message on your phone is stored as bits. A bit is a switch that is either off or on. A qubit is the quantum version, and it is not a switch. It is an arrow. This page shows you the arrow, how to read it, and why reading it is the strange part.</p>
-    <div class="assume">
-      <h4>What you need to know already</h4>
+    <div class="goals">
+      <h4>By the end of this page you can</h4>
+      <ol>
+        <li>Count how many patterns a row of bits can hold.</li>
+        <li>Turn the height of a qubit's arrow into the probability of reading 0.</li>
+        <li>Explain why looking at a qubit changes it.</li>
+        <li>Show with one turn that two arrows of the same height can still be different.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What this page assumes</h4>
       <ol>
         <li><b>Counting in twos.</b> If you know that four switches can be set 16 different ways, you are fine.</li>
         <li><b>A coin flip.</b> Heads half the time, tails half the time, and you cannot say which before you look.</li>
@@ -89,7 +99,7 @@
       </div>
       <div class="bfoot"><b>Why doubling matters.</b> Ten switches give 1024 patterns. Twenty give about a million. Forty give about a trillion. Bits are cheap, and computers get their power from having enormous numbers of them.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">This section establishes n bits ↔ 2<sup>n</sup> states, which is the baseline that section 06 and page 2 contrast against. The binary-to-decimal readout is optional. What matters is the doubling rule, since students will need it when the page claims that n qubits require 2<sup>n</sup> numbers to describe. No probabilistic content yet; the switches are deterministic on purpose.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">This section establishes n bits ↔ 2<sup>n</sup> states, which is the baseline that section 06 and page 2 contrast against. The binary-to-decimal readout is optional. What matters is the doubling rule, since students will need it when the page claims that n qubits require 2<sup>n</sup> numbers to describe. There is no probability yet. The switches are deterministic on purpose.</div></details>
     <div class="quiz" data-q="q1"></div>
   </div></div>
 </section>
@@ -105,7 +115,7 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">One flip tells you almost nothing. A hundred flips tell you the odds.</p>
+      <p class="msg">One flip tells you almost nothing. A hundred flips tell you the probability of heads, the share of flips that land heads.</p>
       <p>This coin can be weighted. Slide the weight, flip it once, then flip it a hundred times. Notice that a single flip never tells you the weight. Only the pile of results does. Heads is 0 and tails is 1 from here on.</p>
     </div>
     <div class="bench">
@@ -113,7 +123,7 @@
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="grow stack" style="flex:1 1 260px">
-            <div class="ctrl"><label for="cnW">Chance of heads (0) <span class="v" id="cnWV"></span></label><input type="range" id="cnW" min="0" max="100" value="70" step="1"></div>
+            <div class="ctrl"><label for="cnW">Probability of heads (0) <span class="v" id="cnWV"></span></label><input type="range" id="cnW" min="0" max="100" value="70" step="1"></div>
             <div class="row" style="align-items:center;gap:14px">
               <button class="btn big" id="cnOne">Flip once</button>
               <div class="outcome" id="cnOut">·</div>
@@ -140,15 +150,15 @@
     <div class="snum">03</div>
     <div>
       <h2>A qubit is an arrow</h2>
-      <p class="sdek">Straight up means 0. Straight down means 1. Anywhere in between is a qubit, and the height of the arrow tip sets the odds.</p>
+      <p class="sdek">Straight up means 0. Straight down means 1. Anywhere in between is a qubit, and the height of the arrow tip sets the probabilities.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">The height of the tip, on a ruler from −1 to +1, tells you the chance of reading 0.</p>
-      <div class="eq">chance of 0 = (1 + height) / 2<br><span class="c">and, if you know cosine,</span><br>height = cos(tilt from straight up)</div>
-      <p>Tilt the arrow. When it points straight up the height is +1 and the chance of 0 is 100 percent. Straight down, the height is −1 and the chance of 0 is zero. Sideways, the height is 0 and it is a fair coin. The arrow lives on a sphere, and you can drag the sphere to see it from any side.</p>
-      <div class="note"><b>Why is 0 at the top?</b> Because 0 is the qubit's resting state, the one with the lowest energy, and physicists draw the resting state at the top. Every textbook and every real quantum computer does it this way, so this page does too. If you know digital electronics, where 0 is the low voltage and 1 is the high one, this feels backwards for about a day. Then it stops.</div>
+      <p class="msg">The height of the tip, on a ruler from −1 to +1, tells you the probability of reading 0.</p>
+      <div class="eq">probability of 0 = (1 + height) / 2<br><span class="c">and, if you know cosine,</span><br>height = cos(tilt from straight up)</div>
+      <p>Tilt the arrow. When it points straight up the height is +1 and the probability of 0 is 100 percent. Straight down, the height is −1 and the probability of 0 is zero. Sideways, the height is 0 and it is a fair coin. The arrow lives on a sphere, and you can drag the sphere to see it from any side.</p>
+      <div class="note"><b>Why is 0 at the top?</b> It is a choice of drawing. In most quantum computers 0 is the qubit's resting state, the one with the lowest energy, and the usual picture puts it at the top. This page does too. If you know digital electronics, where 0 is the low voltage and 1 is the high one, this feels backwards for about a day. Then it stops.</div>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The arrow and its ruler</div>
@@ -164,15 +174,15 @@
           </div>
           <div class="grow stack" style="flex:1 1 240px">
             <div class="ctrl"><label for="arTh">Tilt from straight up <span class="v" id="arThV"></span></label><input type="range" id="arTh" min="0" max="180" value="50" step="1"></div>
-            <div class="bigpct" id="arPct">75%<small>chance of reading 0</small></div>
+            <div class="bigpct" id="arPct">75%<small>probability of reading 0</small></div>
             <div class="pbar" id="arbars"></div>
             <div class="btnrow" id="arPresets"></div>
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Not a picture of a spinning thing.</b> The arrow is a way of drawing the odds. A real qubit might be a single electron, an atom, or a tiny loop of wire colder than deep space. In every case the same arrow describes it.</div>
+      <div class="bfoot"><b>Not a picture of a spinning thing.</b> The arrow is a way of drawing the probabilities. A real qubit might be a single electron, an atom, or a tiny loop of wire colder than deep space. In every case the same arrow describes it.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">This is the Bloch sphere with the phase suppressed until section 06. The height rule P(0) = (1 + cos θ)/2 is exactly cos²(θ/2) by the half-angle identity, and is chosen because it needs no half angle and can be read off a ruler. The state is |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩ with real amplitudes. The word "sphere" rather than "circle" is deliberate, so that the second angle has somewhere to go later. The pole convention is the universal one: |0⟩ is the +1 eigenstate of Z and sits at the north pole. For a spin qubit |0⟩ = |↑⟩; for superconducting, trapped-ion, and most other qubits it is the ground state. Students coming from digital logic expect 1 to be "high," and the note above heads that off.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">This is the Bloch sphere with the phase suppressed until section 06. The height rule P(0) = (1 + cos θ)/2 is exactly cos²(θ/2) by the half-angle identity, and is chosen since it needs no half angle and can be read off a ruler. The state is |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩ with real amplitudes. The word "sphere" rather than "circle" is deliberate, so that the second angle has somewhere to go later. The pole convention is the one used in quantum computing. |0⟩ is the +1 eigenstate of Z and sits at the north pole, and for superconducting and trapped-ion qubits it is the ground state. Texts on magnetic resonance and on the optical Bloch equations often put the ground state at the south pole instead. Students coming from digital logic expect 1 to be "high," and the note above heads that off.</div></details>
     <div class="quiz" data-q="q2"></div>
   </div></div>
 </section>
@@ -189,7 +199,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">You never see the tilt. You see a 0 or a 1, and afterwards the arrow points that way.</p>
-      <p>Set a tilt, then press Look. The arrow snaps to one of the poles, with the odds from the height rule. Press Look again and you get the same answer every time, because the arrow is now at a pole. To get a tilted arrow back you have to prepare it again. That is what Reset does.</p>
+      <p>Set a tilt, then press Look. The arrow snaps to one of the poles, with the probabilities from the height rule. Press Look again and you get the same answer every time, since the arrow is now at a pole. To get a tilted arrow back you have to prepare it again. That is what Reset does.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Prepare, look, look again</div>
@@ -213,7 +223,7 @@
       </div>
       <div class="bfoot"><b>The rule in one line.</b> Before you look, a qubit can be anywhere on the sphere. The moment you look, it becomes an ordinary bit. Everything clever a quantum computer does happens before anyone looks.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">The projective measurement postulate, presented as a game mechanic rather than a mystery. Two things students commonly get wrong are addressed by the two buttons: a repeated measurement gives the same result (the state has collapsed onto an eigenstate), and the statistics of many prepare-and-measure cycles recover the height rule. Avoid the phrase "the qubit is 0 and 1 at the same time." The arrow picture makes it unnecessary.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">The projective measurement postulate, presented as a game mechanic rather than a mystery. Two things students commonly get wrong are addressed by the two buttons. A repeated measurement gives the same result (the state has collapsed onto an eigenstate), and the statistics of many prepare-and-measure cycles recover the height rule. Avoid the phrase "the qubit is 0 and 1 at the same time." The arrow picture makes it unnecessary.</div></details>
     <div class="quiz" data-q="q3"></div>
   </div></div>
 </section>
@@ -231,7 +241,7 @@
     <div class="prose">
       <p class="msg">Every operation a quantum computer can do to one qubit is a rotation of the sphere.</p>
       <p>Press the buttons and watch. Each one is a turn around some axis, and the dashed line shows the axis while the turn happens.</p>
-      <p><b>Flip</b> is a half turn around a sideways axis. It turns the arrow upside down, which is the quantum version of NOT. <b>Quarter turn</b> is a quarter turn around the vertical axis. It changes where the arrow points around the sphere but not how high it is, so the odds do not change. <b>Tip sideways</b> is the odd one. It is a half turn around a <em>tilted</em> axis, the one that sits halfway between straight up and "toward you". A half turn around that axis swaps up with toward-you. So an arrow that points up ends up pointing toward you, flat on the equator, and a certain 0 becomes a fair coin. Do a turn, then look, and the odds follow the new height.</p>
+      <p><b>Flip</b> is a half turn around a sideways axis. It turns the arrow upside down, which is the quantum version of NOT. <b>Quarter turn</b> is a quarter turn around the vertical axis. It changes where the arrow points around the sphere but not how high it is, so the probabilities do not change. <b>Tip sideways</b> is the odd one. It is a half turn around a <em>tilted</em> axis, the one that sits halfway between straight up and "toward you". A half turn around that axis swaps up with toward-you. So an arrow that points up ends up pointing toward you, flat on the equator, and a certain 0 becomes a fair coin. Do a turn, then look, and the probabilities follow the new height.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Three turns</div>
@@ -249,13 +259,13 @@
             </div>
             <div class="btnrow"><button class="btn ghost" id="gtUndo">Undo</button><button class="btn ghost" id="gtReset">Back to 0</button><button class="btn" id="gtLook">Look</button></div>
             <div class="circ" id="gtCirc"></div>
-            <div class="bigpct" id="gtPct">100%<small>chance of reading 0</small></div>
+            <div class="bigpct" id="gtPct">100%<small>probability of reading 0</small></div>
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>A puzzle to try.</b> Start at 0. Tip sideways, then tip sideways again. The arrow comes back to 0, because two half turns around the same axis make a full turn. Now start at 0 again and do tip sideways, quarter turn, quarter turn, tip sideways. Look. You get 1 every time. The two quarter turns in the middle never changed the odds, and yet the answer changed from 0 to 1. Something a look cannot see happened in between. The next section shows what.</div>
+      <div class="bfoot"><b>A puzzle to try.</b> Start at 0. Tip sideways, then tip sideways again. The arrow comes back to 0, since two half turns around the same axis make a full turn. Now start at 0 again and do tip sideways, quarter turn, quarter turn, tip sideways. Look. You get 1 every time. The two quarter turns in the middle never changed the probabilities, and yet the answer changed from 0 to 1. Something a look cannot see happened in between. The next section shows what.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">Flip is the Pauli X gate (a π rotation about x). Tip sideways is the Hadamard (a π rotation about the axis halfway between x and z, which carries a pole to the equator). Quarter turn is the S gate (a π/2 rotation about z). Two S gates make a Z, and H·Z·H = X, which is the puzzle in the footer. All single-qubit gates are rotations because they must preserve the length of the state vector. The circuit strip records the sequence in the usual left-to-right notation.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">Flip is the Pauli X gate (a π rotation about x). Tip sideways is the Hadamard (a π rotation about the axis halfway between x and z, which carries a pole to the equator). Quarter turn is the S gate (a π/2 rotation about z). Two S gates make a Z, and H·Z·H = X, which is the puzzle in the footer. All single-qubit gates are rotations since they must preserve the length of the state vector. The circuit strip records the sequence in the usual left-to-right notation.</div></details>
   </div></div>
 </section>
 
@@ -270,12 +280,12 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">The arrow can point toward you or away from you, and the odds do not change. This hidden direction is where quantum computing lives.</p>
+      <p class="msg">The arrow can point toward you or away from you, and the probabilities do not change. This hidden direction is where quantum computing lives.</p>
       <p>The slider below sets the hidden direction of a second arrow. Both arrows lie flat on the equator, so both have height 0 and both read 0 half the time. Looking cannot tell them apart, no matter how many times you look. Are they really different, or is the hidden direction just a story?</p>
-      <p>Here is the experiment that settles it. Apply the same "tip sideways" from section 05 to both arrows, then look. Remember what that turn is: a half turn around the tilted axis halfway between up and toward-you, and it swaps those two directions. So the arrow that points toward you ends up straight up, a certain 0. The arrow that points away from you ends up straight down, a certain 1. Same height before, opposite heights after. The hidden direction was real, and one turn made it visible.</p>
+      <p>Here is the experiment that settles it. Apply the same "tip sideways" from section 05 to both arrows, then look. Remember what that turn is, a half turn around the tilted axis halfway between up and toward-you, and it swaps those two directions. So the arrow that points toward you ends up straight up, a certain 0. The arrow that points away from you ends up straight down, a certain 1. Same height before, opposite heights after. The hidden direction was real, and one turn made it visible.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Same odds, different arrow</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Same probabilities, different arrow</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
@@ -294,7 +304,7 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Back to the puzzle from section 05.</b> After the first tip the arrow lies flat, pointing toward you. Two quarter turns around the vertical axis spin it halfway round, so it now points away from you. Same height, same odds, but it is now arrow B from this bench. The second tip swaps away-from-you with straight down, and that is why you read 1 every time. Without the quarter turns it is arrow A, the second tip sends it back up, and you read 0.<br><br><b>Why only "toward" and "away" get separated.</b> The tilted axis swaps up with toward-you, and leaves left and right alone. So an arrow pointing left or right stays flat after the tip and still reads like a coin. Set the second arrow to 90° and try it. Only the toward-or-away part of the hidden direction turns into height. Physicists call the hidden direction the phase, and this experiment is how they check it is there.</div>
+      <div class="bfoot"><b>Back to the puzzle from section 05.</b> After the first tip the arrow lies flat, pointing toward you. Two quarter turns around the vertical axis spin it halfway round, so it now points away from you. Same height, same probabilities, but it is now arrow B from this bench. The second tip swaps away-from-you with straight down, and that is why you read 1 every time. Without the quarter turns it is arrow A, the second tip sends it back up, and you read 0.<br><br><b>Why only "toward" and "away" get separated.</b> The tilted axis swaps up with toward-you, and leaves left and right alone. So an arrow pointing left or right stays flat after the tip and still reads like a coin. Set the second arrow to 90° and try it. Only the toward-or-away part of the hidden direction turns into height. Physicists call the hidden direction the phase, and this experiment is how they check it is there.</div>
     </div>
     <details class="teacher"><summary>For teachers</summary><div class="tb">The azimuthal angle φ, the relative phase between the two amplitudes. |+⟩ and |−⟩ are indistinguishable under a Z-basis measurement and become |0⟩ and |1⟩ after a Hadamard. This is the entire mechanism behind interference on page 2, so it is worth slowing down here. Students should leave with the picture that a measurement reads latitude only, and that longitude is accessed by rotating first.</div></details>
     <div class="quiz" data-q="q4"></div>
@@ -318,7 +328,7 @@
     </div>
     <div class="hook">
       <div class="hk">Why this matters</div>
-      <p><b>A qubit is a bit with a direction, and direction is what waves have.</b> Because of that, a machine built from qubits can make wrong answers cancel out the way sound waves cancel in noise-cancelling headphones. That is what page 2 is about. And because the arrow turns at a rate set by the field around it, a single qubit is also a sensor, which is page 3. Both ideas rest on the hidden direction you just saw.</p>
+      <p><b>A qubit is a bit with a direction, and direction is what waves have.</b> So a machine built from qubits can make wrong answers cancel out the way sound waves cancel in noise-cancelling headphones. That is what page 2 is about. And since the arrow turns at a rate set by the field around it, a single qubit is also a sensor, which is page 3. Both ideas rest on the hidden direction you just saw.</p>
     </div>
     <div class="home">
       <div class="hh"><b>Try this at home</b> &nbsp;two experiments, no lab needed</div>
@@ -330,12 +340,12 @@
           <h5 style="margin-top:12px">Experiment 2, the hidden direction of light</h5>
           <ol><li>Look at a phone screen through polarized sunglasses.</li><li>Slowly rotate the glasses. At one angle the screen goes dark.</li><li>Light from the screen has a direction you cannot see with your eyes. The glasses are a "tip sideways" that makes it visible, exactly like section 06.</li></ol>
         </div>
-        <div class="why"><b>Why these two.</b> The first shows that odds only show up in a pile of results, never in one result. The second shows that a hidden direction can be real and invisible at the same time, until you do the right turn.</div>
+        <div class="why"><b>Why these two.</b> The first shows that probabilities only show up in a pile of results, never in one result. The second shows that a hidden direction can be real and invisible at the same time, until you do the right turn.</div>
       </div>
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
     <div class="prose" style="margin-top:22px">
-      <p>Next: <em>Finding an Answer with Waves</em>, which takes the hidden direction and turns it into a search that finds one box out of four in a single try.</p>
+      <p>Next comes page 2, <em>Finding an Answer with Waves</em>, which takes the hidden direction and turns it into a search that finds one box out of four in a single try.</p>
     </div>
   </div></div>
 </section>
@@ -343,7 +353,7 @@
 <nav class="pager" aria-label="Previous and next module"></nav>
 
 <footer>
-  Page 1 of a three-page introduction to qubits for high-school students.<br>
+  MatSciEd Quantum · page 1 of 14 · part 1, A first look.<br>
   All figures are computed live in the browser.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
@@ -884,7 +894,7 @@ function drawRuler(g,cv,h,col){
     sph.r=vecOf(th,25);sph.len=1;sph.draw();
     drawRuler(rg,rc,h,h>=0?C("zero"):C("one"));
     document.getElementById("arThV").textContent=th+"°";
-    document.getElementById("arPct").innerHTML=Math.round(100*p)+"%<small>chance of reading 0 · (1 + "+(h>=0?"":"−")+Math.abs(h).toFixed(2)+") / 2</small>";
+    document.getElementById("arPct").innerHTML=Math.round(100*p)+"%<small>probability of reading 0 · (1 + "+(h>=0?"":"−")+Math.abs(h).toFixed(2)+") / 2</small>";
     pctBars(document.getElementById("arbars"),p);
   }
   TH.oninput=upd;redraws.push(upd);upd();
@@ -902,7 +912,7 @@ function drawRuler(g,cv,h,col){
     const p=p0h(Math.cos(+TH.value*D2R));
     document.getElementById("lkCap").textContent=looked===null?"prepared, not yet looked at":"looked at: the arrow is now at "+looked+" and stays there";
     document.getElementById("lkread").innerHTML=
-      '<span class="k">chance of 0 from the height</span>'+Math.round(100*p)+'%'+
+      '<span class="k">probability of 0 from the height</span>'+Math.round(100*p)+'%'+
       (looked===null?'<br><span class="k">arrow</span>tilted, no one has looked':'<br><span class="k">arrow</span>at pole '+looked+'. Look again and you get '+looked+' for certain.');
   }
   function look(){
@@ -935,7 +945,7 @@ function drawRuler(g,cv,h,col){
   function paint(){
     sph.r=r;sph.len=1;sph.draw();
     const p=p0h(r[2]);
-    document.getElementById("gtPct").innerHTML=Math.round(100*p)+"%<small>chance of reading 0</small>";
+    document.getElementById("gtPct").innerHTML=Math.round(100*p)+"%<small>probability of reading 0</small>";
     let h='<span class="ket">start at 0</span><span class="wire"></span>';hist.forEach(x=>{h+='<span class="op'+(x.k==="Z"?" ph":"")+'">'+GATES[x.k].label+'</span><span class="wire"></span>';});h+='<span class="mtr">look</span>';
     document.getElementById("gtCirc").innerHTML=h;
   }
@@ -968,7 +978,7 @@ function drawRuler(g,cv,h,col){
         (Math.abs(ph-180)<3?' <span class="z">Opposite poles. A look now tells them apart every time.</span>'
         :side?' B pointed to the side, and the tilted axis leaves left and right alone, so B is still flat and still a coin.'
         :' Different heights, so a look now separates them most of the time.')
-      :'<span class="k">before any tip</span>both arrows are flat. Same height, same odds, different hidden direction. The tip is a half turn around the dashed axis.';
+      :'<span class="k">before any tip</span>both arrows are flat. Same height, same probabilities, different hidden direction. The tip is a half turn around the dashed axis.';
   }
   function tip(){
     if(anim||tipped)return;
@@ -995,23 +1005,23 @@ quizEngine([
           :v===16?"16 is four switches. Add one more and it doubles."
           :"Each switch doubles the number of patterns. Start from 2 and double it five times.",
    sol:"2 × 2 × 2 × 2 × 2 = <b>32</b>. Every switch you add doubles the count, which is why 10 switches already give 1024 patterns."},
-  {id:"q2",sec:"03",type:"num",unit:"percent",q:"The arrow tip sits at a height of +0.5 on the ruler. What is the chance, in units of percent, of reading 0?",
+  {id:"q2",sec:"03",type:"num",unit:"percent",q:"The arrow tip sits at a height of +0.5 on the ruler. What is the probability, in units of percent, of reading 0?",
    ok:v=>v>=74&&v<=76,
    hint:v=>v===50?"50% would be a height of exactly 0, sideways. This arrow is above the middle."
-          :v===25?"That is the chance of reading 1. The question asks for 0."
+          :v===25?"That is the probability of reading 1. The question asks for 0."
           :v===0.75?"Right idea. The question asks for a percentage."
-          :"Use the rule: chance of 0 = (1 + height) / 2.",
-   sol:"(1 + 0.5) / 2 = 0.75, so <b>75%</b>. If you know cosine: a height of 0.5 is a tilt of 60° from straight up, since cos 60° = 0.5."},
+          :"Use the rule: probability of 0 = (1 + height) / 2.",
+   sol:"(1 + 0.5) / 2 = 0.75, so <b>75%</b>. If you know cosine, a height of 0.5 is a tilt of 60° from straight up, since cos 60° = 0.5."},
   {id:"q3",sec:"04",type:"mc",q:"You prepare a tilted arrow, look, and read a 0. You look again right away. What do you get?",
    opts:[["A 0, for certain",null],
-         ["A 0 or a 1, with the same odds as before","Looking moved the arrow to the 0 pole. It no longer has a tilt, so there are no odds left. Try it on the bench: Look, then Look again."],
-         ["A 1, because it alternates","Nothing alternates. Once the arrow is at a pole it stays there until you prepare it again."],
+         ["A 0 or a 1, with the same probabilities as before","Looking moved the arrow to the 0 pole. It no longer has a tilt, so the outcome is certain. Try it on the bench. Look, then Look again."],
+         ["A 1, since it alternates","Nothing alternates. Once the arrow is at a pole it stays there until you prepare it again."],
          ["It depends on how long you wait","On this page nothing moves the arrow between looks. Waiting matters on page 3, where fields turn the arrow, but not here."]],
    ans:0,
-   sol:"<b>A 0, for certain.</b> The first look snapped the arrow to straight up. A second look reads the height of an arrow that is already at +1, so the chance of 0 is 100%. To get odds back you have to prepare a tilted arrow again."},
+   sol:"<b>A 0, for certain.</b> The first look snapped the arrow to straight up. A second look reads the height of an arrow that is already at +1, so the probability of 0 is 100%. To get a tilt back you have to prepare a tilted arrow again."},
   {id:"q4",sec:"06",type:"mc",q:"Two arrows point sideways, one toward you and one away from you. Which of these tells them apart?",
    opts:[["Looking at each one directly","Both are sideways, so both have height 0 and both read 0 half the time. Looking cannot separate them."],
-         ["Looking at each one many times","Many looks tell you the odds more precisely, and the odds are 50% for both. Still no difference."],
+         ["Looking at each one many times","Many looks tell you the probability more precisely, and it is 50% for both. Still no difference."],
          ["Tipping both sideways first, then looking",null],
          ["Nothing. They are the same arrow","They are not. The bench above showed one becoming a certain 0 and the other a certain 1 after the same tip."]],
    ans:2,

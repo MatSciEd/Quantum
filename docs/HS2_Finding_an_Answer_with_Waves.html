@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="High-school page 2 of 3: waves add and cancel, the hidden direction is a phase, two roads to one detector, scores for every pattern, and the four-box search in one try.">
+<meta name="description" content="Page 2 of 14, part 1: waves add and cancel, the hidden direction is a phase, two roads to one detector, scores for every pattern, and the four-box search in one try.">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
+<link rel="stylesheet" href="assets/quantum-firstyear.css">
 <link rel="stylesheet" href="assets/quantum-highschool.css">
 <div class="ufbar">
   <div class="ufbar-in">
@@ -29,9 +30,9 @@
 
 <div class="top">
   <div class="topin">
-    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All modules"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Modules</span></button>
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All pages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Pages</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>Finding an Answer with Waves</b> &nbsp;/&nbsp; high school</div>
+    <div class="brand"><b>Finding an Answer with Waves</b> &nbsp;/&nbsp; page 2 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -40,14 +41,23 @@
 
 <header class="hero">
   <div>
-    <div class="series"><b>Quantum for high school</b> · page 2 of 3</div>
+    <div class="series"><b>Part 1 · A first look</b> · page 2 of 14</div>
     <div class="kicker">How a quantum computer finds an answer</div>
     <h1>Finding an answer with waves</h1>
     <p class="stand">A normal computer checks possibilities one at a time. A quantum computer gives every possibility a score, lets the scores add and cancel like waves, and reads out whatever is left standing. This page builds that idea from ripples in a pond to a search that finds one box out of four in a single try.</p>
-    <div class="assume">
-      <h4>What you need to know already</h4>
+    <div class="goals">
+      <h4>By the end of this page you can</h4>
       <ol>
-        <li><b>The arrow.</b> From page 1. A qubit is an arrow on a sphere. Its height sets the chance of reading 0, and it has a hidden direction that looking cannot see but turning can.</li>
+        <li>Predict when two waves add up and when they cancel.</li>
+        <li>Explain the phase of a qubit as the hidden direction of its arrow.</li>
+        <li>Find which detector fires when two roads with a delay between them meet again.</li>
+        <li>Follow how one question to a machine finds the prize among four boxes.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What this page assumes</h4>
+      <ol>
+        <li><b>The arrow.</b> From page 1. A qubit is an arrow on a sphere. Its height sets the probability of reading 0, and it has a hidden direction that looking cannot see but turning can.</li>
         <li><b>Waves.</b> Two waves that rise together make a bigger wave. Two waves where one rises as the other falls cancel out. You have seen this with ripples or with sound.</li>
         <li><b>Squaring.</b> A score of −0.5 and a score of +0.5 both square to 0.25. That one fact is what makes negative scores useful.</li>
       </ol>
@@ -91,7 +101,7 @@
       </div>
       <div class="bfoot"><b>The number to remember.</b> The shift is an angle, from 0 to 360 degrees. In step is 0. Fully out of step is 180. Waves are the reason the hidden direction from page 1 was also an angle.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">Superposition of two sinusoids of equal amplitude: sin(x) + sin(x + φ) = 2 cos(φ/2) sin(x + φ/2). The envelope 2 cos(φ/2) is what the readout reports. The important idea for what follows is that a phase is an angle and that 180° means cancellation. Students who know the identity can verify the readout; those who do not can read it off the picture.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">Superposition of two sinusoids of equal amplitude, sin(x) + sin(x + φ) = 2 cos(φ/2) sin(x + φ/2). The envelope 2 cos(φ/2) is what the readout reports. The important idea for what follows is that a phase is an angle and that 180° means cancellation. Students who know the identity can verify the readout. Those who do not can read it off the picture.</div></details>
     <div class="quiz" data-q="q1"></div>
   </div></div>
 </section>
@@ -102,12 +112,12 @@
     <div class="snum">02</div>
     <div>
       <h2>The hidden direction is where a wave is in its cycle</h2>
-      <p class="sdek">On page 1 the arrow could point toward you or away from you without changing the odds. That compass direction is the same thing as the shift of a wave.</p>
+      <p class="sdek">On page 1 the arrow could point toward you or away from you without changing the probabilities. That compass direction is the same thing as the shift of a wave.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">Spin the arrow around the vertical axis and a wave slides along with it. The height stays put, so the odds stay put.</p>
+      <p class="msg">Spin the arrow around the vertical axis and a wave slides along with it. The height stays put, so the probabilities stay put.</p>
       <p>Physicists call the compass direction of the arrow its phase, and they call the shift of a wave its phase too. That is not a coincidence. A qubit whose arrow points sideways is a wave, and its hidden direction says where in the cycle that wave is. When two such waves meet, they add or cancel depending on the difference between their directions.</p>
     </div>
     <div class="bench">
@@ -123,13 +133,13 @@
           </div>
           <div class="grow stack" style="flex:1 1 200px">
             <div class="ctrl"><label for="phSl">Hidden direction <span class="v" id="phV"></span></label><input type="range" id="phSl" min="0" max="360" value="60" step="1"></div>
-            <div class="bigpct" id="phPct">50%<small>chance of reading 0, unchanged</small></div>
+            <div class="bigpct" id="phPct">50%<small>probability of reading 0, unchanged</small></div>
           </div>
         </div>
       </div>
       <div class="bfoot"><b>Two names, one thing.</b> Hidden direction of the arrow, or phase of the wave. From here on the page uses the word phase.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">The state (|0⟩ + e<sup>iφ</sup>|1⟩)/√2 with φ the azimuth of the Bloch vector. The wave drawn is cos(x + φ), a visual stand-in for the complex amplitude e<sup>iφ</sup>. It is a metaphor with a precise core: relative phases between amplitudes combine exactly as phases of interfering waves, which is the content of section 03.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">The state (|0⟩ + e<sup>iφ</sup>|1⟩)/√2 with φ the azimuth of the Bloch vector. The wave drawn is cos(x + φ), a visual stand-in for the complex amplitude e<sup>iφ</sup>. It is a metaphor with a precise core. Relative phases between amplitudes combine exactly as phases of interfering waves, which is the content of section 03.</div></details>
   </div></div>
 </section>
 
@@ -145,8 +155,8 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Tip sideways to split the arrow onto two roads. Add a phase on one road. Tip sideways again to rejoin. The waves from the two roads add or cancel at the detectors.</p>
-      <div class="eq">chance of detector 0 = (1 + cos(delay)) / 2</div>
-      <p>Slide the delay. At zero delay the roads rejoin in step and detector 0 fires every time. At 180 degrees they rejoin out of step and detector 1 fires every time. The delay never changed the odds while the qubit was on the road. It only changed what happened at the rejoin. This is the whole trick, and every quantum algorithm uses it.</p>
+      <div class="eq">probability of detector 0<br>&nbsp;&nbsp;= (1 + cos(delay)) / 2</div>
+      <p>Slide the delay. At zero delay the roads rejoin in step and detector 0 fires every time. At 180 degrees they rejoin out of step and detector 1 fires every time. The delay never changed the probabilities while the qubit was on the road. It only changed what happened at the rejoin. This is the whole trick, and every quantum algorithm uses it.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The fork in the road</div>
@@ -159,13 +169,13 @@
             <div class="bigread" id="mzread"></div>
           </div>
           <div class="cvwrap grow" style="flex:1 1 300px">
-            <canvas id="mzFringe" width="380" height="200" aria-label="Chance of each detector versus the delay"></canvas>
+            <canvas id="mzFringe" width="380" height="200" aria-label="Probability of each detector versus the delay"></canvas>
           </div>
         </div>
       </div>
       <div class="bfoot"><b>Where is the qubit while it is on the road?</b> On both roads, with a score for each. That is not a trick of language. If you block one road, the cancellation stops and both detectors fire half the time. The blank line at 180 degrees only happens when both roads are open.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">The Mach–Zehnder interferometer, or equivalently the circuit H · R<sub>z</sub>(φ) · H. Output probability P(0) = cos²(φ/2) = (1 + cos φ)/2. The which-path point in the footer is the standard argument that the superposition is physical: removing one arm destroys the interference. The word "score" is introduced here and made precise in section 04 as the amplitude.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">The Mach–Zehnder interferometer, or equivalently the circuit H · R<sub>z</sub>(φ) · H. Output probability P(0) = cos²(φ/2) = (1 + cos φ)/2. The which-path point in the footer is the standard argument that the superposition is physical, since removing one arm destroys the interference. The word "score" is introduced here and made precise in section 04 as the amplitude.</div></details>
     <div class="quiz" data-q="q2"></div>
   </div></div>
 </section>
@@ -176,20 +186,20 @@
     <div class="snum">04</div>
     <div>
       <h2>A score for every pattern</h2>
-      <p class="sdek">Two switches make four patterns. Two qubits give each of those four patterns a score. The chance of reading a pattern is its score squared, and scores can be negative.</p>
+      <p class="sdek">Two switches make four patterns. Two qubits give each of those four patterns a score. The probability of reading a pattern is its score squared, and scores can be negative.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">Chance = score × score. A negative score is just as likely as a positive one, but negative and positive scores can cancel.</p>
-      <p>Below are four scores, one per pattern. Drag them. The chances update, and they always add to 100 percent, so the page keeps the scores in balance for you. Notice that a score of −0.5 gives the same chance as +0.5. Now read the next section, where a negative score is made to cancel a positive one on purpose.</p>
+      <p class="msg">Probability = score × score. A negative score is just as likely as a positive one, but negative and positive scores can cancel.</p>
+      <p>Below are four scores, one per pattern. Drag them. The probabilities update, and they always add to 100 percent, so the page keeps the scores in balance for you. Notice that a score of −0.5 gives the same probability as +0.5. Now read the next section, where a negative score is made to cancel a positive one on purpose.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Four patterns, four scores</div>
       <div class="bbody">
         <div class="row" style="align-items:flex-start">
           <div class="cvwrap grow" style="flex:1 1 380px">
-            <canvas id="scCanvas" width="460" height="250" aria-label="Signed score bars for the four patterns and the chances they give"></canvas>
+            <canvas id="scCanvas" width="460" height="250" aria-label="Signed score bars for the four patterns and the probabilities they give"></canvas>
           </div>
           <div class="grow stack" style="flex:1 1 240px">
             <div class="ctrl"><label for="sc0">Score for 00 <span class="v" id="sc0V"></span></label><input type="range" id="sc0" min="-100" max="100" value="50" step="1"></div>
@@ -201,9 +211,9 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>The rule that makes quantum computing possible.</b> Ordinary chances can only add. Scores can subtract. A quantum computer is a machine for arranging the scores so that the wrong answers subtract to zero before anyone looks.</div>
+      <div class="bfoot"><b>The rule that makes quantum computing possible.</b> Ordinary probabilities can only add. Scores can subtract. A quantum computer is a machine for arranging the scores so that the wrong answers subtract to zero before anyone looks.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">Real amplitudes for a two-qubit state, with the Born rule P = |a|². The bench renormalizes after each drag so that Σ a² = 1 is always visible. Complex phases are suppressed; every example on this page, including Grover on four items, needs only real amplitudes with signs, which is a deliberate simplification that loses nothing for these cases.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">Real amplitudes for a two-qubit state, with the Born rule P = |a|². The bench renormalizes after each drag so that Σ a² = 1 is always visible. Complex phases are suppressed. Every example on this page, including Grover on four items, needs only real amplitudes with signs, which is a deliberate simplification that loses nothing for these cases.</div></details>
     <div class="quiz" data-q="q3"></div>
   </div></div>
 </section>
@@ -219,8 +229,8 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">Give every box the same score. Flip the sign of the prize box. Flip every score about the average. The prize box ends up with all of the chance.</p>
-      <p>You are not allowed to see which box has the prize. You are only allowed to ask a machine one question, and the machine answers by flipping the sign of the prize box's score. That sounds useless, since a sign flip does not change any chance. Then the "flip about the average" move turns the one negative score into the only score left. Step through it and watch the bars.</p>
+      <p class="msg">Give every box the same score. Flip the sign of the prize box. Flip every score about the average. The prize box ends up with all of the probability.</p>
+      <p>You are not allowed to see which box has the prize. You are only allowed to ask a machine one question, and the machine answers by flipping the sign of the prize box's score. That sounds useless, since a sign flip does not change any probability. Then the "flip about the average" move turns the one negative score into the only score left. Step through it and watch the bars.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The four-box search</div>
@@ -238,9 +248,9 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>What "flip about the average" means.</b> Work out the average of the four scores. Every score is moved to the other side of that average by the same distance it was from it. Three scores that were slightly above the average land on zero. The one that was far below lands far above. Try it with the numbers: average of 0.5, 0.5, −0.5, 0.5 is 0.25.</div>
+      <div class="bfoot"><b>What "flip about the average" means.</b> Work out the average of the four scores. Every score is moved to the other side of that average by the same distance it was from it. Three scores that were slightly above the average land on zero. The one that was far below lands far above. Try it with numbers. The average of 0.5, 0.5, −0.5 and 0.5 is 0.25.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">Grover's algorithm for N = 4, M = 1, which is exact after one iteration because ⌊(π/4)√4⌋ = 1. The oracle is a phase flip on the marked state and the diffusion operator 2|s⟩⟨s| − I is the "inversion about the mean". For larger N the speedup is √N, not exponential, and students should hear that. The 2.25 figure is the expected number of sequential openings with four boxes: (1 + 2 + 3 + 3)/4.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">Grover's algorithm for N = 4, M = 1, which is exact after one iteration since ⌊(π/4)√4⌋ = 1. The oracle is a phase flip on the marked state and the diffusion operator 2|s⟩⟨s| − I is the "inversion about the mean". For larger N the speedup is √N, not exponential, and students should hear that. The 2.25 figure is the expected number of sequential openings with four boxes, (1 + 2 + 3 + 3)/4.</div></details>
     <div class="quiz" data-q="q4"></div>
   </div></div>
 </section>
@@ -258,7 +268,7 @@
     <div class="uses">
       <div class="use"><span class="n">Chemistry and materials</span><b>Simulating molecules</b><small>Electrons in a molecule are themselves quantum. A quantum computer can keep their scores directly, where a normal computer runs out of memory at a few dozen atoms.</small></div>
       <div class="use"><span class="n">Codes</span><b>Breaking and making them</b><small>The locks that protect online banking rely on a math problem that a large quantum computer could solve. New locks that resist it are already being rolled out.</small></div>
-      <div class="use"><span class="n">Searching and optimizing</span><b>Modest speedups</b><small>The four-box trick scales: finding one item among a million takes about a thousand tries instead of half a million. Useful, but not magic.</small></div>
+      <div class="use"><span class="n">Searching and optimizing</span><b>Modest speedups</b><small>The four-box trick scales. Finding one item among a million takes about a thousand tries instead of half a million. Useful, but not magic.</small></div>
       <div class="use"><span class="n">Not everything</span><b>Email, games, video</b><small>No help at all. Most everyday computing has no wrong answers to cancel, and a normal computer is far cheaper and far more reliable.</small></div>
     </div>
     <div class="hook">
@@ -271,14 +281,14 @@
         <div><h5>You need</h5><ul><li>Two phones, or a phone and a laptop</li><li>A tone generator app or website playing a steady note, about 400 Hz</li><li>A quiet room</li></ul></div>
         <div>
           <h5>Steps</h5>
-          <ol><li>Play the same steady tone on both devices at the same volume. Put them about a metre apart on a table.</li><li>Walk slowly along a line between them, keeping one ear at table height.</li><li>You will hear the tone get loud, then quiet, then loud again every 40 centimetres or so. The quiet spots are where the two waves arrive out of step and cancel.</li><li>Turn off one device. The quiet spots vanish. That is the "block one road" experiment from section 03.</li></ol>
+          <ol><li>Play the same steady tone on both devices at the same volume. Put them about a meter apart on a table.</li><li>Walk slowly along a line between them, keeping one ear at table height.</li><li>You will hear the tone get loud, then quiet, then loud again every 40 centimeters or so. The quiet spots are where the two waves arrive out of step and cancel.</li><li>Turn off one device. The quiet spots vanish. That is the "block one road" experiment from section 03.</li></ol>
         </div>
         <div class="why"><b>Why this one.</b> It is the fork in the road, done with sound. Two sources, one listener, and a delay set by the difference in distance. The quiet spots are the detector-1 outcomes.</div>
       </div>
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
     <div class="prose" style="margin-top:22px">
-      <p>Next: <em>A Qubit as a Sensor</em>, where the fragile phase becomes the point. Let the world turn the arrow, and reading it tells you the field the qubit sits in.</p>
+      <p>Next comes page 3, <em>A Qubit as a Sensor</em>, where the fragile phase becomes the point. Let the world turn the arrow, and reading it tells you the field the qubit sits in.</p>
     </div>
   </div></div>
 </section>
@@ -286,7 +296,7 @@
 <nav class="pager" aria-label="Previous and next module"></nav>
 
 <footer>
-  Page 2 of a three-page introduction to qubits for high-school students.<br>
+  MatSciEd Quantum · page 2 of 14 · part 1, A first look.<br>
   All figures are computed live in the browser. The four-box search reaches 100% for every choice of prize box, checked against a direct calculation.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
@@ -849,11 +859,11 @@ function drawWaves(g,cv,phDeg,o){
     curve(d=>p0(d),C("zero"));curve(d=>1-p0(d),C("one"));
     const xm=A.l+A.w*ph/360;gf.setLineDash([3,3]);line(gf,xm,A.t,xm,A.b,C("rule-strong"),1);gf.setLineDash([]);
     [[p0(ph),C("zero")],[1-p0(ph),C("one")]].forEach(d=>{gf.fillStyle=C("bench");gf.beginPath();gf.arc(xm,A.b-A.h*d[0],5.2,0,7);gf.fill();gf.fillStyle=d[1];gf.beginPath();gf.arc(xm,A.b-A.h*d[0],3.6,0,7);gf.fill();});
-    axisText(gf,"CHANCE OF EACH DETECTOR VS DELAY",A.l,A.t-10,"left","middle",C("faint"),8.6);
+    axisText(gf,"PROBABILITY OF EACH DETECTOR VS DELAY",A.l,A.t-10,"left","middle",C("faint"),8.6);
     axisText(gf,"detector 0",A.l+A.w*340/360,A.b-A.h*p0(340)+13,"center","middle",C("zero"),9);axisText(gf,"detector 1",A.l+A.w*0.5,A.b-A.h*(1-p0(180))+13,"center","middle",C("one"),9);
   }
   function upd(){const ph=+sl.value;document.getElementById("mzPhV").textContent=ph+"°";schematic(ph);fringe(ph);
-    document.getElementById("mzread").innerHTML='<span class="k">chance of detector 0</span>(1 + cos '+ph+'°) / 2 = <span class="z">'+Math.round(100*p0(ph))+'%</span>'+(last!==null?'<br><span class="k">'+last.label+'</span>'+last.text:'');}
+    document.getElementById("mzread").innerHTML='<span class="k">probability of detector 0</span>(1 + cos '+ph+'°) / 2 = <span class="z">'+Math.round(100*p0(ph))+'%</span>'+(last!==null?'<br><span class="k">'+last.label+'</span>'+last.text:'');}
   document.getElementById("mzLook").onclick=()=>{const d=Math.random()<p0(+sl.value)?0:1;last={label:"one qubit sent",text:"detector <span class='"+(d?"o":"z")+"'>"+d+"</span> fired"};upd();};
   document.getElementById("mzMany").onclick=()=>{let z=0;for(let i=0;i<200;i++)if(Math.random()<p0(+sl.value))z++;last={label:"200 qubits sent",text:"detector 0 fired <span class='z'>"+z+"</span> times, detector 1 fired <span class='o'>"+(200-z)+"</span> times"};upd();};
   document.getElementById("mzSweep").onclick=function(){const btn=this;if(sweep){cancelAnimationFrame(sweep);sweep=null;btn.classList.remove("on");return;}btn.classList.add("on");(function step(){sl.value=(+sl.value+2)%361;last=null;upd();sweep=requestAnimationFrame(step);})();};
@@ -876,10 +886,10 @@ function drawWaves(g,cv,phDeg,o){
       g.fillStyle=v>=0?C("zero"):C("one");if(Math.abs(v)>1e-6){rr(g,x,v>=0?zero-h:zero,w,Math.max(h,2),3);g.fill();}
       axisText(g,lbl[i],x+w/2,A.b+12,"center","middle",C("ink-2"),10);
       axisText(g,"score "+(v>=0?"+":"")+v.toFixed(2),x+w/2,v>=0?zero-h-9:zero+h+9,"center","middle",C("muted"),9);
-      axisText(g,"chance "+Math.round(100*v*v)+"%",x+w/2,A.t+6,"center","middle",v*v>0.001?C("ink"):C("faint"),9.5);});
-    axisText(g,"SCORES ABOVE OR BELOW ZERO · CHANCE = SCORE × SCORE",A.l,A.t-14,"left","middle",C("faint"),8.6);
+      axisText(g,Math.round(100*v*v)+"%",x+w/2,A.t+6,"center","middle",v*v>0.001?C("ink"):C("faint"),9.5);});
+    axisText(g,"SCORES ABOVE OR BELOW ZERO · PROBABILITY = SCORE × SCORE",A.l,A.t-14,"left","middle",C("faint"),8.6);
     sl.forEach((s,i)=>document.getElementById("sc"+i+"V").textContent=(a[i]>=0?"+":"")+a[i].toFixed(2));
-    document.getElementById("scread").innerHTML='<span class="k">the chances add up to</span>'+Math.round(100*a.reduce((s,v)=>s+v*v,0))+'%'+
+    document.getElementById("scread").innerHTML='<span class="k">the probabilities add up to</span>'+Math.round(100*a.reduce((s,v)=>s+v*v,0))+'%'+
       (lastLook!==null?'<br><span class="k">you looked and read</span><span class="z">'+lbl[lastLook]+'</span>':'');
   }
   sl.forEach(s=>s.oninput=()=>{lastLook=null;draw();});
@@ -906,13 +916,13 @@ function drawWaves(g,cv,phDeg,o){
       g.fillStyle=isM?C("one"):C("zero");g.globalAlpha=isM?1:0.72;if(Math.abs(v)>1e-9){rr(g,x,v>=0?zero-h:zero,w,Math.max(h,2),3);g.fill();}g.globalAlpha=1;
       axisText(g,lbl[i]+(isM?" ★":""),x+w/2,A.b+12,"center","middle",isM?C("one"):C("muted"),9.8);
       axisText(g,v.toFixed(2),x+w/2,v>=0?zero-h-9:zero+h+9,"center","middle",C("ink-2"),9);
-      if(step===3)axisText(g,"chance "+Math.round(v*v*100)+"%",x+w/2,A.t+6,"center","middle",isM?C("one"):C("faint"),9.5);});
+      if(step===3)axisText(g,Math.round(v*v*100)+"%",x+w/2,A.t+6,"center","middle",isM?C("one"):C("faint"),9.5);});
     axisText(g,"STEP "+(step+1)+" OF 4 · "+names[step].toUpperCase(),A.l,A.t-12,"left","middle",C("faint"),8.6);
     const v=document.getElementById("grverdict");v.className="verdict "+(step===3?"good":"");
-    v.innerHTML=["<b>Start.</b> Four boxes, four equal scores of 0.5. Every box has a 25% chance.",
-      "<b>Ask the machine once.</b> It flips the sign of the prize box. Every chance is still 25%, since (−0.5)² = 0.25. If you looked now you would learn nothing.",
+    v.innerHTML=["<b>Start.</b> Four boxes, four equal scores of 0.5. Every box has a 25% probability.",
+      "<b>Ask the machine once.</b> It flips the sign of the prize box. Every probability is still 25%, since (−0.5)² = 0.25. If you looked now you would learn nothing.",
       "<b>Flip about the average.</b> The average was 0.25. The three scores at 0.5 land at 0. The one at −0.5 lands at +1.",
-      "<b>Look.</b> The prize box comes up with 100% chance. One question to the machine, and the answer is certain. Opening boxes one at a time takes 2.25 tries on average."][step];
+      "<b>Look.</b> The prize box comes up with 100% probability. One question to the machine, and the answer is certain. Opening boxes one at a time takes 2.25 tries on average."][step];
   }
   document.getElementById("grnext").onclick=()=>{step=(step+1)%4;draw();};document.getElementById("grprev").onclick=()=>{step=(step+3)%4;draw();};
   redraws.push(draw);draw();
@@ -923,23 +933,23 @@ quizEngine([
   {id:"q1",sec:"01",type:"mc",q:"Two waves of the same size meet with a shift of 180 degrees. What do you get?",
    opts:[["A wave twice as tall","That is what a shift of 0 gives. At 180 degrees one wave rises where the other falls."],["A flat line: they cancel",null],["The same wave as before","Both waves are still there and both push the medium. At 180 degrees they push in opposite directions at every moment."],["A wave with twice the frequency","Adding two waves of the same frequency never changes the frequency. It only changes the height."]],
    ans:1,sol:"<b>A flat line.</b> At a 180 degree shift, wherever wave A is at its peak wave B is at its trough. Their sum is zero everywhere. This is what noise-cancelling headphones do, and it is the move every quantum algorithm is built on."},
-  {id:"q2",sec:"03",type:"num",unit:"percent",q:"The delay on the upper road is 60 degrees. What is the chance, in units of percent, that detector 0 fires?",
+  {id:"q2",sec:"03",type:"num",unit:"percent",q:"The delay on the upper road is 60 degrees. What is the probability, in units of percent, that detector 0 fires?",
    ok:v=>v>=74&&v<=76,
    hint:v=>v===50?"50% is the answer for a 90 degree delay, where cos is zero. At 60 degrees cos is 0.5."
-          :v===60?"The delay is 60 degrees, but the chance comes from cos(60°), which is 0.5."
-          :v===25?"That is the chance of detector 1. The question asks for detector 0."
+          :v===60?"The delay is 60 degrees, but the probability comes from cos(60°), which is 0.5."
+          :v===25?"That is the probability of detector 1. The question asks for detector 0."
           :"Use (1 + cos(delay)) / 2. cos(60°) = 0.5.",
-   sol:"(1 + cos 60°) / 2 = (1 + 0.5) / 2 = <b>75%</b>. Check it on the bench: set the delay to 60 and read detector 0."},
-  {id:"q3",sec:"04",type:"mc",q:"A pattern has a score of −0.6. What is the chance of reading that pattern?",
-   opts:[["−60%. A negative chance","There is no such thing as a negative chance. The chance is the score squared, and squares are never negative."],["36%",null],["60%","Close. The chance is the score squared, not the score itself. 0.6 × 0.6 = 0.36."],["0%. Negative scores never come up","A negative score is just as likely as a positive one of the same size. The sign only matters when scores meet and cancel."]],
-   ans:1,sol:"<b>36%.</b> Chance = score × score = (−0.6) × (−0.6) = 0.36. The minus sign disappears when you square. It matters only when this score is added to another score, where a −0.6 can wipe out a +0.6."},
+   sol:"(1 + cos 60°) / 2 = (1 + 0.5) / 2 = <b>75%</b>. Check it on the bench by setting the delay to 60 and read detector 0."},
+  {id:"q3",sec:"04",type:"mc",q:"A pattern has a score of −0.6. What is the probability of reading that pattern?",
+   opts:[["−60%. A negative probability","There is no such thing as a negative probability. The probability is the score squared, and squares are never negative."],["36%",null],["60%","Close. The probability is the score squared, not the score itself. 0.6 × 0.6 = 0.36."],["0%. Negative scores never come up","A negative score is just as likely as a positive one of the same size. The sign only matters when scores meet and cancel."]],
+   ans:1,sol:"<b>36%.</b> Probability = score × score = (−0.6) × (−0.6) = 0.36. The minus sign disappears when you square. It matters only when this score is added to another score, where a −0.6 can wipe out a +0.6."},
   {id:"q4",sec:"05",type:"num",unit:"tries",q:"Four boxes, one prize. Using the score trick, how many questions to the machine does it take to find the prize for certain?",
    ok:v=>v===1,
    hint:v=>v===4?"That is checking every box. The score trick does better than that."
           :v===2?"Two tries is roughly the classical average. The bench needed fewer."
           :v>=3?"Fewer. Step through the bench and count how many times the machine was asked."
           :"Count the steps on the bench where the machine flips a sign.",
-   sol:"<b>One.</b> The machine flips the prize box's sign once. The flip about the average then moves all of the chance onto that box. Opening boxes one at a time takes 2.25 tries on average, since you might open one, two, or three wrong boxes first."}
+   sol:"<b>One.</b> The machine flips the prize box's sign once. The flip about the average then moves all of the probability onto that box. Opening boxes one at a time takes 2.25 tries on average, since you might open one, two, or three wrong boxes first."}
 ],"hs2-quiz-v1");
 
 tocBuild();
