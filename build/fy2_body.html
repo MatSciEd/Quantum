@@ -1,11 +1,11 @@
 <header class="hero">
   <div>
-    <div class="series"><b>Part 2 · The qubit in detail</b> · page 5 of 14</div>
+    <div class="series"><b>Part 2 · The qubit in detail</b> · chapter 5 of 14</div>
     <div class="kicker">What you can do to a qubit before you measure it</div>
     <h1>Gates and interference</h1>
-    <p class="stand">Page 4 showed how to describe a qubit and how to read it. This page is about changing it. A change made on purpose is called a gate. Gates move the state arrow, and moving it lets amplitudes add up or cancel. That adding and cancelling is called interference, and it is the main tool of every quantum computer. We keep using polarized photons, where each gate is a real piece of glass or crystal.</p>
+    <p class="stand">In the previous chapter we learned how to describe a qubit and how to read it. In this chapter we learn how to change it. A change made on purpose is called a gate. Gates move the state arrow, and moving it lets amplitudes add up or cancel. That adding and cancelling is called interference, and it is the main tool of every quantum computer. We keep using polarized photons, where each gate is a real piece of glass or crystal.</p>
     <div class="goals">
-      <h4>By the end of this page you can</h4>
+      <h4>By the end of this chapter you can</h4>
       <ol>
         <li>Apply the gates X, Z, H and S to a qubit, both as recipes for the amplitudes and as turns of the Bloch sphere.</li>
         <li>Explain how a wave plate acts as a gate for a photon.</li>
@@ -14,9 +14,9 @@
       </ol>
     </div>
     <div class="goals">
-      <h4>What this page assumes</h4>
+      <h4>What you need to know</h4>
       <ol>
-        <li><b>Page 4.</b> The state a|0⟩ + b|1⟩, the measurement rule, phase, and the Bloch sphere. Section 01 below repeats the rules in brief.</li>
+        <li><b>Chapter 4.</b> The state a|0⟩ + b|1⟩, the measurement rule, phase, and the Bloch sphere. Section 01 below repeats the rules in brief.</li>
         <li><b>Trigonometry.</b> Sine, cosine, and the idea that a wave can be written as a sine curve. Refresher boxes cover anything more.</li>
       </ol>
     </div>
@@ -34,17 +34,17 @@
   <div class="shead">
     <div class="snum">01</div>
     <div>
-      <h2>Where page 4 left off</h2>
-      <p class="sdek">Five rules from page 4. If any of them looks unfamiliar, the link after it goes back to where it was explained.</p>
+      <h2>Where chapter 4 left off</h2>
+      <p class="sdek">Five rules from chapter 4. If any of them looks unfamiliar, the link after it goes back to where it was explained.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="answer">
-      <div class="line"><div class="q">The state</div><div class="v">|ψ⟩ = a|0⟩ + b|1⟩<small>An arrow of length 1. The amplitudes a and b are complex numbers with |a|<sup>2</sup> + |b|<sup>2</sup> = 1. For a photon, |0⟩ is horizontal polarization (H) and |1⟩ is vertical (V). <a href="FY1_The_Qubit_and_Measurement.html#s5">Page 4, section 05</a></small></div></div>
+      <div class="line"><div class="q">The state</div><div class="v">|ψ⟩ = a|0⟩ + b|1⟩<small>An arrow of length 1. The amplitudes a and b are complex numbers with |a|<sup>2</sup> + |b|<sup>2</sup> = 1. For a photon, |0⟩ is horizontal polarization (H) and |1⟩ is vertical (V). <a href="FY1_The_Qubit_and_Measurement.html#s5">Chapter 4, section 05</a></small></div></div>
       <div class="line"><div class="q">Measuring</div><div class="v">0 with probability |a|<sup>2</sup>, 1 with probability |b|<sup>2</sup><small>Afterwards the state is the outcome you got.</small></div></div>
-      <div class="line"><div class="q">Two more states</div><div class="v">|+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2<small>Polarization at +45° and −45°. A 0-or-1 measurement cannot tell them apart. A 45° measurement can. <a href="FY1_The_Qubit_and_Measurement.html#s6">Page 4, section 06</a></small></div></div>
-      <div class="line"><div class="q">Phase</div><div class="v">b can carry a phase φ, as in e<sup>iφ</sup><small>e<sup>iφ</sup> is the arrow of length 1 at angle φ. Multiplying by it turns an amplitude without changing its size. <a href="FY1_The_Qubit_and_Measurement.html#s7">Page 4, section 07</a></small></div></div>
-      <div class="line"><div class="q">The picture</div><div class="v">A point on the Bloch sphere<small>The height sets the probabilities, P(0) = (1 + cos θ)/2. The angle φ around the vertical axis is the phase. <a href="FY1_The_Qubit_and_Measurement.html#s8">Page 4, section 08</a></small></div></div>
+      <div class="line"><div class="q">Two more states</div><div class="v">|+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2<small>Polarization at +45° and −45°. A 0-or-1 measurement cannot tell them apart. A 45° measurement can. <a href="FY1_The_Qubit_and_Measurement.html#s6">Chapter 4, section 06</a></small></div></div>
+      <div class="line"><div class="q">Phase</div><div class="v">b can carry a phase φ, as in e<sup>iφ</sup><small>e<sup>iφ</sup> is the arrow of length 1 at angle φ. Multiplying by it turns an amplitude without changing its size. <a href="FY1_The_Qubit_and_Measurement.html#s7">Chapter 4, section 07</a></small></div></div>
+      <div class="line"><div class="q">The picture</div><div class="v">A point on the Bloch sphere<small>The height sets the probabilities, P(0) = (1 + cos θ)/2. The angle φ around the vertical axis is the phase. <a href="FY1_The_Qubit_and_Measurement.html#s8">Chapter 4, section 08</a></small></div></div>
     </div>
     <div class="prose" style="margin-top:24px">
       <p class="msg">A gate is any deliberate change to the state of a qubit. It changes the amplitudes but always keeps the arrow at length 1.</p>
@@ -73,11 +73,11 @@
       <span class="lab">Refresher · delay and phase</span>
       <p>A wave that repeats every cycle can be written as sin(u), where u goes up by 360° each cycle. Delaying the wave by a fraction of a cycle shifts u by that fraction of 360°. This shift is the wave's <b>phase shift</b>.</p>
       <div class="eq">half a cycle → 180°<br>quarter of a cycle → 90°</div>
-      <p>A half-cycle delay turns every crest into a trough. In symbols sin(u − 180°) = −sin(u). <b>Delaying by half a cycle flips the sign.</b> In the language of page 4, a phase shift of φ multiplies the amplitude by e<sup>iφ</sup>. Half a cycle multiplies by e<sup>i·180°</sup> = −1 and a quarter cycle multiplies by e<sup>i·90°</sup> = i.</p>
+      <p>A half-cycle delay turns every crest into a trough. In symbols sin(u − 180°) = −sin(u). <b>Delaying by half a cycle flips the sign.</b> In the language of chapter 4, a phase shift of φ multiplies the amplitude by e<sup>iφ</sup>. Half a cycle multiplies by e<sup>i·180°</sup> = −1 and a quarter cycle multiplies by e<sup>i·90°</sup> = i.</p>
     </div>
     <figure class="fig">
       {{FIG_WAVEPLATE}}
-      <figcaption><b>Figure 2.1 · Inside a half-wave plate.</b> Split the field into the part along the plate axis and the part across it, as in page 4, section 03. The part along the axis passes unchanged. The part across the axis comes out half a cycle behind, so it has flipped sign.</figcaption>
+      <figcaption><b>Figure 2.1 · Inside a half-wave plate.</b> Split the field into the part along the plate axis and the part across it, as in chapter 4, section 03. The part along the axis passes unchanged. The part across the axis comes out half a cycle behind, so it has flipped sign.</figcaption>
     </figure>
     <div class="prose">
       <p>Flipping the sign of the part across the axis is the same as reflecting the field in a mirror lying along the axis. So <b>a half-wave plate mirrors the polarization across its axis</b>. Put the axis horizontal. Then the |0⟩ part is kept and the |1⟩ part flips sign.</p>
@@ -105,7 +105,7 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Three things to try.</b> With a half-wave plate, check that the output is the input mirrored across the dashed axis. Set the axis to 22.5° and the input to 0° to see H turn |0⟩ into |+⟩. Then switch to a quarter-wave plate with its axis at 0° and an input of 45°. The output is no longer a line. The field traces a circle, the circular polarization of page 4.</div>
+      <div class="bfoot"><b>Three things to try.</b> With a half-wave plate, check that the output is the input mirrored across the dashed axis. Set the axis to 22.5° and the input to 0° to see H turn |0⟩ into |+⟩. Then switch to a quarter-wave plate with its axis at 0° and an input of 45°. The output is no longer a line. The field traces a circle, the circular polarization of chapter 4.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Worked example 2.1</b> The Z gate on a tilted photon</div>
@@ -160,7 +160,7 @@
     </div>
     <div class="prose">
       <p>X is also called the <dfn id="d-xgate">bit flip</dfn>, since it swaps |0⟩ and |1⟩, just like the NOT gate of an ordinary computer. Z is also called the <dfn id="d-phaseflip">phase flip</dfn>, since it changes only the sign of b. H is the <dfn id="d-hadamard">Hadamard gate</dfn>, named after the mathematician Jacques Hadamard. It turns |0⟩ and |1⟩ into the equal superpositions |+⟩ and |−⟩.</p>
-      <p>Why does a mirror in the polarization picture become a turn on the sphere? Recall from page 4 that every angle doubles on the way to the sphere. A mirror line at angle γ in the polarization picture becomes a turning axis at angle 2γ from the north pole. The Z plate has its axis at 0°, which gives the z axis. The X plate at 45° gives 90°, the x axis. The H plate at 22.5° gives 45°, halfway between the two.</p>
+      <p>Why does a mirror in the polarization picture become a turn on the sphere? Recall from chapter 4 that every angle doubles on the way to the sphere. A mirror line at angle γ in the polarization picture becomes a turning axis at angle 2γ from the north pole. The Z plate has its axis at 0°, which gives the z axis. The X plate at 45° gives 90°, the x axis. The H plate at 22.5° gives 45°, halfway between the two.</p>
     </div>
     <figure class="fig">
       {{FIG_HRECIPE}}
@@ -170,7 +170,7 @@
       <span class="lab">Refresher · matrices, the shorthand you will meet in other books</span>
       <p>A recipe that makes new numbers from sums of the old ones can be written as a square table called a <dfn id="d-matrix">matrix</dfn>. Write the amplitudes as a column. Each row of the matrix says how much of a and how much of b go into one new amplitude.</p>
       <div class="eq">H = (1/√2) [ 1 &nbsp; 1 ; 1 &nbsp; −1 ]<br>a′ = (1·a + 1·b)/√2<br>b′ = (1·a − 1·b)/√2</div>
-      <p>The first line is the matrix, and the semicolon separates its two rows. The next two lines say what it means. Multiplying a matrix by a column means this, row by row. Applying one gate after another means multiplying their matrices. You do not need matrices for anything on this page. The recipes say the same thing in words.</p>
+      <p>The first line is the matrix, and the semicolon separates its two rows. The next two lines say what it means. Multiplying a matrix by a column means this, row by row. Applying one gate after another means multiplying their matrices. You do not need matrices for anything in this chapter. The recipes say the same thing in words.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Gate sandbox</div>
@@ -286,7 +286,7 @@
       <span class="lab">Refresher · adding two sine waves</span>
       <p>The sum-to-product identity of trigonometry says sin P + sin Q = 2 cos((P − Q)/2) sin((P + Q)/2). Use P = u + φ and Q = u.</p>
       <div class="eq">A sin(u) + A sin(u + φ)<br>= 2A cos(φ/2) · sin(u + φ/2)</div>
-      <p>The right side is again a sine wave, with amplitude <b>2A cos(φ/2)</b>. Intensity goes as the square of the amplitude, as in page 4, section 03. So the intensity of the sum is 4A<sup>2</sup> cos<sup>2</sup>(φ/2). Check the two extremes. φ = 0 gives 2A, double the amplitude and four times the intensity of one wave. φ = 180° gives cos 90° = 0, so nothing at all.</p>
+      <p>The right side is again a sine wave, with amplitude <b>2A cos(φ/2)</b>. Intensity goes as the square of the amplitude, as in chapter 4, section 03. So the intensity of the sum is 4A<sup>2</sup> cos<sup>2</sup>(φ/2). Check the two extremes. φ = 0 gives 2A, double the amplitude and four times the intensity of one wave. φ = 180° gives cos 90° = 0, so nothing at all.</p>
     </div>
     <figure class="fig">
       {{FIG_INTERFERENCE}}
@@ -359,7 +359,7 @@
       <span class="lab">The calculation, step by step</span>
       <p>Write e<sup>iφ</sup> = cos φ + i sin φ. Then 1 + e<sup>iφ</sup> has real part 1 + cos φ and imaginary part sin φ.</p>
       <div class="eq">|1 + e<sup>iφ</sup>|<sup>2</sup> = (1 + cos φ)<sup>2</sup> + sin<sup>2</sup>φ<br>= 2 + 2 cos φ</div>
-      <p>Divide by 4 for the probability, which gives (1 + cos φ)/2. The half-angle identity from page 4, section 08, turns this into cos<sup>2</sup>(φ/2).</p>
+      <p>Divide by 4 for the probability, which gives (1 + cos φ)/2. The half-angle identity from chapter 4, section 08, turns this into cos<sup>2</sup>(φ/2).</p>
       <div class="eq">P(D0) = cos<sup>2</sup>(φ/2)<br>P(D1) = sin<sup>2</sup>(φ/2)</div>
     </div>
     <div class="prose">
@@ -417,7 +417,7 @@
     <div class="snum">07</div>
     <div>
       <h2>Turning a phase into probabilities</h2>
-      <p class="sdek">Page 4 said that a phase is invisible to a 0-or-1 measurement. The interferometer reads it anyway. The Bloch sphere shows how.</p>
+      <p class="sdek">In chapter 4 we found that a phase is invisible to a 0-or-1 measurement. The interferometer reads it anyway. The Bloch sphere shows how.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
@@ -466,7 +466,7 @@
     <div class="snum">08</div>
     <div>
       <h2>The rules on one card</h2>
-      <p class="sdek">Page 4 described a qubit and how to read it. Page 5 added what you can do to it.</p>
+      <p class="sdek">In chapter 4 we described a qubit and learned to read it. In this chapter we added what you can do to it.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
@@ -479,10 +479,10 @@
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
     <div class="prose" style="margin-top:22px">
-      <p>You now have every idea that a quantum algorithm is built from. A state is prepared, gates turn it, interference makes the wrong answers cancel, and a measurement reads what is left. Next comes page 6, <a href="How_Many_Bits_Fit_in_a_Qubit.html"><em>How Many Bits Fit in a Qubit?</em></a>. It asks how much information one qubit really holds. Pages 13 and 14 come back to gates, entanglement, algorithms and noise after part 3 has shown where amplitudes come from.</p>
+      <p>You now have every idea that a quantum algorithm is built from. A state is prepared, gates turn it, interference makes the wrong answers cancel, and a measurement reads what is left. In the next chapter, <a href="How_Many_Bits_Fit_in_a_Qubit.html"><em>How Many Bits Fit in a Qubit?</em></a>, we ask how much information one qubit really holds. In chapters 13 and 14 we come back to gates, entanglement, algorithms and noise, after part 3 has shown where amplitudes come from.</p>
     </div>
     <h3 style="margin-top:34px">Glossary</h3>
-    <p class="prose" style="color:var(--muted);font-size:1rem">Terms defined on this page, in alphabetical order. The link after each one jumps to where it is first explained. Terms from page 4 are in <a href="FY1_The_Qubit_and_Measurement.html#glossary">the page 4 glossary</a>.</p>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Terms defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained. Terms from chapter 4 are in <a href="FY1_The_Qubit_and_Measurement.html#glossary">the glossary of chapter 4</a>.</p>
     <dl class="glossary" id="glossary">
       {{GLOSSARY}}
     </dl>

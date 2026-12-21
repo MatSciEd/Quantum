@@ -292,14 +292,14 @@ quizEngine([
          ["Two dots, one behind each slit","One electron makes one dot, and not necessarily behind a slit."],
          ["One dot, always at the center","The center is the most likely place, but the dot can land anywhere the pattern is not zero."]],
    ans:1,
-   sol:"Each electron is detected whole, at one place. Where is random. The pattern only shows up as the shape of the pile of many dots, just like the probabilities on pages 4 and 5."},
+   sol:"Each electron is detected whole, at one place. Where is random. The pattern only shows up as the shape of the pile of many dots, just like the probabilities in chapters 4 and 5."},
   {id:"q12",sec:"07",type:"mc",q:"Which statement best describes wave-particle duality?",
    opts:[["An electron is a particle that rides on a wave","There is no separate wave carrying a particle along. There is one object, described by amplitudes."],
          ["Electrons are waves while moving and particles when they stop","In the double slit the electrons are moving the whole time, yet each one is detected as a single dot."],
          ["Each detection happens at one place, and the probability of where is found by adding amplitudes and squaring",null],
          ["Whether something is a wave or a particle depends on its mass","Mass sets how big the wavelength is, but every object follows the same rule."]],
    ans:2,
-   sol:"Detections are always particle events, one click or one dot. The probability of each detection follows wave rules. You add the amplitudes for every path and then square. Page 8 calls the amplitude at each place the wave function."}
+   sol:"Detections are always particle events, one click or one dot. The probability of each detection follows wave rules. You add the amplitudes for every path and then square. In chapter 8 we call the amplitude at each place the wave function."}
 ],"qf1-quiz-v1");
 
 tocBuild();

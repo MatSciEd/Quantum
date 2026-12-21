@@ -1,13 +1,13 @@
 # Quantum
 
-Fourteen interactive pages on qubits and quantum physics, in one reading path that starts
+Fourteen interactive chapters on qubits and quantum physics, in one reading path that starts
 from high-school math and physics. Everything runs in the browser. Nothing to install.
 
 **Live site:** https://matscied.github.io/Quantum/
 
 ## The reading path
 
-| Page | Part | Title | What it covers |
+| Chapter | Part | Title | What it covers |
 |---|---|---|---|
 | 1 | 1 · A first look | [From a Bit to a Qubit](https://matscied.github.io/Quantum/HS1_From_a_Bit_to_a_Qubit.html) | Switches, coins, the qubit as an arrow, why looking changes it, turning it, the hidden direction |
 | 2 | 1 · A first look | [Finding an Answer with Waves](https://matscied.github.io/Quantum/HS2_Finding_an_Answer_with_Waves.html) | Waves add and cancel, two roads to one detector, scores for every pattern, the four-box search |
@@ -25,24 +25,24 @@ from high-school math and physics. Everything runs in the browser. Nothing to in
 | 14 | 4 · Quantum technology | [Why a Qubit Forgets](https://matscied.github.io/Quantum/Why_a_Qubit_Forgets.html) | Decoherence from nearby charges and magnets, fast and slow noise, T1 and T2, the echo, sweet spots |
 
 Part 1 needs only high-school math. Part 2 introduces trigonometry, vectors and complex numbers
-where they are needed. Part 3 uses calculus from page 8 on, with refresher boxes. Part 4 builds
+where they are needed. Part 3 uses calculus from chapter 8 on, with refresher boxes. Part 4 builds
 on parts 2 and 3.
 
-Every page has live figures and check-up questions with solutions. Pages 1 to 3 add teacher notes
-and try-at-home experiments. Pages 4, 5 and 7 to 12 add worked examples, a takeaway for each
+Every chapter has live figures and check-up questions with solutions. Chapters 1 to 3 add teacher notes
+and try-at-home experiments. Chapters 4, 5 and 7 to 12 add worked examples, a takeaway for each
 section and a glossary. Every numerical claim was checked against a direct calculation.
 
 ## Notebook
 
-`notebooks/Qubits_Gates_and_Sensing.ipynb` is the companion to page 13, *Bits, Qubits, and Phase*,
+`notebooks/Qubits_Gates_and_Sensing.ipynb` is the companion to chapter 13, *Bits, Qubits, and Phase*,
 in the MatSciEd house style. It runs on numpy and matplotlib and falls back gracefully if
 `matscied-tools` or `ipywidgets` are not installed.
 
 ## Layout
 
 ```
-docs/          the 14 pages and index.html, served by GitHub Pages
-build/         sources for pages 4, 5 and 7 to 12 (python3 build.py repo writes them into docs/)
+docs/          the 14 chapters, one web page each, and index.html, served by GitHub Pages
+build/         sources for chapters 4, 5 and 7 to 12 (python3 build.py repo writes them into docs/)
 notebooks/     Jupyter notebooks
 ```
 

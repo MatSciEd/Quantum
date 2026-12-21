@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Page 13 of 14, part 4: builds quantum computing and quantum sensing from phasors, polarization, and truth tables, in the language of engineering.">
+<meta name="description" content="Chapter 13 of 14, part 4: builds quantum computing and quantum sensing from phasors, polarization, and truth tables, in the language of engineering.">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -29,9 +29,9 @@
 
 <div class="top">
   <div class="topin">
-    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All pages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Pages</span></button>
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>Bits, Qubits, and Phase</b> &nbsp;/&nbsp; page 13 of 14</div>
+    <div class="brand"><b>Bits, Qubits, and Phase</b> &nbsp;/&nbsp; chapter 13 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -41,17 +41,17 @@
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div>
-    <div class="series"><b>Part 4 · Quantum technology</b> · page 13 of 14</div>
+    <div class="series"><b>Part 4 · Quantum technology</b> · chapter 13 of 14</div>
     <div class="kicker">A working model for electrical and computer engineers</div>
     <h1>Bits, qubits, and phase</h1>
-    <p class="stand">A qubit is a phasor you are allowed to rotate but not to read. A phasor is the complex arrow of page 4, section 07, the number that engineers use for the amplitude and phase of a wave. Everything strange about quantum computing and quantum sensing follows from that one sentence. This page builds it up from things you already use. Complex amplitudes. Phase. Interference. Truth tables. Every figure below is live, so drag it and change it.</p>
+    <p class="stand">In the previous chapter we met the spin of the electron, a natural qubit. In this chapter we put qubits to work, in the language of electrical engineering. A qubit is a phasor you are allowed to rotate but not to read. A phasor is the complex arrow of chapter 4, section 07, the number that engineers use for the amplitude and phase of a wave. Everything strange about quantum computing and quantum sensing follows from that one sentence. We build it up from things you already use. Complex amplitudes. Phase. Interference. Truth tables. Every figure below is live, so drag it and change it.</p>
     <div class="claims">
       <div class="claim"><span class="n">THE OBJECT</span><span class="t">A normalized pair of complex amplitudes. Two real degrees of freedom. A point on a sphere.</span></div>
       <div class="claim"><span class="n">THE OPERATION</span><span class="t">A rotation of that sphere. Reversible by construction, which is why <span class="inl">AND</span> has no direct quantum twin.</span></div>
       <div class="claim"><span class="n">THE PAYOFF</span><span class="t">Phase you cannot read directly, but can convert into a measurable outcome by interference.</span></div>
     </div>
     <div class="goals">
-      <h4>By the end of this page you can</h4>
+      <h4>By the end of this chapter you can</h4>
       <ol>
         <li>Explain why most classical gates lose information and quantum gates cannot.</li>
         <li>Write a qubit as two complex amplitudes and place it on the Bloch sphere.</li>
@@ -60,10 +60,10 @@
       </ol>
     </div>
     <div class="goals">
-      <h4>What this page assumes</h4>
+      <h4>What you need to know</h4>
       <ol>
-        <li><b>Pages 4 to 6.</b> The state a|0⟩ + b|1⟩, the measurement rule, the Bloch sphere, the X, Z and H gates, and interference.</li>
-        <li><b>Matrices.</b> A 2 × 2 matrix acting on a column of two numbers, as in the matrix box of page 5, section 03.</li>
+        <li><b>Chapters 4 to 6.</b> The state a|0⟩ + b|1⟩, the measurement rule, the Bloch sphere, the X, Z and H gates, and interference.</li>
+        <li><b>Matrices.</b> A 2 × 2 matrix acting on a column of two numbers, as in the matrix box of chapter 5, section 03.</li>
       </ol>
     </div>
   </div>
@@ -126,7 +126,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p>Take a plane wave traveling toward you. Its electric field has two orthogonal components, horizontal and vertical. Each carries an amplitude and a phase, so each is a complex number. Stack them and you get two complex numbers describing one wave.</p>
-      <p>That is a qubit. Rename the horizontal component a and call it the amplitude on <span class="inl">|0&#10217;</span>. Rename the vertical component b and call it the amplitude on <span class="inl">|1&#10217;</span>. These are the a and b of page 4, where the horizontal and vertical polarizations of a photon were |0⟩ and |1⟩.</p>
+      <p>That is a qubit. Rename the horizontal component a and call it the amplitude on <span class="inl">|0&#10217;</span>. Rename the vertical component b and call it the amplitude on <span class="inl">|1&#10217;</span>. These are the a and b of chapter 4, where the horizontal and vertical polarizations of a photon were |0⟩ and |1⟩.</p>
 
       <div class="eq">|&psi;&#10217; = a|0&#10217; + b|1&#10217;<br><span class="c">with</span>&nbsp; |a|<sup>2</sup> + |b|<sup>2</sup> = 1</div>
 
@@ -168,9 +168,9 @@
       <div class="mathbody">
         <p>Write the state as a column vector (a, b). The probability of reading 0 is the squared overlap with the <span class="inl">|0&#10217;</span> axis. The overlap is written &#10216;0|&psi;&#10217;, and it is simply the amplitude a.</p>
         <div class="eq">P(0) = |&#10216;0|&psi;&#10217;|<sup>2</sup> = |a|<sup>2</sup><br>&nbsp;&nbsp;= cos<sup>2</sup>(&theta;/2)<br>P(1) = sin<sup>2</sup>(&theta;/2)</div>
-        <p>The three Pauli operators are the X and Z gates of page 5 and a third, Y, a half turn about the y axis. Each one, used as a measurement, gives +1 or &minus;1. Its expectation, written &#10216;Z&#10217; for example, is the average outcome over many runs, so &#10216;Z&#10217; = P(0) &minus; P(1), the height of the arrow. The three averages together are the Bloch vector. Optics calls the same three numbers the Stokes vector.</p>
+        <p>The three Pauli operators are the X and Z gates of chapter 5 and a third, Y, a half turn about the y axis. Each one, used as a measurement, gives +1 or &minus;1. Its expectation, written &#10216;Z&#10217; for example, is the average outcome over many runs, so &#10216;Z&#10217; = P(0) &minus; P(1), the height of the arrow. The three averages together are the Bloch vector. Optics calls the same three numbers the Stokes vector.</p>
         <div class="eq">r = ( &#10216;X&#10217;, &#10216;Y&#10217;, &#10216;Z&#10217; )<br>&nbsp;&nbsp;= ( sin&theta; cos&phi;, sin&theta; sin&phi;,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;cos&theta; )</div>
-        <p>A pure state has <span class="inl">|r| = 1</span> and sits on the surface. Anything inside the ball is a mixture, a qubit prepared in different states on different runs. Averaged over the runs, its arrow is shorter than 1. Noise does this to a qubit, as page 14 shows, and section 06 shows that entanglement does it too.</p>
+        <p>A pure state has <span class="inl">|r| = 1</span> and sits on the surface. Anything inside the ball is a mixture, a qubit prepared in different states on different runs. Averaged over the runs, its arrow is shorter than 1. Noise does this to a qubit, as we see in chapter 14, and section 06 shows that entanglement does it too.</p>
       </div>
     </details>
     <div class="quiz" data-q="q2"></div>
@@ -249,7 +249,7 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p>Split a signal into two arms with a beam splitter, which fiber optics calls a 3 dB coupler. Delay one arm. Recombine with a second beam splitter. Which detector lights up depends entirely on the relative phase between the arms. Page 5, section 06 sent single photons through the same device.</p>
+      <p>Split a signal into two arms with a beam splitter, which fiber optics calls a 3 dB coupler. Delay one arm. Recombine with a second beam splitter. Which detector lights up depends entirely on the relative phase between the arms. In chapter 5, section 06 we sent single photons through the same device.</p>
       <p><strong>Now replace the two arms with the two states of one qubit.</strong> The first <span class="inl">H</span> is the input beam splitter. The phase shifter is <span class="inl">R<sub>z</sub>(&phi;)</span>. The second <span class="inl">H</span> is the output beam splitter. The detector is the measurement.</p>
       <div class="eq">P(1) = sin<sup>2</sup>(&phi;/2) = (1 &minus; cos&phi;) / 2</div>
       <p>This single result is the engine of both halves of the field. Quantum computing arranges &phi; so that wrong answers cancel. Quantum sensing lets the world set &phi; and then reads it off the fringe.</p>
@@ -389,7 +389,7 @@
     <div class="prose">
       <p>Four boxes. One has a prize. Classically you open boxes until you find it, which takes 2.25 tries on average. Quantum mechanically you need one query, and the answer is certain rather than probable.</p>
       <p>The trick has two moves. The oracle flips the <em>sign</em> of the marked amplitude, which no probability could ever do since probabilities cannot be negative. Then the diffusion step reflects every amplitude about their mean. The marked entry was below the mean, so it is thrown far above it. The other three land on zero.</p>
-      <p>Step through it. Watch the bars go below the axis. Negative amplitudes, and the way they cancel, are what quantum algorithms use. Page 2, section 05 told the same story with scores.</p>
+      <p>Step through it. Watch the bars go below the axis. Negative amplitudes, and the way they cancel, are what quantum algorithms use. Chapter 2, section 05 told the same story with scores.</p>
     </div>
 
     <div class="bench">
@@ -431,8 +431,8 @@
     <div class="prose">
       <p>Put a qubit on the equator with an <span class="inl">H</span>. Now leave it alone for a time &tau;. If the qubit has a magnetic moment and sits in a field B, it precesses about the vertical axis at the Larmor rate and accumulates a phase of size &gamma;B&tau;. The sign of the phase depends on conventions and does not change P, which depends only on cos &phi;.</p>
       <div class="eq">|&phi;| = &gamma; B &tau;<br><span class="c">a second H turns that phase<br>into an outcome</span><br>P(1) = &frac12;&nbsp;(1 &minus; e<sup>&minus;&tau;/T&#8322;*</sup> cos &phi;)</div>
-      <p>This is a Ramsey sequence, the stopwatch experiment of page 3. It is the backbone of atomic clocks, of magnetometers made from nitrogen-vacancy defects in diamond, and of molecular spin qubits. <strong>The qubit works like a lock-in amplifier whose reference oscillator is the qubit itself.</strong></p>
-      <p>Two things fight each other. Longer &tau; accumulates more phase per unit of field, so sensitivity improves. But the environment scrambles the phase, and the fringe contrast decays as <span class="inl">exp(&minus;&tau;/T&#8322;*)</span>. T&#8322;* is the coherence time without an echo (page 14, section 07). The optimum is not at the coherence time. It sits at exactly half of it.</p>
+      <p>This is a Ramsey sequence, the stopwatch experiment of chapter 3. It is the backbone of atomic clocks, of magnetometers made from nitrogen-vacancy defects in diamond, and of molecular spin qubits. <strong>The qubit works like a lock-in amplifier whose reference oscillator is the qubit itself.</strong></p>
+      <p>Two things fight each other. Longer &tau; accumulates more phase per unit of field, so sensitivity improves. But the environment scrambles the phase, and the fringe contrast decays as <span class="inl">exp(&minus;&tau;/T&#8322;*)</span>. T&#8322;* is the coherence time without an echo (chapter 14, section 07). The optimum is not at the coherence time. It sits at exactly half of it.</p>
     </div>
 
     <div class="bench">
@@ -521,7 +521,7 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p>The four ideas on this page carry most of the conceptual load. A qubit is a normalized complex pair. A gate is a rotation. Entanglement moves information from the parts into the correlations. Interference converts unreadable phase into readable outcomes.</p>
+      <p>The four ideas of this chapter carry most of the conceptual load. A qubit is a normalized complex pair. A gate is a rotation. Entanglement moves information from the parts into the correlations. Interference converts unreadable phase into readable outcomes.</p>
       <p>From there the work looks familiar.</p>
     </div>
     <div class="roles">
@@ -534,7 +534,7 @@
     </div>
     <div class="verdict" id="quizTally" style="margin-top:26px"></div>
     <div class="prose" style="margin-top:22px">
-      <div class="note"><b>A note on what was left out.</b> Measurement in the collapse sense, decoherence as entanglement with the environment, the full tensor product formalism, and the Fourier structure behind Shor's algorithm. Decoherence has its own page, page 14, which comes next. None of these topics changes the four ideas above.</div>
+      <div class="note"><b>A note on what was left out.</b> Measurement in the collapse sense, decoherence as entanglement with the environment, the full tensor product formalism, and the Fourier structure behind Shor's algorithm. We give decoherence its own chapter, the next one. None of these topics changes the four ideas above.</div>
     </div>
   </div></div>
 </section>
@@ -542,7 +542,7 @@
 <nav class="pager" aria-label="Previous and next module"></nav>
 
 <footer>
-  MatSciEd Quantum · page 13 of 14 · part 4, Quantum technology.<br>
+  MatSciEd Quantum · chapter 13 of 14 · part 4, Quantum technology.<br>
   All figures are computed live in the browser. Every numerical claim here was verified against a direct linear algebra calculation.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>

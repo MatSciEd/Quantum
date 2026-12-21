@@ -137,7 +137,7 @@ quizEngine([
          ["It bends away from the axis and dies off exponentially",null],
          ["It grows without limit","A growing solution exists in the mathematics, but it cannot be normalized, so the decaying one is chosen."]],
    ans:2,
-   sol:"ψ″ = (2m/ħ²)(V − E)ψ has the same sign as ψ there, so ψ curves away from the axis. When the forbidden region goes on forever, only the decaying solution e^(−κx) can be normalized. Inside a finite barrier a growing part can appear too, which page 11 uses for tunneling."},
+   sol:"ψ″ = (2m/ħ²)(V − E)ψ has the same sign as ψ there, so ψ curves away from the axis. When the forbidden region goes on forever, only the decaying solution e^(−κx) can be normalized. Inside a finite barrier a growing part can appear too, which we use for tunneling in chapter 11."},
   {id:"q3",sec:"03",type:"num",unit:"eV",q:"An electron is trapped in a box of length 2.0 nm. What is its ground state energy E₁, in eV?",
    ok:v=>near(v,0.094,0.0015),
    hint:v=>near(v,0.188,0.003)?"Energy goes as 1/L², not 1/L. Doubling L divides E₁ by 4.":near(v,0.376,0.003)?"0.376 eV is for a 1 nm box.":"Use E₁ = h²/(8mL²), or scale 0.376 eV by (1 nm/L)².",

@@ -218,7 +218,7 @@ quizEngine([
          ["Near x = 0","Nothing singles out x = 0. The density is the same everywhere."],
          ["It moves, so it cannot be found","It can be found. Each measurement gives one place, equally likely anywhere."]],
    ans:1,
-   sol:"|A e^(ikx)|² = A², the same at every x. A plane wave has a definite momentum ħk and no preferred position. That trade-off is the subject of page 9."},
+   sol:"|A e^(ikx)|² = A², the same at every x. A plane wave has a definite momentum ħk and no preferred position. That trade-off is the subject of chapter 9."},
   {id:"q8",sec:"05",type:"num",unit:"nm",q:"Two plane waves with k₁ = 10 nm⁻¹ and k₂ = 12 nm⁻¹ are added. How far apart are the bright stripes of the density, in nm?",
    ok:v=>near(v,3.14,0.03),
    hint:v=>near(v,0.5,0.01)?"That is 1/|k₁ − k₂|. Multiply by 2π.":near(v,0.57,0.02)||near(v,0.29,0.02)?"Use the difference of the wave numbers, not their sum.":"Use period = 2π/|k₁ − k₂|.",

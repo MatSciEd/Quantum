@@ -1,11 +1,11 @@
 <header class="hero">
   <div>
-    <div class="series"><b>Part 3 · Quantum foundations</b> · page 10 of 14</div>
+    <div class="series"><b>Part 3 · Quantum foundations</b> · chapter 10 of 14</div>
     <div class="kicker">Why energy comes in steps</div>
     <h1>The Schrödinger equation and quantized energy</h1>
-    <p class="stand">Pages 8 and 9 described wave functions but never said which ones nature allows. Erwin Schrödinger's equation does. It is energy conservation from Physics 1, written for waves. Applied to an electron trapped in a small box, it allows only certain energies, and the allowed energies explain why tiny crystals glow in colors set by their size. Every new word is defined where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
+    <p class="stand">In the previous two chapters we described wave functions but never said which ones nature allows. In this chapter we meet Erwin Schrödinger's equation, which does. It is energy conservation from Physics 1, written for waves. Applied to an electron trapped in a small box, it allows only certain energies, and the allowed energies explain why tiny crystals glow in colors set by their size. We define every new word where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
     <div class="goals">
-      <h4>By the end of this page you can</h4>
+      <h4>By the end of this chapter you can</h4>
       <ol>
         <li>Read the Schrödinger equation as kinetic plus potential energy equals total energy.</li>
         <li>Sketch how a wave function bends where its energy is above or below the potential.</li>
@@ -14,9 +14,9 @@
       </ol>
     </div>
     <div class="goals">
-      <h4>What this page assumes</h4>
+      <h4>What you need to know</h4>
       <ol>
-        <li><b>Pages 8 and 9.</b> The wave function, normalization, e<sup>ikx</sup> with p = ħk, and the uncertainty principle.</li>
+        <li><b>Chapters 8 and 9.</b> The wave function, normalization, e<sup>ikx</sup> with p = ħk, and the uncertainty principle.</li>
         <li><b>Calculus.</b> Second derivatives, and that sin and cos are the functions whose second derivative is minus a constant times themselves.</li>
       </ol>
     </div>
@@ -41,7 +41,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">The Schrödinger equation says −(ħ²/2m) ψ″ + V ψ = E ψ. The first term is kinetic energy, measured by the curvature of ψ.</p>
-      <p>Start from a plane wave, ψ = e<sup>ikx</sup>. Each derivative brings down a factor ik, so the second derivative, written ψ″ = d²ψ/dx², is ψ″ = (ik)²ψ = −k²ψ. Here the double prime means the second derivative, not a new state as in the gate recipes of page 5. Its kinetic energy is p²/(2m) = ħ²k²/(2m). Put these together and the kinetic energy can be read off the wave function itself.</p>
+      <p>Start from a plane wave, ψ = e<sup>ikx</sup>. Each derivative brings down a factor ik, so the second derivative, written ψ″ = d²ψ/dx², is ψ″ = (ik)²ψ = −k²ψ. Here the double prime means the second derivative, not a new state as in the gate recipes of chapter 5. Its kinetic energy is p²/(2m) = ħ²k²/(2m). Put these together and the kinetic energy can be read off the wave function itself.</p>
       <div class="eq">KE · ψ = −(ħ²/2m) ψ″</div>
       <p>The second derivative measures how sharply a curve bends, its <dfn id="d-curvature">curvature</dfn>. A wave function that wiggles quickly bends sharply and carries a lot of kinetic energy.</p>
       <p>Now add a <dfn id="d-potential">potential energy</dfn> V(x), the energy a particle has from where it is, like mgh for a ball or the electric energy of an electron near a nucleus. Total energy E is kinetic plus potential. Written for a wave function, that is the <dfn id="d-schrodinger">Schrödinger equation</dfn>, found by Erwin Schrödinger in 1926.</p>
@@ -79,7 +79,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Where E is above V, ψ oscillates, faster where E − V is larger. Where E is below V, ψ curves away from the axis and dies off.</p>
-      <p>Where E &gt; V the kinetic energy is positive. Then ψ″ has the opposite sign to ψ, so ψ always bends back toward the axis, like sin or cos. The larger E − V, the sharper the bending and the shorter the local wavelength. Where E &lt; V the kinetic energy would be negative. A classical ball could never be there, so such a region is called <dfn id="d-forbidden">classically forbidden</dfn>. There ψ″ has the same sign as ψ, so ψ bends away from the axis. If the forbidden region goes on forever, the only solution that can be normalized dies off exponentially. Inside a barrier of finite width, a growing and a decaying part can both appear, and page 11 uses both to show how particles tunnel through barriers.</p>
+      <p>Where E &gt; V the kinetic energy is positive. Then ψ″ has the opposite sign to ψ, so ψ always bends back toward the axis, like sin or cos. The larger E − V, the sharper the bending and the shorter the local wavelength. Where E &lt; V the kinetic energy would be negative. A classical ball could never be there, so such a region is called <dfn id="d-forbidden">classically forbidden</dfn>. There ψ″ has the same sign as ψ, so ψ bends away from the axis. If the forbidden region goes on forever, the only solution that can be normalized dies off exponentially. Inside a barrier of finite width, a growing and a decaying part can both appear, and in chapter 11 we use both to show how particles tunnel through barriers.</p>
     </div>
     <figure class="fig">
       {{FIG_CURVATURE}}
@@ -105,8 +105,8 @@
       <p>Let V = 0 inside 0 &lt; x &lt; L and let the walls be so high that the particle never gets out. This model is called the <dfn id="d-box">particle in a box</dfn>. Outside, ψ = 0. Since ψ cannot jump, it must also be zero at the walls, ψ(0) = ψ(L) = 0. Such conditions at the edges are called <dfn id="d-boundary">boundary conditions</dfn>.</p>
       <p>Inside, E &gt; V = 0, so ψ oscillates. The sine starts at zero at x = 0. It must also be zero at x = L. That happens only when a whole number of half-wavelengths fits in the box, L = nλ/2 with n = 1, 2, 3 and so on. With λ = h/p and E = p²/(2m) this gives</p>
       <div class="eq">ψ<sub>n</sub>(x) = √(2/L) sin(nπx/L)<br>E<sub>n</sub> = n² h² / (8 m L²)</div>
-      <p>The whole number n is a <dfn id="d-quantumnumber">quantum number</dfn>, and the allowed energies are <dfn id="d-quantized">quantized</dfn>, meaning they come in separate steps. The √(2/L) in front normalizes ψ, as in worked example 3.2 of page 8.</p>
-      <p>Notice that n = 0 is not allowed, since sin(0) = 0 everywhere would mean no particle at all. So the lowest energy, the <dfn id="d-ground">ground state</dfn> energy E₁, is not zero. A confined particle can never be at rest. This leftover energy is the uncertainty principle of page 9 at work, since a particle squeezed into length L must have a momentum spread of about ħ/L.</p>
+      <p>The whole number n is a <dfn id="d-quantumnumber">quantum number</dfn>, and the allowed energies are <dfn id="d-quantized">quantized</dfn>, meaning they come in separate steps. The √(2/L) in front normalizes ψ, as in worked example 3.2 of chapter 8.</p>
+      <p>Notice that n = 0 is not allowed, since sin(0) = 0 everywhere would mean no particle at all. So the lowest energy, the <dfn id="d-ground">ground state</dfn> energy E₁, is not zero. A confined particle can never be at rest. This leftover energy is the uncertainty principle of chapter 9 at work, since a particle squeezed into length L must have a momentum spread of about ħ/L.</p>
     </div>
     <figure class="fig">
       {{FIG_BOX_LEVELS}}
@@ -213,9 +213,9 @@
       <p>A wave function also changes in time, so ψ depends on both x and t. Its rate of change in time, with x held fixed, is written ∂ψ/∂t and called a <dfn id="d-partial">partial derivative</dfn>. In the same spirit ψ″ now means the second derivative with respect to x, with t held fixed. The full, time-dependent Schrödinger equation is</p>
       <div class="eq">iħ ∂ψ/∂t = −(ħ²/2m) ψ″ + Vψ</div>
       <p>For an energy eigenstate the right side is just E<sub>n</sub>ψ. Try ψ = ψ<sub>n</sub>(x) e<sup>−iE<sub>n</sub>t/ħ</sup>. Its time derivative is (−iE<sub>n</sub>/ħ)ψ, so the left side is iħ(−iE<sub>n</sub>/ħ)ψ = E<sub>n</sub>ψ, which matches. The extra factor is an arrow of length 1 turning by E<sub>n</sub>/ħ radians each second, its angular frequency. It changes no probability, so |ψ|² stays fixed. That is why these states are called stationary.</p>
-      <p>An equal superposition of two levels is ψ = (ψ₁ e<sup>−iE₁t/ħ</sup> + ψ₂ e<sup>−iE₂t/ħ</sup>)/√2. Its two parts turn at different rates. Squaring it, with ψ₁ and ψ₂ real, gives the cross term of page 8, section 05, which now changes in time.</p>
+      <p>An equal superposition of two levels is ψ = (ψ₁ e<sup>−iE₁t/ħ</sup> + ψ₂ e<sup>−iE₂t/ħ</sup>)/√2. Its two parts turn at different rates. Squaring it, with ψ₁ and ψ₂ real, gives the cross term of chapter 8, section 05, which now changes in time.</p>
       <div class="eq">|ψ|² = ½ψ₁² + ½ψ₂²<br>&nbsp;&nbsp;+ ψ₁ψ₂ cos((E₂ − E₁)t/ħ)</div>
-      <p>The density swings from one side of the box to the other and back, with period T = h/(E₂ − E₁). A charge that swings back and forth at frequency (E₂ − E₁)/h emits or absorbs light of that frequency, the same photon energy as worked example 3.2. This is why the energy steps of an atom or a quantum dot set the colors it emits and absorbs. The density swings from side to side only when the two levels have opposite symmetry about the middle of the box, as n = 1 and n = 2 do. Why a single excited level eventually gives off light on its own needs the quantum theory of light, which is beyond these pages.</p>
+      <p>The density swings from one side of the box to the other and back, with period T = h/(E₂ − E₁). A charge that swings back and forth at frequency (E₂ − E₁)/h emits or absorbs light of that frequency, the same photon energy as worked example 3.2. This is why the energy steps of an atom or a quantum dot set the colors it emits and absorbs. The density swings from side to side only when the two levels have opposite symmetry about the middle of the box, as n = 1 and n = 2 do. Why a single excited level eventually gives off light on its own needs the quantum theory of light, which is beyond these chapters.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A superposition of two levels</div>
@@ -252,7 +252,7 @@
     <div class="snum">06</div>
     <div>
       <h2>The rules on one card</h2>
-      <p class="sdek">Five lines. Page 11 lowers the walls, and the particle starts leaking through them.</p>
+      <p class="sdek">Five lines. In the next chapter we lower the walls, and the particle starts leaking through them.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
@@ -265,7 +265,7 @@
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
     <h3 style="margin-top:34px">Glossary</h3>
-    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined on this page, in alphabetical order. The link after each one jumps to where it is first explained.</p>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
     <dl class="glossary" id="glossary">
       {{GLOSSARY}}
     </dl>

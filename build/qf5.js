@@ -256,7 +256,7 @@ quizEngine([
    opts:[["It is higher, since the walls push harder","A lower wall pushes less, not more."],
          ["It is lower, since ψ leaks into the walls and bends less",null],
          ["It is the same, since the width is the same","The leak gives ψ more room than the width alone."],
-         ["It is zero","A trapped particle always has some kinetic energy, as on page 10."]],
+         ["It is zero","A trapped particle always has some kinetic energy, as in chapter 10."]],
    ans:1,
    sol:"The wave function spreads into the walls, so it has more room and bends less. Less curvature means less kinetic energy, so every level of the finite well sits below the matching level of the box."},
   {id:"q3",sec:"02",type:"mc",q:"Inside a barrier of finite width, with E below V₀, which form does the wave function have?",

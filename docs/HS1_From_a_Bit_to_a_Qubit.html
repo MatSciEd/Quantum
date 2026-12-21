@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Page 1 of 14, part 1: switches, coins, the qubit as an arrow with a height rule, why looking changes it, turning it, and the hidden direction.">
+<meta name="description" content="Chapter 1 of 14, part 1: switches, coins, the qubit as an arrow with a height rule, why looking changes it, turning it, and the hidden direction.">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -30,9 +30,9 @@
 
 <div class="top">
   <div class="topin">
-    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All pages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Pages</span></button>
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>From a Bit to a Qubit</b> &nbsp;/&nbsp; page 1 of 14</div>
+    <div class="brand"><b>From a Bit to a Qubit</b> &nbsp;/&nbsp; chapter 1 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -41,12 +41,12 @@
 
 <header class="hero">
   <div>
-    <div class="series"><b>Part 1 · A first look</b> · page 1 of 14</div>
+    <div class="series"><b>Part 1 · A first look</b> · chapter 1 of 14</div>
     <div class="kicker">Start with something you already know</div>
     <h1>From a bit to a qubit</h1>
-    <p class="stand">Every photo, song, and message on your phone is stored as bits. A bit is a switch that is either off or on. A qubit is the quantum version, and it is not a switch. It is an arrow. This page shows you the arrow, how to read it, and why reading it is the strange part.</p>
+    <p class="stand">Every photo, song, and message on your phone is stored as bits. A bit is a switch that is either off or on. A qubit is the quantum version, and it is not a switch. It is an arrow. In this first chapter we meet the arrow, learn how to read it, and see why reading it is the strange part.</p>
     <div class="goals">
-      <h4>By the end of this page you can</h4>
+      <h4>By the end of this chapter you can</h4>
       <ol>
         <li>Count how many patterns a row of bits can hold.</li>
         <li>Turn the height of a qubit's arrow into the probability of reading 0.</li>
@@ -55,11 +55,11 @@
       </ol>
     </div>
     <div class="goals">
-      <h4>What this page assumes</h4>
+      <h4>What you need to know</h4>
       <ol>
         <li><b>Counting in twos.</b> If you know that four switches can be set 16 different ways, you are fine.</li>
         <li><b>A coin flip.</b> Heads half the time, tails half the time, and you cannot say which before you look.</li>
-        <li><b>Angles.</b> We will use one idea from trigonometry, that the cosine of an angle tells you how high a tilted arrow reaches. If you have not met cosine yet, the page still works. Just read the height off the ruler.</li>
+        <li><b>Angles.</b> We will use one idea from trigonometry, that the cosine of an angle tells you how high a tilted arrow reaches. If you have not met cosine yet, you can still follow the chapter. Just read the height off the ruler.</li>
       </ol>
     </div>
   </div>
@@ -99,7 +99,7 @@
       </div>
       <div class="bfoot"><b>Why doubling matters.</b> Ten switches give 1024 patterns. Twenty give about a million. Forty give about a trillion. Bits are cheap, and computers get their power from having enormous numbers of them.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">This section establishes n bits ↔ 2<sup>n</sup> states, which is the baseline that section 06 and page 2 contrast against. The binary-to-decimal readout is optional. What matters is the doubling rule, since students will need it when the page claims that n qubits require 2<sup>n</sup> numbers to describe. There is no probability yet. The switches are deterministic on purpose.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">This section establishes n bits ↔ 2<sup>n</sup> states, which is the baseline that section 06 and chapter 2 contrast against. The binary-to-decimal readout is optional. What matters is the doubling rule, since students will need it when the chapter states that n qubits require 2<sup>n</sup> numbers to describe. There is no probability yet. The switches are deterministic on purpose.</div></details>
     <div class="quiz" data-q="q1"></div>
   </div></div>
 </section>
@@ -140,7 +140,7 @@
       </div>
       <div class="bfoot"><b>Two different things.</b> The weight of the coin is a number between 0 and 100 percent. The result of a flip is a 0 or a 1. A qubit is like the weight. Looking at a qubit is like the flip.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">A Bernoulli trial with bias p. The point to land is the separation between the parameter (p, continuous, never directly observed) and the outcome (0 or 1). The Bloch vector's height in the next section plays the role of p. The row of a hundred coins also seeds the idea, used on page 3, that estimating p to precision ε costs about 1/ε² trials.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">A Bernoulli trial with bias p. The point to land is the separation between the parameter (p, continuous, never directly observed) and the outcome (0 or 1). The Bloch vector's height in the next section plays the role of p. The row of a hundred coins also seeds the idea, used in chapter 3, that estimating p to precision ε costs about 1/ε² trials.</div></details>
   </div></div>
 </section>
 
@@ -158,7 +158,7 @@
       <p class="msg">The height of the tip, on a ruler from −1 to +1, tells you the probability of reading 0.</p>
       <div class="eq">probability of 0 = (1 + height) / 2<br><span class="c">and, if you know cosine,</span><br>height = cos(tilt from straight up)</div>
       <p>Tilt the arrow. When it points straight up the height is +1 and the probability of 0 is 100 percent. Straight down, the height is −1 and the probability of 0 is zero. Sideways, the height is 0 and it is a fair coin. The arrow lives on a sphere, and you can drag the sphere to see it from any side.</p>
-      <div class="note"><b>Why is 0 at the top?</b> It is a choice of drawing. In most quantum computers 0 is the qubit's resting state, the one with the lowest energy, and the usual picture puts it at the top. This page does too. If you know digital electronics, where 0 is the low voltage and 1 is the high one, this feels backwards for about a day. Then it stops.</div>
+      <div class="note"><b>Why is 0 at the top?</b> It is a choice of drawing. In most quantum computers 0 is the qubit's resting state, the one with the lowest energy, and the usual picture puts it at the top. We do too. If you know digital electronics, where 0 is the low voltage and 1 is the high one, this feels backwards for about a day. Then it stops.</div>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The arrow and its ruler</div>
@@ -306,7 +306,7 @@
       </div>
       <div class="bfoot"><b>Back to the puzzle from section 05.</b> After the first tip the arrow lies flat, pointing toward you. Two quarter turns around the vertical axis spin it halfway round, so it now points away from you. Same height, same probabilities, but it is now arrow B from this bench. The second tip swaps away-from-you with straight down, and that is why you read 1 every time. Without the quarter turns it is arrow A, the second tip sends it back up, and you read 0.<br><br><b>Why only "toward" and "away" get separated.</b> The tilted axis swaps up with toward-you, and leaves left and right alone. So an arrow pointing left or right stays flat after the tip and still reads like a coin. Set the second arrow to 90° and try it. Only the toward-or-away part of the hidden direction turns into height. Physicists call the hidden direction the phase, and this experiment is how they check it is there.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">The azimuthal angle φ, the relative phase between the two amplitudes. |+⟩ and |−⟩ are indistinguishable under a Z-basis measurement and become |0⟩ and |1⟩ after a Hadamard. This is the entire mechanism behind interference on page 2, so it is worth slowing down here. Students should leave with the picture that a measurement reads latitude only, and that longitude is accessed by rotating first.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">The azimuthal angle φ, the relative phase between the two amplitudes. |+⟩ and |−⟩ are indistinguishable under a Z-basis measurement and become |0⟩ and |1⟩ after a Hadamard. This is the entire mechanism behind interference in chapter 2, so it is worth slowing down here. Students should leave with the picture that a measurement reads latitude only, and that longitude is accessed by rotating first.</div></details>
     <div class="quiz" data-q="q4"></div>
   </div></div>
 </section>
@@ -328,7 +328,7 @@
     </div>
     <div class="hook">
       <div class="hk">Why this matters</div>
-      <p><b>A qubit is a bit with a direction, and direction is what waves have.</b> So a machine built from qubits can make wrong answers cancel out the way sound waves cancel in noise-cancelling headphones. That is what page 2 is about. And since the arrow turns at a rate set by the field around it, a single qubit is also a sensor, which is page 3. Both ideas rest on the hidden direction you just saw.</p>
+      <p><b>A qubit is a bit with a direction, and direction is what waves have.</b> So a machine built from qubits can make wrong answers cancel out the way sound waves cancel in noise-cancelling headphones. We build such a machine in chapter 2. And since the arrow turns at a rate set by the field around it, a single qubit is also a sensor, which we use in chapter 3. Both ideas rest on the hidden direction you just saw.</p>
     </div>
     <div class="home">
       <div class="hh"><b>Try this at home</b> &nbsp;two experiments, no lab needed</div>
@@ -345,7 +345,7 @@
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
     <div class="prose" style="margin-top:22px">
-      <p>Next comes page 2, <em>Finding an Answer with Waves</em>, which takes the hidden direction and turns it into a search that finds one box out of four in a single try.</p>
+      <p>In the next chapter, <em>Finding an Answer with Waves</em>, we take the hidden direction and turn it into a search that finds one box out of four in a single try.</p>
     </div>
   </div></div>
 </section>
@@ -353,7 +353,7 @@
 <nav class="pager" aria-label="Previous and next module"></nav>
 
 <footer>
-  MatSciEd Quantum · page 1 of 14 · part 1, A first look.<br>
+  MatSciEd Quantum · chapter 1 of 14 · part 1, A first look.<br>
   All figures are computed live in the browser.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
@@ -1016,7 +1016,7 @@ quizEngine([
    opts:[["A 0, for certain",null],
          ["A 0 or a 1, with the same probabilities as before","Looking moved the arrow to the 0 pole. It no longer has a tilt, so the outcome is certain. Try it on the bench. Look, then Look again."],
          ["A 1, since it alternates","Nothing alternates. Once the arrow is at a pole it stays there until you prepare it again."],
-         ["It depends on how long you wait","On this page nothing moves the arrow between looks. Waiting matters on page 3, where fields turn the arrow, but not here."]],
+         ["It depends on how long you wait","In this chapter nothing moves the arrow between looks. Waiting matters in chapter 3, where fields turn the arrow."]],
    ans:0,
    sol:"<b>A 0, for certain.</b> The first look snapped the arrow to straight up. A second look reads the height of an arrow that is already at +1, so the probability of 0 is 100%. To get a tilt back you have to prepare a tilted arrow again."},
   {id:"q4",sec:"06",type:"mc",q:"Two arrows point sideways, one toward you and one away from you. Which of these tells them apart?",

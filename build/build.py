@@ -170,55 +170,55 @@ GLOSS = {
 PAGES = {
  "fy1": dict(
    file="FY1_The_Qubit_and_Measurement.html", title="The Qubit and Measurement",
-   desc="Page 4 of 14, part 2: bits, probability, polarized light, single photons, the qubit as a state vector, measurement and collapse, complex amplitudes and phase, and the Bloch sphere. Worked examples and check-up questions throughout.",
+   desc="Chapter 4 of 14, part 2: bits, probability, polarized light, single photons, the qubit as a state vector, measurement and collapse, complex amplitudes and phase, and the Bloch sphere. Worked examples and check-up questions throughout.",
    body="fy1_body.html", js="fy1.js",
-   search="An interactive lesson page on the qubit for first-year college students. Readers move sliders, flip coins, send single photons through polarizers and place states on a Bloch sphere, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
+   search="An interactive chapter on the qubit for first-year college students. Readers move sliders, flip coins, send single photons through polarizers and place states on a Bloch sphere, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_BIT_TREE": figs.fig_bit_tree, "FIG_MALUS": figs.fig_malus, "FIG_UNIT_CIRCLE": figs.fig_unit_circle,
          "FIG_THREE": figs.fig_three_polarizers, "FIG_PLUS_MINUS": figs.fig_plus_minus,
          "FIG_COMPLEX": figs.fig_complex_plane, "FIG_DOUBLING": figs.fig_doubling},),
  "fy2": dict(
    file="FY2_Gates_and_Interference.html", title="Gates and Interference",
-   desc="Page 5 of 14, part 2: wave plates as gates, the X, Z, H and S gates as recipes and as turns of the Bloch sphere, cancelling amplitudes, wave interference, a single-photon Mach-Zehnder interferometer, and reading a phase. Worked examples and check-up questions throughout.",
+   desc="Chapter 5 of 14, part 2: wave plates as gates, the X, Z, H and S gates as recipes and as turns of the Bloch sphere, cancelling amplitudes, wave interference, a single-photon Mach-Zehnder interferometer, and reading a phase. Worked examples and check-up questions throughout.",
    body="fy2_body.html", js="fy2.js",
-   search="An interactive lesson page on quantum gates and interference for first-year college students. Readers apply X, Z, H and S gates on a Bloch sphere, turn wave plates, add waves and send single photons through a Mach-Zehnder interferometer, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
+   search="An interactive chapter on quantum gates and interference for first-year college students. Readers apply X, Z, H and S gates on a Bloch sphere, turn wave plates, add waves and send single photons through a Mach-Zehnder interferometer, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_WAVEPLATE": figs.fig_waveplate, "FIG_MIRROR": figs.fig_mirror, "FIG_HRECIPE": figs.fig_rotation_vs_gate,
          "FIG_PATHS": figs.fig_paths, "FIG_INTERFERENCE": figs.fig_interference, "FIG_MZ": figs.fig_mach_zehnder},),
  "qf1": dict(
    file="QF1_Particles_That_Act_Like_Waves.html", title="Particles That Act Like Waves",
-   desc="Page 7 of 14, part 3, quantum foundations: the photoelectric effect and photons, de Broglie matter waves, electron diffraction from crystals, and the double slit one particle at a time. Worked examples and check-up questions throughout.",
+   desc="Chapter 7 of 14, part 3, quantum foundations: the photoelectric effect and photons, de Broglie matter waves, electron diffraction from crystals, and the double slit one particle at a time. Worked examples and check-up questions throughout.",
    body="qf1_body.html", js="qf1.js",
-   search="An interactive lesson page on wave-particle duality for first-year college students. Readers shine light on metals, compare de Broglie wavelengths, diffract electrons from a crystal and build up a double-slit pattern one particle at a time, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
+   search="An interactive chapter on wave-particle duality for first-year college students. Readers shine light on metals, compare de Broglie wavelengths, diffract electrons from a crystal and build up a double-slit pattern one particle at a time, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_WAVE_TERMS": figs_qf.fig_wave_terms, "FIG_PHOTOELECTRIC": figs_qf.fig_photoelectric, "FIG_KE_VS_F": figs_qf.fig_ke_vs_f,
          "FIG_ROWS": figs_qf.fig_rows, "FIG_DOUBLE_SLIT": figs_qf.fig_double_slit},),
  "qf2": dict(
    file="QF2_The_Wave_Function.html", title="The Wave Function",
-   desc="Page 8 of 14, part 3, quantum foundations: the wave function and the Born rule, probabilities as areas, normalization, average position and spread, plane waves and momentum p = ħk, and superposition. Worked examples and check-up questions throughout.",
+   desc="Chapter 8 of 14, part 3, quantum foundations: the wave function and the Born rule, probabilities as areas, normalization, average position and spread, plane waves and momentum p = ħk, and superposition. Worked examples and check-up questions throughout.",
    body="qf2_body.html", js="qf2.js",
-   search="An interactive lesson page on the quantum wave function for first-year college students. Readers shade areas under probability densities, sample positions into histograms, watch plane waves as turning arrows and add two waves into stripes, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
+   search="An interactive chapter on the quantum wave function for first-year college students. Readers shade areas under probability densities, sample positions into histograms, watch plane waves as turning arrows and add two waves into stripes, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_DENSITY": figs_qf.fig_density, "FIG_TWO_BUMPS": figs_qf.fig_two_bumps, "FIG_PHASOR": figs_qf.fig_phasor_wave},),
  "qf3": dict(
    file="QF3_Wave_Packets_and_Uncertainty.html", title="Wave Packets and Uncertainty",
-   desc="Page 9 of 14, part 3, quantum foundations: building wave packets from plane waves, the Fourier transform, the Heisenberg uncertainty principle, single-slit diffraction, and the spreading of a free packet. Worked examples and check-up questions throughout.",
+   desc="Chapter 9 of 14, part 3, quantum foundations: building wave packets from plane waves, the Fourier transform, the Heisenberg uncertainty principle, single-slit diffraction, and the spreading of a free packet. Worked examples and check-up questions throughout.",
    body="qf3_body.html", js="qf3.js",
-   search="An interactive lesson page on wave packets and the Heisenberg uncertainty principle for first-year college students. Readers add plane waves until a packet forms, squeeze a packet and watch its momentum spectrum widen, and let an electron packet spread over femtoseconds, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
+   search="An interactive chapter on wave packets and the Heisenberg uncertainty principle for first-year college students. Readers add plane waves until a packet forms, squeeze a packet and watch its momentum spectrum widen, and let an electron packet spread over femtoseconds, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_GAUSS_PAIR": figs_qf.fig_gauss_pair, "FIG_SINGLE_SLIT": figs_qf.fig_single_slit},),
  "qf4": dict(
    file="QF4_The_Schrodinger_Equation.html", title="The Schrödinger Equation",
-   desc="Page 10 of 14, part 3, quantum foundations: the Schrödinger equation as energy conservation, how wave functions bend, the particle in a box, quantum dots, and time dependence. Worked examples and check-up questions throughout.",
+   desc="Chapter 10 of 14, part 3, quantum foundations: the Schrödinger equation as energy conservation, how wave functions bend, the particle in a box, quantum dots, and time dependence. Worked examples and check-up questions throughout.",
    body="qf4_body.html", js="qf4.js",
-   search="An interactive lesson page on the Schrödinger equation for first-year college students. Readers hunt for the allowed energies of a particle in a box, tune the size of a quantum dot to change its color, and watch a two-level mixture slosh, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
+   search="An interactive chapter on the Schrödinger equation for first-year college students. Readers hunt for the allowed energies of a particle in a box, tune the size of a quantum dot to change its color, and watch a two-level mixture slosh, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_CURVATURE": figs_qf.fig_curvature, "FIG_BOX_LEVELS": figs_qf.fig_box_levels},),
  "qf5": dict(
    file="QF5_Tunneling_and_Zero_Point_Motion.html", title="Tunneling and Zero-Point Motion",
-   desc="Page 11 of 14, part 3, quantum foundations: wave functions leaking into walls, tunneling through barriers, the scanning tunneling microscope, the harmonic oscillator and zero-point energy, and molecular vibrations of HCl and DCl. Worked examples and check-up questions throughout.",
+   desc="Chapter 11 of 14, part 3, quantum foundations: wave functions leaking into walls, tunneling through barriers, the scanning tunneling microscope, the harmonic oscillator and zero-point energy, and molecular vibrations of HCl and DCl. Worked examples and check-up questions throughout.",
    body="qf5_body.html", js="qf5.js",
-   search="An interactive lesson page on quantum tunneling and the harmonic oscillator for first-year college students. Readers lower the walls of a well, send electrons at a barrier, scan a tunneling microscope tip across atoms, step through the levels of a spring and swap isotopes in HCl, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
+   search="An interactive chapter on quantum tunneling and the harmonic oscillator for first-year college students. Readers lower the walls of a well, send electrons at a barrier, scan a tunneling microscope tip across atoms, step through the levels of a spring and swap isotopes in HCl, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_FINITE_WELL": figs_qf.fig_finite_well, "FIG_BARRIER": figs_qf.fig_barrier, "FIG_STM": figs_qf.fig_stm, "FIG_HCL": figs_qf.fig_hcl},),
  "qf6": dict(
    file="QF6_The_Hydrogen_Atom.html", title="The Hydrogen Atom",
-   desc="Page 12 of 14, part 3, quantum foundations: why the atom does not collapse, the Bohr radius from the uncertainty principle, the energy levels −13.6 eV/n², the Balmer lines, the ground state wave function and radial probability, and the s, p and d orbitals. Worked examples and check-up questions throughout.",
+   desc="Chapter 12 of 14, part 3, quantum foundations: why the atom does not collapse, the Bohr radius from the uncertainty principle, the energy levels −13.6 eV/n², the Balmer lines, the ground state wave function and radial probability, and the s, p and d orbitals. Worked examples and check-up questions throughout.",
    body="qf6_body.html", js="qf6.js",
-   search="An interactive lesson page on the hydrogen atom for first-year college students. Readers drop an electron between levels and see the line it emits, measure the electron's distance from the proton until a histogram forms, and look inside s, p and d orbitals, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
+   search="An interactive chapter on the hydrogen atom for first-year college students. Readers drop an electron between levels and see the line it emits, measure the electron's distance from the proton until a histogram forms, and look inside s, p and d orbitals, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_COULOMB": figs_qf.fig_coulomb, "FIG_H_LEVELS": figs_qf.fig_h_levels, "FIG_SHELL": figs_qf.fig_shell},)
 }
 
@@ -281,9 +281,9 @@ HEAD = """<!doctype html>
 
 <div class="top">
   <div class="topin">
-    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All pages"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Pages</span></button>
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>{title}</b> &nbsp;/&nbsp; page {num} of 14</div>
+    <div class="brand"><b>{title}</b> &nbsp;/&nbsp; chapter {num} of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -348,8 +348,8 @@ def build(pid):
     head = HEAD.format(desc=P["desc"], title=P["title"], num=num)
     if MODE != "repo":
         head = head.replace(f'<title>{P["title"]}</title>', f'<title>{P["title"]}</title>\n<meta name="claude:search" content="{P["search"]}">')
-    foot = f"MatSciEd Quantum · page {num} of 14 · {PART[num]}."
-    body = re.sub(r'<div class="series">.*?</div>', f'<div class="series"><b>{SERIES[num]}</b> · page {num} of 14</div>', body, count=1)
+    foot = f"MatSciEd Quantum · chapter {num} of 14 · {PART[num]}."
+    body = re.sub(r'<div class="series">.*?</div>', f'<div class="series"><b>{SERIES[num]}</b> · chapter {num} of 14</div>', body, count=1)
     page = (head + body + FOOT.format(foot=foot, navtag=navtag, js=open(os.path.join(HERE, P["js"])).read()))
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, P["file"]), "w").write(page)

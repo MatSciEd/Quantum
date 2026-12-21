@@ -1,16 +1,16 @@
-/* MatSciEd Quantum: the Pages menu and the previous / next links at the end of each page.
+/* MatSciEd Quantum: the Chapters menu and the previous / next links at the end of each chapter.
 
-   The pages form one reading path of 14 pages in four parts. The path lives here and nowhere
-   else in the scripts. To add a page, add one entry to MODULES at its place in the path, then
-   renumber the "page N of 14" lines in the pages and add a card to index.html.
+   The chapters form one reading path of 14 chapters in four parts, one web page each. The path
+   lives here and nowhere else in the scripts. To add a chapter, add one entry to MODULES at its
+   place in the path, then renumber the "chapter N of 14" lines and add a card to index.html.
 
-   Each page loads this file with
+   Each chapter loads this file with
      <script src="assets/quantum-nav.js" data-page="hs1"></script>
-   data-page    id of the current page in MODULES
+   data-page    id of the current chapter in MODULES
    data-base    optional prefix for links (the shared artifacts point at the live site)
-   data-target  optional link target (the shared artifacts open pages in a new tab)
+   data-target  optional link target (the shared artifacts open chapters in a new tab)
    data-map     optional JSON {id: full URL} for modules that live somewhere else, used by
-                shared artifacts to link to each other before a page is on the live site
+                shared artifacts to link to each other before a chapter is on the live site
 */
 (function () {
   "use strict";
@@ -33,7 +33,7 @@
     { id: "forgets", file: "Why_a_Qubit_Forgets.html",                 title: "Why a Qubit Forgets",              part: 4 }
   ];
   var PARTS = { 1: "Part 1 · A first look", 2: "Part 2 · The qubit in detail", 3: "Part 3 · Quantum foundations", 4: "Part 4 · Quantum technology" };
-  var HOME = { file: "index.html", title: "All Quantum pages" };
+  var HOME = { file: "index.html", title: "Contents" };
 
   var me = document.currentScript;
   var page = me ? me.getAttribute("data-page") : null;
@@ -55,7 +55,7 @@
     return a;
   }
 
-  /* ---------- the Pages menu ---------- */
+  /* ---------- the Chapters menu ---------- */
   var btn = document.querySelector(".qnav-btn");
   var panel = document.getElementById("qnav-panel");
   if (btn && panel) {
@@ -86,7 +86,7 @@
     panel.addEventListener("click", function (e) { if (e.target.closest("a[href]")) setOpen(false); });
   }
 
-  /* ---------- previous / next at the end of the page ---------- */
+  /* ---------- previous / next at the end of each chapter ---------- */
   var pager = document.querySelector(".pager");
   var at = indexOf(page);
   if (pager && at >= 0) {
@@ -97,7 +97,7 @@
       return a;
     };
     var prev = at > 0 ? MODULES[at - 1] : null, next = at < MODULES.length - 1 ? MODULES[at + 1] : null;
-    pager.appendChild(prev ? card(prev, "Previous · page " + at, "prev") : card(HOME, "Back to", "prev"));
-    pager.appendChild(next ? card(next, "Next · page " + (at + 2), "next") : card(HOME, "Back to", "next"));
+    pager.appendChild(prev ? card(prev, "Previous · chapter " + at, "prev") : card(HOME, "Back to", "prev"));
+    pager.appendChild(next ? card(next, "Next · chapter " + (at + 2), "next") : card(HOME, "Back to", "next"));
   }
 })();
