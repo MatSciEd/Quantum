@@ -28,23 +28,21 @@ def wave(x0, x1, y, amp, period, phase=0.0, env=None, n=240):
 
 
 def phone_bits():
-    rnd = np.random.default_rng(7).random((12, 7))
-    cells = []
-    for r in range(12):
-        for c in range(7):
-            col = Z if rnd[r, c] < 0.5 else O
-            op = 0.85 if rnd[r, c] < 0.5 else 0.75
-            cells.append(f'<rect x="{124 + c * 11}" y="{34 + r * 11.5:.1f}" width="8" height="8" rx="1.5" '
-                         f'style="fill:{col};opacity:{op}"/>')
-    body = ('<rect x="110" y="8" width="100" height="184" rx="14" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:2"/>'
-            '<rect x="118" y="26" width="84" height="146" rx="3" style="fill:var(--bench);stroke:var(--rule-strong)"/>'
-            + "".join(cells) +
-            '<circle cx="160" cy="182" r="4" style="fill:none;stroke:var(--ink-2)"/>'
-            '<text x="30" y="96">0, off</text><text x="30" y="116">1, on</text>'
-            '<rect x="14" y="87" width="10" height="10" rx="1.5" style="fill:var(--zero)"/>'
-            '<rect x="14" y="107" width="10" height="10" rx="1.5" style="fill:var(--one)"/>'
-            '<text x="268" y="96" text-anchor="middle">25 million</text><text x="268" y="114" text-anchor="middle">bits</text>')
-    return svg(320, 200, body, "A phone whose screen is a grid of bits, each one off or on")
+    from gator_grid import grid
+    g = grid()
+    x0, y0, p = 62, 46, 5
+    cells = {0: [], 1: []}
+    for r in range(g.shape[0]):
+        for c in range(g.shape[1]):
+            cells[int(g[r, c])].append(f"M{x0 + c * p},{y0 + r * p}h4v4h-4z")
+    body = ('<rect x="48" y="32" width="236" height="128" rx="16" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:2"/>'
+            '<rect x="59" y="43" width="206" height="106" rx="3" style="fill:var(--bench);stroke:var(--rule-strong)"/>'
+            f'<path d="{"".join(cells[0])}" style="fill:var(--zero);opacity:.8"/>'
+            f'<path d="{"".join(cells[1])}" style="fill:var(--one)"/>'
+            '<circle cx="275" cy="96" r="4" style="fill:none;stroke:var(--ink-2)"/>'
+            '<rect x="92" y="178" width="11" height="11" rx="1.5" style="fill:var(--zero);opacity:.8"/><text x="109" y="188">0, off</text>'
+            '<rect x="182" y="178" width="11" height="11" rx="1.5" style="fill:var(--one)"/><text x="199" y="188">1, on</text>')
+    return svg(320, 200, body, "A phone whose screen is a grid of 800 bits. The bits that are on, in orange, draw an alligator on a blue background of bits that are off")
 
 
 def headphones():
