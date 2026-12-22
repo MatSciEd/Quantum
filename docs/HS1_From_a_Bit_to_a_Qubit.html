@@ -440,7 +440,7 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="hs1"></script>
-<script src="assets/quantum-text.js"></script>
+<script src="assets/quantum-figure.js"></script>
 <script>
 (function(){
 "use strict";
@@ -478,13 +478,6 @@ if(window.matchMedia){
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
 /* ================= canvas helpers ================= */
-function setup(cv){
-  const w=cv.width,h=cv.height,dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.style.width=w+"px";cv.style.height=h+"px";
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-  const g=cv.getContext("2d");g.scale(dpr,dpr);
-  cv._w=w;cv._h=h;return g;
-}
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
 function dash(g,arr){g.setLineDash(arr||[]);}
@@ -495,7 +488,7 @@ function rr(g,x,y,w,h,r){g.beginPath();
 /* ================= Bloch sphere ================= */
 function Sphere(cv,opt){
   opt=opt||{};
-  const g=setup(cv),W=cv._w,H=cv._h;
+  const g=figureSetup(cv),W=cv._w,H=cv._h;
   const S={az:opt.az!==undefined?opt.az:-0.72,el:opt.el!==undefined?opt.el:0.30,
            r:[0,0,1],len:1,axis:null,axisT:0,cap:opt.cap,
            labels:opt.labels!==false,small:!!opt.small,ghost:null};
@@ -950,7 +943,7 @@ function drawRuler(g,cv,h,col){
 /* ================= 03 the arrow ================= */
 (function(){
   const sph=Sphere(document.getElementById("arSphere"),{scale:0.35,pole0:"0",pole1:"1",noSide:true});
-  const rc=document.getElementById("arRuler"),rg=setup(rc);
+  const rc=document.getElementById("arRuler"),rg=figureSetup(rc);
   const TH=document.getElementById("arTh");
   const presets=[["straight up",0],["a bit tilted",30],["sideways",90],["mostly down",140],["straight down",180]];
   const pp=document.getElementById("arPresets");

@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,REDUCED}=QC;
+const {quizEngine,tocBuild,C,redraws,hex,clear,line,dash,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const K0=5.12317;          /* κ in nm⁻¹ for an electron 1 eV below the top, √(2 m_e · 1 eV)/ħ */
 const HC_EVCM=1.239842e-4; /* hc in eV·cm */
@@ -48,7 +48,7 @@ function barrier(k,kap,a){
 
 /* ================= hero: a wave meeting a barrier ================= */
 (function(){
-  const cv=$("heroTun"),g=setup(cv);let t=0;
+  const cv=$("heroTun"),g=figureSetup(cv);let t=0;
   const k=2*Math.PI/0.9,kap=2.4,a=0.5,B=barrier(k,kap,a),x0=-1.6,x1=2.1;
   function draw(){
     const W=cv._w,H=cv._h,X=x=>12+(W-24)*(x-x0)/(x1-x0),yc=H/2+10,A=H*0.2;
@@ -70,7 +70,7 @@ function barrier(k,kap,a){
 
 /* ================= 01 finite well, 1 nm wide ================= */
 (function(){
-  const cv=$("fwCv"),g=setup(cv),V=$("fwV"),L=1.0;
+  const cv=$("fwCv"),g=figureSetup(cv),V=$("fwV"),L=1.0;
   function levels(V0){
     const z0=L/2*K0*Math.sqrt(V0),out=[];
     for(let j=0;j<40;j++){
@@ -119,7 +119,7 @@ function barrier(k,kap,a){
 
 /* ================= 02 tunneling through a 3 eV barrier ================= */
 (function(){
-  const cv=$("tbCv"),g=setup(cv),Aw=$("tbA"),Ee=$("tbE"),V0=3;let logS=false;
+  const cv=$("tbCv"),g=figureSetup(cv),Aw=$("tbA"),Ee=$("tbE"),V0=3;let logS=false;
   function draw(){
     const W=cv._w,H=cv._h,a=+Aw.value,E=+Ee.value,k=K0*Math.sqrt(E),kap=K0*Math.sqrt(V0-E),B=barrier(k,kap,a);
     const xl=-1.5,xr=3.0,X=x=>30+(W-50)*(x-xl)/(xr-xl),yb=H-26,yt=18;
@@ -132,7 +132,7 @@ function barrier(k,kap,a){
     const dens=x=>{const p=B.psi(x);return p[0]*p[0]+p[1]*p[1];};
     g.strokeStyle=C("zero");g.lineWidth=2.4;plotCurve(g,dens,xl,xr,X,Y,500);g.stroke();
     txt(g,"|ψ|²"+(logS?", log scale":""),X(xl)+6,yt+4,C("muted"),9,"left");
-    txt(g,"barrier",(X(0)+X(a))/2,yb+12,C("one"),9,"center","middle",600);
+    txt(g,"barrier",X(0)+5,yb+12,C("one"),9,"left","middle",600);
     txt(g,"0",X(0),yb+12,C("muted"),8.5,"right");
   }
   function upd(){
@@ -150,12 +150,13 @@ function barrier(k,kap,a){
 
 /* ================= 03 STM scan ================= */
 (function(){
-  const cv=$("stCv"),g=setup(cv),D=$("stD"),Wf=$("stW"),P=0.3,H0=0.03;let xt=0,dir=1;
+  const cv=$("stCv"),g=figureSetup(cv),D=$("stD"),Wf=$("stW"),P=0.3,H0=0.03;let xt=0,dir=1;
+  const half=()=>cv._w<480?0.75:1.35;                         /* a phone shows fewer atoms, at the same size */
   const kapOf=()=>K0*Math.sqrt(+Wf.value);
   const bump=x=>H0*Math.pow(Math.cos(Math.PI*x/P),2);          /* surface height in nm, highest over each atom */
   const cur=x=>Math.exp(-2*kapOf()*(+D.value+H0-bump(x)-0.5));  /* current compared with a 0.5 nm gap over an atom */
   function draw(){
-    const W=cv._w,H=cv._h,x0=-1.35,x1=1.35,X=x=>20+(W-40)*(x-x0)/(x1-x0),ya=150,r=24,yt=222,yb=H-12;
+    const W=cv._w,H=cv._h,x1=half(),x0=-x1,X=x=>20+(W-40)*(x-x0)/(x1-x0),ya=150,r=W<480?20:24,yt=222,yb=H-12;
     clear(g,cv,C("bench"));
     for(let n=-5;n<=5;n++){const x=n*P;if(x<x0-0.2||x>x1+0.2)continue;
       g.fillStyle=hex(C("zero"),0.22);g.beginPath();g.arc(X(x),ya,r,0,7);g.fill();g.strokeStyle=C("zero");g.lineWidth=1.2;g.stroke();}
@@ -183,12 +184,12 @@ function barrier(k,kap,a){
     draw();
   }
   D.oninput=upd;Wf.oninput=upd;redraws.push(draw);upd();
-  animWhenVisible(cv,dt=>{if(REDUCED)return;xt+=dir*dt*0.35;if(xt>1.3){xt=1.3;dir=-1;}if(xt<-1.3){xt=-1.3;dir=1;}draw();});
+  animWhenVisible(cv,dt=>{if(REDUCED)return;xt+=dir*dt*0.35;const e=half()-0.05;if(xt>e){xt=e;dir=-1;}if(xt<-e){xt=-e;dir=1;}draw();});
 })();
 
 /* ================= 04 harmonic oscillator ================= */
 (function(){
-  const cv=$("hoCv"),g=setup(cv);let n=0;const NMAX=5;
+  const cv=$("hoCv"),g=figureSetup(cv);let n=0;const NMAX=5;
   function psi(m,u){ /* normalized oscillator functions in units of b */
     let p0=Math.pow(Math.PI,-0.25)*Math.exp(-u*u/2);if(m===0)return p0;
     let p1=Math.SQRT2*u*p0;for(let j=1;j<m;j++){const p2=Math.sqrt(2/(j+1))*u*p1-Math.sqrt(j/(j+1))*p0;p0=p1;p1=p2;}return p1;
@@ -207,7 +208,8 @@ function barrier(k,kap,a){
     g.strokeStyle=C("zero");g.lineWidth=2.6;plotCurve(g,u=>psi(n,u)/mx,u0,u1,X,v=>yE-30*v,400);g.stroke();
     for(let m=0;m<=NMAX;m++){const y=Y(m+0.5),lab=(m+0.5)+" hf";labelFont(g,9,m===n?600:400);const tw=g.measureText(lab).width;
       g.fillStyle=C("bench");g.fillRect(X(u1)-tw-6,y+3,tw+6,14);txt(g,lab,X(u1)-2,y+10,m===n?C("one"):C("muted"),9,"right","middle",m===n?600:400);}
-    txt(g,"forbidden",X(u0)+6,24,C("one"),9,"left");txt(g,"forbidden",X(u1)-6,24,C("one"),9,"right");
+    if(W<480)txt(g,"forbidden",X(u0),Y(4),C("one"),9,"left");
+    else{txt(g,"forbidden",X(u0)+6,24,C("one"),9,"left");txt(g,"forbidden",X(u1)-6,24,C("one"),9,"right");}
     txt(g,"0",X(0),H-8,C("muted"),9);
   }
   function upd(){
@@ -222,7 +224,7 @@ function barrier(k,kap,a){
 
 /* ================= 05 isotopes on the HCl spring ================= */
 (function(){
-  const cv=$("isCv"),g=setup(cv);let t=0;
+  const cv=$("isCv"),g=figureSetup(cv);let t=0;
   const AT={H:1.007825,D:2.014102,T:3.016049},BT={"³⁵Cl":34.968853,"³⁷Cl":36.965903};
   const MEAS={"H³⁵Cl":2886,"D³⁵Cl":2091};
   const mu=(a,b)=>a*b/(a+b),MU0=mu(AT.H,BT["³⁵Cl"]),NU0=2886;
@@ -232,15 +234,15 @@ function barrier(k,kap,a){
   const nu=()=>NU0*Math.sqrt(MU0/mu(AT[A],BT[B]));
   function spring(x0,x1,y,col){const n=14,amp=8;g.strokeStyle=col;g.lineWidth=1.8;g.beginPath();g.moveTo(x0,y);for(let i=1;i<n;i++){g.lineTo(x0+(x1-x0)*i/n,y+(i%2?-amp:amp));}g.lineTo(x1,y);g.stroke();}
   function draw(){
-    const W=cv._w,H=cv._h,m1=AT[A],m2=BT[B],s=40*Math.sin(t),cx=W/2,y=H/2,L0=180;
+    const W=cv._w,H=cv._h,m1=AT[A],m2=BT[B],nar=W<480,s=(nar?30:40)*Math.sin(t),cx=nar?W*0.68:W/2,y=H/2,L0=nar?Math.min(180,cx-57):180;
     const x1=cx-L0*m2/(m1+m2)-s*m2/(m1+m2),x2=cx+L0*m1/(m1+m2)+s*m1/(m1+m2);
     clear(g,cv,C("bench"));
     const r1=12+5*Math.cbrt(m1),r2=9+3.4*Math.cbrt(m2);
     spring(x1+r1,x2-r2,y,C("ink-2"));
     g.fillStyle=C("zero");g.beginPath();g.arc(x1,y,r1,0,7);g.fill();
     g.fillStyle=C("one");g.beginPath();g.arc(x2,y,r2,0,7);g.fill();
-    txt(g,A,x1,y,"#fff",11,"center","middle",600);txt(g,"Cl",x2,y,"#fff",11,"center","middle",600);
     dash(g,[2,4]);line(g,cx,y-56,cx,y+56,C("rule-strong"),1);dash(g);
+    txt(g,A,x1,y,"#fff",11,"center","middle",600);txt(g,"Cl",x2,y,"#fff",11,"center","middle",600);
     txt(g,"center of mass stays put",cx,H-12,C("faint"),8.5);
   }
   function upd(){

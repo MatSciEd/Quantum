@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,rr,D2R,REDUCED}=QC;
+const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,clear,line,dash,rr,D2R,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 function barRows(el,rows,labW){
   el.innerHTML=rows.map(r=>'<div class="pb"'+(labW?' style="grid-template-columns:'+labW+'px minmax(0,1fr) 52px"':'')+'><span class="lbl">'+r[0]+
@@ -46,7 +46,7 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 
 /* ================= hero: fringes from single dots ================= */
 (function(){
-  const cv=$("heroDS"),g=setup(cv);let dots=[];
+  const cv=$("heroDS"),g=figureSetup(cv);let dots=[];
   function draw(){
     const W=cv._w,H=cv._h;clear(g,cv,null);
     g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;rr(g,24,24,W-48,H-48,6);g.fill();g.stroke();
@@ -62,7 +62,7 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 
 /* ================= 02 photoelectric ================= */
 (function(){
-  const cv=$("peCv"),g=setup(cv),pc=$("pePlot"),pg=setup(pc),L=$("peL"),I=$("peI");
+  const cv=$("peCv"),g=figureSetup(cv),pc=$("pePlot"),pg=figureSetup(pc),L=$("peL"),I=$("peI");
   const METALS=[["cesium",2.1],["sodium",2.3],["zinc",4.3],["platinum",5.6]];let mi=1;
   let photons=[],electrons=[],flashes=[],spawn=0,count=0,rateT=0,rate=0;
   const btn=METALS.map((m,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=m[0]+", W = "+m[1]+" eV";b.onclick=()=>{mi=i;upd();};$("peMetal").appendChild(b);return b;});
@@ -133,20 +133,22 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 
 /* ================= 04 de Broglie ruler ================= */
 (function(){
-  const cv=$("dbCv"),g=setup(cv),V=$("dbV");
+  const cv=$("dbCv"),g=figureSetup(cv),V=$("dbV");
   const PARTS=[["electron",9.109e-31],["neutron",1.675e-27],["C₆₀ molecule",1.197e-24],["dust grain, 1 µg",1e-9],["baseball",0.145]];let pi=0;
   const REFS=[[1e-15,"proton"],[2.15e-10,"atom spacing"],[5e-7,"visible light"],[1e-4,"human hair"],[1,"one meter"]];
   const btn=PARTS.map((p,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=p[0];b.onclick=()=>{pi=i;upd();};$("dbPart").appendChild(b);return b;});
   const speed=()=>Math.pow(10,7*(+V.value)/1000);
   function draw(lam){
-    const W=cv._w,H=cv._h,lo=-36,hi=1,x0=24,x1=W-24,X=l=>x0+(x1-x0)*(Math.log10(l)-lo)/(hi-lo),y=110;
+    const W=cv._w,nar=cv._narrow,lo=-36,hi=1,x0=24,x1=W-24,X=l=>x0+(x1-x0)*(Math.log10(l)-lo)/(hi-lo),y=nar?122:110,by=nar?10:5;
     clear(g,cv,C("bench"));
     line(g,x0,y,x1,y,C("ink-2"),1.5);
-    for(let k=lo;k<=hi;k++){const x=x0+(x1-x0)*(k-lo)/(hi-lo);line(g,x,y,x,y+(k%5===0?9:5),C("ink-2"),1);if(k%5===0)txt(g,"10"+(k<0?"⁻":"")+String(Math.abs(k)).split("").map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")+" m",x,y+22,C("muted"),9);}
-    REFS.forEach((r,i)=>{const x=X(r[0]);line(g,x,y-4,x,y-26-(i%2)*18,C("rule-strong"),1);txt(g,r[1],x,y-32-(i%2)*18,C("muted"),9);});
-    const x=X(lam);
-    g.fillStyle=C("one");g.beginPath();g.moveTo(x,y+2);g.lineTo(x-7,y+40);g.lineTo(x+7,y+40);g.closePath();g.fill();
-    txt(g,"λ of the "+PARTS[pi][0],x,y+52,C("one"),10,x<120?"left":x>W-120?"right":"center","middle",600);
+    for(let k=lo;k<=hi;k++){const x=x0+(x1-x0)*(k-lo)/(hi-lo);line(g,x,y,x,y+(k%by===0?9:5),C("ink-2"),1);if(k%by===0)txt(g,"10"+(k<0?"⁻":"")+String(Math.abs(k)).split("").map(c=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]).join("")+" m",x,y+27,C("muted"),9);}
+    /* on a phone the names climb like stairs, each to the left of its line */
+    if(nar)REFS.forEach((r,i)=>{const x=X(r[0]),h=20+18*i;line(g,x,y-4,x,y-h-6,C("rule-strong"),1);txt(g,r[1],x-5,y-h,C("muted"),9,"right");});
+    else REFS.forEach((r,i)=>{const x=X(r[0]);line(g,x,y-4,x,y-26-(i%2)*18,C("rule-strong"),1);txt(g,r[1],x,y-32-(i%2)*18,C("muted"),9);});
+    const off=lam<Math.pow(10,lo),x=off?6:X(lam);     /* shorter than the ruler, so the marker points off its left end */
+    g.fillStyle=C("one");g.beginPath();if(off){g.moveTo(x,y);g.lineTo(x+14,y-7);g.lineTo(x+14,y+7);}else{g.moveTo(x,y+1);g.lineTo(x-7,y+16);g.lineTo(x+7,y+16);}g.closePath();g.fill();
+    txt(g,"λ of the "+PARTS[pi][0]+(off?", off the scale":""),x,y+49,C("one"),10,x<120?"left":x>W-120?"right":"center","middle",600);
   }
   function upd(){
     btn.forEach((b,i)=>b.classList.toggle("on",i===pi));
@@ -163,7 +165,7 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 
 /* ================= 05 diffraction from a row of atoms ================= */
 (function(){
-  const cv=$("dfCv"),g=setup(cv),V=$("dfV"),d=0.215,N=12;
+  const cv=$("dfCv"),g=figureSetup(cv),V=$("dfV"),d=0.215,N=12;
   function draw(){
     const lam=1.226/Math.sqrt(+V.value),A=frame(g,cv,{l:40,r:16,t:22,b:34});
     const X=t=>A.l+A.w*t/90,Y=v=>A.b-A.h*v;
@@ -191,18 +193,20 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 
 /* ================= 06 double slit ================= */
 (function(){
-  const cv=$("dsCv"),g=setup(cv),D=$("dsD"),WT=$("dsWatch");
+  const cv=$("dsCv"),g=figureSetup(cv),D=$("dsD"),WT=$("dsWatch");
   let hits=[],fly=null;
-  const XS=36,XB=190,XS0=410,XS1=470,XH=490,YC=150,YM=136;
+  const YC=156,YM=136;let XS,XB,XS0,XS1,XH;
+  function place(){const n=cv._narrow,W=cv._w;XS=n?20:36;XB=n?84:190;XS0=n?W*0.54:410;XS1=n?XS0+36:470;XH=XS1+(n?8:20);}
   const fringe=()=>120/(+D.value);
   function draw(){
-    const W=cv._w,H=cv._h,sep=7*(+D.value),watch=WT.checked;
+    place();
+    const W=cv._w,nar=cv._narrow,sep=7*(+D.value),watch=WT.checked;
     clear(g,cv,C("bench"));
     g.fillStyle=C("zero");g.beginPath();g.arc(XS,YC,6,0,7);g.fill();txt(g,"source",XS,YC+20,C("muted"),9);
     /* barrier */
     g.fillStyle=C("ink-2");
     g.fillRect(XB-3,YC-YM,6,YM-sep/2-5);g.fillRect(XB-3,YC-sep/2+5,6,sep-10);g.fillRect(XB-3,YC+sep/2+5,6,YM-sep/2-5);
-    if(watch){[YC-sep/2,YC+sep/2].forEach(y=>{g.strokeStyle=C("one");g.lineWidth=1.5;g.beginPath();g.arc(XB+14,y,6,0,7);g.stroke();});txt(g,"detectors at the slits",XB+24,YC-YM+6,C("one"),9,"left");}
+    if(watch){[YC-sep/2,YC+sep/2].forEach(y=>{g.strokeStyle=C("one");g.lineWidth=1.5;g.beginPath();g.arc(XB+14,y,6,0,7);g.stroke();});if(nar){txt(g,"detectors",4,YC-YM+6,C("one"),9,"left");txt(g,"at the slits",4,YC-YM+21,C("one"),9,"left");}else txt(g,"detectors at the slits",XB+24,YC-YM+6,C("one"),9,"left");}
     /* screen strip */
     g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;g.fillRect(XS0,YC-YM,XS1-XS0,2*YM);g.strokeRect(XS0,YC-YM,XS1-XS0,2*YM);
     g.fillStyle=hex(C("zero"),0.8);
@@ -222,7 +226,7 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
       for(let i=0;i<=200;i++){const y=-YM+2*YM*i/200,v=slitP(y,fringe(),watch)/pm;i?g.lineTo(XH+(W-XH-12)*v,YC+y):g.moveTo(XH+(W-XH-12)*v,YC+y);}
       g.stroke();dash(g);
     }
-    txt(g,"how many landed at each height",XH,YC-YM-8,C("muted"),9,"left");
+    txt(g,"how many landed at each height",nar?W-6:XH,YC-YM-9,C("muted"),9,nar?"right":"left");
     if(fly){g.fillStyle=C("one");g.beginPath();g.arc(fly.x,fly.y,4.5,0,7);g.fill();}
   }
   function paint(){

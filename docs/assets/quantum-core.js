@@ -40,13 +40,6 @@ if(window.matchMedia){
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
 /* ================= canvas helpers ================= */
-function setup(cv){
-  const w=cv.width,h=cv.height,dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.style.width=w+"px";cv.style.height=h+"px";
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-  const g=cv.getContext("2d");g.scale(dpr,dpr);
-  cv._w=w;cv._h=h;return g;
-}
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
 function dash(g,arr){g.setLineDash(arr||[]);}
@@ -57,7 +50,7 @@ function rr(g,x,y,w,h,r){g.beginPath();
 /* ================= Bloch sphere ================= */
 function Sphere(cv,opt){
   opt=opt||{};
-  const g=setup(cv),W=cv._w,H=cv._h;
+  const g=figureSetup(cv),W=cv._w,H=cv._h;
   const S={az:opt.az!==undefined?opt.az:-0.72,el:opt.el!==undefined?opt.el:0.30,
            r:[0,0,1],len:1,axis:null,axisT:0,cap:opt.cap,
            labels:opt.labels!==false,small:!!opt.small,ghost:null};
@@ -457,7 +450,7 @@ function quizEngine(QUIZ,KEY){
 
 
 window.QC={REDUCED:REDUCED,norm3:norm3,D2R:D2R,R2D:R2D,gauss:gauss,tocBuild:tocBuild,C:C,readVars:readVars,
-  redraws:redraws,redrawAll:redrawAll,setup:setup,clear:clear,dash:dash,line:line,rr:rr,Sphere:Sphere,
+  redraws:redraws,redrawAll:redrawAll,clear:clear,dash:dash,line:line,rr:rr,Sphere:Sphere,
   hex:hex,bars:bars,frame:frame,axisText:axisText,dialGeom:dialGeom,dialPt:dialPt,drawDial:drawDial,
   dialClick:dialClick,p0of:p0of,quizEngine:quizEngine};
 })();

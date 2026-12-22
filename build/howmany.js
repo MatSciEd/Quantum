@@ -23,13 +23,6 @@ if(window.matchMedia){
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
 /* ================= canvas helpers ================= */
-function setup(cv){
-  const w=cv.width,h=cv.height,dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.style.width=w+"px";cv.style.height=h+"px";
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-  const g=cv.getContext("2d");g.scale(dpr,dpr);
-  cv._w=w;cv._h=h;return g;
-}
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
 function dash(g,arr){g.setLineDash(arr||[]);}
@@ -40,7 +33,7 @@ function rr(g,x,y,w,h,r){g.beginPath();
 /* ================= Bloch sphere ================= */
 function Sphere(cv,opt){
   opt=opt||{};
-  const g=setup(cv),W=cv._w,H=cv._h;
+  const g=figureSetup(cv),W=cv._w,H=cv._h;
   const S={az:opt.az!==undefined?opt.az:-0.72,el:opt.el!==undefined?opt.el:0.30,
            r:[0,0,1],len:1,axis:null,axisT:0,cap:opt.cap,
            labels:opt.labels!==false,small:!!opt.small,ghost:null};
@@ -324,7 +317,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
    HERO - the dial grows from 2 positions to a continuum
    ================================================================ */
 (function(){
-  const cv=document.getElementById("heroDial"),g=setup(cv),cap=document.getElementById("heroCap");
+  const cv=document.getElementById("heroDial"),g=figureSetup(cv),cap=document.getElementById("heroCap");
   const seq=[2,4,8,16,32,64,1000];
   let idx=0,t=0,ptr=30;
   function draw(){
@@ -378,7 +371,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
    BENCH 02 - k-position dial
    ================================================================ */
 (function(){
-  const cv=document.getElementById("kDial"),g=setup(cv),sl=document.getElementById("kSl");
+  const cv=document.getElementById("kDial"),g=figureSetup(cv),sl=document.getElementById("kSl");
   let ptr=45;
   const names={2:"a switch, or BPSK",4:"QPSK",8:"8-PSK",16:"16-QAM",32:"32-QAM",64:"64-QAM"};
   function upd(){
@@ -399,7 +392,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
    BENCH 03 - analog dial with noise
    ================================================================ */
 (function(){
-  const cv=document.getElementById("aDial"),g=setup(cv),sl=document.getElementById("nzSl");
+  const cv=document.getElementById("aDial"),g=figureSetup(cv),sl=document.getElementById("nzSl");
   let ptr=200;
   function upd(){
     const dz=+sl.value, n=Math.floor(360/dz), bits=Math.log2(360/dz);
@@ -418,7 +411,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
    BENCH 04 - quantum dial
    ================================================================ */
 (function(){
-  const cv=document.getElementById("qDial"),g=setup(cv),sl=document.getElementById("qSl");
+  const cv=document.getElementById("qDial"),g=figureSetup(cv),sl=document.getElementById("qSl");
   let ticks=0, lastShots=null;
   const snaps=[["2 positions",2],["4 positions",4],["8 positions",8],["anywhere",0]];
   const row=document.getElementById("qsnap");
@@ -460,7 +453,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
    BENCH 05 - guessing game
    ================================================================ */
 (function(){
-  const cv=document.getElementById("gChart"),g=setup(cv);
+  const cv=document.getElementById("gChart"),g=figureSetup(cv);
   const KG=[2,3,4,6,8,16,32];
   let k=4, played={};
   const row=document.getElementById("gk");
@@ -542,7 +535,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
    BENCH 05b - two positions, rotatable detector (Helstrom)
    ================================================================ */
 (function(){
-  const cv=document.getElementById("hDial"),g=setup(cv),sep=document.getElementById("hSep"),mu=document.getElementById("hMu");
+  const cv=document.getElementById("hDial"),g=figureSetup(cv),sep=document.getElementById("hSep"),mu=document.getElementById("hMu");
   function upd(){
     const D=+sep.value, m=+mu.value;
     const P=0.5*(Math.pow(Math.cos((0-m)*D2R/2),2)+Math.pow(Math.sin((D-m)*D2R/2),2));
@@ -569,7 +562,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
    BENCH 06 - recover the angle from N copies
    ================================================================ */
 (function(){
-  const cv=document.getElementById("eDial"),g=setup(cv),ch=document.getElementById("eChart"),gc=setup(ch);
+  const cv=document.getElementById("eDial"),g=figureSetup(cv),ch=document.getElementById("eChart"),gc=figureSetup(ch);
   const sl=document.getElementById("eN");
   let hidden=70, est=null, runs=[], revealed=false;
   function newAngle(){hidden=20+Math.floor(Math.random()*140);est=null;revealed=false;upd();}
@@ -639,7 +632,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
    BENCH 08 - register scaling
    ================================================================ */
 (function(){
-  const cv=document.getElementById("rChart"),g=setup(cv),sl=document.getElementById("rN");
+  const cv=document.getElementById("rChart"),g=figureSetup(cv),sl=document.getElementById("rN");
   const fmtBig=x=>x<1e6?x.toLocaleString():x.toExponential(2).replace("e+","×10^");
   function upd(){
     const n=+sl.value;

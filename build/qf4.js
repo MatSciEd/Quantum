@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,REDUCED}=QC;
+const {quizEngine,tocBuild,C,redraws,hex,clear,line,dash,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const H_EV=4.1357e-15,E1_1NM=0.376;   /* eV·s, and E1 of an electron in a 1 nm box in eV */
 function animWhenVisible(el,step){
@@ -24,7 +24,7 @@ const colorName=nm=>nm<450?"violet":nm<495?"blue":nm<570?"green":nm<590?"yellow"
 
 /* ================= hero: three levels ================= */
 (function(){
-  const cv=$("heroBox"),g=setup(cv);let t=0;
+  const cv=$("heroBox"),g=figureSetup(cv);let t=0;
   function draw(){
     const W=cv._w,H=cv._h,xl=60,xr=W-40,yb=H-30,yt=24;
     clear(g,cv,null);walls(g,xl,xr,yt,yb);
@@ -40,7 +40,7 @@ const colorName=nm=>nm<450?"violet":nm<495?"blue":nm<570?"green":nm<590?"yellow"
 
 /* ================= 03 hunting for allowed energies ================= */
 (function(){
-  const cv=$("shCv"),g=setup(cv),E=$("shE");
+  const cv=$("shCv"),g=figureSetup(cv),E=$("shE");
   [1,2,3,4].forEach(n=>{const b=document.createElement("button");b.className="btn gate";b.textContent="n = "+n;b.onclick=()=>{E.value=n*n;upd();};$("shJump").appendChild(b);});
   function draw(){
     const W=cv._w,H=cv._h,xl=50,xr=W-50,yc=H/2+6,A=H*0.36,eps=+E.value,k=Math.PI*Math.sqrt(eps);
@@ -50,7 +50,7 @@ const colorName=nm=>nm<450?"violet":nm<495?"blue":nm<570?"green":nm<590?"yellow"
     const end=Math.sin(k)/m,ok=Math.abs(Math.sin(k))<0.03;
     g.strokeStyle=ok?C("zero"):C("phase");g.lineWidth=2.6;plotCurve(g,u=>Math.sin(k*u)/m,0,1,u=>xl+(xr-xl)*u,v=>yc-A*v,400);g.stroke();
     g.fillStyle=ok?C("zero"):C("one");g.beginPath();g.arc(xr,yc-A*end,6,0,7);g.fill();
-    if(!ok){dash(g,[3,3]);line(g,xr-14,yc,xr-14,yc-A*end,C("one"),1.4);dash(g);txt(g,"must be 0 here",xr-20,yc-A*end/2,C("one"),9.5,"right");}
+    if(!ok){dash(g,[3,3]);line(g,xr-14,yc,xr-14,yc-A*end,C("one"),1.4);dash(g);txt(g,"must be 0 at this wall",xr-6,22,C("one"),9.5,"right");}
     else txt(g,"fits: zero at both walls",(xl+xr)/2,22,C("zero"),10,"center","middle",600);
     txt(g,"0",xl,H-6,C("muted"),9);txt(g,"L",xr,H-6,C("muted"),9);
   }
@@ -67,7 +67,7 @@ const colorName=nm=>nm<450?"violet":nm<495?"blue":nm<570?"green":nm<590?"yellow"
 
 /* ================= 04 quantum dot ================= */
 (function(){
-  const cv=$("qdCv"),g=setup(cv),L=$("qdL"),EG=1.74;
+  const cv=$("qdCv"),g=figureSetup(cv),L=$("qdL"),EG=1.74;
   const conf=Lnm=>{const h=6.62607e-34,me=9.109e-31,e=1.602177e-19;return h*h/(8*Math.pow(Lnm*1e-9,2))*(1/0.13+1/0.45)/me/e;};
   function draw(){
     const W=cv._w,H=cv._h,l=+L.value,E=EG+conf(l),nm=1240/E,col=lightColor(nm),r=l*11;
@@ -93,7 +93,7 @@ const colorName=nm=>nm<450?"violet":nm<495?"blue":nm<570?"green":nm<590?"yellow"
 
 /* ================= 05 a superposition of two levels ================= */
 (function(){
-  const cv=$("mxCv"),g=setup(cv),Wt=$("mxW");let t=0,play=!REDUCED;
+  const cv=$("mxCv"),g=figureSetup(cv),Wt=$("mxW");let t=0,play=!REDUCED;
   const T=H_EV/(3*E1_1NM)*1e15;   /* sloshing period in fs for the 1 nm box */
   const p1=u=>Math.SQRT2*Math.sin(Math.PI*u),p2=u=>Math.SQRT2*Math.sin(2*Math.PI*u);
   function dens(u){const w=+Wt.value/100,c1=Math.sqrt(1-w),c2=Math.sqrt(w);return c1*c1*p1(u)*p1(u)+c2*c2*p2(u)*p2(u)+2*c1*c2*p1(u)*p2(u)*Math.cos(2*Math.PI*t/T);}

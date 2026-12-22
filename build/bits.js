@@ -64,13 +64,6 @@ if(window.matchMedia){
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
 /* ================= canvas helpers ================= */
-function setup(cv){
-  const w=cv.width,h=cv.height,dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.style.width=w+"px";cv.style.height=h+"px";
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-  const g=cv.getContext("2d");g.scale(dpr,dpr);
-  cv._w=w;cv._h=h;return g;
-}
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
 function dash(g,arr){g.setLineDash(arr||[]);}
@@ -81,7 +74,7 @@ function rr(g,x,y,w,h,r){g.beginPath();
 /* ================= Bloch sphere ================= */
 function Sphere(cv,opt){
   opt=opt||{};
-  const g=setup(cv),W=cv._w,H=cv._h;
+  const g=figureSetup(cv),W=cv._w,H=cv._h;
   const S={az:opt.az!==undefined?opt.az:-0.72,el:opt.el!==undefined?opt.el:0.30,
            r:[0,0,1],len:1,axis:null,axisT:0,cap:opt.cap,
            labels:opt.labels!==false,small:!!opt.small,ghost:null};
@@ -344,7 +337,7 @@ function axisText(g,txt,x,y,align,base,col,size){
    ================================================================ */
 (function(){
   const sph=Sphere(document.getElementById("q1Sphere"),{showPhase:true});
-  const pc=document.getElementById("q1Pol"),pg=setup(pc);
+  const pc=document.getElementById("q1Pol"),pg=figureSetup(pc);
   const th=document.getElementById("q1theta"),ph=document.getElementById("q1phi");
   let t=0;
   const presets=[["|0⟩",0,0],["|1⟩",180,0],["|+⟩",90,0],["|−⟩",90,180],["|i⟩",90,90]];
@@ -491,8 +484,8 @@ function axisText(g,txt,x,y,align,base,col,size){
    BENCH 04 - Mach-Zehnder
    ================================================================ */
 (function(){
-  const cvS=document.getElementById("mzCanvas"),gs=setup(cvS);
-  const fr=document.getElementById("mzFringe"),gf=setup(fr);
+  const cvS=document.getElementById("mzCanvas"),gs=figureSetup(cvS);
+  const fr=document.getElementById("mzFringe"),gf=figureSetup(fr);
   const sph=Sphere(document.getElementById("mzSphere"),{small:true,scale:0.34});
   const sl=document.getElementById("mzphi");
   let stage=2, sweep=null;
@@ -510,9 +503,9 @@ function axisText(g,txt,x,y,align,base,col,size){
     return v;
   }
   function schematic(phi){
-    const W=cvS._w,H=cvS._h;
+    const W=cvS._w,nar=cvS._narrow;
     clear(gs,cvS,C("bench"));
-    const yU=54,yL=104,x0=44,xC1=140,xC2=430,xD=540;
+    const yU=nar?72:54,yL=nar?122:104,x0=nar?32:44,xC1=nar?66:140,xC2=nar?W-34:430,xD=540,xm=nar?(xC1+xC2)/2:299,rp=nar?28:34;
     const p1=Math.pow(Math.sin(phi/2),2),p0=1-p1;
     /* input */
     line(gs,x0,(yU+yL)/2,xC1,(yU+yL)/2,C("rule-strong"),1.6);
@@ -527,19 +520,28 @@ function axisText(g,txt,x,y,align,base,col,size){
     coupler(xC1,"3 dB");coupler(xC2,"3 dB");
     /* arms */
     [yU,yL].forEach(y=>{
-      line(gs,xC1+13,(yU+yL)/2,xC1+34,y,C("rule-strong"),1.6);
-      line(gs,xC1+34,y,xC2-34,y,C("rule-strong"),1.6);
-      line(gs,xC2-34,y,xC2-13,(yU+yL)/2,C("rule-strong"),1.6);
+      line(gs,xC1+13,(yU+yL)/2,xC1+rp,y,C("rule-strong"),1.6);
+      line(gs,xC1+rp,y,xC2-rp,y,C("rule-strong"),1.6);
+      line(gs,xC2-rp,y,xC2-13,(yU+yL)/2,C("rule-strong"),1.6);
     });
     /* phase shifter */
     gs.fillStyle=C("bench");gs.strokeStyle=C("phase");gs.lineWidth=1.5;
-    rr(gs,262,yU-13,74,26,3);gs.fill();gs.stroke();
+    rr(gs,xm-37,yU-13,74,26,3);gs.fill();gs.stroke();
     labelFont(gs,10.5,500);gs.fillStyle=C("phase");gs.textAlign="center";gs.textBaseline="middle";
-    gs.fillText("φ = "+Math.round(phi*180/Math.PI)+"°",299,yU);
-    axisText(gs,"phase shifter",299,yU-24,"center","middle",C("faint"),9);
-    axisText(gs,"reference arm",299,yL+20,"center","middle",C("faint"),9);
+    gs.fillText("φ = "+Math.round(phi*180/Math.PI)+"°",xm,yU);
+    axisText(gs,"phase shifter",xm,yU-24,"center","middle",C("faint"),9);
+    axisText(gs,"reference arm",xm,yL+20,"center","middle",C("faint"),9);
     /* detectors */
-    [[yU,p0,"port 0",C("zero")],[yL,p1,"port 1",C("one")]].forEach(function(d){
+    /* on a phone they sit below the interferometer */
+    if(nar)[[172,p0,"port 0",C("zero"),-6],[202,p1,"port 1",C("one"),6]].forEach(function(d){
+      const b0=112,b1=xC2-18;
+      line(gs,xC2+d[4],yL+14,xC2+d[4],d[0],C("rule-strong"),1.6);line(gs,xC2+d[4]+1,d[0],b1,d[0],C("rule-strong"),1.6);
+      gs.fillStyle=C("surface");gs.strokeStyle=C("rule-strong");gs.lineWidth=1;rr(gs,b0,d[0]-11,b1-b0,22,3);gs.fill();gs.stroke();
+      gs.fillStyle=hex(d[3],0.85);rr(gs,b0+1,d[0]-10,(b1-b0-2)*d[1],20,2);gs.fill();
+      labelFont(gs,10,500);gs.fillStyle=C("ink");gs.textAlign="left";gs.textBaseline="middle";
+      gs.fillText(d[2]+"  "+(d[1]*100).toFixed(1)+"%",8,d[0]);
+    });
+    else [[yU,p0,"port 0",C("zero")],[yL,p1,"port 1",C("one")]].forEach(function(d){
       line(gs,xC2+13,(yU+yL)/2,xD-4,d[0],C("rule-strong"),1.6);
       gs.fillStyle=C("surface");gs.strokeStyle=C("rule-strong");gs.lineWidth=1;
       rr(gs,xD,d[0]-13,116,26,3);gs.fill();gs.stroke();
@@ -549,19 +551,19 @@ function axisText(g,txt,x,y,align,base,col,size){
       gs.fillText(d[2]+"   "+(d[1]*100).toFixed(1)+"%",xD+124,d[0]);
     });
     /* circuit equivalent */
-    const yc=186;
-    line(gs,36,yc,W-150,yc,C("rule"),1);
+    const yc=nar?250:186,gap=(W-240)/4,xM=nar?W-80:xC2+40,wM=nar?72:86;   /* phone: boxes 38, 58, 38 and 72 wide with equal gaps */
+    line(gs,nar?32:36,yc,nar?xM:W-150,yc,C("rule"),1);
     axisText(gs,"|0⟩",28,yc,"right","middle",C("muted"),11);
-    const ops=[["H",120,C("ink-2")],["Rᴢ(φ)",240,C("phase")],["H",380,C("ink-2")]];
+    const ops=nar?[["H",51+gap,C("ink-2"),19],["Rᴢ(φ)",99+2*gap,C("phase"),29],["H",147+3*gap,C("ink-2"),19]]:[["H",120,C("ink-2"),27],["Rᴢ(φ)",240,C("phase"),27],["H",380,C("ink-2"),27]];
     ops.forEach(function(o){
       gs.fillStyle=C("surface");gs.strokeStyle=o[2];gs.lineWidth=1.3;
-      rr(gs,o[1]-27,yc-14,54,28,3);gs.fill();gs.stroke();
+      rr(gs,o[1]-o[3],yc-14,2*o[3],28,3);gs.fill();gs.stroke();
       labelFont(gs,11,500);gs.fillStyle=o[2];gs.textAlign="center";gs.textBaseline="middle";gs.fillText(o[0],o[1],yc);
     });
-    gs.strokeStyle=C("zero");gs.lineWidth=1.3;rr(gs,xC2+40,yc-14,86,28,3);gs.stroke();
-    labelFont(gs,10,500);gs.fillStyle=C("zero");gs.fillText("measure",xC2+83,yc);
-    axisText(gs,"The same device, written as a circuit",36,yc+30,"left","middle",C("faint"),8.6);
-    axisText(gs,"Optical or microwave interferometer",36,20,"left","middle",C("faint"),8.6);
+    gs.strokeStyle=C("zero");gs.lineWidth=1.3;rr(gs,xM,yc-14,wM,28,3);gs.stroke();
+    labelFont(gs,10,500);gs.fillStyle=C("zero");gs.fillText("measure",xM+wM/2,yc);
+    axisText(gs,"The same device, written as a circuit",nar?8:36,yc+30,"left","middle",C("faint"),8.6);
+    axisText(gs,"Optical or microwave interferometer",nar?8:36,nar?14:20,"left","middle",C("faint"),8.6);
   }
   function fringe(phi){
     const A=frame(gf,fr,{l:42,r:58,t:20,b:32});
@@ -675,7 +677,7 @@ function axisText(g,txt,x,y,align,base,col,size){
 (function(){
   const sA=Sphere(document.getElementById("e2A"),{small:true,scale:0.33});
   const sB=Sphere(document.getElementById("e2B"),{small:true,scale:0.33});
-  const ac=document.getElementById("e2Amp"),ga=setup(ac);
+  const ac=document.getElementById("e2Amp"),ga=figureSetup(ac);
   let psi=[cx(1),cx(0),cx(0),cx(0)], ops=[];
 
   function apply1(M,q){
@@ -775,7 +777,7 @@ function axisText(g,txt,x,y,align,base,col,size){
    BENCH 07 - Grover
    ================================================================ */
 (function(){
-  const cv=document.getElementById("grCanvas"),g=setup(cv);
+  const cv=document.getElementById("grCanvas"),g=figureSetup(cv);
   let marked=2, step=0;
   const lbl=["|00⟩","|01⟩","|10⟩","|11⟩"];
   const stepNames=["uniform superposition","oracle: flip the sign of the marked item",
@@ -842,8 +844,8 @@ function axisText(g,txt,x,y,align,base,col,size){
    ================================================================ */
 (function(){
   const sph=Sphere(document.getElementById("rmSphere"),{small:true,scale:0.34});
-  const fr=document.getElementById("rmFringe"),gf=setup(fr);
-  const se=document.getElementById("rmSens"),gs=setup(se);
+  const fr=document.getElementById("rmFringe"),gf=figureSetup(fr);
+  const se=document.getElementById("rmSens"),gs=figureSetup(se);
   const B=document.getElementById("rmB"),TAU=document.getElementById("rmTau"),T2=document.getElementById("rmT2");
   let playing=null;
   const TMAX=400;
@@ -948,7 +950,7 @@ function axisText(g,txt,x,y,align,base,col,size){
    BENCH 09 - SQL vs Heisenberg
    ================================================================ */
 (function(){
-  const cv=document.getElementById("slCanvas"),g=setup(cv);
+  const cv=document.getElementById("slCanvas"),g=figureSetup(cv);
   const sl=document.getElementById("slN"),nz=document.getElementById("slnoise");
   function draw(){
     const A=frame(g,cv,{l:52,r:94,t:24,b:36});

@@ -41,7 +41,9 @@ Numbers run through each chapter, as in most physics textbooks. Sections of chap
 
 The sources are plain text. `build.py` sets the variables in italic, as in printed physics books, so write `E = hf` and not `<i>E</i> = <i>hf</i>`. Numbers, units, functions, the constants e, i and π, gate names and descriptive subscripts stay upright. If a chapter uses a capital letter as a quantity for the first time, add it to `CAPS` in `mathit.py`. Products written without a space, such as hf or kx, are listed in `RUNS`.
 
-Text is Source Serif 4, headings and labels are Archivo, and mathematics is STIX Two Text. Labels in the live figures go through `docs/assets/quantum-text.js`, which follows the same rules.
+Text is Source Serif 4, headings and labels are Archivo, and mathematics is STIX Two Text. Labels in the live figures go through `docs/assets/quantum-figure.js`, which follows the same rules.
+
+The same script sizes the live figures. A figure starts with `figureSetup(canvas)` and reads its size from `canvas._w` and `canvas._h` each time it draws, never from the `width` attribute. A plot then fits a phone by itself and is drawn again when the phone is turned. A drawing with parts at fixed places needs a second, narrow layout. Give its canvas `data-tall`, the height of that layout, and draw it when `canvas._narrow` is true. It has to fit in 286 pixels. Check a new figure in a window 360 pixels wide.
 
 Teal, amber and violet mean 0, 1 and phase in the figures and are used for nothing else. Navy (`--book`) marks the parts every reader needs, which are definitions, worked examples and takeaways. Asides that a reader can skip share one gray panel. Text and boxes keep to one column of 40rem (`--col`), at most about 90 characters per line, and only live figures, real-world cards and home experiments use the full width. The preface explains the colors and boxes to readers.
 

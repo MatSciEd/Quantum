@@ -413,7 +413,7 @@
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b>  The interferometer</div>
       <div class="bbody">
-        <div class="cvwrap"><canvas id="mzCv" width="640" height="290" aria-label="The interferometer with the delay, an optional block on the upper path, and the photon counts at each detector"></canvas></div>
+        <div class="cvwrap"><canvas id="mzCv" width="640" height="290" data-tall="290" aria-label="The interferometer with the delay, an optional block on the upper path, and the photon counts at each detector"></canvas></div>
         <div class="row" style="margin-top:12px;align-items:flex-start">
           <div class="grow stack" style="flex:1 1 260px">
             <div class="ctrl"><label for="mzP"><span>Delay phase <span class="nocap"><var>φ</var></span></span> <span class="v" id="mzPV"></span></label><input type="range" id="mzP" min="0" max="360" value="60" step="1"></div>
@@ -582,12 +582,12 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="fy2"></script>
-<script src="assets/quantum-text.js" data-symbols="APQ"></script>
+<script src="assets/quantum-figure.js" data-symbols="APQ"></script>
 <script src="assets/quantum-core.js"></script>
 <script>
 (function(){
 "use strict";
-const {Sphere,bars,frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,rr,norm3,D2R,REDUCED}=QC;
+const {Sphere,bars,frame,axisText,quizEngine,tocBuild,C,redraws,hex,clear,line,dash,rr,norm3,D2R,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const f3=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
 const sgn=v=>(v<-5e-4?"−":"")+Math.abs(v).toFixed(3);
@@ -670,7 +670,7 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
 
 /* ================= 02 wave plate ================= */
 (function(){
-  const cv=$("wpCv"),g=setup(cv),IN=$("wpIn"),AX=$("wpAx");let kind=180,t=0;
+  const cv=$("wpCv"),g=figureSetup(cv),IN=$("wpIn"),AX=$("wpAx");let kind=180,t=0;
   const KB=$("wpKind"),kinds=[["half-wave plate",180],["quarter-wave plate",90]];
   const kbtn=kinds.map(k=>{const b=document.createElement("button");b.className="btn";b.textContent=k[0];b.onclick=()=>{kind=k[1];upd();};KB.appendChild(b);return b;});
   [["Z: half-wave, axis 0°",180,0],["H: half-wave, axis 22.5°",180,22.5],["X: half-wave, axis 45°",180,45],["S: quarter-wave, axis 0°",90,0]].forEach(p=>{
@@ -707,7 +707,7 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
 
 /* ================= 03 gate sandbox ================= */
 (function(){
-  const cv=$("gsSphere"),pc=$("gsPol"),pg=setup(pc);
+  const cv=$("gsSphere"),pc=$("gsPol"),pg=figureSetup(pc);
   const sph=Sphere(cv,{scale:0.31,pole0:"|0⟩ = H",pole1:"|1⟩ = V",side:"|+⟩",side2:"|−⟩",side3:"|+i⟩",side4:"|−i⟩"});
   let q=[1,0,0,0],log=["|0⟩"],anim=null,t=0;
   const STARTS={"|0⟩":[1,0,0,0],"|1⟩":[0,0,1,0],"|+⟩":[R2,0,R2,0],"|−⟩":[R2,0,-R2,0]};
@@ -739,7 +739,7 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
 
 /* ================= 05 two waves ================= */
 (function(){
-  const cv=$("wvCv"),g=setup(cv),P=$("wvP");
+  const cv=$("wvCv"),g=figureSetup(cv),P=$("wvP");
   function draw(){
     const ph=+P.value*D2R,A=frame(g,cv,{l:16,r:16,t:14,b:10}),rows=3,rh=A.h/rows,cyc=2.2;
     function wave(f,y0,amp,col,w,dsh,label){
@@ -769,25 +769,31 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
 
 /* ================= 06 the interferometer ================= */
 (function(){
-  const cv=$("mzCv"),g=setup(cv),fr=$("mzFr"),gf=setup(fr),P=$("mzP"),BL=$("mzBlock");
+  const cv=$("mzCv"),g=figureSetup(cv),fr=$("mzFr"),gf=figureSetup(fr),P=$("mzP"),BL=$("mzBlock");
   let n=[0,0,0],flash=[0,0,0],last=null;
   const probs=()=>{const ph=+P.value*D2R;return BL.checked?[0.25,0.25,0.5]:[Math.pow(Math.cos(ph/2),2),Math.pow(Math.sin(ph/2),2),0];};
-  const B1=[150,238],MU=[150,92],MD=[430,238],B2=[430,92],D0=[574,92],D1=[430,26],DL=[290,92],BK=[222,92];
+  let B1,MU,MD,B2,D0,D1,DL,BK;
+  function place(){
+    const n=cv._narrow,W=cv._w,l=n?66:150,r=n?W-96:430;
+    B1=[l,238];MU=[l,92];MD=[r,238];B2=[r,92];D0=[n?W-28:574,92];D1=[r,26];BK=[n?l+27:222,92];DL=[n?(BK[0]+r-16)/2:290,92];
+  }
   function splitter(x,y){g.save();g.translate(x,y);g.rotate(-Math.PI/4);g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1.2;
     g.fillRect(-17,-17,34,34);g.strokeRect(-17,-17,34,34);g.restore();line(g,x-17,y+17,x+17,y-17,C("phase"),2);}
   function mirror(x,y){g.lineCap="round";line(g,x-16,y+16,x+16,y-16,C("ink-2"),5);g.lineCap="butt";}
   function draw(){
-    const W=cv._w,H=cv._h,blk=BL.checked,p=probs();
+    place();
+    const nar=cv._narrow,blk=BL.checked,p=probs();
     clear(g,cv,C("bench"));
     const beam=(x1,y1,x2,y2,on)=>{if(on){g.globalAlpha=0.75;line(g,x1,y1,x2,y2,C("zero"),2.4);g.globalAlpha=1;}else{dash(g,[3,4]);line(g,x1,y1,x2,y2,C("rule-strong"),1.2);dash(g);}};
-    beam(30,B1[1],B1[0],B1[1],true);
+    beam(nar?6:30,B1[1],B1[0],B1[1],true);
     beam(B1[0],B1[1],MU[0],MU[1],true);beam(MU[0],MU[1],blk?BK[0]:B2[0],B2[1],true);if(blk)beam(BK[0],B2[1],B2[0],B2[1],false);
     beam(B1[0],B1[1],MD[0],MD[1],true);beam(MD[0],MD[1],B2[0],B2[1],true);
     beam(B2[0],B2[1],D0[0]-24,D0[1],p[0]>1e-3);beam(B2[0],B2[1],D1[0],D1[1]+16,p[1]>1e-3);
     splitter(B1[0],B1[1]);splitter(B2[0],B2[1]);mirror(MU[0],MU[1]);mirror(MD[0],MD[1]);
-    txt(g,"photon in",30,B1[1]+18,C("muted"),9,"left");
-    txt(g,"beam splitter 1",B1[0],B1[1]+34,C("muted"),9);txt(g,"beam splitter 2",B2[0]-24,B2[1]-30,C("muted"),9,"right");
-    txt(g,"upper path, 1",(MU[0]+B2[0])/2-80,MU[1]+18,C("faint"),9);txt(g,"lower path, 0",(B1[0]+MD[0])/2,B1[1]+18,C("faint"),9);
+    txt(g,"photon in",nar?6:30,B1[1]+(nar?-20:18),C("muted"),9,"left");
+    txt(g,"beam splitter 1",B1[0],B1[1]+34,C("muted"),9);
+    if(nar)txt(g,"beam splitter 2",B2[0]+8,B2[1]-34,C("muted"),9,"left");else txt(g,"beam splitter 2",B2[0]-24,B2[1]-30,C("muted"),9,"right");
+    txt(g,"upper path, 1",DL[0],MU[1]+(nar&&blk?47:28),C("faint"),9);txt(g,"lower path, 0",(B1[0]+MD[0])/2,B1[1]+18,C("faint"),9);
     /* delay */
     g.fillStyle=C("surface");g.strokeStyle=C("phase");g.lineWidth=1.5;rr(g,DL[0]-30,DL[1]-14,60,28,3);g.fill();g.stroke();
     txt(g,"φ = "+P.value+"°",DL[0],DL[1],C("phase"),10,"center","middle",600);
@@ -797,10 +803,11 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
     [[D0,0,C("zero"),"D0"],[D1,1,C("one"),"D1"]].forEach(d=>{
       const [x,y]=d[0],f=flash[d[1]];
       g.fillStyle=f>0?hex(d[2],0.2+0.7*f):C("surface");g.strokeStyle=d[2];g.lineWidth=1.5;rr(g,x-24,y-16,48,32,4);g.fill();g.stroke();
-      txt(g,d[3]+"  "+n[d[1]],x,y,d[2],10,"center","middle",600);
+      txt(g,d[3]+"  "+n[d[1]],x,y,f>0.5?C("bench"):d[2],n[d[1]]>999?8.4:10,"center","middle",600);
     });
-    txt(g,"P(D0) = "+(100*p[0]).toFixed(1)+"%",D0[0],D0[1]+30,C("zero"),9.5);
-    txt(g,"P(D1) = "+(100*p[1]).toFixed(1)+"%",D1[0]+34,D1[1],C("one"),9.5,"left");
+    if(nar){txt(g,"P(D0)",D0[0],D0[1]+30,C("zero"),9.5);txt(g,(100*p[0]).toFixed(1)+"%",D0[0],D0[1]+46,C("zero"),9.5);}
+    else txt(g,"P(D0) = "+(100*p[0]).toFixed(1)+"%",D0[0],D0[1]+30,C("zero"),9.5);
+    txt(g,"P(D1) = "+(100*p[1]).toFixed(1)+"%",D1[0]+(nar?-34:34),D1[1],C("one"),9.5,nar?"right":"left");
   }
   function fringe(){
     const A=frame(gf,fr,{l:44,r:14,t:20,b:28}),ph=+P.value,blk=BL.checked;
@@ -811,7 +818,7 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
     else{curve(d=>Math.pow(Math.cos(d*D2R/2),2),C("zero"));curve(d=>Math.pow(Math.sin(d*D2R/2),2),C("one"));}
     const xm=A.l+A.w*ph/360;dash(gf,[3,3]);line(gf,xm,A.t,xm,A.b,C("rule-strong"),1);dash(gf);
     axisText(gf,blk?"Upper path blocked · both detectors at 25% for every φ":"Probability of each detector against the delay φ",A.l,A.t-10,"left","middle",C("faint"),8.6);
-    if(!blk){axisText(gf,"D0",A.l+A.w*0.06,A.b-A.h*0.97+10,"center","middle",C("zero"),9.5);axisText(gf,"D1",A.l+A.w*0.5,A.b-A.h*0.97+10,"center","middle",C("one"),9.5);}
+    if(!blk){axisText(gf,"D0",A.l+A.w*0.5,A.b-15,"center","middle",C("zero"),9.5);axisText(gf,"D1",A.l+A.w*0.5,A.t+15,"center","middle",C("one"),9.5);}
   }
   function paint(){
     const p=probs(),tot=n[0]+n[1]+n[2];

@@ -376,12 +376,12 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="qf3"></script>
-<script src="assets/quantum-text.js" data-symbols="ALN"></script>
+<script src="assets/quantum-figure.js" data-symbols="ALN"></script>
 <script src="assets/quantum-core.js"></script>
 <script>
 (function(){
 "use strict";
-const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,REDUCED}=QC;
+const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,clear,line,dash,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const HB=1.0546e-34,ME=9.109e-31;
 function animWhenVisible(el,step){
@@ -408,7 +408,7 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
 
 /* ================= hero: a traveling packet ================= */
 (function(){
-  const cv=$("heroWP"),g=setup(cv);let t=0;
+  const cv=$("heroWP"),g=figureSetup(cv);let t=0;
   function draw(){
     const W=cv._w,H=cv._h,x0=14,x1=W-14,yc=H*0.5,A=H*0.32,s=0.13,k=40;
     clear(g,cv,null);line(g,x0,yc,x1,yc,C("grid"),1);
@@ -424,7 +424,7 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
 
 /* ================= 02 build a packet ================= */
 (function(){
-  const cv=$("bpCv"),g=setup(cv),N=$("bpN"),S=$("bpS"),K0=6;
+  const cv=$("bpCv"),g=figureSetup(cv),N=$("bpN"),S=$("bpS"),K0=6;
   function comps(){
     const n=+N.value,s=+S.value,out=[];
     if(n===1){out.push([K0,1]);return out;}
@@ -467,7 +467,7 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
 
 /* ================= 04 squeeze a packet ================= */
 (function(){
-  const cv=$("unCv"),g=setup(cv),X0=$("unX");let shape="Gaussian";
+  const cv=$("unCv"),g=figureSetup(cv),X0=$("unX");let shape="Gaussian";
   const SH=["Gaussian","sharp peak"],btn=SH.map(n=>{const b=document.createElement("button");b.className="btn";b.textContent=n;b.onclick=()=>{shape=n;upd();};$("unShape").appendChild(b);return b;});
   function widths(){const dx=+X0.value;return shape==="Gaussian"?[dx,1/(2*dx)]:[dx,1/(Math.SQRT2*dx)];}
   function draw(){
@@ -498,7 +498,7 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
 
 /* ================= 06 spreading ================= */
 (function(){
-  const cv=$("spCv"),g=setup(cv),X0=$("spX"),T=$("spT"),K0=2;let play=false;
+  const cv=$("spCv"),g=figureSetup(cv),X0=$("spX"),T=$("spT"),K0=2;let play=false;
   const v=HB*K0*1e9/ME;           /* m/s */
   const tau=()=>2*ME*Math.pow(+X0.value*1e-9,2)/HB;   /* s */
   function draw(){

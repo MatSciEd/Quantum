@@ -273,7 +273,7 @@
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b>  Single photons and a polarizer</div>
       <div class="bbody">
-        <div class="cvwrap"><canvas id="phCv" width="640" height="190" aria-label="Photons flying from a source through a polarizer to a detector. Each one either passes or is absorbed."></canvas></div>
+        <div class="cvwrap"><canvas id="phCv" width="640" height="190" data-tall="218" aria-label="Photons flying from a source through a polarizer to a detector. Each one either passes or is absorbed."></canvas></div>
         <div class="row" style="margin-top:12px;align-items:flex-start">
           <div class="grow stack" style="flex:1 1 250px">
             <div class="ctrl"><label for="phA"><span>Angle between photon and axis <span class="nocap"><var>α</var></span></span> <span class="v" id="phAV"></span></label><input type="range" id="phA" min="0" max="90" value="60" step="1"></div>
@@ -414,7 +414,7 @@
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b>  Three polarizers</div>
       <div class="bbody">
-        <div class="cvwrap"><canvas id="tpCv" width="640" height="210" aria-label="A source, three polarizers and a detector, with the probability of getting past each stage"></canvas></div>
+        <div class="cvwrap"><canvas id="tpCv" width="640" height="210" data-tall="172" aria-label="A source, three polarizers and a detector, with the probability of getting past each stage"></canvas></div>
         <div class="row" style="margin-top:12px;align-items:flex-start">
           <div class="grow stack" style="flex:1 1 250px">
             <label class="swrap"><input type="checkbox" id="tpOn" checked> Middle polarizer in place</label>
@@ -502,7 +502,7 @@
       <div class="bbody">
         <div class="row" style="align-items:flex-start">
           <div class="cvwrap grow" style="flex:1 1 360px">
-            <canvas id="cxCv" width="600" height="250" aria-label="The two amplitudes a and b drawn as arrows in their own complex planes"></canvas>
+            <canvas id="cxCv" width="546" height="250" data-tall="390" aria-label="The two amplitudes a and b drawn as arrows in their own complex planes"></canvas>
           </div>
           <div class="grow stack" style="flex:1 1 240px">
             <div class="ctrl"><label for="cxT"><span>Angle <span class="nocap"><var>θ</var></span></span> <span class="v" id="cxTV"></span></label><input type="range" id="cxT" min="0" max="180" value="90" step="1"></div>
@@ -712,12 +712,12 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="fy1"></script>
-<script src="assets/quantum-text.js" data-symbols="ENP"></script>
+<script src="assets/quantum-figure.js" data-symbols="ENP"></script>
 <script src="assets/quantum-core.js"></script>
 <script>
 (function(){
 "use strict";
-const {Sphere,bars,frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,D2R,R2D,REDUCED}=QC;
+const {Sphere,bars,frame,axisText,quizEngine,tocBuild,C,redraws,hex,clear,line,dash,D2R,R2D,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const f3=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
 const sgn=v=>(v<-5e-4?"−":"")+Math.abs(v).toFixed(3);
@@ -758,7 +758,7 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
 
 /* ================= 02 weighted coin ================= */
 (function(){
-  const P=$("cnP"),cv=$("cnChart"),g=setup(cv);
+  const P=$("cnP"),cv=$("cnChart"),g=figureSetup(cv);
   let fr=[],heads=0,last=[];
   const p=()=>+P.value/100;
   function flip(n){
@@ -809,7 +809,7 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
 /* ================= 03a two polarizers over a lamp, Figure 4.2 ================= */
 (function(){
   const cl=$("pzLamp"),cf=$("pzField"),A=$("pzA");if(!cl||!cf||!A)return;
-  const gl=setup(cl),gf=setup(cf),LAMP="#fff4cc",r=62,ya=112,xa=118,xb=182;
+  const gl=figureSetup(cl),gf=figureSetup(cf),LAMP="#fff4cc",r=62,ya=112,xa=118,xb=182;
   let t=0,spin=false,drag=false,ang=+A.value;
   function rrect(g,x,y,w,h,q){g.beginPath();g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.closePath();}
   /* lines on a filter run along its axis, measured from vertical */
@@ -876,7 +876,7 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
 
 /* ================= 03 the polarizer ================= */
 (function(){
-  const cv=$("plCv"),g=setup(cv),A=$("plA");let t=0;
+  const cv=$("plCv"),g=figureSetup(cv),A=$("plA");let t=0;
   function draw(){
     const a=+A.value*D2R,W=cv._w,H=cv._h,cx=W/2,cy=H/2,R=W*0.40;
     clear(g,cv,null);
@@ -915,9 +915,10 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
 
 /* ================= 04 single photons ================= */
 (function(){
-  const cv=$("phCv"),g=setup(cv),A=$("phA");
+  const cv=$("phCv"),g=figureSetup(cv),A=$("phA");
   let sent=0,passed=0,absorbed=0,queue=0,flying=[],flashes=[],spawnT=0;
-  const XS=60,XP=330,XD=585,Y=112,SPEED=430;
+  let XS,XP,XD,Y,SPEED;
+  function place(){const n=cv._narrow,W=cv._w;XS=n?30:60;XP=n?W*0.52:330;XD=n?W-28:585;Y=n?148:112;SPEED=n?220:430;}
   const prob=()=>Math.pow(Math.cos(+A.value*D2R),2);
   function reset(){sent=passed=absorbed=queue=0;flying=[];flashes=[];paint();draw();}
   function addInstant(n){const q=prob();for(let i=0;i<n;i++){sent++;if(Math.random()<q)passed++;else absorbed++;}}
@@ -941,7 +942,8 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
     draw();
   }
   function draw(){
-    const W=cv._w,H=cv._h,al=+A.value*D2R;
+    place();
+    const W=cv._w,al=+A.value*D2R;
     clear(g,cv,C("bench"));
     dash(g,[2,5]);line(g,XS,Y,XD-22,Y,C("rule-strong"),1);dash(g);
     /* source */
@@ -957,7 +959,7 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
     txt(g,String(passed),XD,Y,C("zero"),11,"center","middle",600);
     flashes.filter(f=>f.c==="one").forEach(f=>{g.fillStyle=hex(C("one"),f.t*1.6);g.beginPath();g.arc(XP,Y,6+20*(0.45-f.t),0,7);g.fill();});
     /* inset: seen along the beam */
-    const ix=118,iy=40,ir=26;
+    const ix=cv._narrow?36:118,iy=cv._narrow?54:40,ir=26;
     g.fillStyle=C("surface");g.beginPath();g.arc(ix,iy,ir,0,7);g.fill();g.strokeStyle=C("rule-strong");g.lineWidth=1;g.stroke();
     line(g,ix-ir,iy,ix+ir,iy,C("phase"),2);
     arrowLine(g,ix-ir*0.85*Math.cos(al),iy+ir*0.85*Math.sin(al),ix+ir*0.85*Math.cos(al),iy-ir*0.85*Math.sin(al),C("zero"),2);
@@ -985,7 +987,7 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
 
 /* ================= 05 the state vector ================= */
 (function(){
-  const cv=$("svCv"),g=setup(cv),A=$("svA");
+  const cv=$("svCv"),g=figureSetup(cv),A=$("svA");
   let mode="prep",out=null,shown=null,anim=null,repeats=0;
   const W=()=>cv._w,cx=()=>W()*0.5,cy=()=>cv._h*0.68,R=()=>W()*0.40;
   function target(){return mode==="prep"?+A.value:(out===1?90:(+A.value>90?180:0));}
@@ -1041,8 +1043,11 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
 
 /* ================= 06 three polarizers ================= */
 (function(){
-  const cv=$("tpCv"),g=setup(cv),B=$("tpB"),ON=$("tpOn");let lastRun=null;
-  const XS=36,XP=[170,320,470],XD=598,Y=92,R=32;
+  const cv=$("tpCv"),g=figureSetup(cv),B=$("tpB"),ON=$("tpOn");let lastRun=null;
+  let XS,XP,XD,Y,R;
+  /* on a phone the four gaps between the parts are equal */
+  function place(){const n=cv._narrow,W=cv._w;XS=n?28:36;XD=n?W-24:598;Y=n?66:92;R=n?Math.min(30,W*0.07):32;
+    const gap=(W-90-6*R)/4;XP=n?[0,1,2].map(i=>46+gap*(i+1)+R*(2*i+1)):[170,320,470];}
   function stages(){const b=+B.value;return ON.checked?[1,Math.pow(Math.cos(b*D2R),2),Math.pow(Math.cos((90-b)*D2R),2)]:[1,1,0];}
   function disk(x,ang,on,label){
     const a=ang*D2R,ux=Math.cos(a),uy=-Math.sin(a),vx=-uy,vy=ux;
@@ -1055,14 +1060,15 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
     txt(g,label,x,Y+R+13,on?C("phase"):C("faint"),9.5,"center","middle",500);
   }
   function draw(){
-    const W=cv._w,H=cv._h,s=stages(),b=+B.value;
+    place();
+    const H=cv._h,s=stages(),b=+B.value,nar=cv._narrow;
     clear(g,cv,C("bench"));
     let rem=1;const segs=[[XS+18,XP[0]-R,1]];
     for(let i=0;i<3;i++){rem*=s[i];segs.push([XP[i]+R,(i<2?XP[i+1]:XD-20)-(i<2?R:0),rem]);}
     segs.forEach(sg=>{
       if(sg[2]>1e-4){g.globalAlpha=0.35+0.65*sg[2];line(g,sg[0],Y,sg[1],Y,C("zero"),Math.max(1.5,9*sg[2]));g.globalAlpha=1;}
       else{dash(g,[3,4]);line(g,sg[0],Y,sg[1],Y,C("rule-strong"),1);dash(g);}
-      txt(g,(100*sg[2]).toFixed(sg[2]>0&&sg[2]<0.1?1:0)+"%",(sg[0]+sg[1])/2,Y-17,sg[2]>1e-4?C("zero"):C("one"),9.5,"center","middle",600);
+      txt(g,(100*sg[2]).toFixed(sg[2]>0&&sg[2]<0.1?1:0)+"%",(sg[0]+sg[1])/2,nar?Y-R-11:Y-17,sg[2]>1e-4?C("zero"):C("one"),9.5,"center","middle",600);
     });
     g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1.2;g.beginPath();g.rect(XS-24,Y-16,42,32);g.fill();g.stroke();
     txt(g,"source",XS-3,Y+R+13,C("muted"),9);txt(g,"H",XS-3,Y,C("zero"),10,"center","middle",600);
@@ -1071,7 +1077,8 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
     txt(g,"detector",XD,Y+R+13,C("muted"),9);
     /* stage probabilities under each filter */
     const lab=ON.checked?["cos²0° = 1","cos²"+b+"° = "+s[1].toFixed(3),"cos²"+(90-b)+"° = "+s[2].toFixed(3)]:["cos²0° = 1","","cos²90° = 0"];
-    lab.forEach((t,i)=>{if(t)txt(g,"P = "+t,XP[i],Y+R+33,C("muted"),9);});
+    if(nar){txt(g,"P =",XS-3,Y+R+33,C("muted"),9);lab.forEach((t,i)=>{if(t)t.split(" = ").forEach((u,k)=>txt(g,k?"= "+u:u,XP[i],Y+R+33+15*k,C("muted"),9));});}
+    else lab.forEach((t,i)=>{if(t)txt(g,"P = "+t,XP[i],Y+R+33,C("muted"),9);});
     txt(g,"percentages above the beam: photons still going",8,H-10,C("muted"),9,"left");
   }
   function upd(){
@@ -1090,33 +1097,35 @@ function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||4
 
 /* ================= 07 complex amplitudes ================= */
 (function(){
-  const cv=$("cxCv"),g=setup(cv),T=$("cxT"),Ph=$("cxP");
+  const cv=$("cxCv"),g=figureSetup(cv),T=$("cxT"),Ph=$("cxP");
   const PRE=[["|0⟩",0,0],["|1⟩",180,0],["|+⟩",90,0],["|−⟩",90,180],["|+i⟩",90,90],["|−i⟩",90,270]];
   PRE.forEach(p=>{const b=document.createElement("button");b.className="btn gate";b.textContent=p[0];b.onclick=()=>{T.value=p[1];Ph.value=p[2];upd();};$("cxPre").appendChild(b);});
-  function plane(x0,y0,u,title){
+  function plane(x0,y0,u,title,ty){
     const s=u*1.35;
     dash(g,[3,3]);g.strokeStyle=hex(C("rule-strong"),0.8);g.lineWidth=1;g.beginPath();g.arc(x0,y0,u,0,7);g.stroke();dash(g);
     line(g,x0-s,y0,x0+s,y0,C("rule-strong"),1);line(g,x0,y0+s*0.92,x0,y0-s*0.92,C("rule-strong"),1);
     txt(g,"Re",x0+s,y0+9,C("faint"),8.5,"right","middle");txt(g,"Im",x0+5,y0-s*0.92+4,C("faint"),8.5,"left","middle");
-    txt(g,title,x0,14,C("ink-2"),10,"center","middle",600);
+    txt(g,title,x0,ty,C("ink-2"),10,"center","middle",600);
   }
   function draw(){
     const th=+T.value*D2R,ph=+Ph.value*D2R,W=cv._w,H=cv._h;
     const a=Math.cos(th/2),m=Math.sin(th/2),br=m*Math.cos(ph),bi=m*Math.sin(ph);
     clear(g,cv,C("bench"));
-    const u=62,y0=H/2+4,xs=[W/6,W/2,5*W/6];
-    plane(xs[0],y0,u,"a");plane(xs[1],y0,u,"b");plane(xs[2],y0,u,"a + b");
+    /* on a phone the sum goes below a and b, drawn to the same scale */
+    const nar=cv._narrow,u=nar?Math.min(62,W/5.4-4):62,xs=nar?[W/4,3*W/4,W/2]:[W/6,W/2,5*W/6];
+    const y0=nar?28+1.25*u:H/2+4,yc=nar?y0+1.25*u+16:H-12,ys=nar?yc+42+1.25*u:y0,yt=nar?ys+1.25*u+16:yc;
+    plane(xs[0],y0,u,"a",14);plane(xs[1],y0,u,"b",14);plane(xs[2],ys,u,"a + b",nar?yc+28:14);
     arrowLine(g,xs[0],y0,xs[0]+u*a,y0,C("zero"),2.8);
     arrowLine(g,xs[1],y0,xs[1]+u*br,y0-u*bi,C("one"),2.8);
-    if(m>0.04){g.strokeStyle=C("phase");g.lineWidth=1.4;g.beginPath();g.arc(xs[1],y0,16,-ph,0,false);g.stroke();
+    if(m>0.04&&ph>0.05){g.strokeStyle=C("phase");g.lineWidth=1.4;g.beginPath();g.arc(xs[1],y0,16,-ph,0,false);g.stroke();
       txt(g,"φ",xs[1]+25*Math.cos(ph/2),y0-25*Math.sin(ph/2),C("phase"),10,"center","middle",600);}
     /* head to tail: a, then b from a's tip */
-    g.globalAlpha=0.45;arrowLine(g,xs[2],y0,xs[2]+u*a,y0,C("zero"),2);arrowLine(g,xs[2]+u*a,y0,xs[2]+u*(a+br),y0-u*bi,C("one"),2);g.globalAlpha=1;
-    arrowLine(g,xs[2],y0,xs[2]+u*(a+br),y0-u*bi,C("phase"),3);
+    g.globalAlpha=0.45;arrowLine(g,xs[2],ys,xs[2]+u*a,ys,C("zero"),2);arrowLine(g,xs[2]+u*a,ys,xs[2]+u*(a+br),ys-u*bi,C("one"),2);g.globalAlpha=1;
+    arrowLine(g,xs[2],ys,xs[2]+u*(a+br),ys-u*bi,C("phase"),3);
     const mag=Math.hypot(a+br,bi);
-    txt(g,"|a| = "+a.toFixed(2),xs[0],H-12,C("zero"),9.5,"center","middle",500);
-    txt(g,"|b| = "+m.toFixed(2)+", φ = "+Ph.value+"°",xs[1],H-12,C("one"),9.5,"center","middle",500);
-    txt(g,"|a + b| = "+mag.toFixed(2),xs[2],H-12,C("phase"),9.5,"center","middle",500);
+    txt(g,"|a| = "+a.toFixed(2),xs[0],yc,C("zero"),9.5,"center","middle",500);
+    txt(g,"|b| = "+m.toFixed(2)+", φ = "+Ph.value+"°",xs[1],yc,C("one"),9.5,"center","middle",500);
+    txt(g,"|a + b| = "+mag.toFixed(2),xs[2],yt,C("phase"),9.5,"center","middle",500);
   }
   function upd(){
     const th=+T.value*D2R,ph=+Ph.value*D2R,P0=Math.pow(Math.cos(th/2),2),Pp=(1+Math.sin(th)*Math.cos(ph))/2;

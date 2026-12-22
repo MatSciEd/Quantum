@@ -406,7 +406,7 @@ FOOT = """
 </footer>
 </div>
 {navtag}
-<script src="assets/quantum-text.js"{symbols}></script>
+<script src="assets/quantum-figure.js"{symbols}></script>
 {core}<script>
 {js}
 </script>

@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,REDUCED}=QC;
+const {quizEngine,tocBuild,C,redraws,hex,clear,line,dash,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const RY=13.6;   /* eV */
 function animWhenVisible(el,step){
@@ -46,7 +46,7 @@ function samplePoint(k){ /* a 3D position, returned as its side view (x, z) and 
 
 /* ================= hero: positions of the electron in the ground state ================= */
 (function(){
-  const cv=$("heroH"),g=setup(cv),dots=[];
+  const cv=$("heroH"),g=figureSetup(cv),dots=[];
   for(let i=0;i<260;i++){const p=samplePoint("1s");p.age=Math.random()*2.2;dots.push(p);}
   function draw(){
     const W=cv._w,H=cv._h,cx=W/2,cy=H/2,s=W/8;
@@ -62,16 +62,16 @@ function samplePoint(k){ /* a 3D position, returned as its side view (x, z) and 
 
 /* ================= 03 levels and lines ================= */
 (function(){
-  const cv=$("lnCv"),g=setup(cv);let ni=3,nf=2;
+  const cv=$("lnCv"),g=figureSetup(cv);let ni=3,nf=2;
   const E=n=>-RY/(n*n),lam=(a,b)=>1240/(RY*(1/(b*b)-1/(a*a)));
   const bi=[],bf=[];
   for(let n=2;n<=7;n++){const b=document.createElement("button");b.className="btn gate";b.textContent=n;b.onclick=()=>{ni=n;upd();};$("lnI").appendChild(b);bi.push(b);}
   for(let n=1;n<=3;n++){const b=document.createElement("button");b.className="btn gate";b.textContent=n;b.onclick=()=>{nf=n;if(ni<=nf)ni=nf+1;upd();};$("lnF").appendChild(b);bf.push(b);}
   const lineCol=nm=>nm<380?C("phase"):nm>750?C("one"):lightColor(nm);
   function draw(){
-    const W=cv._w,H=cv._h;clear(g,cv,C("bench"));
-    /* level diagram */
-    const x0=58,x1=200,Y=e=>24+(H-48)*(0.6-e)/(14.6);
+    const W=cv._w,H=cv._h,nar=cv._narrow;clear(g,cv,C("bench"));
+    /* level diagram, above the spectrum on a phone */
+    const x0=58,x1=nar?W-24:200,Y=e=>24+((nar?224:H)-48)*(0.6-e)/(14.6);
     for(let n=1;n<=9;n++){const y=Y(E(n));line(g,x0,y,x1,y,n<=3?C("ink-2"):C("rule-strong"),n===ni||n===nf?2:1);
       if(n<=3)txt(g,"n = "+n,x0-6,y,C("muted"),9,"right");}
     dash(g,[4,4]);line(g,x0,Y(0),x1,Y(0),C("rule-strong"),1);dash(g);txt(g,"0 eV",x0-6,Y(0)-8,C("muted"),9,"right");
@@ -79,14 +79,14 @@ function samplePoint(k){ /* a 3D position, returned as its side view (x, z) and 
     g.strokeStyle=col;g.lineWidth=3;g.beginPath();g.moveTo(xa,ya);g.lineTo(xa,yb-9);g.stroke();
     g.fillStyle=col;g.beginPath();g.moveTo(xa,yb);g.lineTo(xa-6,yb-11);g.lineTo(xa+6,yb-11);g.closePath();g.fill();
     /* spectrum on a log axis */
-    const s0=250,s1=W-16,L0=Math.log(80),L1=Math.log(2400),SX=l=>s0+(s1-s0)*(Math.log(l)-L0)/(L1-L0),yt=70,yb2=190;
+    const s0=nar?14:250,s1=W-16,L0=Math.log(80),L1=Math.log(2400),SX=l=>s0+(s1-s0)*(Math.log(l)-L0)/(L1-L0),yt=nar?256:70,yb2=nar?356:190;
     for(let l=380;l<750;l+=2){g.fillStyle=lightColor(l);g.globalAlpha=0.22;g.fillRect(SX(l),yt,SX(l+2)-SX(l)+0.6,yb2-yt);}g.globalAlpha=1;
     g.strokeStyle=C("rule-strong");g.lineWidth=1;g.strokeRect(s0,yt,s1-s0,yb2-yt);
     for(let n=nf+1;n<=30;n++){const l=lam(n,nf);if(l<80)continue;g.strokeStyle=lineCol(l);g.lineWidth=n===ni?3.2:1.3;g.globalAlpha=n===ni?1:0.75;
       g.beginPath();g.moveTo(SX(l),yt);g.lineTo(SX(l),yb2);g.stroke();}
     g.globalAlpha=1;
     const lim=1240*nf*nf/RY;dash(g,[2,3]);line(g,SX(lim),yt-8,SX(lim),yb2+8,C("muted"),1);dash(g);
-    txt(g,"series limit",SX(lim),yb2+16,C("muted"),8.5,"right");
+    txt(g,"series limit",SX(lim),yb2+16,C("muted"),8.5,nar&&nf===1?"left":"right");
     txt(g,Math.round(nm)+" nm",SX(nm),yt-12,col,10,"center","middle",600);
     [100,200,500,1000,2000].forEach(l=>{line(g,SX(l),yb2,SX(l),yb2+5,C("muted"),1);txt(g,String(l),SX(l),yb2+28,C("muted"),8.5);});
     txt(g,"wavelength (nm)",(s0+s1)/2,H-10,C("muted"),9);
@@ -106,21 +106,21 @@ function samplePoint(k){ /* a 3D position, returned as its side view (x, z) and 
 
 /* ================= 04 measuring the distance ================= */
 (function(){
-  const cv=$("smCv"),g=setup(cv);let st="1s",pts=[];
+  const cv=$("smCv"),g=figureSetup(cv);let st="1s",pts=[];
   const bs=[];Object.keys(ST).forEach(k=>{const b=document.createElement("button");b.className="btn gate";b.textContent=k;b.onclick=()=>{st=k;pts=[];upd();};$("smO").appendChild(b);bs.push(b);});
   function add(n){for(let i=0;i<n;i++)pts.push(samplePoint(st));if(pts.length>20000)pts=pts.slice(-20000);upd();}
   $("smAdd").onclick=()=>add(200);$("smAdd2").onclick=()=>add(2000);$("smClr").onclick=()=>{pts=[];upd();};
   function draw(){
-    const W=cv._w,H=cv._h,s=ST[st];clear(g,cv,C("bench"));
-    /* side view */
-    const cx=150,cy=H/2,sc=130/s.ext;
-    g.strokeStyle=C("rule");g.lineWidth=1;g.strokeRect(cx-140,cy-140,280,280);
+    const W=cv._w,H=cv._h,nar=cv._narrow,s=ST[st];clear(g,cv,C("bench"));
+    /* side view, above the histogram on a phone */
+    const hs=nar?120:140,cx=nar?W/2:150,cy=nar?hs+8:H/2,sc=hs*13/14/s.ext;
+    g.strokeStyle=C("rule");g.lineWidth=1;g.strokeRect(cx-hs,cy-hs,2*hs,2*hs);
     g.fillStyle=hex(C("zero"),pts.length>3000?0.35:0.6);
-    pts.forEach(p=>{const x=cx+sc*p.x,y=cy-sc*p.z;if(Math.abs(x-cx)<140&&Math.abs(y-cy)<140)g.fillRect(x-1,y-1,2,2);});
+    pts.forEach(p=>{const x=cx+sc*p.x,y=cy-sc*p.z;if(Math.abs(x-cx)<hs&&Math.abs(y-cy)<hs)g.fillRect(x-1,y-1,2,2);});
     g.fillStyle=C("one");g.beginPath();g.arc(cx,cy,3.5,0,7);g.fill();
-    txt(g,"side view, ±"+s.ext+" a₀",cx,cy+132,C("faint"),8.5);
+    txt(g,"side view, ±"+s.ext+" a₀",cx,cy+hs-8,C("faint"),8.5);
     /* histogram */
-    const h0=330,h1=W-14,yb=H-30,yt=26,nb=30,bw=s.hmax/nb,cnt=new Array(nb).fill(0);
+    const h0=nar?18:330,h1=W-14,yb=H-(nar?35:30),yt=nar?272:26,nb=30,bw=s.hmax/nb,cnt=new Array(nb).fill(0);
     pts.forEach(p=>{const i=Math.floor(p.r/bw);if(i<nb)cnt[i]++;});
     let pm=0;for(let i=0;i<=200;i++)pm=Math.max(pm,s.P(s.hmax*i/200));
     const X=r=>h0+(h1-h0)*r/s.hmax,Y=v=>yb-(yb-yt)*v/(pm*1.25);
@@ -145,7 +145,7 @@ function samplePoint(k){ /* a 3D position, returned as its side view (x, z) and 
 
 /* ================= 05 orbital slices ================= */
 (function(){
-  const cv=$("orCv"),g=setup(cv);
+  const cv=$("orCv"),g=figureSetup(cv);
   const OR=[
     {k:"1s",n:1,l:0,f:(x,z,r)=>Math.exp(-r)},
     {k:"2s",n:2,l:0,f:(x,z,r)=>(2-r)*Math.exp(-r/2)},

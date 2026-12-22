@@ -174,7 +174,7 @@
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b>  The fork in the road</div>
       <div class="bbody">
-        <div class="cvwrap"><canvas id="mzCanvas" width="760" height="230" aria-label="A qubit split onto two roads, a delay on one road, and two detectors where they rejoin"></canvas></div>
+        <div class="cvwrap"><canvas id="mzCanvas" width="760" height="230" data-tall="308" aria-label="A qubit split onto two roads, a delay on one road, and two detectors where they rejoin"></canvas></div>
         <div class="row" style="margin-top:14px;align-items:center">
           <div class="grow stack" style="flex:2 1 300px">
             <div class="ctrl"><label for="mzPh">Delay on the upper road <span class="v" id="mzPhV"></span></label><input type="range" id="mzPh" min="0" max="360" value="110" step="1"></div>
@@ -371,7 +371,7 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="hs2"></script>
-<script src="assets/quantum-text.js" data-symbols="N"></script>
+<script src="assets/quantum-figure.js" data-symbols="N"></script>
 <script>
 (function(){
 "use strict";
@@ -409,13 +409,6 @@ if(window.matchMedia){
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
 /* ================= canvas helpers ================= */
-function setup(cv){
-  const w=cv.width,h=cv.height,dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.style.width=w+"px";cv.style.height=h+"px";
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-  const g=cv.getContext("2d");g.scale(dpr,dpr);
-  cv._w=w;cv._h=h;return g;
-}
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
 function dash(g,arr){g.setLineDash(arr||[]);}
@@ -426,7 +419,7 @@ function rr(g,x,y,w,h,r){g.beginPath();
 /* ================= Bloch sphere ================= */
 function Sphere(cv,opt){
   opt=opt||{};
-  const g=setup(cv),W=cv._w,H=cv._h;
+  const g=figureSetup(cv),W=cv._w,H=cv._h;
   const S={az:opt.az!==undefined?opt.az:-0.72,el:opt.el!==undefined?opt.el:0.30,
            r:[0,0,1],len:1,axis:null,axisT:0,cap:opt.cap,
            labels:opt.labels!==false,small:!!opt.small,ghost:null};
@@ -841,7 +834,7 @@ function drawWaves(g,cv,phDeg,o){
 
 /* ================= hero ================= */
 (function(){
-  const cv=document.getElementById("heroWave"),g=setup(cv),cap=document.getElementById("heroCap");
+  const cv=document.getElementById("heroWave"),g=figureSetup(cv),cap=document.getElementById("heroCap");
   let t=0;
   function draw(){const ph=(180-180*Math.cos(t*0.35));const s=drawWaves(g,cv,Math.round(ph),{top:18});
     cap.textContent=s>1.7?"In step: the waves add":s<0.3?"Out of step: the waves cancel":"Two waves, adding and cancelling";}
@@ -851,7 +844,7 @@ function drawWaves(g,cv,phDeg,o){
 
 /* ================= 01 waves ================= */
 (function(){
-  const cv=document.getElementById("wvCanvas"),g=setup(cv),sl=document.getElementById("wvPh");
+  const cv=document.getElementById("wvCanvas"),g=figureSetup(cv),sl=document.getElementById("wvPh");
   const pp=document.getElementById("wvPresets");
   [["in step",0],["quarter",90],["half, cancel",180],["three quarters",270]].forEach(p=>{const b=document.createElement("button");b.className="btn gate";b.textContent=p[0];b.onclick=()=>{sl.value=p[1];upd();};pp.appendChild(b);});
   function upd(){const ph=+sl.value,s=drawWaves(g,cv,ph,{});document.getElementById("wvPhV").textContent=ph+"°";
@@ -862,7 +855,7 @@ function drawWaves(g,cv,phDeg,o){
 /* ================= 02 phase ================= */
 (function(){
   const sph=Sphere(document.getElementById("phSphere"),{scale:0.34,pole0:"0",pole1:"1",noSide:true,showPhase:true});
-  const cv=document.getElementById("phWave"),g=setup(cv),sl=document.getElementById("phSl");
+  const cv=document.getElementById("phWave"),g=figureSetup(cv),sl=document.getElementById("phSl");
   function upd(){const ph=+sl.value;sph.r=[Math.cos(ph*D2R),Math.sin(ph*D2R),0];sph.len=1;sph.draw();
     const A=frame(g,cv,{l:14,r:14,t:16,b:14});line(g,A.l,A.t+A.h/2,A.r,A.t+A.h/2,C("grid"),1);
     g.strokeStyle=hex(C("muted"),0.5);g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();
@@ -877,33 +870,42 @@ function drawWaves(g,cv,phDeg,o){
 
 /* ================= 03 two roads ================= */
 (function(){
-  const cv=document.getElementById("mzCanvas"),g=setup(cv),fr=document.getElementById("mzFringe"),gf=setup(fr),sl=document.getElementById("mzPh");
+  const cv=document.getElementById("mzCanvas"),g=figureSetup(cv),fr=document.getElementById("mzFringe"),gf=figureSetup(fr),sl=document.getElementById("mzPh");
   let last=null,sweep=null;
   const p0=ph=>(1+Math.cos(ph*D2R))/2;
   function schematic(ph){
-    const W=cv._w;clear(g,cv,C("bench"));
-    const yU=58,yL=118,x0=40,xF=150,xJ=450,xD=560;
+    const W=cv._w,nar=cv._narrow;clear(g,cv,C("bench"));
+    const yU=58,yL=118,x0=nar?8:40,xF=nar?74:150,xJ=nar?W-42:450,xD=560,xm=nar?(xF+xJ)/2:310,rp=nar?32:40;
     line(g,x0,(yU+yL)/2,xF,(yU+yL)/2,C("rule-strong"),2);
     axisText(g,"qubit in",x0,(yU+yL)/2-14,"left","middle",C("muted"),9.5);
     function tipbox(x,label){g.fillStyle=C("surface");g.strokeStyle=C("ink-2");g.lineWidth=1.3;rr(g,x-16,yU-14,32,(yL-yU)+28,4);g.fill();g.stroke();
       labelFont(g,9.5,600);g.fillStyle=C("ink");g.textAlign="center";g.textBaseline="middle";g.save();g.translate(x,(yU+yL)/2);g.rotate(-Math.PI/2);g.fillText(label,0,0);g.restore();}
     tipbox(xF,"tip sideways");tipbox(xJ,"tip sideways");
-    [yU,yL].forEach(y=>{line(g,xF+16,(yU+yL)/2,xF+40,y,C("rule-strong"),2);line(g,xF+40,y,xJ-40,y,C("rule-strong"),2);line(g,xJ-40,y,xJ-16,(yU+yL)/2,C("rule-strong"),2);});
-    axisText(g,"upper road",310,yU-24,"center","middle",C("faint"),9);axisText(g,"lower road",310,yL+18,"center","middle",C("faint"),9);
-    g.fillStyle=C("bench");g.strokeStyle=C("phase");g.lineWidth=1.5;rr(g,270,yU-13,80,26,3);g.fill();g.stroke();
-    labelFont(g,10.5,500);g.fillStyle=C("phase");g.textAlign="center";g.textBaseline="middle";g.fillText("delay "+ph+"°",310,yU);
+    [yU,yL].forEach(y=>{line(g,xF+16,(yU+yL)/2,xF+rp,y,C("rule-strong"),2);line(g,xF+rp,y,xJ-rp,y,C("rule-strong"),2);line(g,xJ-rp,y,xJ-16,(yU+yL)/2,C("rule-strong"),2);});
+    axisText(g,"upper road",xm,yU-24,"center","middle",C("faint"),9);axisText(g,"lower road",xm,yL+18,"center","middle",C("faint"),9);
+    g.fillStyle=C("bench");g.strokeStyle=C("phase");g.lineWidth=1.5;rr(g,xm-40,yU-13,80,26,3);g.fill();g.stroke();
+    labelFont(g,10.5,500);g.fillStyle=C("phase");g.textAlign="center";g.textBaseline="middle";g.fillText("delay "+ph+"°",xm,yU);
     const P=p0(ph);
-    [[yU,P,"detector 0",C("zero")],[yL,1-P,"detector 1",C("one")]].forEach(d=>{
+    /* on a phone the detectors sit below the roads */
+    if(nar)[[166,P,"detector 0",C("zero"),-7],[196,1-P,"detector 1",C("one"),7]].forEach(d=>{
+      const b0=118,b1=xJ-20;
+      line(g,xJ+d[4],yL+14,xJ+d[4],d[0],C("rule-strong"),2);line(g,xJ+d[4]+(d[4]<0?1:1),d[0],b1,d[0],C("rule-strong"),2);
+      g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;rr(g,b0,d[0]-11,b1-b0,22,3);g.fill();g.stroke();
+      g.fillStyle=hex(d[3],0.85);rr(g,b0+1,d[0]-10,(b1-b0-2)*d[1],20,2);g.fill();
+      labelFont(g,10,500);g.fillStyle=d[3];g.textAlign="left";g.textBaseline="middle";g.fillText(d[2]+"  "+Math.round(100*d[1])+"%",8,d[0]);});
+    else [[yU,P,"detector 0",C("zero")],[yL,1-P,"detector 1",C("one")]].forEach(d=>{
       line(g,xJ+16,(yU+yL)/2,xD-4,d[0],C("rule-strong"),2);
       g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;rr(g,xD,d[0]-11,120,22,3);g.fill();g.stroke();
       g.fillStyle=hex(d[3],0.85);rr(g,xD+1,d[0]-10,118*d[1],20,2);g.fill();
       labelFont(g,10,500);g.fillStyle=d[3];g.textAlign="left";g.textBaseline="middle";g.fillText(d[2]+"  "+Math.round(100*d[1])+"%",xD,d[0]-22);});
     /* waves from each road, and their sum */
-    const wy=190;axisText(g,"Wave from the upper road (shifted) + wave from the lower road = what reaches detector 0",40,158,"left","middle",C("faint"),8.4);
+    const wy=nar?246:190,ww=(W-60)/3,wx=nar?[8,30+ww,52+2*ww]:[40,270,500],we=nar?wx.map(x=>x+ww):[230,460,W-20];
+    if(nar)[["upper road","(shifted)"],["lower road"],["at detector 0"]].forEach((t,k)=>t.forEach((s,j)=>axisText(g,s,(wx[k]+we[k])/2,wy+37+14*j,"center","middle",C("muted"),8.6)));
+    else axisText(g,"Wave from the upper road (shifted) + wave from the lower road = what reaches detector 0",40,158,"left","middle",C("faint"),8.4);
     function w(f,x0,x1,col,wd,dsh){if(dsh)g.setLineDash(dsh);g.strokeStyle=col;g.lineWidth=wd;g.beginPath();for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120,y=wy-22*f(2*2*Math.PI*i/120);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.setLineDash([]);}
-    w(u=>Math.sin(u+ph*D2R),40,230,C("phase"),1.8);w(u=>Math.sin(u),270,460,C("zero"),1.8);
-    w(u=>(Math.sin(u+ph*D2R)+Math.sin(u))/2,500,W-20,C("zero"),2.4);w(u=>Math.sin(u+ph*D2R)/2,500,W-20,C("phase"),1,[2,3]);w(u=>Math.sin(u)/2,500,W-20,C("zero"),1,[2,3]);
-    labelFont(g,12,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";g.fillText("+",250,wy);g.fillText("=",480,wy);
+    w(u=>Math.sin(u+ph*D2R),wx[0],we[0],C("phase"),1.8);w(u=>Math.sin(u),wx[1],we[1],C("zero"),1.8);
+    w(u=>(Math.sin(u+ph*D2R)+Math.sin(u))/2,wx[2],we[2],C("zero"),2.4);w(u=>Math.sin(u+ph*D2R)/2,wx[2],we[2],C("phase"),1,[2,3]);w(u=>Math.sin(u)/2,wx[2],we[2],C("zero"),1,[2,3]);
+    labelFont(g,12,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";g.fillText("+",(we[0]+wx[1])/2,wy);g.fillText("=",(we[1]+wx[2])/2,wy);
   }
   function fringe(ph){
     const A=frame(gf,fr,{l:40,r:14,t:20,b:30});
@@ -914,7 +916,7 @@ function drawWaves(g,cv,phDeg,o){
     const xm=A.l+A.w*ph/360;gf.setLineDash([3,3]);line(gf,xm,A.t,xm,A.b,C("rule-strong"),1);gf.setLineDash([]);
     [[p0(ph),C("zero")],[1-p0(ph),C("one")]].forEach(d=>{gf.fillStyle=C("bench");gf.beginPath();gf.arc(xm,A.b-A.h*d[0],5.2,0,7);gf.fill();gf.fillStyle=d[1];gf.beginPath();gf.arc(xm,A.b-A.h*d[0],3.6,0,7);gf.fill();});
     axisText(gf,"Probability of each detector vs delay",A.l,A.t-10,"left","middle",C("faint"),8.6);
-    axisText(gf,"detector 0",A.l+A.w*340/360,A.b-A.h*p0(340)+13,"center","middle",C("zero"),9);axisText(gf,"detector 1",A.l+A.w*0.5,A.b-A.h*(1-p0(180))+13,"center","middle",C("one"),9);
+    axisText(gf,"detector 0",A.l+A.w*0.5,A.b-24,"center","middle",C("zero"),9);axisText(gf,"detector 1",A.l+A.w*0.5,A.t+24,"center","middle",C("one"),9);
   }
   function upd(){const ph=+sl.value;document.getElementById("mzPhV").textContent=ph+"°";schematic(ph);fringe(ph);
     document.getElementById("mzread").innerHTML='<span class="k">Probability of detector 0</span>(1 + cos '+ph+'°) / 2 = <span class="z">'+Math.round(100*p0(ph))+'%</span>'+(last!==null?'<br><span class="k">'+last.label+'</span>'+last.text:'');}
@@ -927,7 +929,7 @@ function drawWaves(g,cv,phDeg,o){
 
 /* ================= 04 scores ================= */
 (function(){
-  const cv=document.getElementById("scCanvas"),g=setup(cv);
+  const cv=document.getElementById("scCanvas"),g=figureSetup(cv);
   const sl=[0,1,2,3].map(i=>document.getElementById("sc"+i));
   let lastLook=null;
   function scores(){const a=sl.map(s=>+s.value/100);const n=Math.hypot.apply(null,a)||1;return a.map(v=>v/n);}
@@ -941,7 +943,7 @@ function drawWaves(g,cv,phDeg,o){
       axisText(g,lbl[i],x+w/2,A.b+12,"center","middle",C("ink-2"),10);
       axisText(g,"score "+(v>=0?"+":"")+v.toFixed(2),x+w/2,v>=0?zero-h-9:zero+h+9,"center","middle",C("muted"),9);
       axisText(g,Math.round(100*v*v)+"%",x+w/2,A.t+6,"center","middle",v*v>0.001?C("ink"):C("faint"),9.5);});
-    axisText(g,"Scores above or below zero · probability = score × score",A.l,A.t-14,"left","middle",C("faint"),8.6);
+    axisText(g,cv._w<420?"Percent at the top = score × score":"Scores above or below zero · probability = score × score",A.l,A.t-14,"left","middle",C("faint"),8.6);
     sl.forEach((s,i)=>document.getElementById("sc"+i+"V").textContent=(a[i]>=0?"+":"")+a[i].toFixed(2));
     document.getElementById("scread").innerHTML='<span class="k">The probabilities add up to</span>'+Math.round(100*a.reduce((s,v)=>s+v*v,0))+'%'+
       (lastLook!==null?'<br><span class="k">You looked and read</span><span class="z">'+lbl[lastLook]+'</span>':'');
@@ -954,7 +956,7 @@ function drawWaves(g,cv,phDeg,o){
 
 /* ================= 05 four boxes ================= */
 (function(){
-  const cv=document.getElementById("grCanvas"),g=setup(cv);
+  const cv=document.getElementById("grCanvas"),g=figureSetup(cv);
   let marked=2,step=0;const lbl=["box 1","box 2","box 3","box 4"];
   const mr=document.getElementById("grmark");
   lbl.forEach((L,i)=>{const b=document.createElement("button");b.className="btn gate"+(i===marked?" on":"");b.textContent=L;b.onclick=()=>{marked=i;step=0;[].forEach.call(mr.children,c=>c.classList.remove("on"));b.classList.add("on");draw();};mr.appendChild(b);});

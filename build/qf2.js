@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,D2R,REDUCED}=QC;
+const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,clear,line,dash,D2R,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 function animWhenVisible(el,step){
   let vis=false,raf=0,last=0;
@@ -41,7 +41,7 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
 
 /* ================= hero: a moving packet ================= */
 (function(){
-  const cv=$("heroWF"),g=setup(cv);let t=0;
+  const cv=$("heroWF"),g=figureSetup(cv);let t=0;
   function draw(){
     const W=cv._w,H=cv._h,x0=18,x1=W-18,yc=H*0.46,A=H*0.3,k=4,s=0.24;
     clear(g,cv,null);
@@ -62,7 +62,7 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
 
 /* ================= 02 areas ================= */
 (function(){
-  const cv=$("arCv"),g=setup(cv),A=$("arA"),B=$("arB");let cur="wire, lowest";
+  const cv=$("arCv"),g=figureSetup(cv),A=$("arA"),B=$("arB");let cur="wire, lowest";
   const btn=shapeButtons($("arShape"),cur,n=>{cur=n;upd();});
   function draw(){
     const a=Math.min(+A.value,+B.value),b=Math.max(+A.value,+B.value),F=frame(g,cv,{l:44,r:16,t:20,b:34}),M=Math.max(dmax(cur),1)*1.12;
@@ -73,7 +73,7 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
     g.beginPath();g.moveTo(X(a),Y(0));for(let i=0;i<=200;i++){const x=a+(b-a)*i/200;g.lineTo(X(x),Y(dens(cur,x)));}g.lineTo(X(b),Y(0));g.closePath();
     g.fillStyle=hex(C("zero"),0.25);g.fill();
     g.strokeStyle=C("zero");g.lineWidth=2.4;g.beginPath();for(let i=0;i<=400;i++){const x=i/400;i?g.lineTo(X(x),Y(dens(cur,x))):g.moveTo(X(x),Y(dens(cur,x)));}g.stroke();
-    [[a,"a"],[b,"b"]].forEach(p=>{dash(g,[3,3]);line(g,X(p[0]),F.t,X(p[0]),F.b,C("one"),1.2);dash(g);axisText(g,p[1],X(p[0]),F.t-10,"center","middle",C("one"),10);});
+    [[a,"a",-1],[b,"b",1]].forEach(p=>{dash(g,[3,3]);line(g,X(p[0]),F.t,X(p[0]),F.b,C("one"),1.2);dash(g);axisText(g,p[1],X(p[0])+6*p[2],F.t+4,p[2]<0?"right":"left","middle",C("one"),10.5);});
   }
   function upd(){
     btn.forEach((b,i)=>b.classList.toggle("on",NAMES[i]===cur));
@@ -89,7 +89,7 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
 
 /* ================= 03 sampling ================= */
 (function(){
-  const cv=$("smCv"),g=setup(cv);let cur="two bumps",xs=[];
+  const cv=$("smCv"),g=figureSetup(cv);let cur="two bumps",xs=[];
   const btn=shapeButtons($("smShape"),cur,n=>{cur=n;xs=[];upd();});
   function draw(){
     const F=frame(g,cv,{l:44,r:16,t:20,b:34}),M=dmax(cur)*1.15,nb=50,bins=new Array(nb).fill(0);
@@ -120,9 +120,9 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
 
 /* ================= 04 plane wave ================= */
 (function(){
-  const cv=$("pwCv"),g=setup(cv),K=$("pwK");let t=0;
+  const cv=$("pwCv"),g=figureSetup(cv),K=$("pwK");let t=0;
   function draw(){
-    const W=cv._w,H=cv._h,k=+K.value,x0=30,x1=W-20,y1=70,y2=170,R=24,n=21;
+    const W=cv._w,H=cv._h,k=+K.value,x0=30,x1=W-20,y1=70,y2=170,R=W<480?18:24,n=W<480?13:21;
     clear(g,cv,C("bench"));
     line(g,x0,y1,x1,y1,C("grid"),1);line(g,x0,y2,x1,y2,C("grid"),1);
     const ph=x=>k*2*Math.PI*x-0.8*k*k*t;     /* x from 0 to 1 spans 1 nm; k in turns per nm */
@@ -151,7 +151,7 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
 
 /* ================= 05 two plane waves ================= */
 (function(){
-  const cv=$("twCv"),g=setup(cv),K1=$("twK1"),K2=$("twK2"),P=$("twP");
+  const cv=$("twCv"),g=figureSetup(cv),K1=$("twK1"),K2=$("twK2"),P=$("twP");
   function draw(){
     const W=cv._w,H=cv._h,k1=+K1.value,k2=+K2.value,ph=+P.value*D2R,x0=30,x1=W-20,rows=[46,126,238];
     clear(g,cv,C("bench"));

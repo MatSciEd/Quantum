@@ -1,4 +1,11 @@
-/* Text in the live figures, the same on every page.
+/* Size and text of the live figures, the same on every page.
+   figureSetup(canvas) prepares a canvas and returns its drawing context. A wide figure is drawn as wide
+   as its panel allows, so on a phone it is laid out anew with labels of full size, and again when the
+   phone is turned. A figure reads its size from canvas._w and canvas._h each time it draws. A drawing
+   with parts at fixed places has two layouts. Its canvas carries data-tall, the height of the narrow one,
+   and canvas._narrow tells the drawing which one to use. The wide one shrinks to three quarters of its
+   size before the narrow one takes over, and the narrow one needs 286 pixels, the room on a phone
+   360 pixels wide. Small square figures, such as the sphere, only scale.
    labelFont(g, size, weight) sets the label font. Any label drawn with fillText then follows the
    rules of the printed text: variables in the italic of the equations, a real minus sign in front of
    negative numbers, a thin halo where a label crosses a line, and no label running past its canvas. The capital letters that are variables differ
@@ -72,11 +79,39 @@
     this.font=font;this.textAlign=align;
   };
 
-  /* draw once more when the web font has arrived; every figure redraws when data-theme is set */
+  /* the width inside the panel that holds a figure */
+  const all=[];
+  function room(cv){
+    const box=cv.closest(".bbody,.herofig,.pzfig")||cv.parentElement,s=getComputedStyle(box);
+    return Math.floor(box.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight));
+  }
+  function size(cv){
+    const r=room(cv),fit=r>0?Math.max(240,Math.min(cv._w0,r)):cv._w0,tall=+cv.dataset.tall||0,
+      narrow=tall>0&&fit<cv._w0*.75,w=narrow?Math.max(fit,286):cv._fluid&&!tall?fit:cv._w0;
+    cv.style.width=Math.min(fit,cv._w0)+"px";
+    if(w===cv._w)return false;
+    const dpr=Math.min(window.devicePixelRatio||1,2),h=narrow?tall:cv._h0;
+    cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+    cv.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+    cv._w=w;cv._h=h;cv._narrow=narrow;return true;
+  }
+  window.figureSetup=function(cv){
+    cv._w0=cv.width;cv._h0=cv.height;cv._fluid=cv.width>345;
+    all.push(cv);size(cv);
+    return cv.getContext("2d");
+  };
+  /* every figure redraws when data-theme is set */
+  function redraw(){
+    const r=document.documentElement,t=r.getAttribute("data-theme");
+    r.setAttribute("data-theme",t||"");if(!t)r.removeAttribute("data-theme");
+  }
+  let wait=0;
+  window.addEventListener("resize",function(){
+    clearTimeout(wait);wait=setTimeout(function(){if(all.map(size).some(Boolean))redraw();},120);
+  });
+
+  /* draw once more when the web fonts have arrived. Greek letters come in a file of their own, so the text asks for it */
   if(document.fonts&&document.fonts.load){
-    Promise.all(["400 12px Archivo","600 12px Archivo","italic 400 12px 'STIX Two Text'","italic 600 12px 'STIX Two Text'"].map(f=>document.fonts.load(f))).then(function(){
-      const r=document.documentElement,t=r.getAttribute("data-theme");
-      r.setAttribute("data-theme",t||"");if(!t)r.removeAttribute("data-theme");
-    }).catch(function(){});
+    Promise.all(["400 12px Archivo","600 12px Archivo","italic 400 12px 'STIX Two Text'","italic 600 12px 'STIX Two Text'"].map(f=>document.fonts.load(f,"a\u03b8\u03c6"))).then(redraw).catch(function(){});
   }
 })();

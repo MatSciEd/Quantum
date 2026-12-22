@@ -21,13 +21,6 @@ if(window.matchMedia){
 new MutationObserver(redrawAll).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
 /* ================= canvas helpers ================= */
-function setup(cv){
-  const w=cv.width,h=cv.height,dpr=Math.min(window.devicePixelRatio||1,2);
-  cv.style.width=w+"px";cv.style.height=h+"px";
-  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
-  const g=cv.getContext("2d");g.scale(dpr,dpr);
-  cv._w=w;cv._h=h;return g;
-}
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
 function dash(g,arr){g.setLineDash(arr||[]);}
@@ -38,7 +31,7 @@ function rr(g,x,y,w,h,r){g.beginPath();
 /* ================= Bloch sphere ================= */
 function Sphere(cv,opt){
   opt=opt||{};
-  const g=setup(cv),W=cv._w,H=cv._h;
+  const g=figureSetup(cv),W=cv._w,H=cv._h;
   const S={az:opt.az!==undefined?opt.az:-0.72,el:opt.el!==undefined?opt.el:0.30,
            r:[0,0,1],len:1,axis:null,axisT:0,cap:opt.cap,
            labels:opt.labels!==false,small:!!opt.small,ghost:null};
@@ -371,7 +364,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    HERO - forty copies decohering, on a loop
    ================================================================ */
 (function(){
-  const cv=document.getElementById("heroDial"),g=setup(cv),cap=document.getElementById("heroCap");
+  const cv=document.getElementById("heroDial"),g=figureSetup(cv),cap=document.getElementById("heroCap");
   const N=40;let ph=[],x=[],t=0;
   function reset(){ph=new Array(N).fill(0);x=[];for(let i=0;i<N;i++)x.push(gauss()*0.9);t=0;}
   reset();
@@ -390,7 +383,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    BENCH 01 - the neighborhood
    ================================================================ */
 (function(){
-  const cv=document.getElementById("nbCanvas"),g=setup(cv);
+  const cv=document.getElementById("nbCanvas"),g=figureSetup(cv);
   const Q=document.getElementById("nbQ"),M=document.getElementById("nbM"),T=document.getElementById("nbT");
   let ch=[],mg=[],playing=true,hist=[];
   const R=cv._w*0.46, NM=3.0;                 /* canvas radius = 3 nm */
@@ -464,7 +457,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    BENCH 02 - a clock in a wobbling field
    ================================================================ */
 (function(){
-  const cv=document.getElementById("ckDial"),g=setup(cv),ch=document.getElementById("ckChart"),gc=setup(ch);
+  const cv=document.getElementById("ckDial"),g=figureSetup(cv),ch=document.getElementById("ckChart"),gc=figureSetup(ch);
   const OFF=document.getElementById("ckOff"),NZ=document.getElementById("ckNz");
   let t=0,ref=0,err=0,x=0,playing=true,trace=[];
   const W0=50;                               /* reference rate, degrees per second */
@@ -510,7 +503,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    BENCH 03 - one flipping neighbor
    ================================================================ */
 (function(){
-  const cv=document.getElementById("rtDial"),g=setup(cv),ch=document.getElementById("rtChart"),gc=setup(ch);
+  const cv=document.getElementById("rtDial"),g=figureSetup(cv),ch=document.getElementById("rtChart"),gc=figureSetup(ch);
   const Dsl=document.getElementById("rtD"),Gsl=document.getElementById("rtG");
   const N=24,TMAX=12;let ph=[],s=[],t=0,trace=[],running=true;
   const dval=()=>+Dsl.value/100, gval=()=>+Gsl.value/20;
@@ -544,7 +537,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    BENCH 04 - many neighbors, the bell curve
    ================================================================ */
 (function(){
-  const cv=document.getElementById("mnDial"),g=setup(cv),ch=document.getElementById("mnChart"),gc=setup(ch);
+  const cv=document.getElementById("mnDial"),g=figureSetup(cv),ch=document.getElementById("mnChart"),gc=figureSetup(ch);
   const NS=[1,2,5,20,100];let Nn=1;
   const K=40,TMAX=8,G=0.6,D=1.0;             /* each neighbor flips at rate G; total kick size D */
   let ph=[],s=[],t=0,trace=[],running=true;
@@ -584,7 +577,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    BENCH 05 - motional narrowing
    ================================================================ */
 (function(){
-  const ch=document.getElementById("mwChart"),gc=setup(ch);
+  const ch=document.getElementById("mwChart"),gc=figureSetup(ch);
   const S=document.getElementById("mwS"),Tc=document.getElementById("mwT");
   const sval=()=>+S.value/100, tval=()=>0.02*Math.pow(10,3*(+Tc.value)/100);
   function draw(){
@@ -646,7 +639,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    BENCH 07 - spin echo
    ================================================================ */
 (function(){
-  const cv=document.getElementById("ecDial"),g=setup(cv),ch=document.getElementById("ecChart"),gc=setup(ch);
+  const cv=document.getElementById("ecDial"),g=figureSetup(cv),ch=document.getElementById("ecChart"),gc=figureSetup(ch);
   const Tc=document.getElementById("ecT"),ON=document.getElementById("ecOn");
   const K=40,TMAX=4,S=1.0;let ph=[],x=[],t=0,trace=[],running=false,flipped=false;
   const tval=()=>0.05*Math.pow(10,3*(+Tc.value)/100);
@@ -681,15 +674,16 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    BENCH 08 - sweet spot
    ================================================================ */
 (function(){
-  const cv=document.getElementById("ssChart"),g=setup(cv);
+  const cv=document.getElementById("ssChart"),g=figureSetup(cv);
   const Bs=document.getElementById("ssB"),Ns=document.getElementById("ssN");
   const w=B=>1-0.9*B*B;
   function draw(){
     const B=+Bs.value/100,dB=+Ns.value/100;
-    const A=frame(g,cv,{l:46,r:16,t:22,b:36});
+    const A=frame(g,cv,{l:46,r:16,t:26,b:36});
     const X=b=>A.l+A.w*(b+1.1)/2.2,Y=v=>A.b-A.h*v/1.05;
     [0,0.5,1].forEach(v=>{line(g,A.l,Y(v),A.r,Y(v),C("grid"),1);axisText(g,v.toFixed(1),A.l-6,Y(v),"right","middle",C("faint"),9);});
     [-1,-0.5,0,0.5,1].forEach(b=>axisText(g,b.toFixed(1),X(b),A.b+12,"center","middle",C("faint"),9));
+    g.save();g.beginPath();g.rect(A.l,A.t-6,A.w,A.h+6);g.clip();          /* bands and curve stay above the axis labels */
     /* field wobble band */
     g.fillStyle=hex(C("one"),0.16);g.fillRect(X(B-dB),A.t,X(B+dB)-X(B-dB),A.h);
     /* resulting rate band */
@@ -698,12 +692,13 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     /* curve */
     g.strokeStyle=C("zero");g.lineWidth=2.4;g.beginPath();for(let k=0;k<=200;k++){const b=-1.1+2.2*k/200,x=X(b),y=Y(w(b));k?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
     /* operating point + tangent */
-    const slope=-1.8*B;g.strokeStyle=C("ink-2");g.lineWidth=1.2;g.setLineDash([5,4]);g.beginPath();g.moveTo(X(B-0.3),Y(w(B)-0.3*slope));g.lineTo(X(B+0.3),Y(w(B)+0.3*slope));g.stroke();g.setLineDash([]);
+    const slope=-1.8*B;g.strokeStyle=C("ink-2");g.lineWidth=1.2;g.setLineDash([5,4]);g.beginPath();g.moveTo(X(B-0.3),Y(w(B)-0.3*slope));g.lineTo(X(B+0.3),Y(w(B)+0.3*slope));g.stroke();g.setLineDash([]);g.restore();
     g.fillStyle=C("bench");g.beginPath();g.arc(X(B),Y(w(B)),7,0,7);g.fill();g.fillStyle=C("phase");g.beginPath();g.arc(X(B),Y(w(B)),5,0,7);g.fill();
-    axisText(g,"Qubit clock rate vs bias field",A.l,A.t-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Qubit clock rate vs bias field",A.l,A.t-15,"left","middle",C("faint"),8.6);
     axisText(g,"bias field B →",A.r,A.b+27,"right","middle",C("faint"),9);
-    axisText(g,"field wobble",X(B),A.t+8,"center","middle",C("one"),9);
-    axisText(g,"rate wobble",A.l+4,Y((lo+hi)/2)-(hi-lo>0.06?0:10),"left","middle",C("phase"),9);
+    const far=Math.abs(B)>0.5;                       /* where the curve is low, the labels move out of its way */
+    axisText(g,"field wobble",Math.max(A.l+34,Math.min(A.r-34,X(B))),far?A.t+8:A.b-8,"center","middle",C("one"),9);
+    axisText(g,"rate wobble",far?X(0):A.l+4,Y((lo+hi)/2)-(hi-lo>0.06?0:10),far?"center":"left","middle",C("phase"),9);
     axisText(g,"sweet spot",X(0),Y(1)-12,"center","middle",C("zero"),9);
     const first=Math.abs(slope)*dB,second=0.9*dB*dB;
     document.getElementById("ssBV").textContent=B.toFixed(2);document.getElementById("ssNV").textContent="±"+dB.toFixed(2);
@@ -720,7 +715,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
    BENCH 09 - three platforms
    ================================================================ */
 (function(){
-  const cv=document.getElementById("plChart"),g=setup(cv);
+  const cv=document.getElementById("plChart"),g=figureSetup(cv);
   const P=[
     {name:"Spin in diamond (NV center)",sub:"nuclear spins of carbon-13 atoms, a few nanometers away",
      s:1.0,tc:40,s2:null,
