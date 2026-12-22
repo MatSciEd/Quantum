@@ -229,3 +229,6 @@ figure.fig figcaption b{color:var(--ink-2)}
 /* the question each chapter answers, carried over from the end of the previous chapter */
 .hero .bigq{margin:14px 0 4px;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.3rem;line-height:1.3;color:var(--phase);max-width:34em}
 .hero .bigq::before{content:"The question";display:block;margin-bottom:4px;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+/* figures with a live version on screen and a drawn version on paper */
+.printonly{display:none}
+@media print{.printonly{display:block}.screenonly{display:none!important}}

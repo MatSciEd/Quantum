@@ -47,6 +47,7 @@ INTRO = {
 # Section notes for chapters 4 to 14, written for the guide.
 NOTES = {
  "fy1": [
+  ("4.3", "Figure 4.2 is live on screen. Students can drag the second filter or press Turn it slowly. Ask the class to predict how bright the overlap is at 45° before anyone turns it, then check with the readout, which gives 50 percent of the light through one filter."),
   ("4.2", "The difference between a probability and a measured frequency carries the whole book. The spread √(N p (1 − p)) returns in chapters 3, 6 and 13 as the 1/√N rule, so it is worth one worked example in class. Problem 4.1 practices it."),
   ("4.6", "Example 4.8, light through polarizers at 0°, 30° and 90°, is the result the section builds toward. Ask for a prediction before showing it. A third filter placed between crossed polarizers lets light through, and Eq. (4.4) says why."),
   ("4.7", "Complex numbers enter only as arrows in a plane. A reader who has not met e<sup>iφ</sup> can still follow section 4.8 by working with the angle alone."),

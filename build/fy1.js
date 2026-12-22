@@ -89,6 +89,74 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
   redraws.push(paint);paint();
 })();
 
+/* ================= 03a two polarizers over a lamp, Figure 4.2 ================= */
+(function(){
+  const cl=$("pzLamp"),cf=$("pzField"),A=$("pzA");if(!cl||!cf||!A)return;
+  const gl=setup(cl),gf=setup(cf),LAMP="#fff4cc",r=62,ya=112,xa=118,xb=182;
+  let t=0,spin=false,drag=false,ang=+A.value;
+  function rrect(g,x,y,w,h,q){g.beginPath();g.moveTo(x+q,y);g.arcTo(x+w,y,x+w,y+h,q);g.arcTo(x+w,y+h,x,y+h,q);g.arcTo(x,y+h,x,y,q);g.arcTo(x,y,x+w,y,q);g.closePath();}
+  /* lines on a filter run along its axis, measured from vertical */
+  function hatch(cx,deg){const a=deg*D2R,ux=Math.sin(a),uy=-Math.cos(a),vx=-uy,vy=ux;
+    gl.save();gl.beginPath();gl.arc(cx,ya,r,0,7);gl.clip();gl.strokeStyle="rgba(0,0,0,.35)";gl.lineWidth=1;
+    for(let k=-8;k<=8;k++){const ox=cx+k*8*vx,oy=ya+k*8*vy;gl.beginPath();gl.moveTo(ox-90*ux,oy-90*uy);gl.lineTo(ox+90*ux,oy+90*uy);gl.stroke();}
+    gl.restore();}
+  function lamp(){
+    const al=ang,c=Math.cos(al*D2R),b=0.5*c*c;
+    clear(gl,cl,null);
+    rrect(gl,12,20,276,184,8);gl.fillStyle=LAMP;gl.fill();gl.strokeStyle=C("rule-strong");gl.lineWidth=1;gl.stroke();
+    /* one filter alone passes half of the lamp's light */
+    [xa,xb].forEach(x=>{gl.fillStyle="rgba(0,0,0,.5)";gl.beginPath();gl.arc(x,ya,r,0,7);gl.fill();});
+    /* the overlap passes half times cos^2 of the angle between the axes */
+    gl.save();gl.beginPath();gl.arc(xa,ya,r,0,7);gl.clip();
+    gl.fillStyle=LAMP;gl.beginPath();gl.arc(xb,ya,r,0,7);gl.fill();
+    gl.fillStyle="rgba(0,0,0,"+(1-b).toFixed(3)+")";gl.beginPath();gl.arc(xb,ya,r,0,7);gl.fill();gl.restore();
+    hatch(xa,0);hatch(xb,al);
+    [xa,xb].forEach(x=>{gl.strokeStyle="#444";gl.lineWidth=1.2;gl.beginPath();gl.arc(x,ya,r,0,7);gl.stroke();});
+    const a=al*D2R;
+    gl.fillStyle=C("phase");gl.beginPath();gl.arc(xb+(r+1)*Math.sin(a),ya-(r+1)*Math.cos(a),6.5,0,7);gl.fill();
+    txt(gl,"first, fixed",78,218,C("muted"),9.5);txt(gl,"second, turns",224,218,C("phase"),9.5,"center","middle",500);
+  }
+  function field(){
+    const al=ang,a=al*D2R,cx=150,cy=118,E=78,s=REDUCED?1:Math.cos(t);
+    const ux=Math.sin(a),uy=-Math.cos(a),vx=-Math.cos(a),vy=-Math.sin(a),pa=E*Math.cos(a),pc=E*Math.sin(a);
+    clear(gf,cf,null);
+    dash(gf,[6,4]);line(gf,cx-104*ux,cy-104*uy,cx+104*ux,cy+104*uy,C("phase"),1.6);dash(gf);
+    txt(gf,"axis",cx+112*ux,cy+112*uy,C("phase"),9.5,"center","middle",500);
+    /* the field that leaves the first filter: its full swing, faint, and its value now */
+    gf.globalAlpha=0.16;line(gf,cx,cy-E,cx,cy+E,C("ink-2"),7);gf.globalAlpha=1;
+    /* the full swing of each part, faint, so the split shows at every moment */
+    gf.globalAlpha=0.25;line(gf,cx-pa*ux,cy-pa*uy,cx+pa*ux,cy+pa*uy,C("zero"),7);line(gf,cx-pc*vx,cy-pc*vy,cx+pc*vx,cy+pc*vy,C("muted"),5);gf.globalAlpha=1;
+    gf.globalAlpha=0.45;arrowLine(gf,cx,cy,cx,cy-E*s,C("ink-2"),5);gf.globalAlpha=1;
+    if(Math.abs(pa)>2&&Math.abs(pc)>2){dash(gf,[3,3]);
+      line(gf,cx,cy-E*s,cx+pa*s*ux,cy+pa*s*uy,C("muted"),1);line(gf,cx,cy-E*s,cx+pc*s*vx,cy+pc*s*vy,C("muted"),1);dash(gf);}
+    if(Math.abs(pc)>2){dash(gf,[5,3]);arrowLine(gf,cx,cy,cx+pc*s*vx,cy+pc*s*vy,C("muted"),2.4);dash(gf);
+      txt(gf,"absorbed",cx+(pc+22)*vx,cy+(pc+12)*vy,C("muted"),9.5);}
+    if(Math.abs(pa)>2){arrowLine(gf,cx,cy,cx+pa*s*ux,cy+pa*s*uy,C("zero"),3.4);
+      const k=pa>0?1:-1;txt(gf,"passes",cx+(pa+k*24)*ux,cy+(pa+k*12)*uy,C("zero"),9.5,"center","middle",600);}
+    else txt(gf,"nothing passes",cx,cy+E+14,C("zero"),9.5,"center","middle",600);
+    gf.fillStyle=C("ink-2");gf.beginPath();gf.arc(cx,cy,2.5,0,7);gf.fill();
+  }
+  function upd(){
+    const al=ang,c=Math.cos(al*D2R);
+    A.value=Math.round(al);$("pzAV").textContent=Math.round(al)+"°";
+    $("pzRead").innerHTML='<span class="k">field that passes the second filter</span><span class="z">'+Math.round(100*Math.abs(c))+'%</span> of the field that reaches it'+
+      '<br><span class="k">light in the overlap</span><span class="z">'+Math.round(100*c*c)+'%</span> of the light through one filter';
+    lamp();field();
+  }
+  function fromPointer(e){const b=cl.getBoundingClientRect(),x=(e.clientX-b.left)*cl._w/b.width,y=(e.clientY-b.top)*cl._h/b.height;return [x,y];}
+  cl.addEventListener("pointerdown",e=>{const [x,y]=fromPointer(e);if(Math.hypot(x-xb,y-ya)<r+14){drag=true;spin=false;cl.setPointerCapture(e.pointerId);cl.style.cursor="grabbing";}});
+  cl.addEventListener("pointermove",e=>{if(!drag)return;const [x,y]=fromPointer(e);
+    let d=Math.atan2(x-xb,-(y-ya))*R2D;d=((d%180)+180)%180;ang=d;upd();});
+  const stop=()=>{drag=false;cl.style.cursor="grab";};
+  cl.addEventListener("pointerup",stop);cl.addEventListener("pointercancel",stop);
+  A.oninput=()=>{spin=false;ang=+A.value;upd();};
+  document.querySelectorAll("[data-pz]").forEach(bt=>bt.onclick=()=>{spin=false;ang=+bt.dataset.pz;upd();});
+  $("pzSpin").onclick=()=>{spin=!spin;};
+  redraws.push(()=>{lamp();field();});upd();
+  animWhenVisible(cf,dt=>{if(!REDUCED)t+=dt*2.4;
+    if(spin){ang=(ang+dt*20)%180;upd();}else if(!REDUCED)field();});
+})();
+
 /* ================= 03 the polarizer ================= */
 (function(){
   const cv=$("plCv"),g=setup(cv),A=$("plA");let t=0;
