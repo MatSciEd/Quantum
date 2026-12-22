@@ -109,30 +109,66 @@ def fig_malus(alpha=35):
 
 
 def fig_axis():
-    """Three views along the beam: a filter whose axis lies along, across, and at 45 degrees to the field."""
-    b = []
-    def double(cx, cy, length, ang, cls, w=3):
-        dx, dy = length / 2 * cos(radians(ang)), -length / 2 * sin(radians(ang))
-        return arrow(cx, cy, cx + dx, cy + dy, cls, w) + arrow(cx, cy, cx - dx, cy - dy, cls, w)
-    scenes = [(110, 90, "axis along the field", "all of it passes"),
-              (320, 0, "axis across the field", "nothing passes"),
-              (530, 45, "axis at 45°", "0.71 of the field passes")]
-    for x0, ang, top, bottom in scenes:
-        y0 = 88
-        b.append(double(x0 - 72, y0, 64, 90, "ink"))
-        b.append(f'<circle class="fill-bench rule" cx="{x0}" cy="{y0}" r="46" stroke-width="1.5"/>')
-        b.append(double(x0, y0, 80, ang, "phase", 2.4))
-        out = 64 * abs(cos(radians(90 - ang)))
-        if out > 1:
-            b.append(double(x0 + 72, y0, out, ang, "zero"))
-        else:
-            b.append(f'<circle class="fill-zero" cx="{x0 + 72}" cy="{y0}" r="3"/>')
-        b.append(text(x0, 170, top, "t-phase small"))
-        b.append(text(x0, 194, bottom, "small"))
-    b.append(text(38, 26, "field in", "small"))
-    b.append(text(110, 26, "filter", "small"))
-    b.append(text(182, 26, "field out", "small"))
-    return svg(640, 210, "".join(b), "Three filters seen along the beam. The field swings up and down. A filter whose axis is vertical passes all of it, a filter whose axis is horizontal passes none, and a filter whose axis is at 45 degrees passes the part along its axis")
+    """Two polarizers. Top, what you see with two filters over a lamp: where they overlap the light is
+    as bright as one filter (axes parallel), half as bright (45 degrees) or dark (crossed). Bottom, why:
+    the field that leaves the first filter, split into the part along the second filter's axis, which
+    passes, and the part across it, which is absorbed."""
+    LAMP, b = "#fff4cc", []
+    b.append(text(14, 18, "what you see, two filters over a lamp", "small", "start"))
+    b.append(text(14, 256, "why, the field that reaches the second filter", "small", "start"))
+    cases = [(110, 0, "axes parallel", ["overlap as bright", "as one filter"], ["all of the field passes"]),
+             (320, 45, "axes at 45°", ["overlap half as bright", "as one filter"], ["0.71 of the field passes,", "which is half of its light"]),
+             (530, 90, "axes crossed", ["overlap dark"], ["nothing passes"])]
+    r, off, L = 42, 21, 80
+    for i, (x0, a, title, see, why) in enumerate(cases):
+        y0 = 98
+        ca, sa = cos(radians(a)), sin(radians(a))
+        b.append(f'<rect x="{x0 - 96}" y="{y0 - 64}" width="192" height="128" rx="6" style="fill:{LAMP};stroke:var(--rule-strong)"/>')
+        xa, xb = x0 - off, x0 + off
+        cid = f"pz{i}"
+        b.append(f'<clipPath id="{cid}a"><circle cx="{xa}" cy="{y0}" r="{r}"/></clipPath><clipPath id="{cid}b"><circle cx="{xb}" cy="{y0}" r="{r}"/></clipPath>')
+        # each filter alone passes half of the lamp's light
+        for xc in (xa, xb):
+            b.append(f'<circle cx="{xc}" cy="{y0}" r="{r}" style="fill:#000;fill-opacity:0.5;stroke:none"/>')
+        # the overlap passes half times cos^2 of the angle between the axes
+        bright = 0.5 * ca * ca
+        b.append(f'<g clip-path="url(#{cid}a)"><circle cx="{xb}" cy="{y0}" r="{r}" style="fill:{LAMP};stroke:none"/>'
+                 f'<circle cx="{xb}" cy="{y0}" r="{r}" style="fill:#000;fill-opacity:{1 - bright:.2f};stroke:none"/></g>')
+        # lines on each filter run along its axis, vertical for the first one
+        for xc, cid2, ang in ((xa, cid + "a", 0), (xb, cid + "b", a)):
+            ux, uy = sin(radians(ang)), -cos(radians(ang))
+            vx, vy = -uy, ux
+            g = []
+            for k in range(-5, 6):
+                cx, cy = xc + k * 8 * vx, y0 + k * 8 * vy
+                g.append(f'<line x1="{cx - 60 * ux:.1f}" y1="{cy - 60 * uy:.1f}" x2="{cx + 60 * ux:.1f}" y2="{cy + 60 * uy:.1f}"/>')
+            b.append(f'<g clip-path="url(#{cid2})" style="stroke:#000;stroke-opacity:0.35;stroke-width:1">' + "".join(g) + '</g>')
+            b.append(f'<circle cx="{xc}" cy="{y0}" r="{r}" style="fill:none;stroke:#444;stroke-width:1.2"/>')
+        b.append(text(x0, 180, title, "t-phase small"))
+        for j, t in enumerate(see):
+            b.append(text(x0, 198 + 16 * j, t, "small"))
+        # why: the field leaving the first filter is vertical, length L
+        y1 = 374
+        ux, uy = sa, -ca              # along the second filter's axis
+        vx, vy = -ca, -sa             # across it
+        b.append(line(x0 - 76 * ux, y1 - 76 * uy, x0 + 96 * ux, y1 + 96 * uy, "phase", 1.6, "6 4"))
+        b.append('<g style="opacity:0.4">' + arrow(x0, y1, x0, y1 - L, "ink", 7) + '</g>')
+        pa, pc = L * ca, L * sa
+        if pa > 1 and pc > 1:
+            b.append(line(x0, y1 - L, x0 + pa * ux, y1 + pa * uy, "rule", 1.2, "3 3"))
+            b.append(line(x0, y1 - L, x0 + pc * vx, y1 + pc * vy, "rule", 1.2, "3 3"))
+        if pc > 1:
+            b.append(arrow(x0, y1, x0 + pc * vx, y1 + pc * vy, "muted", 2.6, fill="fill-muted", dash="5 3"))
+            tx, ty = x0 + (pc + 14) * vx, y1 + (pc + 14) * vy
+            b.append(text(tx - (6 if a == 45 else 0), ty - (6 if a == 90 else 0), "absorbed", "t-muted small", "end" if a == 45 else "middle"))
+        if pa > 1:
+            b.append(arrow(x0, y1, x0 + pa * ux, y1 + pa * uy, "zero", 3.2))
+            tx, ty = x0 + (pa + 12) * ux, y1 + (pa + 12) * uy
+            b.append(text(tx + (4 if a == 45 else 0), ty - (6 if a == 0 else 0), "passes", "t-zero small", "start" if a == 45 else "middle"))
+        b.append(f'<circle class="fill-ink" cx="{x0}" cy="{y1}" r="2.5"/>')
+        for j, t in enumerate(why):
+            b.append(text(x0, 474 + 16 * j, t, "small"))
+    return svg(640, 506, "".join(b), "Two polarizing filters over a lamp, in three cases. With the axes parallel the overlap is as bright as one filter. With the axes at 45 degrees the overlap is half as bright. With the axes crossed the overlap is dark. Below each case, the field that leaves the first filter is split into a part along the second filter's axis, which passes, and a part across it, which is absorbed")
 
 
 def fig_unit_circle():
