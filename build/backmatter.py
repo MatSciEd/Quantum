@@ -24,7 +24,7 @@ PREFACE = [
 """),
  ("anatomy", "How a chapter works", """
 <p>Every chapter opens with what you will be able to do by the end and what you need to know first. Each section opens with its main message and then explains it. Most sections have a live figure marked <b>Try it</b>, computed in your browser, where you can change the numbers and watch what happens. Worked examples show each step of a calculation. Check-up questions give hints when an answer is wrong and keep your answers in your own browser. A one-sentence takeaway closes each section.</p>
-<p>Along the way you will find real-world examples, analogies that say where they break, and notes from the history of physics. Each chapter ends with problems and a glossary of the terms it defines.</p>
+<p>Along the way you will find real-world examples, analogies that say where they break, and notes from the history of physics. Every chapter also has an experiment to do at home or with friends, with everyday things such as a coin, a laser pointer, polarized sunglasses or a glass of water. Each chapter ends with problems and a glossary of the terms it defines.</p>
 """),
  ("notation", "Numbers and notation", """
 <p>Sections, worked examples, figures, display equations and problems are numbered by chapter. Section 8.3 is the third section of chapter 8, Example 8.5 its fifth worked example, Eq. (8.2) its second numbered equation and Problem 8.2 its second end-of-chapter problem. A ★ marks a problem that takes more steps.</p>

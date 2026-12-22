@@ -20,7 +20,7 @@ def fig_wave_terms():
     # amplitude at the third crest
     c3 = x0 + L * 2.25
     b.append(arrow(c3, y0, c3, y0 - A + 2, "one", 1.8))
-    b.append(text(c3 + 10, y0 - A / 2, "amplitude A", "t-one", "start"))
+    b.append(text(c3, y0 - A - 16, "amplitude A", "t-one", "middle"))
     b.append(text(x1 + 14, y0 + 18, "position", "small", "end"))
     return svg(640, 200, "".join(b), "A sine wave with its wavelength marked between two crests and its amplitude marked as the height of a crest")
 
@@ -32,9 +32,9 @@ def fig_photoelectric():
     b.append(text(320, 28, "glass tube with no air inside", "small"))
     # metal plate (left) and collector (right)
     b.append('<rect class="fill-ink" x="196" y="80" width="12" height="90"/>')
-    b.append(text(202, 186, "metal", "small"))
+    b.append(text(212, 186, "metal", "small", "start"))
     b.append('<rect class="fill-ink" x="432" y="80" width="12" height="90"/>')
-    b.append(text(438, 186, "collector", "small"))
+    b.append(text(428, 186, "collector", "small", "end"))
     # light coming in
     for k in range(3):
         y = 60 + 16 * k
@@ -184,14 +184,15 @@ def fig_density():
     xs, dx = 0.22, 0.025
     b.append(f'<rect class="fill-one" x="{X(xs):.1f}" y="{Y(f(xs)):.1f}" width="{W * dx:.1f}" height="{Y0 - Y(f(xs)):.1f}" opacity="0.8"/>')
     b.append(f'<path class="zero" stroke-width="2.6" d="{_curve(f, 0, 1, X, Y)}"/>')
-    b.append(text(X(xs) - 6, Y(f(xs)) - 30, "thin strip of width dx:", "t-one small", "end"))
-    b.append(text(X(xs) - 6, Y(f(xs)) - 14, "probability |ψ(x)|² dx", "t-one small", "end"))
+    b.append(text(X(xs) - 6, Y(f(xs)) - 62, "thin strip of width dx:", "t-one small", "end"))
+    b.append(text(X(xs) - 6, Y(f(xs)) - 46, "probability |ψ(x)|² dx", "t-one small", "end"))
+    b.append(line(X(xs) + W * dx / 2, Y(f(xs)) - 38, X(xs) + W * dx / 2, Y(f(xs)) - 6, "one", 1))
     b.append(text(X((a_ + b_) / 2), Y0 - 40, "area = P(a < x < b)", "t-zero small"))
     for v, lab in ((a_, "a"), (b_, "b")):
         b.append(line(X(v), Y0, X(v), Y0 + 6, "ink", 1.2))
         b.append(text(X(v), Y0 + 18, lab, ""))
     b.append(text(X(xs + dx / 2), Y0 + 18, "x", "t-one"))
-    return svg(640, 260, "".join(b), "A probability density curve. A thin strip of width dx at x has area |psi|^2 dx. The shaded area between a and b is the probability of finding the particle there")
+    return svg(660, 260, '<g transform="translate(20,0)">' + "".join(b) + '</g>', "A probability density curve. A thin strip of width dx at x has area |psi|^2 dx. The shaded area between a and b is the probability of finding the particle there")
 
 
 def fig_phasor_wave():
@@ -306,7 +307,7 @@ def fig_curvature():
     panel(360, "E less than V", "ψ bends away from the axis", lambda u: 0.98 * exp(-4 * u) + 0.02, "one")
     b.append(text(30 + 135, 250, "kinetic energy E − V > 0", "small"))
     b.append(text(360 + 135, 250, "classically forbidden, E − V < 0", "small"))
-    return svg(660, 266, "".join(b), "Left: where the energy is above the potential, the wave function curves back toward the axis and oscillates. Right: where it is below, the wave function curves away and dies off")
+    return svg(680, 266, '<g transform="translate(10,0)">' + "".join(b) + '</g>', "Left: where the energy is above the potential, the wave function curves back toward the axis and oscillates. Right: where it is below, the wave function curves away and dies off")
 
 
 def fig_box_levels():
@@ -356,7 +357,8 @@ def fig_finite_well():
     b.append(line(xr, E + 34, xr + 34, E + 34, "ink", 1.4))
     b.append(line(xr, E + 27, xr, E + 41, "ink", 1.4))
     b.append(line(xr + 34, E + 27, xr + 34, E + 41, "ink", 1.4))
-    b.append(text(xr + 42, E + 34, "1/κ, the penetration depth", "small", "start"))
+    b.append(text(xr + 42, E + 34, "1/κ, the", "small", "start"))
+    b.append(text(xr + 42, E + 50, "penetration depth", "small", "start"))
     b.append(text((xl + xr) / 2, yb + 18, "inside the well E > V, so ψ oscillates", "small"))
     return svg(660, 280, "".join(b), "A well with walls of finite height. Inside, the wave function oscillates. It does not stop at the walls but leaks into them with tails that decay over a length of about one over kappa")
 
@@ -396,7 +398,7 @@ def fig_hcl():
         x = 112 + (210 - 112) * i / 120
         pts.append(f"{x:.1f},{120 + 12 * sin(2 * pi * 6 * i / 120):.1f}")
     b.append(f'<path class="ink" stroke-width="1.8" d="M{" L".join(pts)}"/>')
-    b.append(text(170, 160, "the bond acts like a spring", "small"))
+    b.append(text(170, 178, "the bond acts like a spring", "small"))
     # ladder of levels
     x0, x1, y0 = 380, 600, 250
     for n in range(5):
@@ -521,7 +523,7 @@ def fig_h_levels():
         drop(500 + 18 * i, ni, 3, "stroke:var(--one)")
     b.append(text(518, Y(-1.51) + 20, "Paschen, infrared", "t-one small"))
     b.append(text(xr + 6, 14, "energy ↑", "t-muted", "end"))
-    return svg(660, 350, "".join(b), "The energy levels of hydrogen, to scale, crowding together toward zero. Arrows show jumps down to level 1 in the ultraviolet, to level 2 in the visible, and to level 3 in the infrared")
+    return svg(660, 362, "".join(b), "The energy levels of hydrogen, to scale, crowding together toward zero. Arrows show jumps down to level 1 in the ultraviolet, to level 2 in the visible, and to level 3 in the infrared")
 
 
 def fig_shell():

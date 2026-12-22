@@ -451,7 +451,7 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>How it scales.</b> Grover finds one item among N in about <span class="inl">(&pi;/4)&radic;N</span> queries instead of N/2. That is a quadratic speedup, not an exponential one. Shor's factoring algorithm is exponential, and it uses the same idea with a different interference pattern, built from the discrete Fourier transform you already know.</div>
+      <div class="bfoot"><b>How it scales.</b> Grover finds one item among N in about <span class="inl">(&pi;/4)&radic;N</span> queries instead of N/2. That is a quadratic speedup, not an exponential one. Shor's factoring algorithm is exponential, and it uses the same idea with a different interference pattern, built from the discrete Fourier transform of signal processing.</div>
     </div>
     <aside class="history"><div class="yr">1994</div><div><div class="lab">From the history of physics</div><p>In 1994 Peter Shor, then at Bell Labs, found a quantum algorithm that factors large numbers far faster than any known method for an ordinary computer. Much of the encryption that protects the internet relies on factoring being hard. A large, reliable quantum computer would break it, so governments and companies have begun to switch to new encryption methods that resist quantum attack.</p></div></aside>
     <div class="worked">
@@ -466,6 +466,7 @@
       <p class="wa">96 percent after 3 rounds, the best number.</p>
     </div>
     <div class="quiz" data-q="q7"></div>
+    <div class="home"><div class="hh"><b>Try this with friends</b> &nbsp;search four cups by hand</div><div class="hb"><div><h5>You need</h5><ul><li>Four cups</li><li>A coin</li><li>A friend</li></ul></div><div><h5>Steps</h5><ol><li>Your friend hides the coin under one cup while you look away.</li><li>Lift cups one at a time until you find the coin. If the first three are empty, you know where it is without lifting the fourth, so count three.</li><li>Write down how many cups you lifted. Play 20 rounds and take the average.</li></ol></div><div class="why"><b>What you should find.</b> The average comes out near 2.25, and 20 rounds usually give between 1.9 and 2.6. You cannot do better on average, since each lift tells you about only one cup. Grover's search asks one question that involves all four amplitudes at once and finds the coin with that single query. Several companies give free online access to small quantum computers. On one of them, a two-qubit version of this search finds the marked item most of the time, and noise, the subject of chapter 14, spoils the rest.</div></div></div>
     <p class="takeaway">Grover's search makes the wrong answers cancel and finds one of N items in about (π/4)√N queries.</p>
   </div></div>
 </section>
@@ -484,7 +485,7 @@
       <p class="msg">A field turns the phase at the rate γB, a Ramsey sequence reads out the phase, and the best wait is half the coherence time.</p>
       <p>Put a qubit on the equator with an <span class="inl">H</span>. Now leave it alone for a time &tau;. If the qubit has a magnetic moment and sits in a field B, it precesses about the vertical axis at the Larmor rate and accumulates a phase of size &gamma;B&tau;. The sign of the phase depends on conventions and does not change P, which depends only on cos &phi;.</p>
       <div class="eq">|&phi;| = &gamma; B &tau;<br><span class="c">a second H turns that phase<br>into an outcome</span><br>P(1) = &frac12;&nbsp;(1 &minus; e<sup>&minus;&tau;/T&#8322;*</sup> cos &phi;)<span class="eqn">(13.4)</span></div>
-      <p>This is a <dfn id="d-ramsey">Ramsey sequence</dfn>, the stopwatch experiment of chapter 3. It is the backbone of atomic clocks, of magnetometers made from nitrogen-vacancy defects in diamond, and of molecular spin qubits. <strong>The qubit works like a lock-in amplifier whose reference oscillator is the qubit itself.</strong></p>
+      <p>This is a <dfn id="d-ramsey">Ramsey sequence</dfn>, the stopwatch experiment of chapter 3. It is the backbone of atomic clocks, of magnetometers made from nitrogen-vacancy defects in diamond, and of molecular spin qubits. <strong>A lock-in amplifier picks a weak signal out of noise by comparing it with a reference wave of the same frequency. The qubit works like one whose reference wave is the qubit itself.</strong></p>
       <p>Two things fight each other. Longer &tau; accumulates more phase per unit of field, so sensitivity improves. But the environment scrambles the phase, and the fringe contrast decays as <span class="inl">exp(&minus;&tau;/T&#8322;*)</span>. T&#8322;* is the <dfn id="d-coherence">coherence time</dfn> without an echo (section 14.7). The optimum is not at the coherence time. It sits at exactly half of it.</p>
     </div>
 

@@ -49,12 +49,12 @@ def headphones():
     body = ('<path d="M60,112 A100,92 0 0 1 260,112" style="fill:none;stroke:var(--ink-2);stroke-width:6;stroke-linecap:round"/>'
             '<rect x="40" y="104" width="38" height="66" rx="13" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:2"/>'
             '<rect x="242" y="104" width="38" height="66" rx="13" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:2"/>'
-            f'<path d="{wave(100, 220, 100, 12, 40)}" style="fill:none;stroke:{O};stroke-width:2.2"/>'
-            f'<path d="{wave(100, 220, 140, 12, 40, math.pi)}" style="fill:none;stroke:{P};stroke-width:2.2"/>'
-            f'<path d="M100,178 L220,178" style="fill:none;stroke:{Z};stroke-width:2.6"/>'
-            '<text x="160" y="80" text-anchor="middle">noise</text>'
-            '<text x="160" y="122" text-anchor="middle">speaker</text>'
-            '<text x="160" y="196" text-anchor="middle">you hear</text>')
+            f'<path d="{wave(100, 220, 94, 12, 40)}" style="fill:none;stroke:{O};stroke-width:2.2"/>'
+            f'<path d="{wave(100, 220, 150, 12, 40, math.pi)}" style="fill:none;stroke:{P};stroke-width:2.2"/>'
+            f'<path d="M100,180 L220,180" style="fill:none;stroke:{Z};stroke-width:2.6"/>'
+            '<text x="160" y="74" text-anchor="middle">noise</text>'
+            '<text x="160" y="127" text-anchor="middle">+ speaker</text>'
+            '<text x="160" y="197" text-anchor="middle">= you hear</text>')
     return svg(320, 200, body, "Headphones. The noise wave and the speaker wave, half a cycle apart, add to a flat line")
 
 
@@ -79,7 +79,8 @@ def lcd():
             '<path d="M262,80 Q292,56 322,80 Q292,104 262,80 Z" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:1.6"/>'
             '<circle cx="292" cy="80" r="8" style="fill:var(--ink-2)"/>'
             '<text x="22" y="150" text-anchor="middle">light</text><text x="78" y="150" text-anchor="middle">filter</text>'
-            '<text x="162" y="150" text-anchor="middle">crystal</text><text x="231" y="150" text-anchor="middle">filter</text>')
+            '<text x="162" y="150" text-anchor="middle">crystal</text><text x="231" y="150" text-anchor="middle">filter</text>'
+            f'<text x="162" y="116" text-anchor="middle" style="font-size:11px;fill:{P}">turns 90°</text>')
     return svg(330, 160, body, "An LCD pixel. Light, a filter, a liquid crystal that turns the polarization, a crossed filter, and the eye")
 
 
@@ -218,7 +219,7 @@ def mri_t2():
             f'<line x1="{x0 + te}" y1="{y0}" x2="{x0 + te}" y2="{y0 + h}" style="stroke:var(--phase);stroke-dasharray:4 4"/>'
             f'<text x="{x0 + te + 6}" y="{y0 + 12}">read here</text>'
             f'<text x="{x0 + w}" y="{y0 + 52}" text-anchor="end">fluid, long T₂</text>'
-            f'<text x="{x0 + 50}" y="{y0 + h - 44}">muscle, short T₂</text>'
+            f'<text x="{x0 + te + 8}" y="{y0 + h - 18}">muscle, short T₂</text>'
             f'<text x="{x0 + w}" y="{y0 + h + 18}" text-anchor="end">time</text>'
             f'<text x="{x0 - 8}" y="{y0 + 4}" text-anchor="end" transform="rotate(-90 {x0 - 20} {y0 + 50})"> </text>'
             f'<text x="{x0 + 4}" y="{y0 - 8}">signal</text>')

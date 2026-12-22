@@ -329,6 +329,7 @@ def glossary(body, cnum):
     return "\n      ".join(f'<dt>{t}</dt><dd>{d} <a href="#{i}">section {n}</a></dd>' for _, t, d, i, n in out)
 
 GUIDE_FILE = "Instructor_Guide.html"
+FIRST_QUESTION = "Every photo on your phone is stored as bits. What changes when a bit follows the rules of quantum physics?"
 
 def problems_block(pid):
     """The problems at the end of a chapter. Solutions are in the instructor guide."""
@@ -424,6 +425,17 @@ def build(pid):
         if body.count(gl) != 1:
             raise SystemExit("no single glossary heading in " + pid)
         body = body.replace(gl, problems_block(pid) + gl)
+    # open each chapter on the question the previous chapter left, as a hook for the reader
+    order = list(PAGES)
+    i = order.index(pid)
+    if i == 0:
+        q = FIRST_QUESTION
+    else:
+        prev = open(os.path.join(HERE, PAGES[order[i - 1]]["body"])).read()
+        q = re.search(r'<aside class="nextup">.*?<p class="q">(.*?)</p>', prev, re.S).group(1)
+    if body.count("</h1>") != 1:
+        raise SystemExit("no single h1 in " + pid)
+    body = body.replace("</h1>", f'</h1>\n    <p class="bigq">{q}</p>')
     left = re.findall(r"\{\{[A-Z_]+\}\}", body)
     if left:
         raise SystemExit("unfilled " + str(left))

@@ -83,7 +83,7 @@ def fig_malus(alpha=35):
     # polarizer axis, long dashed line
     L = 400
     b.append(line(O[0] - 40 * ux, O[1] - 40 * uy, O[0] + L * ux, O[1] + L * uy, "phase", 2, "8 6"))
-    b.append(text(O[0] + (L + 8) * ux, O[1] + (L + 8) * uy - 14, "polarizer axis", "t-phase", "end"))
+    b.append(text(O[0] + 330 * ux - 12, O[1] + 330 * uy, "polarizer axis", "t-phase", "end"))
     # incoming field
     tip = (O[0] + E, O[1])
     b.append(arrow(O[0], O[1], tip[0], tip[1], "ink", 3))
@@ -179,7 +179,7 @@ def fig_unit_circle():
     b.append(arrow(cx - 20, cy, cx + R + 40, cy, "ink", 1.6))
     b.append(arrow(cx, cy + 20, cx, cy - R - 40, "ink", 1.6))
     b.append(text(cx + R + 50, cy, "|0⟩  horizontal", "", "start"))
-    b.append(text(cx + 12, cy - R - 42, "|1⟩  vertical", "", "start"))
+    b.append(text(cx + 12, cy - R - 34, "|1⟩  vertical", "", "start"))
     tip = (cx + R * a, cy - R * bb)
     b.append(line(tip[0], tip[1], tip[0], cy, "zero", 1.6, "5 4"))
     b.append(line(tip[0], tip[1], cx, tip[1], "one", 1.6, "5 4"))
@@ -476,7 +476,7 @@ def fig_mirror():
         b.append(f'<circle class="grid" cx="{cx}" cy="{cy}" r="{R}" stroke-width="1.2"/>')
         ux, uy = cos(radians(gamma)), -sin(radians(gamma))
         b.append(line(cx - (R + 18) * ux, cy - (R + 18) * uy, cx + (R + 18) * ux, cy + (R + 18) * uy, "phase", 2, "7 5"))
-        b.append(text(cx + (R + 24) * ux, cy + (R + 24) * uy - 12, f"plate axis {gamma}°", "t-phase small", "start"))
+        b.append(text(cx + (R + 24) * ux, cy + (R + 24) * uy - 12, "axis", "t-phase small", "start"))
         for a_in, a_out, lab_in, lab_out in pairs:
             vx, vy = cos(radians(a_in)), -sin(radians(a_in))
             wx, wy = cos(radians(a_out)), -sin(radians(a_out))
