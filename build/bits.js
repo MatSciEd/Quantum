@@ -73,14 +73,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -134,7 +126,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -224,7 +216,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -234,7 +226,7 @@ function Sphere(cv,opt){
         const e=P(r,b);g.beginPath();g.moveTo(q.x,q.y);g.lineTo(e.x,e.y);g.stroke();dash(g);
       }
     }
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -282,14 +274,14 @@ function supText(g,s,x,y,col,size,align,base,weight){
   for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
   if(cur)runs.push([cur,up]);
   size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
-  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let w=0;runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
   let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
-  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+  runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
 }
 const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
 function axisText(g,txt,x,y,align,base,col,size){
   if(SUPRE.test(txt))return supText(g,txt,x,y,col,size,align,base);
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -323,7 +315,7 @@ function axisText(g,txt,x,y,align,base,col,size){
     let Hout=0;Object.keys(counts).forEach(k=>{const p=counts[k]/N;Hout-=p*Math.log2(p);});
     const Hin=d.n, erased=Hin-Hout;
     const inNames=d.n===2?["a","b"]:["a"];
-    let html="<tr>"+inNames.map(s=>"<th>"+s+"</th>").join("")+d.oname.map(s=>"<th>"+s+"</th>").join("")+"<th>inputs here</th></tr>";
+    let html="<tr>"+inNames.map(s=>"<th>"+s+"</th>").join("")+d.oname.map(s=>"<th>"+s+"</th>").join("")+"<th>Inputs here</th></tr>";
     rows.forEach(r=>{
       const bits=[];for(let k=d.n-1;k>=0;k--)bits.push((r.in>>k)&1);
       const mult=counts[r.key];
@@ -392,7 +384,7 @@ function axisText(g,txt,x,y,align,base,col,size){
     document.getElementById("q1read").innerHTML=
       '<span class="k">a =</span> <span class="z">'+fmt(a.re)+'</span><br>'+
       '<span class="k">b =</span> <span class="o">'+fmt(b.re)+(b.im<0?" − ":" + ")+fmt(Math.abs(b.im))+'i</span><br>'+
-      '<span class="k">&nbsp;&nbsp;=</span> <span class="o">'+fmt(Math.hypot(b.re,b.im))+'</span> <span class="k">· e^(i</span><span class="p">'+fmt(carg(b)*180/Math.PI,1)+'°</span><span class="k">)</span><br>'+
+      '<span class="k">&nbsp;&nbsp;=</span> <span class="o">'+fmt(Math.hypot(b.re,b.im))+'</span> <span class="k">· e<sup>i·<span class="p">'+fmt(carg(b)*180/Math.PI,1)+'°</span></sup></span><br>'+
       '<span class="k">r  =</span> ('+fmt(r[0],2)+", "+fmt(r[1],2)+", "+fmt(r[2],2)+")";
     bars(document.getElementById("q1bars"),cabs2(a),cabs2(b));
     polar();
@@ -529,7 +521,7 @@ function axisText(g,txt,x,y,align,base,col,size){
     function coupler(x,label){
       gs.fillStyle=C("surface");gs.strokeStyle=C("ink-2");gs.lineWidth=1.3;
       rr(gs,x-13,yU-14,26,(yL-yU)+28,3);gs.fill();gs.stroke();
-      mono(gs,10,600);gs.fillStyle=C("ink");gs.textAlign="center";gs.textBaseline="middle";
+      labelFont(gs,10,600);gs.fillStyle=C("ink");gs.textAlign="center";gs.textBaseline="middle";
       gs.save();gs.translate(x,(yU+yL)/2);gs.rotate(-Math.PI/2);gs.fillText(label,0,0);gs.restore();
     }
     coupler(xC1,"3 dB");coupler(xC2,"3 dB");
@@ -542,7 +534,7 @@ function axisText(g,txt,x,y,align,base,col,size){
     /* phase shifter */
     gs.fillStyle=C("bench");gs.strokeStyle=C("phase");gs.lineWidth=1.5;
     rr(gs,262,yU-13,74,26,3);gs.fill();gs.stroke();
-    mono(gs,10.5,500);gs.fillStyle=C("phase");gs.textAlign="center";gs.textBaseline="middle";
+    labelFont(gs,10.5,500);gs.fillStyle=C("phase");gs.textAlign="center";gs.textBaseline="middle";
     gs.fillText("φ = "+Math.round(phi*180/Math.PI)+"°",299,yU);
     axisText(gs,"phase shifter",299,yU-24,"center","middle",C("faint"),9);
     axisText(gs,"reference arm",299,yL+20,"center","middle",C("faint"),9);
@@ -553,7 +545,7 @@ function axisText(g,txt,x,y,align,base,col,size){
       rr(gs,xD,d[0]-13,116,26,3);gs.fill();gs.stroke();
       gs.fillStyle=hex(d[3],0.85);
       rr(gs,xD+1,d[0]-12,114*d[1],24,2);gs.fill();
-      mono(gs,10,500);gs.fillStyle=C("ink");gs.textAlign="left";gs.textBaseline="middle";
+      labelFont(gs,10,500);gs.fillStyle=C("ink");gs.textAlign="left";gs.textBaseline="middle";
       gs.fillText(d[2]+"   "+(d[1]*100).toFixed(1)+"%",xD+124,d[0]);
     });
     /* circuit equivalent */
@@ -564,12 +556,12 @@ function axisText(g,txt,x,y,align,base,col,size){
     ops.forEach(function(o){
       gs.fillStyle=C("surface");gs.strokeStyle=o[2];gs.lineWidth=1.3;
       rr(gs,o[1]-27,yc-14,54,28,3);gs.fill();gs.stroke();
-      mono(gs,11,500);gs.fillStyle=o[2];gs.textAlign="center";gs.textBaseline="middle";gs.fillText(o[0],o[1],yc);
+      labelFont(gs,11,500);gs.fillStyle=o[2];gs.textAlign="center";gs.textBaseline="middle";gs.fillText(o[0],o[1],yc);
     });
     gs.strokeStyle=C("zero");gs.lineWidth=1.3;rr(gs,xC2+40,yc-14,86,28,3);gs.stroke();
-    mono(gs,10,500);gs.fillStyle=C("zero");gs.fillText("measure",xC2+83,yc);
-    axisText(gs,"THE SAME DEVICE, WRITTEN AS A CIRCUIT",36,yc+30,"left","middle",C("faint"),8.6);
-    axisText(gs,"OPTICAL OR MICROWAVE INTERFEROMETER",36,20,"left","middle",C("faint"),8.6);
+    labelFont(gs,10,500);gs.fillStyle=C("zero");gs.fillText("measure",xC2+83,yc);
+    axisText(gs,"The same device, written as a circuit",36,yc+30,"left","middle",C("faint"),8.6);
+    axisText(gs,"Optical or microwave interferometer",36,20,"left","middle",C("faint"),8.6);
   }
   function fringe(phi){
     const A=frame(gf,fr,{l:42,r:58,t:20,b:32});
@@ -612,7 +604,7 @@ function axisText(g,txt,x,y,align,base,col,size){
     const v=stateAt(phi,stage);
     sph.r=blochOf(v);sph.len=1;sph.cap=["after H","after phase","after 2nd H"][stage];sph.draw();
     document.getElementById("mzStageCap").textContent=
-      stage===0?"on the equator: a fair coin":stage===1?"phase walks around the equator, probabilities frozen":"phase converted into an outcome";
+      stage===0?"On the equator: a fair coin":stage===1?"Phase walks around the equator, probabilities frozen":"Phase converted into an outcome";
   }
   sl.oninput=()=>{if(sweep){cancelAnimationFrame(sweep);sweep=null;document.getElementById("mzsweep").classList.remove("on");}upd();};
   document.getElementById("mzsweep").onclick=function(){
@@ -827,7 +819,7 @@ function axisText(g,txt,x,y,align,base,col,size){
       if(step===3&&Math.abs(a[i])>1e-9)
         axisText(g,"P = "+(a[i]*a[i]*100).toFixed(0)+"%",x+w/2,A.t+8,"center","middle",isM?C("one"):C("faint"),9.5);
     }
-    axisText(g,"STEP "+(step+1)+" OF 4 · "+stepNames[step].toUpperCase(),A.l,A.t-12,"left","middle",C("faint"),8.8);
+    axisText(g,"Step "+(step+1)+" of 4 · "+stepNames[step],A.l,A.t-12,"left","middle",C("faint"),8.8);
     const v=document.getElementById("grverdict");
     const txt=[
       "<b>Start.</b> One H on each qubit. All four amplitudes equal 0.5, so every box is equally likely.",
@@ -995,7 +987,7 @@ function axisText(g,txt,x,y,align,base,col,size){
       g.fillStyle=d[1];g.beginPath();g.arc(X(k),y,3.8,0,7);g.fill();
       axisText(g,d[2],A.r+7,y,"left","middle",d[1],9.5);
     });
-    axisText(g,"PHASE UNCERTAINTY δφ, RELATIVE TO ONE PROBE",A.l,A.t-11,"left","middle",C("faint"),8.8);
+    axisText(g,"Phase uncertainty δφ, relative to one probe",A.l,A.t-11,"left","middle",C("faint"),8.8);
     axisText(g,"number of probes N →",A.r,A.b+30,"right","middle",C("faint"),9);
     line(g,A.l,A.b,A.r,A.b,C("rule-strong"),1);
     const N=1<<k;

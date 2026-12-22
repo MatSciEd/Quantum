@@ -43,14 +43,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -104,7 +96,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -198,7 +190,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -211,7 +203,7 @@ function Sphere(cv,opt){
     if(S.second){arrow([0,0,0],S.second.r,S.second.c||C("phase"),b,2.6);
       if(S.second.label){tag(S.second.r.map(v=>v*1.18),S.second.label,S.second.c||C("phase"),b);}}
     if(S.mainLabel){tag(rv.map(v=>v*1.18),S.mainLabel,rv[2]>=0?C("zero"):C("one"),b);}
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -253,7 +245,7 @@ function frame(g,cv,m){
   return {l:m.l,r:cv._w-m.r,t:m.t,b:cv._h-m.b,w:cv._w-m.l-m.r,h:cv._h-m.t-m.b};
 }
 function axisText(g,txt,x,y,align,base,col,size){
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -295,7 +287,7 @@ function drawDial(g,cv,o){
   }
   /* labels */
   if(o.labels){
-    mono(g,11,500);g.textAlign="center";g.textBaseline="middle";
+    labelFont(g,11,500);g.textAlign="center";g.textBaseline="middle";
     const L=o.labels, r=d.R*1.22;
     if(L.t){g.fillStyle=L.tc||C("zero");const p=dialPt(d,0,r);g.fillText(L.t,p.x,p.y);}
     if(L.b){g.fillStyle=L.bc||C("one");const p=dialPt(d,180,r);g.fillText(L.b,p.x,p.y);}
@@ -310,11 +302,11 @@ function drawDial(g,cv,o){
     g.strokeStyle=col;g.lineWidth=p.w||2.6;g.lineCap="round";
     g.beginPath();g.moveTo(d.cx,d.cy);g.lineTo(tip.x,tip.y);g.stroke();g.lineCap="butt";
     g.fillStyle=col;g.beginPath();g.arc(tip.x,tip.y,4.2,0,7);g.fill();
-    if(p.label){mono(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
+    if(p.label){labelFont(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
       const q=dialPt(d,p.a,d.R*1.13);g.fillText(p.label,q.x,q.y);}
   });
   g.fillStyle=C("ink");g.beginPath();g.arc(d.cx,d.cy,3.2,0,7);g.fill();
-  if(o.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
+  if(o.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
 }
 function dialClick(cv,fn){
   const d=()=>dialGeom(cv);
@@ -477,7 +469,7 @@ function drawWaves(g,cv,phDeg,o){
   const cv=document.getElementById("heroWave"),g=setup(cv),cap=document.getElementById("heroCap");
   let t=0;
   function draw(){const ph=(180-180*Math.cos(t*0.35));const s=drawWaves(g,cv,Math.round(ph),{top:18});
-    cap.textContent=s>1.7?"in step: the waves add":s<0.3?"out of step: the waves cancel":"two waves, adding and cancelling";}
+    cap.textContent=s>1.7?"In step: the waves add":s<0.3?"Out of step: the waves cancel":"Two waves, adding and cancelling";}
   if(REDUCED){t=4;draw();return;}
   (function loop(){t+=1/60;draw();requestAnimationFrame(loop);})();
 })();
@@ -488,7 +480,7 @@ function drawWaves(g,cv,phDeg,o){
   const pp=document.getElementById("wvPresets");
   [["in step",0],["quarter",90],["half, cancel",180],["three quarters",270]].forEach(p=>{const b=document.createElement("button");b.className="btn gate";b.textContent=p[0];b.onclick=()=>{sl.value=p[1];upd();};pp.appendChild(b);});
   function upd(){const ph=+sl.value,s=drawWaves(g,cv,ph,{});document.getElementById("wvPhV").textContent=ph+"°";
-    document.getElementById("wvPct").innerHTML=s.toFixed(2)+"<small>"+(s<0.05?"the sum is a flat line":s>1.95?"twice as tall: fully in step":"height of the sum, where 2 is the most")+"</small>";}
+    document.getElementById("wvPct").innerHTML=s.toFixed(2)+"<small>"+(s<0.05?"The sum is a flat line":s>1.95?"Twice as tall: fully in step":"Height of the sum, where 2 is the most")+"</small>";}
   sl.oninput=upd;redraws.push(upd);upd();
 })();
 
@@ -519,24 +511,24 @@ function drawWaves(g,cv,phDeg,o){
     line(g,x0,(yU+yL)/2,xF,(yU+yL)/2,C("rule-strong"),2);
     axisText(g,"qubit in",x0,(yU+yL)/2-14,"left","middle",C("muted"),9.5);
     function tipbox(x,label){g.fillStyle=C("surface");g.strokeStyle=C("ink-2");g.lineWidth=1.3;rr(g,x-16,yU-14,32,(yL-yU)+28,4);g.fill();g.stroke();
-      mono(g,9.5,600);g.fillStyle=C("ink");g.textAlign="center";g.textBaseline="middle";g.save();g.translate(x,(yU+yL)/2);g.rotate(-Math.PI/2);g.fillText(label,0,0);g.restore();}
+      labelFont(g,9.5,600);g.fillStyle=C("ink");g.textAlign="center";g.textBaseline="middle";g.save();g.translate(x,(yU+yL)/2);g.rotate(-Math.PI/2);g.fillText(label,0,0);g.restore();}
     tipbox(xF,"tip sideways");tipbox(xJ,"tip sideways");
     [yU,yL].forEach(y=>{line(g,xF+16,(yU+yL)/2,xF+40,y,C("rule-strong"),2);line(g,xF+40,y,xJ-40,y,C("rule-strong"),2);line(g,xJ-40,y,xJ-16,(yU+yL)/2,C("rule-strong"),2);});
     axisText(g,"upper road",310,yU-24,"center","middle",C("faint"),9);axisText(g,"lower road",310,yL+18,"center","middle",C("faint"),9);
     g.fillStyle=C("bench");g.strokeStyle=C("phase");g.lineWidth=1.5;rr(g,270,yU-13,80,26,3);g.fill();g.stroke();
-    mono(g,10.5,500);g.fillStyle=C("phase");g.textAlign="center";g.textBaseline="middle";g.fillText("delay "+ph+"°",310,yU);
+    labelFont(g,10.5,500);g.fillStyle=C("phase");g.textAlign="center";g.textBaseline="middle";g.fillText("delay "+ph+"°",310,yU);
     const P=p0(ph);
     [[yU,P,"detector 0",C("zero")],[yL,1-P,"detector 1",C("one")]].forEach(d=>{
       line(g,xJ+16,(yU+yL)/2,xD-4,d[0],C("rule-strong"),2);
       g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;rr(g,xD,d[0]-11,120,22,3);g.fill();g.stroke();
       g.fillStyle=hex(d[3],0.85);rr(g,xD+1,d[0]-10,118*d[1],20,2);g.fill();
-      mono(g,10,500);g.fillStyle=d[3];g.textAlign="left";g.textBaseline="middle";g.fillText(d[2]+"  "+Math.round(100*d[1])+"%",xD,d[0]-22);});
+      labelFont(g,10,500);g.fillStyle=d[3];g.textAlign="left";g.textBaseline="middle";g.fillText(d[2]+"  "+Math.round(100*d[1])+"%",xD,d[0]-22);});
     /* waves from each road, and their sum */
-    const wy=190;axisText(g,"WAVE FROM THE UPPER ROAD (SHIFTED) + WAVE FROM THE LOWER ROAD = WHAT REACHES DETECTOR 0",40,158,"left","middle",C("faint"),8.4);
+    const wy=190;axisText(g,"Wave from the upper road (shifted) + wave from the lower road = what reaches detector 0",40,158,"left","middle",C("faint"),8.4);
     function w(f,x0,x1,col,wd,dsh){if(dsh)g.setLineDash(dsh);g.strokeStyle=col;g.lineWidth=wd;g.beginPath();for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120,y=wy-22*f(2*2*Math.PI*i/120);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.setLineDash([]);}
     w(u=>Math.sin(u+ph*D2R),40,230,C("phase"),1.8);w(u=>Math.sin(u),270,460,C("zero"),1.8);
     w(u=>(Math.sin(u+ph*D2R)+Math.sin(u))/2,500,W-20,C("zero"),2.4);w(u=>Math.sin(u+ph*D2R)/2,500,W-20,C("phase"),1,[2,3]);w(u=>Math.sin(u)/2,500,W-20,C("zero"),1,[2,3]);
-    mono(g,12,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";g.fillText("+",250,wy);g.fillText("=",480,wy);
+    labelFont(g,12,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";g.fillText("+",250,wy);g.fillText("=",480,wy);
   }
   function fringe(ph){
     const A=frame(gf,fr,{l:40,r:14,t:20,b:30});
@@ -546,11 +538,11 @@ function drawWaves(g,cv,phDeg,o){
     curve(d=>p0(d),C("zero"));curve(d=>1-p0(d),C("one"));
     const xm=A.l+A.w*ph/360;gf.setLineDash([3,3]);line(gf,xm,A.t,xm,A.b,C("rule-strong"),1);gf.setLineDash([]);
     [[p0(ph),C("zero")],[1-p0(ph),C("one")]].forEach(d=>{gf.fillStyle=C("bench");gf.beginPath();gf.arc(xm,A.b-A.h*d[0],5.2,0,7);gf.fill();gf.fillStyle=d[1];gf.beginPath();gf.arc(xm,A.b-A.h*d[0],3.6,0,7);gf.fill();});
-    axisText(gf,"PROBABILITY OF EACH DETECTOR VS DELAY",A.l,A.t-10,"left","middle",C("faint"),8.6);
+    axisText(gf,"Probability of each detector vs delay",A.l,A.t-10,"left","middle",C("faint"),8.6);
     axisText(gf,"detector 0",A.l+A.w*340/360,A.b-A.h*p0(340)+13,"center","middle",C("zero"),9);axisText(gf,"detector 1",A.l+A.w*0.5,A.b-A.h*(1-p0(180))+13,"center","middle",C("one"),9);
   }
   function upd(){const ph=+sl.value;document.getElementById("mzPhV").textContent=ph+"°";schematic(ph);fringe(ph);
-    document.getElementById("mzread").innerHTML='<span class="k">probability of detector 0</span>(1 + cos '+ph+'°) / 2 = <span class="z">'+Math.round(100*p0(ph))+'%</span>'+(last!==null?'<br><span class="k">'+last.label+'</span>'+last.text:'');}
+    document.getElementById("mzread").innerHTML='<span class="k">Probability of detector 0</span>(1 + cos '+ph+'°) / 2 = <span class="z">'+Math.round(100*p0(ph))+'%</span>'+(last!==null?'<br><span class="k">'+last.label+'</span>'+last.text:'');}
   document.getElementById("mzLook").onclick=()=>{const d=Math.random()<p0(+sl.value)?0:1;last={label:"one qubit sent",text:"detector <span class='"+(d?"o":"z")+"'>"+d+"</span> fired"};upd();};
   document.getElementById("mzMany").onclick=()=>{let z=0;for(let i=0;i<200;i++)if(Math.random()<p0(+sl.value))z++;last={label:"200 qubits sent",text:"detector 0 fired <span class='z'>"+z+"</span> times, detector 1 fired <span class='o'>"+(200-z)+"</span> times"};upd();};
   document.getElementById("mzSweep").onclick=function(){const btn=this;if(sweep){cancelAnimationFrame(sweep);sweep=null;btn.classList.remove("on");return;}btn.classList.add("on");(function step(){sl.value=(+sl.value+2)%361;last=null;upd();sweep=requestAnimationFrame(step);})();};
@@ -574,10 +566,10 @@ function drawWaves(g,cv,phDeg,o){
       axisText(g,lbl[i],x+w/2,A.b+12,"center","middle",C("ink-2"),10);
       axisText(g,"score "+(v>=0?"+":"")+v.toFixed(2),x+w/2,v>=0?zero-h-9:zero+h+9,"center","middle",C("muted"),9);
       axisText(g,Math.round(100*v*v)+"%",x+w/2,A.t+6,"center","middle",v*v>0.001?C("ink"):C("faint"),9.5);});
-    axisText(g,"SCORES ABOVE OR BELOW ZERO · PROBABILITY = SCORE × SCORE",A.l,A.t-14,"left","middle",C("faint"),8.6);
+    axisText(g,"Scores above or below zero · probability = score × score",A.l,A.t-14,"left","middle",C("faint"),8.6);
     sl.forEach((s,i)=>document.getElementById("sc"+i+"V").textContent=(a[i]>=0?"+":"")+a[i].toFixed(2));
-    document.getElementById("scread").innerHTML='<span class="k">the probabilities add up to</span>'+Math.round(100*a.reduce((s,v)=>s+v*v,0))+'%'+
-      (lastLook!==null?'<br><span class="k">you looked and read</span><span class="z">'+lbl[lastLook]+'</span>':'');
+    document.getElementById("scread").innerHTML='<span class="k">The probabilities add up to</span>'+Math.round(100*a.reduce((s,v)=>s+v*v,0))+'%'+
+      (lastLook!==null?'<br><span class="k">You looked and read</span><span class="z">'+lbl[lastLook]+'</span>':'');
   }
   sl.forEach(s=>s.oninput=()=>{lastLook=null;draw();});
   document.getElementById("scLook").onclick=()=>{const a=scores();let u=Math.random(),c=0;for(let i=0;i<4;i++){c+=a[i]*a[i];if(u<=c){lastLook=i;break;}}if(lastLook===null)lastLook=3;draw();};
@@ -604,7 +596,7 @@ function drawWaves(g,cv,phDeg,o){
       axisText(g,lbl[i]+(isM?" ★":""),x+w/2,A.b+12,"center","middle",isM?C("one"):C("muted"),9.8);
       axisText(g,v.toFixed(2),x+w/2,v>=0?zero-h-9:zero+h+9,"center","middle",C("ink-2"),9);
       if(step===3)axisText(g,Math.round(v*v*100)+"%",x+w/2,A.t+6,"center","middle",isM?C("one"):C("faint"),9.5);});
-    axisText(g,"STEP "+(step+1)+" OF 4 · "+names[step].toUpperCase(),A.l,A.t-12,"left","middle",C("faint"),8.6);
+    axisText(g,"Step "+(step+1)+" of 4 · "+names[step],A.l,A.t-12,"left","middle",C("faint"),8.6);
     const v=document.getElementById("grverdict");v.className="verdict "+(step===3?"good":"");
     v.innerHTML=["<b>Start.</b> Four boxes, four equal scores of 0.5. Every box has a 25% probability.",
       "<b>Ask the machine once.</b> It flips the sign of the prize box. Every probability is still 25%, since (−0.5)² = 0.25. If you looked now you would learn nothing.",

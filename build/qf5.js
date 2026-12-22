@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,REDUCED}=QC;
+const {quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const K0=5.12317;          /* κ in nm⁻¹ for an electron 1 eV below the top, √(2 m_e · 1 eV)/ħ */
 const HC_EVCM=1.239842e-4; /* hc in eV·cm */
@@ -17,12 +17,12 @@ function supText(g,s,x,y,col,size,align,base,weight){
   for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
   if(cur)runs.push([cur,up]);
   size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
-  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let w=0;runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
   let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
-  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+  runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
 }
 const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
-function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)));}}
 const fmt=v=>{if(v>=0.01)return v.toPrecision(2);const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return m.toFixed(1)+" × 10<sup>−"+(-e)+"</sup>";};
 const SUP={"0":"⁰","2":"²","4":"⁴","6":"⁶","8":"⁸"};
@@ -100,7 +100,7 @@ function barrier(k,kap,a){
       const y=Y(s.E);dash(g,[3,4]);line(g,X(xl),y,X(xr),y,C("rule-strong"),1);dash(g);
       let m=0;for(let j=0;j<=200;j++)m=Math.max(m,Math.abs(wf(s,xl+(xr-xl)*j/200)));
       g.strokeStyle=cols[i%3];g.lineWidth=2.2;plotCurve(g,x=>wf(s,x)/m,xl,xr,X,v=>y-amp*v,300);g.stroke();
-      const lab=s.E.toFixed(2)+" eV";mono(g,9,600);const tw=g.measureText(lab).width;
+      const lab=s.E.toFixed(2)+" eV";labelFont(g,9,600);const tw=g.measureText(lab).width;
       g.fillStyle=C("bench");g.fillRect(X(xr)-tw-6,y-17,tw+6,14);txt(g,lab,X(xr)-2,y-10,cols[i%3],9,"right","middle",600);
     });
     txt(g,"V₀ = "+V0.toFixed(2)+" eV",X(xl)+4,Y(V0)-12,C("ink-2"),9.5,"left");
@@ -109,9 +109,9 @@ function barrier(k,kap,a){
   function upd(){
     const V0=+V.value,lv=levels(V0),g0=lv[0];
     $("fwVV").innerHTML='<span class="nocap">'+V0.toFixed(2)+' eV</span>';
-    $("fwRead").innerHTML='<span class="k">bound states</span>'+lv.length+
-      '<br><span class="k">ground state energy</span><span class="z">'+g0.E.toFixed(3)+' eV</span> (infinite walls 0.376 eV)'+
-      '<br><span class="k">penetration depth <span class="nocap">1/κ</span>, ground state</span>'+(1/g0.kap).toFixed(3)+' nm';
+    $("fwRead").innerHTML='<span class="k">Bound states</span>'+lv.length+
+      '<br><span class="k">Ground state energy</span><span class="z">'+g0.E.toFixed(3)+' eV</span> (infinite walls 0.376 eV)'+
+      '<br><span class="k">Penetration depth <span class="nocap">1/κ</span>, ground state</span>'+(1/g0.kap).toFixed(3)+' nm';
     draw();
   }
   V.oninput=upd;redraws.push(draw);upd();
@@ -140,8 +140,8 @@ function barrier(k,kap,a){
     $("tbAV").innerHTML='<span class="nocap">'+a.toFixed(2)+' nm</span>';
     $("tbEV").innerHTML='<span class="nocap">'+E.toFixed(2)+' eV</span>';
     $("tbRead").innerHTML='<span class="k"><span class="nocap">κ</span> inside</span>'+kap.toFixed(2)+' nm<sup>−1</sup>, 2κa = '+(2*kap*a).toFixed(2)+
-      '<br><span class="k">transmission T, full calculation</span><span class="p">'+fmt(B.T)+'</span>'+
-      '<br><span class="k">estimate <span class="nocap">e<sup>−2κa</sup></span></span>'+fmt(est);
+      '<br><span class="k">Transmission T, full calculation</span><span class="p">'+fmt(B.T)+'</span>'+
+      '<br><span class="k">Estimate <span class="nocap">e<sup>−2κa</sup></span></span>'+fmt(est);
     draw();
   }
   $("tbLog").onclick=function(){logS=!logS;this.classList.toggle("on",logS);draw();};
@@ -177,9 +177,9 @@ function barrier(k,kap,a){
     const d=+D.value,kap=kapOf();
     $("stDV").innerHTML='<span class="nocap">'+d.toFixed(2)+' nm</span>';
     $("stWV").innerHTML='<span class="nocap">'+(+Wf.value).toFixed(1)+' eV</span>';
-    $("stRead").innerHTML='<span class="k">decay constant <span class="nocap">κ</span></span>'+kap.toFixed(1)+' nm<sup>−1</sup>'+
-      '<br><span class="k">factor per extra 0.1 nm of gap</span><span class="p">'+Math.exp(-0.2*kap).toFixed(3)+'</span>'+
-      '<br><span class="k">current over an atom, compared with 0.5 nm</span>'+fmt(Math.exp(-2*kap*(d-0.5)));
+    $("stRead").innerHTML='<span class="k">Decay constant <span class="nocap">κ</span></span>'+kap.toFixed(1)+' nm<sup>−1</sup>'+
+      '<br><span class="k">Factor per extra 0.1 nm of gap</span><span class="p">'+Math.exp(-0.2*kap).toFixed(3)+'</span>'+
+      '<br><span class="k">Current over an atom, compared with 0.5 nm</span>'+fmt(Math.exp(-2*kap*(d-0.5)));
     draw();
   }
   D.oninput=upd;Wf.oninput=upd;redraws.push(draw);upd();
@@ -205,16 +205,16 @@ function barrier(k,kap,a){
     for(let m=0;m<=NMAX;m++){const t=Math.sqrt(2*m+1),y=Y(m+0.5);dash(g,[3,4]);line(g,X(-t),y,X(t),y,m===n?C("one"):C("rule-strong"),m===n?1.4:1);dash(g);}
     let mx=0;for(let i=0;i<=200;i++)mx=Math.max(mx,Math.abs(psi(n,u0+(u1-u0)*i/200)));
     g.strokeStyle=C("zero");g.lineWidth=2.6;plotCurve(g,u=>psi(n,u)/mx,u0,u1,X,v=>yE-30*v,400);g.stroke();
-    for(let m=0;m<=NMAX;m++){const y=Y(m+0.5),lab=(m+0.5)+" hf";mono(g,9,m===n?600:400);const tw=g.measureText(lab).width;
+    for(let m=0;m<=NMAX;m++){const y=Y(m+0.5),lab=(m+0.5)+" hf";labelFont(g,9,m===n?600:400);const tw=g.measureText(lab).width;
       g.fillStyle=C("bench");g.fillRect(X(u1)-tw-6,y+3,tw+6,14);txt(g,lab,X(u1)-2,y+10,m===n?C("one"):C("muted"),9,"right","middle",m===n?600:400);}
     txt(g,"forbidden",X(u0)+6,24,C("one"),9,"left");txt(g,"forbidden",X(u1)-6,24,C("one"),9,"right");
     txt(g,"0",X(0),H-8,C("muted"),9);
   }
   function upd(){
     [...$("hoN").children].forEach((b,i)=>b.classList.toggle("on",i===n));
-    $("hoRead").innerHTML='<span class="k">energy</span><span class="z">E<sub>'+n+'</sub> = ('+n+' + ½)hf = '+(n+0.5)+' hf</span>'+
-      '<br><span class="k">nodes</span>'+n+
-      '<br><span class="k">found beyond the turning points</span><span class="o">'+(100*outside[n]).toFixed(1)+'%</span>';
+    $("hoRead").innerHTML='<span class="k">Energy</span><span class="z">E<sub>'+n+'</sub> = ('+n+' + ½)hf = '+(n+0.5)+' hf</span>'+
+      '<br><span class="k">Nodes</span>'+n+
+      '<br><span class="k">Found beyond the turning points</span><span class="o">'+(100*outside[n]).toFixed(1)+'%</span>';
     draw();
   }
   redraws.push(draw);upd();
@@ -247,10 +247,10 @@ function barrier(k,kap,a){
     [...$("isA").children].forEach(b=>b.classList.toggle("on",b.dataset.k===A));
     [...$("isB").children].forEach(b=>b.classList.toggle("on",b.dataset.k===B));
     const m=mu(AT[A],BT[B]),v=nu(),name=A+B,ms=MEAS[name];
-    $("isRead").innerHTML='<span class="k">reduced mass <span class="nocap">μ</span></span>'+m.toFixed(3)+' u'+
-      '<br><span class="k">spring model, line at</span><span class="p">'+Math.round(v)+' cm<sup>−1</sup></span>, λ = '+(1e4/v).toFixed(2)+' μm'+
-      '<br><span class="k">zero-point energy <span class="nocap">½hf</span></span>'+(HC_EVCM*v/2).toFixed(3)+' eV'+
-      '<br><span class="k">measured</span>'+(ms?ms+' cm<sup>−1</sup>':'not listed here');
+    $("isRead").innerHTML='<span class="k">Reduced mass <span class="nocap">μ</span></span>'+m.toFixed(3)+' u'+
+      '<br><span class="k">Spring model, line at</span><span class="p">'+Math.round(v)+' cm<sup>−1</sup></span>, λ = '+(1e4/v).toFixed(2)+' μm'+
+      '<br><span class="k">Zero-point energy <span class="nocap">½hf</span></span>'+(HC_EVCM*v/2).toFixed(3)+' eV'+
+      '<br><span class="k">Measured</span>'+(ms?ms+' cm<sup>−1</sup>':'not listed here');
     draw();
   }
   redraws.push(draw);upd();

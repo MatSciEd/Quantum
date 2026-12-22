@@ -30,14 +30,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -91,7 +83,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -185,7 +177,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -195,7 +187,7 @@ function Sphere(cv,opt){
         const e=P(r,b);g.beginPath();g.moveTo(q.x,q.y);g.lineTo(e.x,e.y);g.stroke();dash(g);
       }
     }
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -237,7 +229,7 @@ function frame(g,cv,m){
   return {l:m.l,r:cv._w-m.r,t:m.t,b:cv._h-m.b,w:cv._w-m.l-m.r,h:cv._h-m.t-m.b};
 }
 function axisText(g,txt,x,y,align,base,col,size){
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -279,7 +271,7 @@ function drawDial(g,cv,o){
   }
   /* labels */
   if(o.labels){
-    mono(g,11,500);g.textAlign="center";g.textBaseline="middle";
+    labelFont(g,11,500);g.textAlign="center";g.textBaseline="middle";
     const L=o.labels, r=d.R*1.22;
     if(L.t){g.fillStyle=L.tc||C("zero");const p=dialPt(d,0,r);g.fillText(L.t,p.x,p.y);}
     if(L.b){g.fillStyle=L.bc||C("one");const p=dialPt(d,180,r);g.fillText(L.b,p.x,p.y);}
@@ -294,11 +286,11 @@ function drawDial(g,cv,o){
     g.strokeStyle=col;g.lineWidth=p.w||2.6;g.lineCap="round";
     g.beginPath();g.moveTo(d.cx,d.cy);g.lineTo(tip.x,tip.y);g.stroke();g.lineCap="butt";
     g.fillStyle=col;g.beginPath();g.arc(tip.x,tip.y,4.2,0,7);g.fill();
-    if(p.label){mono(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
+    if(p.label){labelFont(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
       const q=dialPt(d,p.a,d.R*1.13);g.fillText(p.label,q.x,q.y);}
   });
   g.fillStyle=C("ink");g.beginPath();g.arc(d.cx,d.cy,3.2,0,7);g.fill();
-  if(o.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
+  if(o.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
 }
 function dialClick(cv,fn){
   const d=()=>dialGeom(cv);
@@ -343,7 +335,7 @@ function fanDial(g,cv,phases,opts){
       gg.strokeStyle=opts.avgCol||C("one");gg.lineWidth=4;gg.lineCap="round";
       gg.beginPath();gg.moveTo(d.cx,d.cy);gg.lineTo(tip.x,tip.y);gg.stroke();gg.lineCap="butt";
       gg.fillStyle=opts.avgCol||C("one");gg.beginPath();gg.arc(tip.x,tip.y,5,0,7);gg.fill();
-      mono(gg,9.5,500);gg.fillStyle=C("faint");gg.textAlign="right";gg.textBaseline="bottom";
+      labelFont(gg,9.5,500);gg.fillStyle=C("faint");gg.textAlign="right";gg.textBaseline="bottom";
       gg.fillText("average length "+L.toFixed(2),cv._w-8,cv._h-7);
     }});
   return L;
@@ -362,14 +354,14 @@ function decayChart(g,cv,o){
     g.beginPath();s.pts.forEach((p,i)=>{const x=X(p[0]),y=Y(Math.max(ymin,Math.min(ymax,p[1])));i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();g.setLineDash([]);
     if(s.label){const at=s.lx!==undefined?s.pts[Math.min(s.pts.length-1,Math.round(s.lx*(s.pts.length-1)))]:s.pts[s.pts.length-1];
       const al=s.lx!==undefined?"center":"right",lx=Math.min(X(at[0]),A.r-4);let ly=Y(Math.max(ymin,at[1]))-9;
-      mono(g,9,400);const lw=g.measureText(s.label).width,lh=13,x0=al==="center"?lx-lw/2:lx-lw;
+      labelFont(g,9,400);const lw=g.measureText(s.label).width,lh=13,x0=al==="center"?lx-lw/2:lx-lw;
       /* lift a label above any label already drawn here, so curve names never overprint */
       for(let k=0;k<6&&placed.some(p=>x0<p.x1&&x0+lw>p.x0&&Math.abs(ly-p.y)<lh);k++)ly-=lh;
       placed.push({x0:x0,x1:x0+lw,y:ly});
       axisText(g,s.label,lx,ly,al,"middle",s.col,9);}
   });
   (o.marks||[]).forEach(m=>{g.setLineDash([3,3]);line(g,X(m.t),A.t,X(m.t),A.b,m.col||C("phase"),1.2);g.setLineDash([]);if(m.label)axisText(g,m.label,X(m.t)+4,A.t+6,"left","middle",m.col||C("phase"),9);});
-  axisText(g,(o.title||"AVERAGE ARROW LENGTH").toUpperCase(),A.l,A.t-11,"left","middle",C("faint"),8.6);
+  axisText(g,(o.title||"Average arrow length"),A.l,A.t-11,"left","middle",C("faint"),8.6);
   axisText(g,o.xlabel||"time →",A.r,A.b+12+13,"right","middle",C("faint"),9);
   return {X:X,Y:Y,A:A};
 }
@@ -387,7 +379,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
   function step(){const dt=0.03;for(let i=0;i<N;i++){ph[i]+=x[i]*dt;x[i]=ouStep(x[i],0.9,1.6,dt);}t+=dt;}
   (function loop(){
     step();const L=fanDial(g,cv,ph,{});
-    cap.textContent=L>0.7?"forty copies, one noisy field":L>0.25?"the pointers disagree, the average shrinks":"what a measurement sees is the average";
+    cap.textContent=L>0.7?"Forty copies, one noisy field":L>0.25?"The pointers disagree, the average shrinks":"What a measurement sees is the average";
     if(t>7.5)reset();
     requestAnimationFrame(loop);
   })();
@@ -430,7 +422,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     const nq=+Q.value,nm=+M.value;
     for(let i=0;i<nq;i++){const c=ch[i],x=cx+c.r*Math.cos(c.a)*sc,y=cy+c.r*Math.sin(c.a)*sc;
       g.fillStyle=c.q>0?hex(C("one"),0.9):hex(C("phase"),0.9);g.beginPath();g.arc(x,y,7,0,7);g.fill();
-      mono(g,10,600);g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(c.q>0?"+":"−",x,y+0.5);}
+      labelFont(g,10,600);g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";g.fillText(c.q>0?"+":"−",x,y+0.5);}
     for(let i=0;i<nm;i++){const m=mg[i],x=cx+m.r*Math.cos(m.a)*sc,y=cy+m.r*Math.sin(m.a)*sc,ox=Math.cos(m.o)*9,oy=Math.sin(m.o)*9;
       g.strokeStyle=C("zero");g.lineWidth=2.2;g.lineCap="round";g.beginPath();g.moveTo(x-ox,y-oy);g.lineTo(x+ox,y+oy);g.stroke();g.lineCap="butt";
       g.fillStyle=C("zero");g.beginPath();g.arc(x+ox,y+oy,3,0,7);g.fill();}
@@ -440,13 +432,13 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
       const s=Math.min(1,L*scale)*R*0.5/ (L||1), tx=cx+vx*s,ty=cy+vy*s;
       g.strokeStyle=col;g.lineWidth=3;g.lineCap="round";g.beginPath();g.moveTo(cx,cy);g.lineTo(tx,ty);g.stroke();g.lineCap="butt";
       const an=Math.atan2(ty-cy,tx-cx);g.fillStyle=col;g.beginPath();g.moveTo(tx,ty);g.lineTo(tx-9*Math.cos(an-0.4),ty-9*Math.sin(an-0.4));g.lineTo(tx-9*Math.cos(an+0.4),ty-9*Math.sin(an+0.4));g.closePath();g.fill();
-      mono(g,9.5,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";g.fillText(label,tx+14*Math.cos(an),ty+14*Math.sin(an));
+      labelFont(g,9.5,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";g.fillText(label,tx+14*Math.cos(an),ty+14*Math.sin(an));
     }
     arrow(f.Ex,f.Ey,C("one"),0.25,"E");
     arrow(f.Bx,f.By,C("zero"),0.25,"B");
     g.fillStyle=C("ink");g.beginPath();g.arc(cx,cy,5,0,7);g.fill();
-    mono(g,9.5,500);g.fillStyle=C("ink");g.textAlign="center";g.textBaseline="top";g.fillText("qubit",cx,cy+8);
-    axisText(g,"CHARGES + −   MAGNETS ↔   FIELDS AT THE QUBIT",8,10,"left","middle",C("faint"),8.4);
+    labelFont(g,9.5,500);g.fillStyle=C("ink");g.textAlign="center";g.textBaseline="top";g.fillText("qubit",cx,cy+8);
+    axisText(g,"Charges + −   magnets ↔   fields at the qubit",8,10,"left","middle",C("faint"),8.4);
     return f;
   }
   function readout(f){
@@ -456,9 +448,9 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     const sE=Math.sqrt(hist.reduce((s,h)=>s+(h[0]-mE)**2,0)/hist.length),sB=Math.sqrt(hist.reduce((s,h)=>s+(h[1]-mB)**2,0)/hist.length);
     document.getElementById("nbQV").textContent=Q.value;document.getElementById("nbMV").textContent=M.value;document.getElementById("nbTV").textContent=T.value+"%";
     document.getElementById("nbread").innerHTML=
-      '<span class="k">electric field, relative</span><span class="o">'+E.toFixed(2)+'</span> · swing ±'+sE.toFixed(2)+
-      '<br><span class="k">magnetic field, relative</span><span class="z">'+B.toFixed(2)+'</span> · swing ±'+sB.toFixed(2)+
-      '<br><span class="k">who feels what</span>a spin qubit feels B, an electric-dipole qubit feels E';
+      '<span class="k">Electric field, relative</span><span class="o">'+E.toFixed(2)+'</span> · swing ±'+sE.toFixed(2)+
+      '<br><span class="k">Magnetic field, relative</span><span class="z">'+B.toFixed(2)+'</span> · swing ±'+sB.toFixed(2)+
+      '<br><span class="k">Who feels what</span>a spin qubit feels B, an electric-dipole qubit feels E';
   }
   spawn();
   document.getElementById("nbNew").onclick=()=>{spawn();readout(draw());};
@@ -498,14 +490,14 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     [-m,0,m].forEach(v=>{line(gc,A.l,Y(v),A.r,Y(v),v===0?C("rule-strong"):C("grid"),1);axisText(gc,Math.round(v)+"°",A.l-6,Y(v),"right","middle",C("faint"),9);});
     gc.strokeStyle=C("phase");gc.lineWidth=2;gc.beginPath();
     trace.forEach((p,i)=>{const xx=X(p[0]),yy=Y(p[1]);i?gc.lineTo(xx,yy):gc.moveTo(xx,yy);});gc.stroke();
-    axisText(gc,"PHASE ERROR, QUBIT MINUS REFERENCE",A.l,A.t-10,"left","middle",C("faint"),8.6);
+    axisText(gc,"Phase error, qubit minus reference",A.l,A.t-10,"left","middle",C("faint"),8.6);
     axisText(gc,"last 30 seconds →",A.r,A.b+13,"right","middle",C("faint"),9);
     document.getElementById("ckOffV").textContent=(+OFF.value>0?"+":"")+OFF.value+"°/s";
     document.getElementById("ckNzV").textContent=NZ.value+"%";
     document.getElementById("ckread").innerHTML=
-      '<span class="k">phase error now</span><span class="p">'+err.toFixed(0)+'°</span>'+
-      '<br><span class="k">from the steady offset</span>'+(+OFF.value*t).toFixed(0)+'° (predictable)'+
-      '<br><span class="k">from the wobble</span>'+(err-(+OFF.value)*t).toFixed(0)+'° (different every run)';
+      '<span class="k">Phase error now</span><span class="p">'+err.toFixed(0)+'°</span>'+
+      '<br><span class="k">From the steady offset</span>'+(+OFF.value*t).toFixed(0)+'° (predictable)'+
+      '<br><span class="k">From the wobble</span>'+(err-(+OFF.value)*t).toFixed(0)+'° (different every run)';
   }
   document.getElementById("ckPlay").onclick=function(){playing=!playing;this.textContent=playing?"Pause":"Play";};
   document.getElementById("ckReset").onclick=()=>{reset();draw();};
@@ -527,19 +519,19 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
   function draw(){
     fanDial(g,cv,ph,{ticks:12,extra:null});
     /* neighbor glyph for run 1 */
-    const d=dialGeom(cv);mono(g,9,500);g.textAlign="left";g.textBaseline="top";g.fillStyle=C("faint");g.fillText("run 1's neighbor",8,8);
+    const d=dialGeom(cv);labelFont(g,9,500);g.textAlign="left";g.textBaseline="top";g.fillStyle=C("faint");g.fillText("run 1's neighbor",8,8);
     [0,1].forEach(k=>{g.strokeStyle=C("muted");g.lineWidth=1;g.strokeRect(10+k*18,22,14,14);});
     const site=s[0]>0?1:0;g.fillStyle=C("phase");g.beginPath();g.arc(17+site*18,29,4.5,0,7);g.fill();
     const dd=dval(),gg=gval(),th=sampled(tt=>Crtn(tt,gg,dd),TMAX,240);
-    decayChart(gc,ch,{tmax:TMAX,ymin:-0.6,title:"average arrow, x component",
+    decayChart(gc,ch,{tmax:TMAX,ymin:-0.6,title:"Average arrow, x component",
       series:[{pts:th,col:C("muted"),dash:[4,3],w:1.5,label:"exact",lx:0.55},{pts:trace,col:C("one"),w:2.2,label:"24 runs"}]});
     document.getElementById("rtDV").textContent="±"+dd.toFixed(2);document.getElementById("rtGV").textContent=gg.toFixed(2)+" per unit time";
     const slow=gg<dd;
     document.getElementById("rtread").innerHTML=
-      '<span class="k">regime</span><span class="regime '+(slow?"slow":"fast")+'">'+(slow?"slow neighbor":"fast neighbor")+'</span>'+
-      (slow?'<br><span class="k">what to expect</span>two branches, and the average swings through zero and back'
-           :'<br><span class="k">what to expect</span>a smooth fade with lifetime about 2g/δ² = '+(2*gg/(dd*dd)).toFixed(1))+
-      '<br><span class="k">time</span>'+t.toFixed(1)+' of '+TMAX;
+      '<span class="k">Regime</span><span class="regime '+(slow?"slow":"fast")+'">'+(slow?"slow neighbor":"fast neighbor")+'</span>'+
+      (slow?'<br><span class="k">What to expect</span>two branches, and the average swings through zero and back'
+           :'<br><span class="k">What to expect</span>a smooth fade with lifetime about 2g/δ² = '+(2*gg/(dd*dd)).toFixed(1))+
+      '<br><span class="k">Time</span>'+t.toFixed(1)+' of '+TMAX;
   }
   document.getElementById("rtPlay").onclick=()=>{reset();};
   Dsl.oninput=Gsl.oninput=()=>{reset();};
@@ -567,9 +559,9 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     let m4=0,m2=0;for(let k=0;k<4000;k++){let x=0;for(let i=0;i<Nn;i++)x+=Math.random()<0.5?-1:1;x/=Math.sqrt(Nn);m2+=x*x;m4+=x*x*x*x;}
     const kurt=(m4/4000)/Math.pow(m2/4000,2);
     document.getElementById("mnread").innerHTML=
-      '<span class="k">shape of the field distribution</span>'+(Nn===1?"two spikes":Nn<=5?"lumpy, on its way to a bell":"a bell curve")+
-      '<br><span class="k">width σ</span>the same for every N here, by construction'+
-      '<br><span class="k">peakedness (3 = Gaussian)</span>'+kurt.toFixed(2);
+      '<span class="k">Shape of the field distribution</span>'+(Nn===1?"two spikes":Nn<=5?"lumpy, on its way to a bell":"a bell curve")+
+      '<br><span class="k">Width σ</span>the same for every N here, by construction'+
+      '<br><span class="k">Peakedness (3 = Gaussian)</span>'+kurt.toFixed(2);
   }
   function reset(){ph=new Array(K).fill(0);s=[];for(let i=0;i<K;i++){const a=[];for(let j=0;j<Nn;j++)a.push(Math.random()<0.5?-1:1);s.push(a);}t=0;trace=[[0,1]];running=true;}
   function step(){const dt=0.03,kick=D/Math.sqrt(Nn);
@@ -609,9 +601,9 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     const ratio=s*tc, fast_=ratio<0.3, slow_=ratio>3;
     document.getElementById("mwread").innerHTML=
       '<span class="k">σ × τc, the deciding number</span>'+ratio.toFixed(2)+' &nbsp;<span class="regime '+(fast_?"fast":slow_?"slow":"")+'">'+(fast_?"fast noise":slow_?"slow noise":"in between")+'</span>'+
-      '<br><span class="k">time to fall to 1/e</span><span class="p">'+(T2<TMAX?T2.toFixed(2):"> "+TMAX)+'</span>'+
-      '<br><span class="k">fast-limit prediction 1/(σ²τc)</span>'+(1/(s*s*tc)).toFixed(2)+
-      '<br><span class="k">try this</span>keep σ, drag τc to the left. The arrow lives longer.';
+      '<br><span class="k">Time to fall to 1/e</span><span class="p">'+(T2<TMAX?T2.toFixed(2):"> "+TMAX)+'</span>'+
+      '<br><span class="k">Fast-limit prediction 1/(σ²τc)</span>'+(1/(s*s*tc)).toFixed(2)+
+      '<br><span class="k">Try this</span>keep σ, drag τc to the left. The arrow lives longer.';
   }
   S.oninput=Tc.oninput=draw;redraws.push(draw);draw();
 })();
@@ -638,8 +630,8 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
       '<span class="k">T₁, from flips</span>'+T1+
       '<br><span class="k">T_φ, from rate wobble</span>'+Tp+
       '<br><span class="k">T₂ = 1 / (1/2T₁ + 1/T_φ)</span><span class="p">'+T2+'</span>'+
-      '<br><span class="k">equator arrow now</span>'+ex.toFixed(2)+' of its length'+
-      '<br><span class="k">the cloud</span>'+(m<0.2?"flattens into a line along the axis, poles kept":m>0.8?"sinks toward the ground pole, poles not kept":"flattens and sinks");
+      '<br><span class="k">Equator arrow now</span>'+ex.toFixed(2)+' of its length'+
+      '<br><span class="k">The cloud</span>'+(m<0.2?"flattens into a line along the axis, poles kept":m>0.8?"sinks toward the ground pole, poles not kept":"flattens and sinks");
   }
   MIX.oninput=TT.oninput=()=>{if(playing){cancelAnimationFrame(playing);playing=null;document.getElementById("t1Play").textContent="Play";}upd();};
   document.getElementById("t1Play").onclick=function(){
@@ -673,10 +665,10 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     document.getElementById("ecTV").textContent=tc<0.1?tc.toFixed(3):tc.toFixed(2);
     const ratio=S*tc;
     document.getElementById("ecread").innerHTML=
-      '<span class="k">noise regime</span><span class="regime '+(ratio>3?"slow":ratio<0.3?"fast":"")+'">'+(ratio>3?"slow":ratio<0.3?"fast":"in between")+'</span>'+
-      '<br><span class="k">arrow at the end, no flip</span>'+Cou(TMAX,S,tc).toFixed(2)+
-      '<br><span class="k">arrow at the end, with flip</span><span class="z">'+CouEcho(TMAX,S,tc).toFixed(2)+'</span>'+
-      (running?'<br><span class="k">time</span>'+t.toFixed(1)+' of '+TMAX:'<br><span class="k">this run ended at</span>'+(trace.length?trace[trace.length-1][1].toFixed(2):"–"));
+      '<span class="k">Noise regime</span><span class="regime '+(ratio>3?"slow":ratio<0.3?"fast":"")+'">'+(ratio>3?"slow":ratio<0.3?"fast":"in between")+'</span>'+
+      '<br><span class="k">Arrow at the end, no flip</span>'+Cou(TMAX,S,tc).toFixed(2)+
+      '<br><span class="k">Arrow at the end, with flip</span><span class="z">'+CouEcho(TMAX,S,tc).toFixed(2)+'</span>'+
+      (running?'<br><span class="k">Time</span>'+t.toFixed(1)+' of '+TMAX:'<br><span class="k">This run ended at</span>'+(trace.length?trace[trace.length-1][1].toFixed(2):"–"));
   }
   document.getElementById("ecPlay").onclick=()=>reset();
   Tc.oninput=()=>{if(!running)draw();};ON.onchange=()=>{if(!running)draw();};
@@ -708,7 +700,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     /* operating point + tangent */
     const slope=-1.8*B;g.strokeStyle=C("ink-2");g.lineWidth=1.2;g.setLineDash([5,4]);g.beginPath();g.moveTo(X(B-0.3),Y(w(B)-0.3*slope));g.lineTo(X(B+0.3),Y(w(B)+0.3*slope));g.stroke();g.setLineDash([]);
     g.fillStyle=C("bench");g.beginPath();g.arc(X(B),Y(w(B)),7,0,7);g.fill();g.fillStyle=C("phase");g.beginPath();g.arc(X(B),Y(w(B)),5,0,7);g.fill();
-    axisText(g,"QUBIT CLOCK RATE VS BIAS FIELD",A.l,A.t-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Qubit clock rate vs bias field",A.l,A.t-11,"left","middle",C("faint"),8.6);
     axisText(g,"bias field B →",A.r,A.b+27,"right","middle",C("faint"),9);
     axisText(g,"field wobble",X(B),A.t+8,"center","middle",C("one"),9);
     axisText(g,"rate wobble",A.l+4,Y((lo+hi)/2)-(hi-lo>0.06?0:10),"left","middle",C("phase"),9);
@@ -716,10 +708,10 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     const first=Math.abs(slope)*dB,second=0.9*dB*dB;
     document.getElementById("ssBV").textContent=B.toFixed(2);document.getElementById("ssNV").textContent="±"+dB.toFixed(2);
     document.getElementById("ssread").innerHTML=
-      '<span class="k">slope at the operating point</span>'+slope.toFixed(2)+
-      '<br><span class="k">rate wobble, first order</span><span class="p">'+first.toFixed(3)+'</span> = |slope| × δB'+
-      '<br><span class="k">rate wobble, second order</span>'+second.toFixed(4)+' = curvature × δB²'+
-      '<br><span class="k">compared with biasing at B = −1</span>'+(first>1e-6?(1.8*dB/first).toFixed(1)+'× smaller':"first order gone, only second order left");
+      '<span class="k">Slope at the operating point</span>'+slope.toFixed(2)+
+      '<br><span class="k">Rate wobble, first order</span><span class="p">'+first.toFixed(3)+'</span> = |slope| × δB'+
+      '<br><span class="k">Rate wobble, second order</span>'+second.toFixed(4)+' = curvature × δB²'+
+      '<br><span class="k">Compared with biasing at B = −1</span>'+(first>1e-6?(1.8*dB/first).toFixed(1)+'× smaller':"first order gone, only second order left");
   }
   Bs.oninput=Ns.oninput=draw;redraws.push(draw);draw();
 })();
@@ -756,7 +748,7 @@ function sampled(f,tmax,n){const p=[];for(let i=0;i<=n;i++){const t=tmax*i/n;p.p
     const p=P[cur],TMAX=10;
     const series=[{pts:sampled(t=>Cou(t,p.s,p.tc),TMAX,300),col:p.s*p.tc>3?C("one"):C("zero"),w:2.4,label:(p.s*p.tc>3?"slow noise":"fast noise")}];
     if(p.s2)series.push({pts:sampled(t=>Cou(t,p.s2.s,p.s2.tc),TMAX,300),col:C("one"),dash:[4,3],w:1.6,label:p.s2.label});
-    decayChart(g,cv,{tmax:TMAX,series:series,title:"average arrow length, relative time units"});
+    decayChart(g,cv,{tmax:TMAX,series:series,title:"Average arrow length, relative time units"});
     document.getElementById("plFacts").innerHTML=p.facts.map(f=>"<dt>"+f[0]+"</dt><dd>"+f[1]+"</dd>").join("")+
       "<dt>this model</dt><dd>σ = "+p.s.toFixed(2)+", τ<sub>c</sub> = "+p.tc+", so σ×τ<sub>c</sub> = "+(p.s*p.tc).toFixed(2)+
       (p.s2?"; the dashed curve uses σ = "+p.s2.s+", τ<sub>c</sub> = "+p.s2.tc:"")+"</dd>";

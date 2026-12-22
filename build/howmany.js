@@ -32,14 +32,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -93,7 +85,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -183,7 +175,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -193,7 +185,7 @@ function Sphere(cv,opt){
         const e=P(r,b);g.beginPath();g.moveTo(q.x,q.y);g.lineTo(e.x,e.y);g.stroke();dash(g);
       }
     }
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -241,14 +233,14 @@ function supText(g,s,x,y,col,size,align,base,weight){
   for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
   if(cur)runs.push([cur,up]);
   size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
-  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let w=0;runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
   let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
-  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+  runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
 }
 const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
 function axisText(g,txt,x,y,align,base,col,size){
   if(SUPRE.test(txt))return supText(g,txt,x,y,col,size,align,base);
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -291,7 +283,7 @@ function drawDial(g,cv,o){
   }
   /* labels */
   if(o.labels){
-    mono(g,11,500);g.textAlign="center";g.textBaseline="middle";
+    labelFont(g,11,500);g.textAlign="center";g.textBaseline="middle";
     const L=o.labels, r=d.R*1.22;
     if(L.t){g.fillStyle=L.tc||C("zero");const p=dialPt(d,0,r);g.fillText(L.t,p.x,p.y);}
     if(L.b){g.fillStyle=L.bc||C("one");const p=dialPt(d,180,r);g.fillText(L.b,p.x,p.y);}
@@ -306,11 +298,11 @@ function drawDial(g,cv,o){
     g.strokeStyle=col;g.lineWidth=p.w||2.6;g.lineCap="round";
     g.beginPath();g.moveTo(d.cx,d.cy);g.lineTo(tip.x,tip.y);g.stroke();g.lineCap="butt";
     g.fillStyle=col;g.beginPath();g.arc(tip.x,tip.y,4.2,0,7);g.fill();
-    if(p.label){mono(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
+    if(p.label){labelFont(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
       const q=dialPt(d,p.a,d.R*1.13);g.fillText(p.label,q.x,q.y);}
   });
   g.fillStyle=C("ink");g.beginPath();g.arc(d.cx,d.cy,3.2,0,7);g.fill();
-  if(o.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
+  if(o.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
 }
 function dialClick(cv,fn){
   const d=()=>dialGeom(cv);
@@ -369,8 +361,8 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     });
     const v=bits.reduce((s,b)=>s*2+b,0);
     document.getElementById("regread").innerHTML=
-      '<span class="k">pattern</span>'+bits.join("")+'<br><span class="k">as a number</span>'+v+
-      '<br><span class="k">capacity</span>4 switches → 2<sup>4</sup> = 16 patterns → <span class="z">4 bits</span>';
+      '<span class="k">Pattern</span>'+bits.join("")+'<br><span class="k">As a number</span>'+v+
+      '<br><span class="k">Capacity</span>4 switches → 2<sup>4</sup> = 16 patterns → <span class="z">4 bits</span>';
     const a=bits[0],b=bits[1];
     document.getElementById("gatetbl").innerHTML=
       "<tr><th>a</th><th>b</th><th>NOT a</th><th>a XOR b</th></tr>"+
@@ -394,10 +386,10 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     drawDial(g,cv,{ticks:k,pointer:a,pointerColor:C("zero")});
     document.getElementById("kV").textContent=k;
     document.getElementById("kread").innerHTML=
-      '<span class="k">positions</span>'+k+
-      '<br><span class="k">bits per symbol</span>log<sub>2</sub> '+k+' = <span class="z">'+Math.log2(k).toFixed(2)+'</span>'+
-      '<br><span class="k">pointer at</span>position '+Math.round(a/step)%k+' of '+k+
-      (names[k]?'<br><span class="k">in a comms course</span>'+names[k]:'');
+      '<span class="k">Positions</span>'+k+
+      '<br><span class="k">Bits per symbol</span>log<sub>2</sub> '+k+' = <span class="z">'+Math.log2(k).toFixed(2)+'</span>'+
+      '<br><span class="k">Pointer at</span>position '+Math.round(a/step)%k+' of '+k+
+      (names[k]?'<br><span class="k">In a comms course</span>'+names[k]:'');
   }
   sl.oninput=upd;dialClick(cv,a=>{ptr=a;upd();});
   redraws.push(upd);upd();
@@ -414,9 +406,9 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     drawDial(g,cv,{ticks:0,pointer:ptr,pointerColor:C("one"),fuzz:dz,cells:dz});
     document.getElementById("nzV").textContent=dz+"°";
     document.getElementById("aread").innerHTML=
-      '<span class="k">positions the reader can tell apart</span>360° / '+dz+'° ≈ '+n+
-      '<br><span class="k">bits the dial really holds</span>log<sub>2</sub>(360/'+dz+') = <span class="o">'+bits.toFixed(2)+'</span>'+
-      '<br><span class="k">usable as whole bits</span>'+Math.floor(bits)+' bits, '+(1<<Math.floor(bits))+' positions';
+      '<span class="k">Positions the reader can tell apart</span>360° / '+dz+'° ≈ '+n+
+      '<br><span class="k">Bits the dial really holds</span>log<sub>2</sub>(360/'+dz+') = <span class="o">'+bits.toFixed(2)+'</span>'+
+      '<br><span class="k">Usable as whole bits</span>'+Math.floor(bits)+' bits, '+(1<<Math.floor(bits))+' positions';
   }
   sl.oninput=upd;dialClick(cv,a=>{ptr=a;upd();});
   redraws.push(upd);upd();
@@ -447,9 +439,9 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     paintDial();
     bars(document.getElementById("qbars"),p0,1-p0);
     document.getElementById("qread").innerHTML=
-      '<span class="k">reading rule</span>P(0) = cos<sup>2</sup>('+th+'°/2) = <span class="z">'+p0.toFixed(3)+'</span>'+
-      (lastShots?'<br><span class="k">last 200 readings</span>0 × <span class="z">'+lastShots[0]+'</span>&nbsp;&nbsp;1 × <span class="o">'+lastShots[1]+'</span>':'')+
-      '<br><span class="k">bits per reading</span>1, every time';
+      '<span class="k">Reading rule</span>P(0) = cos<sup>2</sup>('+th+'°/2) = <span class="z">'+p0.toFixed(3)+'</span>'+
+      (lastShots?'<br><span class="k">Last 200 readings</span>0 × <span class="z">'+lastShots[0]+'</span>&nbsp;&nbsp;1 × <span class="o">'+lastShots[1]+'</span>':'')+
+      '<br><span class="k">Bits per reading</span>1, every time';
   }
   sl.oninput=()=>{lastShots=null;snap();upd();};
   dialClick(cv,a=>{sl.value=Math.round(a);lastShots=null;snap();upd();});
@@ -500,10 +492,10 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
   function upd(){
     const s=stats(k);
     document.getElementById("gread").innerHTML=
-      '<span class="k">classical dial, '+k+' positions</span>Bob right 100% · gets log<sub>2</sub>'+k+' = '+Math.log2(k).toFixed(2)+' bits'+
-      '<br><span class="k">quantum dial, '+k+' positions</span>Bob right <span class="o">'+(100*s.succ).toFixed(1)+'%</span> at best (2/k = '+(200/k).toFixed(1)+'%)'+
-      (played[k]!==undefined?'<br><span class="k">your 1000 rounds</span><span class="o">'+(100*played[k]).toFixed(1)+'%</span> right':'')+
-      '<br><span class="k">bits Bob actually gets</span><span class="p">'+s.I.toFixed(3)+'</span> per measurement, ceiling 1';
+      '<span class="k">Classical dial, '+k+' positions</span>Bob right 100% · gets log<sub>2</sub>'+k+' = '+Math.log2(k).toFixed(2)+' bits'+
+      '<br><span class="k">Quantum dial, '+k+' positions</span>Bob right <span class="o">'+(100*s.succ).toFixed(1)+'%</span> at best (2/k = '+(200/k).toFixed(1)+'%)'+
+      (played[k]!==undefined?'<br><span class="k">Your 1000 rounds</span><span class="o">'+(100*played[k]).toFixed(1)+'%</span> right':'')+
+      '<br><span class="k">Bits Bob actually gets</span><span class="p">'+s.I.toFixed(3)+'</span> per measurement, ceiling 1';
     chart();
   }
   function chart(){
@@ -521,7 +513,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
       if(played[kk]!==undefined){g.fillStyle=C("bench");g.beginPath();g.arc(X(kk),Yt(played[kk]),6,0,7);g.fill();
         g.strokeStyle=C("one");g.lineWidth=1.5;g.beginPath();g.arc(X(kk),Yt(played[kk]),5,0,7);g.stroke();}
     });
-    axisText(g,"BOB IS RIGHT",A.l,A.t-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Bob is right",A.l,A.t-11,"left","middle",C("faint"),8.6);
     axisText(g,"classical dial",A.r-4,Yt(1)+10,"right","middle",C("zero"),9);
     axisText(g,"quantum dial, 2/k",A.r-4,Yt(2/32)-10,"right","middle",C("one"),9);
     /* bottom: bits */
@@ -533,7 +525,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     g.strokeStyle=C("one");g.lineWidth=2;g.beginPath();
     KG.forEach((kk,i)=>{const x=X(kk),y=Yb(stats(kk).I);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
     KG.forEach(kk=>{g.fillStyle=C("one");g.beginPath();g.arc(X(kk),Yb(stats(kk).I),3,0,7);g.fill();});
-    axisText(g,"BITS PER MEASUREMENT",A.l,b0-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Bits per measurement",A.l,b0-11,"left","middle",C("faint"),8.6);
     axisText(g,"classical, log₂k",X(11),Yb(Math.log2(11))-11,"center","middle",C("zero"),9);
     axisText(g,"one-bit ceiling (Holevo)",A.r-4,Yb(1)-9,"right","middle",C("phase"),9);
     axisText(g,"quantum",A.r-4,Yb(stats(32).I)-10,"right","middle",C("one"),9);
@@ -561,14 +553,14 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
         const p1=dialPt(d,m,d.R*1.08),p2=dialPt(d,m+180,d.R*1.08);
         dash(gg,[6,4]);line(gg,p1.x,p1.y,p2.x,p2.y,C("phase"),1.8);dash(gg);
         gg.fillStyle=C("phase");gg.beginPath();gg.arc(p1.x,p1.y,5,0,7);gg.fill();
-        mono(gg,9.5,500);gg.fillStyle=C("phase");gg.textAlign="center";gg.textBaseline="middle";
+        labelFont(gg,9.5,500);gg.fillStyle=C("phase");gg.textAlign="center";gg.textBaseline="middle";
         const q=dialPt(d,m,d.R*1.24);gg.fillText("detector",q.x,q.y);
       }});
     const close=Math.abs(P-best)<0.004;
     document.getElementById("hread").innerHTML=
       '<span class="k">Bob is right</span><span class="'+(close?"z":"o")+'">'+(100*P).toFixed(1)+'%</span> of the time at this detector angle'+
-      '<br><span class="k">best possible, Helstrom</span>½(1 + sin('+D+'°/2)) = '+(100*best).toFixed(1)+'%'+
-      '<br><span class="k">'+(close?'found it':'keep turning')+'</span>'+(close?'this is the best any detector can do':'the optimum is a specific angle. It is not halfway between A and B.');
+      '<br><span class="k">Best possible, Helstrom</span>½(1 + sin('+D+'°/2)) = '+(100*best).toFixed(1)+'%'+
+      '<br><span class="k">'+(close?'Found it':'Keep turning')+'</span>'+(close?'this is the best any detector can do':'the optimum is a specific angle. It is not halfway between A and B.');
   }
   sep.oninput=mu.oninput=upd;redraws.push(upd);upd();
 })();
@@ -599,11 +591,11 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
         gg.fillStyle=hex(C("zero"),0.18);gg.fill();
       }:null});
     document.getElementById("eread").innerHTML=est?
-      '<span class="k">readings</span>'+est.z+' zeros in '+est.N+
-      '<br><span class="k">estimate</span><span class="z">'+est.th.toFixed(1)+'°</span> ± '+est.sig.toFixed(1)+'°'+
-      '<br><span class="k">true angle</span>'+hidden+'° (off by '+est.err.toFixed(1)+'°)'+
-      '<br><span class="k">error rule</span>57.3° / √N = '+est.sig.toFixed(1)+'°'
-      :'<span class="k">status</span>angle hidden. Measure '+N+' copies to estimate it.';
+      '<span class="k">Readings</span>'+est.z+' zeros in '+est.N+
+      '<br><span class="k">Estimate</span><span class="z">'+est.th.toFixed(1)+'°</span> ± '+est.sig.toFixed(1)+'°'+
+      '<br><span class="k">True angle</span>'+hidden+'° (off by '+est.err.toFixed(1)+'°)'+
+      '<br><span class="k">Error rule</span>57.3° / √N = '+est.sig.toFixed(1)+'°'
+      :'<span class="k">Status</span>angle hidden. Measure '+N+' copies to estimate it.';
     chart();
   }
   function chart(){
@@ -614,7 +606,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     gc.strokeStyle=C("zero");gc.lineWidth=1.6;gc.beginPath();
     for(let l=2;l<=14;l+=0.5){const N=Math.pow(2,l),x=X(N),y=Y(R2D/Math.sqrt(N));l===2?gc.moveTo(x,y):gc.lineTo(x,y);}gc.stroke();
     runs.forEach(r=>{gc.fillStyle=hex(C("one"),0.85);gc.beginPath();gc.arc(X(r.N),Y(r.err),3.5,0,7);gc.fill();});
-    axisText(gc,"ERROR OF THE ESTIMATE",A.l,A.t-9,"left","middle",C("faint"),8.6);
+    axisText(gc,"Error of the estimate",A.l,A.t-9,"left","middle",C("faint"),8.6);
     axisText(gc,"57.3°/√N",X(4096),Y(R2D/64)-12,"center","middle",C("zero"),9);
     axisText(gc,"copies measured, N",A.r,A.b+27,"right","middle",C("faint"),9);
     line(gc,A.l,A.b,A.r,A.b,C("rule-strong"),1);
@@ -636,9 +628,9 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     document.getElementById("sThV").textContent=th.value+"°";document.getElementById("sPhV").textContent=ph.value+"°";
     bars(document.getElementById("sbars"),p0,1-p0);
     document.getElementById("sread").innerHTML=
-      '<span class="k">numbers needed to write the state down</span>2, namely θ = '+th.value+'° and φ = '+ph.value+'°'+
-      '<br><span class="k">bits a reading returns</span>1'+
-      '<br><span class="k">what the phase changes</span><span class="p">nothing you can see here</span>';
+      '<span class="k">Numbers needed to write the state down</span>2, namely θ = '+th.value+'° and φ = '+ph.value+'°'+
+      '<br><span class="k">Bits a reading returns</span>1'+
+      '<br><span class="k">What the phase changes</span><span class="p">nothing you can see here</span>';
   }
   th.oninput=ph.oninput=upd;redraws.push(upd);upd();
 })();
@@ -666,7 +658,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     [[Math.pow(2,n+1)-2,C("phase")],[2*n,C("one")],[n,C("zero")]].forEach(d=>{
       g.fillStyle=C("bench");g.beginPath();g.arc(X(n),Y(d[0]),5.4,0,7);g.fill();
       g.fillStyle=d[1];g.beginPath();g.arc(X(n),Y(d[0]),3.6,0,7);g.fill();});
-    axisText(g,"NUMBERS TO WRITE THE REGISTER DOWN",A.l,A.t-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Numbers to write the register down",A.l,A.t-11,"left","middle",C("faint"),8.6);
     axisText(g,"entangled qubits, 2ⁿ⁺¹−2",X(12),Y(Math.pow(2,13))-13,"center","middle",C("phase"),9);
     axisText(g,"independent qubits, 2n",X(21),Y(42)-12,"center","middle",C("one"),9);
     axisText(g,"switches, n  =  bits you can read, n",X(21),Y(21)+13,"center","middle",C("zero"),9);
@@ -676,7 +668,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
       '<span class="k">'+n+' switches</span>'+n+' bits to describe, '+n+' to read'+
       '<br><span class="k">'+n+' independent qubits</span>'+(2*n)+' real numbers'+
       '<br><span class="k">'+n+' entangled qubits</span><span class="p">'+fmtBig(Math.pow(2,n+1)-2)+'</span> real numbers'+
-      '<br><span class="k">bits you can read out</span><span class="z">'+n+'</span>, always';
+      '<br><span class="k">Bits you can read out</span><span class="z">'+n+'</span>, always';
   }
   function sup(e){const m={"2":"²","4":"⁴","6":"⁶","8":"⁸","10":"¹⁰"};return m[String(e)]||"";}
   sl.oninput=upd;redraws.push(upd);upd();
@@ -700,12 +692,12 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
       '<span class="ket">shared pair</span><span class="wire"></span><span class="op ph">Alice: '+r[1]+'</span><span class="wire"></span>'+
       '<span class="op">send 1 qubit</span><span class="wire"></span><span class="mtr">Bob: measure the pair</span>';
     document.getElementById("sdtbl").innerHTML=
-      "<tr><th>Alice wants to send</th><th>she applies to her qubit</th><th>Bob reads</th></tr>"+
+      "<tr><th>Alice wants to send</th><th>She applies to her qubit</th><th>Bob reads</th></tr>"+
       rows.map((x,i)=>"<tr>"+[x[0],x[1],x[2]].map((c,j)=>'<td class="'+(i===cur?"on":"")+(j===2?" out":"")+'">'+c+"</td>").join("")+"</tr>").join("");
     document.getElementById("sdread").innerHTML=
-      '<span class="k">qubits that traveled after Alice chose</span>1'+
-      '<br><span class="k">bits delivered</span><span class="z">2</span>, with certainty'+
-      '<br><span class="k">qubits Bob holds at the end</span>2, so the one-bit-per-qubit rule survives';
+      '<span class="k">Qubits that traveled after Alice chose</span>1'+
+      '<br><span class="k">Bits delivered</span><span class="z">2</span>, with certainty'+
+      '<br><span class="k">Qubits Bob holds at the end</span>2, so the one-bit-per-qubit rule survives';
   }
   redraws.push(upd);upd();
 })();

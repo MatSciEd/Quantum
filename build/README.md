@@ -1,6 +1,6 @@
 # Build sources for the fourteen chapters
 
-Each of the fourteen chapters is one web page in `docs/`, and so are the preface, the glossary and index, the appendices and the instructor guide. Every one of them is generated from the files here. Edit the sources, not the pages in `docs/`.
+Each of the fourteen chapters is one web page in `docs/`, and so are the preface, the glossary, the index, the appendices and the instructor guide. Every one of them is generated from the files here. Edit the sources, not the pages in `docs/`.
 
 ## Files
 
@@ -13,7 +13,9 @@ Each of the fourteen chapters is one web page in `docs/`, and so are the preface
 | `forgets_head.html` | Extra styles for chapter 14. |
 | `story_svg.py`, `gator_grid.py` | The drawings in the real-world cards. |
 | `problems.py` | The end-of-chapter problems with their worked solutions. Each chapter shows the questions, and the instructor guide shows the solutions. |
-| `backmatter.py` | The preface, the symbols and constants, the math toolkit, the further reading, and the rules that merge glossary terms naming one idea. `build.py` turns them into `Preface.html`, `Glossary_and_Index.html` and `Appendices.html`. The glossary and index is built from the chapters' own `<dfn>` tags. |
+| `backmatter.py` | The preface, the symbols and constants, the math toolkit, the further reading, and the rules that merge glossary terms naming one idea. `build.py` turns them into `Preface.html`, `Glossary_and_Index.html` and `Appendices.html`. The glossary is built from the chapters' own `<dfn>` tags. |
+| `indexdata.py` | The entries of `Book_Index.html` that are not defined terms, such as people, experiments and applications, with the pattern that finds each one in the chapters. Defined terms enter the index on their own. |
+| `mathit.py` | The typography of the finished pages: variables in italic, powers and subscripts, curly quotation marks. `CAPS` lists the capital letters that are quantities in each chapter. |
 | `guide_notes.py` | The chapter summaries and section notes of the instructor guide. The notes for chapters 1 to 3 were once "For teachers" boxes on those chapters. |
 
 The glossary entries and the list of chapters live in `build.py` (`GLOSS` and `PAGES`).
@@ -34,6 +36,14 @@ All fourteen chapters form one numbered path in four parts. The order lives in t
 ## Numbering
 
 Numbers run through each chapter, as in most physics textbooks. Sections of chapter 8 are 8.1, 8.2 and so on, and so are its examples (Example 8.5), figures (Figure 8.3) and the display equations of the main text, (8.9). Problems are numbered the same way, Problem 8.2, in the order they are listed in `problems.py`. Equations inside examples, refresher boxes and notes are not numbered. A cross-reference names the label, "section 4.3" or "Example 10.3". Before writing any page, `build.py` checks that every "section", "Example", "Figure", "Eq." and "Problem" reference names a real label and that each chapter's examples, figures and equations are numbered 1, 2, 3 and so on in reading order. It stops if either check fails. The numbers are typed into the sources, so a new example, figure or equation takes the next number, and any later labels in that chapter, with the references to them, are renumbered by hand.
+
+## Type, color and boxes
+
+The sources are plain text. `build.py` sets the variables in italic, as in printed physics books, so write `E = hf` and not `<i>E</i> = <i>hf</i>`. Numbers, units, functions, the constants e, i and π, gate names and descriptive subscripts stay upright. If a chapter uses a capital letter as a quantity for the first time, add it to `CAPS` in `mathit.py`. Products written without a space, such as hf or kx, are listed in `RUNS`.
+
+Text is Source Serif 4, headings and labels are Archivo, and mathematics is STIX Two Text. Labels in the live figures go through `docs/assets/quantum-text.js`, which follows the same rules.
+
+Teal, amber and violet mean 0, 1 and phase in the figures and are used for nothing else. Navy (`--book`) marks the parts every reader needs, which are definitions, worked examples and takeaways. Asides that a reader can skip share one gray panel. Text and boxes keep to one column of 40rem (`--col`), at most about 90 characters per line, and only live figures, real-world cards and home experiments use the full width. The preface explains the colors and boxes to readers.
 
 ## Voice
 

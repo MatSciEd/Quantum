@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {Sphere,bars,frame,axisText,quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,rr,norm3,D2R,REDUCED}=QC;
+const {Sphere,bars,frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,rr,norm3,D2R,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const f3=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
 const sgn=v=>(v<-5e-4?"−":"")+Math.abs(v).toFixed(3);
@@ -24,7 +24,7 @@ function animWhenVisible(el,step){
   if(!("IntersectionObserver" in window)){vis=true;raf=requestAnimationFrame(loop);return;}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function rotAxis(v,ax,ang){const n=norm3(ax),c=Math.cos(ang),s=Math.sin(ang),d=n[0]*v[0]+n[1]*v[1]+n[2]*v[2];
   const cr=[n[1]*v[2]-n[2]*v[1],n[2]*v[0]-n[0]*v[2],n[0]*v[1]-n[1]*v[0]];
   return [v[0]*c+cr[0]*s+n[0]*d*(1-c),v[1]*c+cr[1]*s+n[1]*d*(1-c),v[2]*c+cr[2]*s+n[2]*d*(1-c)];}
@@ -109,9 +109,9 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
     kbtn.forEach((b,i)=>b.classList.toggle("on",kinds[i][1]===kind));
     $("wpInV").textContent=IN.value+"°";$("wpAxV").textContent=(+AX.value).toFixed(1)+"°";
     const a=Math.cos(+IN.value*D2R),b=Math.sin(+IN.value*D2R),o=tidy(out()),la=lineAngle(o);
-    $("wpAmps").innerHTML='<span class="k">going in</span><span class="z">a</span> = '+sgn(a)+' &nbsp; <span class="o">b</span> = '+sgn(b)+
-      '<br><span class="k">coming out</span><span class="z">a′</span> = '+cfmt(o[0],o[1])+' &nbsp; <span class="o">b′</span> = '+cfmt(o[2],o[3])+
-      '<br><span class="k">pattern</span>'+(la!==null?'a line at '+la.toFixed(1)+'°':(Math.abs(Math.hypot(o[0],o[1])-Math.hypot(o[2],o[3]))<2e-3&&Math.abs(o[2])<2e-3?'a circle (circular polarization)':'an ellipse'));
+    $("wpAmps").innerHTML='<span class="k">Going in</span><span class="z">a</span> = '+sgn(a)+' &nbsp; <span class="o">b</span> = '+sgn(b)+
+      '<br><span class="k">Coming out</span><span class="z">a′</span> = '+cfmt(o[0],o[1])+' &nbsp; <span class="o">b′</span> = '+cfmt(o[2],o[3])+
+      '<br><span class="k">Pattern</span>'+(la!==null?'a line at '+la.toFixed(1)+'°':(Math.abs(Math.hypot(o[0],o[1])-Math.hypot(o[2],o[3]))<2e-3&&Math.abs(o[2])<2e-3?'a circle (circular polarization)':'an ellipse'));
     draw();
   }
   IN.oninput=upd;AX.oninput=upd;redraws.push(draw);upd();
@@ -127,7 +127,7 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
   function paint(){
     const T=tidy(q),P0=T[0]*T[0]+T[1]*T[1];
     $("gsAmps").innerHTML='<span class="z">a</span> = '+cfmt(T[0],T[1])+' &nbsp; <span class="o">b</span> = '+cfmt(T[2],T[3])+
-      '<br><span class="k">check</span> |a|² + |b|² = '+f3(P0)+' + '+f3(1-P0)+' = 1';
+      '<br><span class="k">Check</span> |a|² + |b|² = '+f3(P0)+' + '+f3(1-P0)+' = 1';
     bars($("gsBars"),P0,1-P0);
     $("gsLog").innerHTML="<b>so far</b> &nbsp;"+log.join(" → ");
   }
@@ -172,9 +172,9 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
   function upd(){
     const ph=+P.value,amp=Math.abs(2*Math.cos(ph*D2R/2));
     $("wvPV").textContent=ph+"°";
-    $("wvRead").innerHTML='<span class="k">amplitude of the sum, in units of one wave</span>|2 cos('+(ph/2)+'°)| = <span class="p">'+amp.toFixed(3)+'</span>'+
-      '<br><span class="k">intensity, compared with one wave</span>× '+(amp*amp).toFixed(3)+
-      '<br><span class="k">fraction of the brightest, cos²(<span class="nocap">φ</span>/2)</span><span class="p">'+(amp*amp/4).toFixed(3)+'</span>';
+    $("wvRead").innerHTML='<span class="k">Amplitude of the sum, in units of one wave</span>|2 cos('+(ph/2)+'°)| = <span class="p">'+amp.toFixed(3)+'</span>'+
+      '<br><span class="k">Intensity, compared with one wave</span>× '+(amp*amp).toFixed(3)+
+      '<br><span class="k">Fraction of the brightest, cos²(<span class="nocap">φ</span>/2)</span><span class="p">'+(amp*amp/4).toFixed(3)+'</span>';
     draw();
   }
   P.oninput=upd;redraws.push(draw);upd();
@@ -223,16 +223,16 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
     if(blk){curve(()=>0.25,C("zero"));dash(gf,[5,4]);curve(()=>0.25,C("one"));dash(gf);}
     else{curve(d=>Math.pow(Math.cos(d*D2R/2),2),C("zero"));curve(d=>Math.pow(Math.sin(d*D2R/2),2),C("one"));}
     const xm=A.l+A.w*ph/360;dash(gf,[3,3]);line(gf,xm,A.t,xm,A.b,C("rule-strong"),1);dash(gf);
-    axisText(gf,blk?"UPPER PATH BLOCKED · BOTH DETECTORS AT 25% FOR EVERY φ":"PROBABILITY OF EACH DETECTOR AGAINST THE DELAY φ",A.l,A.t-10,"left","middle",C("faint"),8.6);
+    axisText(gf,blk?"Upper path blocked · both detectors at 25% for every φ":"Probability of each detector against the delay φ",A.l,A.t-10,"left","middle",C("faint"),8.6);
     if(!blk){axisText(gf,"D0",A.l+A.w*0.06,A.b-A.h*0.97+10,"center","middle",C("zero"),9.5);axisText(gf,"D1",A.l+A.w*0.5,A.b-A.h*0.97+10,"center","middle",C("one"),9.5);}
   }
   function paint(){
     const p=probs(),tot=n[0]+n[1]+n[2];
     $("mzPV").textContent=P.value+"°";
-    $("mzRead").innerHTML='<span class="k">predicted, one photon</span>'+(BL.checked?'D0 <span class="z">0.250</span> · D1 <span class="o">0.250</span> · block 0.500':
+    $("mzRead").innerHTML='<span class="k">Predicted, one photon</span>'+(BL.checked?'D0 <span class="z">0.250</span> · D1 <span class="o">0.250</span> · block 0.500':
         'P(D0) = cos²('+(+P.value/2)+'°) = <span class="z">'+f3(p[0])+'</span>')+
-      (last!==null?'<br><span class="k">last photon</span>'+(last===2?'hit the block':'clicked <span class="'+(last?'o':'z')+'">D'+last+'</span>'):'')+
-      (tot?'<br><span class="k">photons sent</span>'+tot:'');
+      (last!==null?'<br><span class="k">Last photon</span>'+(last===2?'hit the block':'clicked <span class="'+(last?'o':'z')+'">D'+last+'</span>'):'')+
+      (tot?'<br><span class="k">Photons sent</span>'+tot:'');
     barRows($("mzBars"),[["D0",tot?n[0]/tot:0,C("zero")],["D1",tot?n[1]/tot:0,C("one")]].concat(BL.checked?[["block",tot?n[2]/tot:0,C("ink-2")]]:[]),64);
   }
   function send(k){const p=probs();for(let i=0;i<k;i++){const r=Math.random(),d=r<p[0]?0:r<p[0]+p[1]?1:2;n[d]++;last=d;}
@@ -249,7 +249,7 @@ function lineAngle(q){const t=tidy(q);if(Math.abs(t[3])>2e-3)return null;let a=M
   const cv=$("psCv"),P=$("psP");
   const sph=Sphere(cv,{scale:0.31,pole0:"|0⟩ · D0",pole1:"|1⟩ · D1",side:"|+⟩",side2:"|−⟩",side3:"|+i⟩",side4:"|−i⟩"});
   let step=0,anim=null;
-  const NAMES=["start","after the first H","after the delay","after the second H"];
+  const NAMES=["Start","After the first H","After the delay","After the second H"];
   function amps(k){const ph=+P.value*D2R;let q=[1,0,0,0];if(k>=1)q=GATES.H.f(q);if(k>=2)q=phaseB(q,ph);if(k>=3)q=GATES.H.f(q);return q;}
   const btns=NAMES.map((nm,k)=>{const b=document.createElement("button");b.className="btn";b.textContent=k?k+" · "+["","first H","delay φ","second H"][k]:"0 · start";
     b.onclick=()=>go(k);$("psSteps").appendChild(b);return b;});

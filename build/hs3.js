@@ -43,14 +43,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -104,7 +96,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -198,7 +190,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -211,7 +203,7 @@ function Sphere(cv,opt){
     if(S.second){arrow([0,0,0],S.second.r,S.second.c||C("phase"),b,2.6);
       if(S.second.label){tag(S.second.r.map(v=>v*1.18),S.second.label,S.second.c||C("phase"),b);}}
     if(S.mainLabel){tag(rv.map(v=>v*1.18),S.mainLabel,rv[2]>=0?C("zero"):C("one"),b);}
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -253,7 +245,7 @@ function frame(g,cv,m){
   return {l:m.l,r:cv._w-m.r,t:m.t,b:cv._h-m.b,w:cv._w-m.l-m.r,h:cv._h-m.t-m.b};
 }
 function axisText(g,txt,x,y,align,base,col,size){
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -295,7 +287,7 @@ function drawDial(g,cv,o){
   }
   /* labels */
   if(o.labels){
-    mono(g,11,500);g.textAlign="center";g.textBaseline="middle";
+    labelFont(g,11,500);g.textAlign="center";g.textBaseline="middle";
     const L=o.labels, r=d.R*1.22;
     if(L.t){g.fillStyle=L.tc||C("zero");const p=dialPt(d,0,r);g.fillText(L.t,p.x,p.y);}
     if(L.b){g.fillStyle=L.bc||C("one");const p=dialPt(d,180,r);g.fillText(L.b,p.x,p.y);}
@@ -310,11 +302,11 @@ function drawDial(g,cv,o){
     g.strokeStyle=col;g.lineWidth=p.w||2.6;g.lineCap="round";
     g.beginPath();g.moveTo(d.cx,d.cy);g.lineTo(tip.x,tip.y);g.stroke();g.lineCap="butt";
     g.fillStyle=col;g.beginPath();g.arc(tip.x,tip.y,4.2,0,7);g.fill();
-    if(p.label){mono(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
+    if(p.label){labelFont(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
       const q=dialPt(d,p.a,d.R*1.13);g.fillText(p.label,q.x,q.y);}
   });
   g.fillStyle=C("ink");g.beginPath();g.arc(d.cx,d.cy,3.2,0,7);g.fill();
-  if(o.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
+  if(o.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
 }
 function dialClick(cv,fn){
   const d=()=>dialGeom(cv);
@@ -456,7 +448,7 @@ function fringeChart(g,cv,o){
     if(s.label){const t=o.tmax*(s.lx===undefined?0.85:s.lx);axisText(g,s.label,X(t),Y(s.f(t))-10,"center","middle",s.col,9);}});
   if(o.mark!==undefined){g.setLineDash([3,3]);line(g,X(o.mark),A.t,X(o.mark),A.b,C("rule-strong"),1);g.setLineDash([]);
     (o.series||[]).filter(s=>s.dot).forEach(s=>{const y=Y(s.f(o.mark));g.fillStyle=C("bench");g.beginPath();g.arc(X(o.mark),y,5.4,0,7);g.fill();g.fillStyle=s.col;g.beginPath();g.arc(X(o.mark),y,3.6,0,7);g.fill();});}
-  axisText(g,(o.title||"PROBABILITY OF READING 0").toUpperCase(),A.l,A.t-11,"left","middle",C("faint"),8.6);
+  axisText(g,(o.title||"Probability of reading 0"),A.l,A.t-11,"left","middle",C("faint"),8.6);
   axisText(g,o.xlabel||"wait time →",A.r,A.b+27,"right","middle",C("faint"),9);
   return {X:X,Y:Y,A:A};
 }
@@ -466,7 +458,7 @@ function clockDial(g,cv,angDeg,o){
     extra:function(gg,d){
       if(o.trail){gg.strokeStyle=hex(o.col||C("phase"),0.35);gg.lineWidth=5;gg.beginPath();gg.arc(d.cx,d.cy,d.R*0.62,-Math.PI/2,(angDeg-90)*D2R,angDeg<0);gg.stroke();}
       const s=dialPt(d,0,d.R*0.86);gg.strokeStyle=hex(C("muted"),0.7);gg.lineWidth=1.5;gg.setLineDash([4,3]);gg.beginPath();gg.moveTo(d.cx,d.cy);gg.lineTo(s.x,s.y);gg.stroke();gg.setLineDash([]);
-      mono(gg,9.5,500);gg.fillStyle=C("faint");gg.textAlign="center";gg.textBaseline="middle";const q=dialPt(d,0,d.R*1.14);gg.fillText("start",q.x,q.y);
+      labelFont(gg,9.5,500);gg.fillStyle=C("faint");gg.textAlign="center";gg.textBaseline="middle";const q=dialPt(d,0,d.R*1.14);gg.fillText("start",q.x,q.y);
     }});
 }
 
@@ -475,7 +467,7 @@ function clockDial(g,cv,angDeg,o){
   const cv=document.getElementById("heroDial"),g=setup(cv),cap=document.getElementById("heroCap");let a=0,t=0;
   if(REDUCED){clockDial(g,cv,140,{trail:true});return;}
   (function loop(){t+=1/60;const rate=90+70*Math.sin(t*0.5);a=(a+rate/60)%360;clockDial(g,cv,a,{trail:true});
-    cap.textContent=rate>130?"stronger field: the hand turns faster":rate<50?"weaker field: the hand turns slower":"seen from above, the arrow is a clock hand";requestAnimationFrame(loop);})();
+    cap.textContent=rate>130?"Stronger field: the hand turns faster":rate<50?"Weaker field: the hand turns slower":"Seen from above, the arrow is a clock hand";requestAnimationFrame(loop);})();
 })();
 
 /* ================= 01 the clock ================= */
@@ -483,9 +475,9 @@ function clockDial(g,cv,angDeg,o){
   const cv=document.getElementById("ckDial"),g=setup(cv),B=document.getElementById("ckB");
   let a=0,turns=0,playing=true;
   function draw(){clockDial(g,cv,a%360,{trail:true});document.getElementById("ckBV").textContent=B.value+"%";
-    document.getElementById("ckread").innerHTML='<span class="k">turning rate</span>'+(+B.value*3.6).toFixed(0)+'° per second'+
-      '<br><span class="k">turns so far</span><span class="p">'+(a/360).toFixed(2)+'</span>'+
-      '<br><span class="k">double the field</span>double the rate. That is the rule.';}
+    document.getElementById("ckread").innerHTML='<span class="k">Turning rate</span>'+(+B.value*3.6).toFixed(0)+'° per second'+
+      '<br><span class="k">Turns so far</span><span class="p">'+(a/360).toFixed(2)+'</span>'+
+      '<br><span class="k">Double the field</span>double the rate. That is the rule.';}
   document.getElementById("ckPlay").onclick=function(){playing=!playing;this.textContent=playing?"Pause":"Play";};
   document.getElementById("ckReset").onclick=()=>{a=0;draw();};
   B.oninput=draw;
@@ -506,9 +498,9 @@ function clockDial(g,cv,angDeg,o){
     fringeChart(gc,ch,{tmax:TMAX,mark:t,series:[{f:tt=>P0(rate(b)*tt*D2R),col:C("zero"),w:2.4,dot:true,label:"probability of 0",lx:0.12}]});
     document.getElementById("rmBV").textContent=b;document.getElementById("rmTV").textContent=t;
     const p=P0(ang*D2R);
-    document.getElementById("rmread").innerHTML='<span class="k">angle turned</span>'+Math.round(ang)+'° = '+(ang/360).toFixed(2)+' turns'+
-      '<br><span class="k">probability of reading 0</span>(1 + cos '+Math.round(ang%360)+'°) / 2 = <span class="z">'+Math.round(100*p)+'%</span>'+
-      (last!==null?'<br><span class="k">you ran it once and read</span><span class="'+(last?"o":"z")+'">'+last+'</span>':'');
+    document.getElementById("rmread").innerHTML='<span class="k">Angle turned</span>'+Math.round(ang)+'° = '+(ang/360).toFixed(2)+' turns'+
+      '<br><span class="k">Probability of reading 0</span>(1 + cos '+Math.round(ang%360)+'°) / 2 = <span class="z">'+Math.round(100*p)+'%</span>'+
+      (last!==null?'<br><span class="k">You ran it once and read</span><span class="'+(last?"o":"z")+'">'+last+'</span>':'');
   }
   document.getElementById("rmLook").onclick=()=>{const ang=rate(+B.value)*(+T.value);last=Math.random()<P0(ang*D2R)?0:1;const o=document.getElementById("rmOut");o.textContent=last;o.className="outcome "+(last?"o":"z");upd();};
   B.oninput=T.oninput=()=>{last=null;const o=document.getElementById("rmOut");o.textContent="·";o.className="outcome";upd();};
@@ -540,16 +532,16 @@ function clockDial(g,cv,angDeg,o){
       line(g,x,Y(Math.min(Bmax,r.hi)),x,Y(Math.max(Bmin,r.lo)),C("zero"),2);line(g,x-6,Y(Math.min(Bmax,r.hi)),x+6,Y(Math.min(Bmax,r.hi)),C("zero"),2);line(g,x-6,Y(Math.max(Bmin,r.lo)),x+6,Y(Math.max(Bmin,r.lo)),C("zero"),2);
       g.fillStyle=C("zero");g.beginPath();g.arc(x,Y(Math.max(Bmin,Math.min(Bmax,r.est))),4,0,7);g.fill();
       axisText(g,r.N>=1000?(r.N/1000)+"k":r.N+"",x,A.b+12,"center","middle",C("faint"),9);});
-    axisText(g,"FIELD ESTIMATE WITH ERROR BAR, ONE PER RUN",A.l,A.t-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Field estimate with error bar, one per run",A.l,A.t-11,"left","middle",C("faint"),8.6);
     axisText(g,"looks per run →",A.r,A.b+27,"right","middle",C("faint"),9);
     if(!runs.length)axisText(g,"press Run and count",A.l+A.w/2,A.t+A.h/2,"center","middle",C("faint"),11);
     const r=runs[runs.length-1];
     document.getElementById("esread").innerHTML=r?
-      '<span class="k">last run</span>'+r.z.toLocaleString()+' zeros in '+r.N.toLocaleString()+' looks'+
-      '<br><span class="k">field estimate</span><span class="z">'+r.est.toFixed(1)+'</span> ± '+((r.hi-r.lo)/2).toFixed(1)+
-      '<br><span class="k">hidden field</span>'+hidden.toFixed(1)+
-      '<br><span class="k">rule of thumb</span>error ≈ 1 / (2√'+r.N.toLocaleString()+') = '+(100/(2*Math.sqrt(r.N))).toFixed(1)+'% on the probability'
-      :'<span class="k">status</span>a field is hidden. Pick a number of looks and run.';
+      '<span class="k">Last run</span>'+r.z.toLocaleString()+' zeros in '+r.N.toLocaleString()+' looks'+
+      '<br><span class="k">Field estimate</span><span class="z">'+r.est.toFixed(1)+'</span> ± '+((r.hi-r.lo)/2).toFixed(1)+
+      '<br><span class="k">Hidden field</span>'+hidden.toFixed(1)+
+      '<br><span class="k">Rule of thumb</span>error ≈ 1 / (2√'+r.N.toLocaleString()+') = '+(100/(2*Math.sqrt(r.N))).toFixed(1)+'% on the probability'
+      :'<span class="k">Status</span>a field is hidden. Pick a number of looks and run.';
   }
   document.getElementById("esRun").onclick=run;document.getElementById("esNew").onclick=newField;
   redraws.push(draw);newField();
@@ -567,9 +559,9 @@ function clockDial(g,cv,angDeg,o){
       {f:t=>0.5-0.5*Math.exp(-t/T2),col:C("phase"),w:1.2,dash:[4,3]},
       {f:t=>0.5*(1-Math.exp(-t/T2)*Math.cos(rate*t*D2R)),col:C("one"),w:2.4}]});
     document.getElementById("dcNzV").textContent=NZ.value+"%";
-    document.getElementById("dcread").innerHTML='<span class="k">the swings fade after about</span>'+(T2>1e8?"never, no noise":T2.toFixed(0)+" wait units")+
-      '<br><span class="k">best waiting time for a sensor</span><span class="p">'+(T2>1e8?"as long as you like":best.toFixed(0)+" wait units")+'</span>'+
-      '<br><span class="k">why not longer</span>more angle, but a shallower swing. Half the fade time is the sweet spot.';
+    document.getElementById("dcread").innerHTML='<span class="k">The swings fade after about</span>'+(T2>1e8?"never, no noise":T2.toFixed(0)+" wait units")+
+      '<br><span class="k">Best waiting time for a sensor</span><span class="p">'+(T2>1e8?"as long as you like":best.toFixed(0)+" wait units")+'</span>'+
+      '<br><span class="k">Why not longer</span>more angle, but a shallower swing. Half the fade time is the sweet spot.';
   }
   NZ.oninput=upd;redraws.push(upd);upd();
 })();

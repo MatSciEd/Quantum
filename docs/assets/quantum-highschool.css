@@ -2,21 +2,24 @@
    widgets. The hook and try-at-home boxes moved to quantum-firstyear.css, since every chapter uses them. Type sizes and spacing come from the shared stylesheets,
    so these pages look like the others. Loaded last. */
 details.teacher{margin:14px 0 0;border:1px dashed var(--rule-strong);border-radius:3px;background:transparent}
-details.teacher>summary{cursor:pointer;padding:7px 12px;font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);list-style:none;display:flex;gap:8px;align-items:center}
+details.teacher>summary{cursor:pointer;padding:7px 12px;color:var(--muted);list-style:none;display:flex;gap:8px;align-items:center}
 details.teacher>summary::-webkit-details-marker{display:none}
 details.teacher>summary::before{content:"+";color:var(--phase);font-weight:600}
 details.teacher[open]>summary::before{content:"\2212"}
 details.teacher>.tb{padding:2px 14px 12px;font-size:1rem;line-height:1.55;color:var(--ink-2);border-top:1px dashed var(--rule)}
 details.teacher>.tb b{color:var(--ink)}
 .coinrow{display:flex;flex-wrap:wrap;gap:5px}
-.coin{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",monospace;font-size:.837rem;font-weight:600;color:#fff;background:var(--faint)}
+.coin{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.837rem;font-weight:600;color:#fff;background:var(--faint)}
 .coin.z{background:var(--zero)}.coin.o{background:var(--one)}
 .bigpct{font-family:Archivo,sans-serif;font-weight:700;font-size:2.4rem;letter-spacing:-.02em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.bigpct small{font-family:"IBM Plex Mono",monospace;font-size:.837rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px;font-weight:400}
+.bigpct small{color:var(--muted);display:block;margin-top:6px;}
 .uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .use{border:1px solid var(--rule);border-radius:4px;background:var(--surface);padding:14px 16px}
 .use b{display:block;font-family:Archivo,sans-serif;font-size:1rem;color:var(--ink);margin-bottom:4px}
 .use small{display:block;font-size:1rem;color:var(--muted);line-height:1.45}
-.use .n{font-family:"IBM Plex Mono",monospace;font-size:.787rem;letter-spacing:.12em;text-transform:uppercase;color:var(--zero);display:block;margin-bottom:6px}
+.use .n{color:var(--zero);display:block;margin-bottom:6px}
 .stepper{display:flex;gap:6px;flex-wrap:wrap}
 .stepper button{flex:1 1 90px}
+/* labels, as in quantum.css */
+.bigpct small,.use .n{
+  font-family:var(--sans);font-weight:600;font-size:.86rem;letter-spacing:.01em}

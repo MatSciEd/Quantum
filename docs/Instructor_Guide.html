@@ -10,7 +10,7 @@
 <title>Instructor Guide</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
 <link rel="stylesheet" href="assets/quantum-firstyear.css">
@@ -58,7 +58,7 @@
     <div class="prose">
 <p>This guide goes with the fourteen chapters of MatSciEd Quantum. For each chapter it gives a short summary, notes on individual sections, and worked solutions to the problems at the end of the chapter. It is public, like the chapters, so students can use it to check their work.</p>
 <p>The book has four parts. Part 1, chapters 1 to 3, needs only high-school math. Part 2, chapters 4 to 6, adds trigonometry, vectors and complex numbers as it goes. Part 3, chapters 7 to 12, uses calculus from chapter 8 on. Part 4, chapters 13 and 14, is written for engineering readers. A course can start at chapter 1 or at chapter 4.</p>
-<p>Every section ends with a takeaway, and most have one or more worked examples and check-up questions. The check-ups give hints and keep each reader's answers in their own browser. Sections, examples, figures, display equations and problems are numbered by chapter, so Problem 8.2 is the second problem of chapter 8. A ★ marks a problem that takes more steps.</p>
+<p>Every section ends with a takeaway, and most have one or more worked examples and check-up questions. The check-ups give hints and keep each reader’s answers in their own browser. Sections, examples, figures, display equations and problems are numbered by chapter, so Problem 8.2 is the second problem of chapter 8. A ★ marks a problem that takes more steps.</p>
 <p>Every chapter has a hands-on experiment, headed <i>Try this at home</i> or <i>Try this with friends</i>, that needs only everyday things. Each can also serve as a class demonstration or a short lab.</p>
     </div>
   </div></div>
@@ -77,25 +77,25 @@
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Count how many patterns a row of bits can hold.</li>
-        <li>Turn the height of a qubit's arrow into the probability of reading 0.</li>
+        <li>Turn the height of a qubit’s arrow into the probability of reading 0.</li>
         <li>Explain why looking at a qubit changes it.</li>
         <li>Show with one turn that two arrows of the same height can still be different.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s1">Section 1.1</a></dt><dd>This section establishes n bits ↔ 2<sup>n</sup> states, which is the baseline that section 1.6 and chapter 2 contrast against. The binary-to-decimal readout is optional. What matters is the doubling rule, since students will need it when the chapter states that n qubits require 2<sup>n</sup> numbers to describe. There is no probability yet. The switches are deterministic on purpose.</dd>
-      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s2">Section 1.2</a></dt><dd>A Bernoulli trial with bias p. The point to land is the separation between the parameter (p, continuous, never directly observed) and the outcome (0 or 1). The Bloch vector's height in section 1.3 plays the role of p. The row of a hundred coins also seeds the idea, used in chapter 3, that estimating p to precision ε costs about 1/ε² trials.</dd>
-      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s3">Section 1.3</a></dt><dd>This is the Bloch sphere with the phase suppressed until section 1.6. The height rule P(0) = (1 + cos θ)/2 is exactly cos²(θ/2) by the half-angle identity, and is chosen since it needs no half angle and can be read off a ruler. The state is |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩ with real amplitudes. The word "sphere" rather than "circle" is deliberate, so that the second angle has somewhere to go later. The pole convention is the one used in quantum computing. |0⟩ is the +1 eigenstate of Z and sits at the north pole, and for superconducting and trapped-ion qubits it is the ground state. Texts on magnetic resonance and on the optical Bloch equations often put the ground state at the south pole instead. Students coming from digital logic expect 1 to be "high," and the note in section 1.3 heads that off.</dd>
-      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s4">Section 1.4</a></dt><dd>The projective measurement postulate, presented as a game mechanic rather than a mystery. Two things students commonly get wrong are addressed by the two buttons. A repeated measurement gives the same result (the state has collapsed onto an eigenstate), and the statistics of many prepare-and-measure cycles recover the height rule. Avoid the phrase "the qubit is 0 and 1 at the same time." The arrow picture makes it unnecessary.</dd>
-      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s5">Section 1.5</a></dt><dd>Flip is the Pauli X gate (a π rotation about x). Tip sideways is the Hadamard (a π rotation about the axis halfway between x and z, which carries a pole to the equator). Quarter turn is the S gate (a π/2 rotation about z). Two S gates make a Z, and H·Z·H = X, which is the puzzle under the figure of section 1.5. All single-qubit gates are rotations since they must preserve the length of the state vector. The circuit strip records the sequence in the usual left-to-right notation.</dd>
-      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s6">Section 1.6</a></dt><dd>The azimuthal angle φ, the relative phase between the two amplitudes. |+⟩ and |−⟩ are indistinguishable under a Z-basis measurement and become |0⟩ and |1⟩ after a Hadamard. This is the entire mechanism behind interference in chapter 2, so it is worth slowing down here. Students should leave with the picture that a measurement reads latitude only, and that longitude is accessed by rotating first.</dd>
+      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s1">Section 1.1</a></dt><dd>This section establishes <var>n</var> bits ↔ 2<sup><var>n</var></sup> states, which is the baseline that section 1.6 and chapter 2 contrast against. The binary-to-decimal readout is optional. What matters is the doubling rule, since students will need it when the chapter states that <var>n</var> qubits require 2<sup><var>n</var></sup> numbers to describe. There is no probability yet. The switches are deterministic on purpose.</dd>
+      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s2">Section 1.2</a></dt><dd>A Bernoulli trial with bias <var>p</var>. The point to land is the separation between the parameter (<var>p</var>, continuous, never directly observed) and the outcome (0 or 1). The Bloch vector’s height in section 1.3 plays the role of <var>p</var>. The row of a hundred coins also seeds the idea, used in chapter 3, that estimating <var>p</var> to precision <var>ε</var> costs about 1/<var>ε</var>² trials.</dd>
+      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s3">Section 1.3</a></dt><dd>This is the Bloch sphere with the phase suppressed until section 1.6. The height rule P(0) = (1 + cos <var>θ</var>)/2 is exactly cos²(<var>θ</var>/2) by the half-angle identity, and is chosen since it needs no half angle and can be read off a ruler. The state is |<var>ψ</var>⟩ = cos(<var>θ</var>/2)|0⟩ + sin(<var>θ</var>/2)|1⟩ with real amplitudes. The word “sphere” rather than “circle” is deliberate, so that the second angle has somewhere to go later. The pole convention is the one used in quantum computing. |0⟩ is the +1 eigenstate of Z and sits at the north pole, and for superconducting and trapped-ion qubits it is the ground state. Texts on magnetic resonance and on the optical Bloch equations often put the ground state at the south pole instead. Students coming from digital logic expect 1 to be “high,” and the note in section 1.3 heads that off.</dd>
+      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s4">Section 1.4</a></dt><dd>The projective measurement postulate, presented as a game mechanic rather than a mystery. Two things students commonly get wrong are addressed by the two buttons. A repeated measurement gives the same result (the state has collapsed onto an eigenstate), and the statistics of many prepare-and-measure cycles recover the height rule. Avoid the phrase “the qubit is 0 and 1 at the same time.” The arrow picture makes it unnecessary.</dd>
+      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s5">Section 1.5</a></dt><dd>Flip is the Pauli X gate (a π rotation about <var>x</var>). Tip sideways is the Hadamard (a π rotation about the axis halfway between <var>x</var> and <var>z</var>, which carries a pole to the equator). Quarter turn is the S gate (a π/2 rotation about <var>z</var>). Two S gates make a Z, and H·Z·H = X, which is the puzzle under the figure of section 1.5. All single-qubit gates are rotations since they must preserve the length of the state vector. The circuit strip records the sequence in the usual left-to-right notation.</dd>
+      <dt><a href="HS1_From_a_Bit_to_a_Qubit.html#s6">Section 1.6</a></dt><dd>The azimuthal angle <var>φ</var>, the relative phase between the two amplitudes. <span class="nb">|+⟩</span> and <span class="nb">|−⟩</span> are indistinguishable under a Z-basis measurement and become |0⟩ and |1⟩ after a Hadamard. This is the entire mechanism behind interference in chapter 2, so it is worth slowing down here. Students should leave with the picture that a measurement reads latitude only, and that longitude is accessed by rotating first.</dd>
     </dl>
     <h3 class="gh" id="sol1">Solutions to the problems</h3>
     <div class="worked" id="p1-1">
       <div class="wh"><b>Problem 1.1</b> · section 1.1</div>
       <div class="wq"><p>A phone screen has 2 million pixels, and the color of each pixel is stored in 24 bits. How many bits does one screenful take? How many different colors can one pixel show?</p></div>
       <ol class="steps">
-        <li>One screenful is 2,000,000 × 24 = 48,000,000 bits, which is 48 million bits.</li>
+        <li>One screenful is 2,000,000 × 24 = 48,000,000 bits, which is 48 million bits.</li>
         <li>Each extra bit doubles the number of patterns, so 24 bits give 2<sup>24</sup> = 16,777,216 patterns. Each pattern is one color.</li>
       </ol>
       <p class="wa">48 million bits per screen, and about 16.8 million colors per pixel.</p>
@@ -104,7 +104,7 @@
       <div class="wh"><b>Problem 1.2</b> · section 1.2</div>
       <div class="wq"><p>Two students flip the same coin. One gets 6 heads in 10 flips. The other gets 520 heads in 1000 flips. What does each estimate for the probability of heads? Which estimate do you trust more, and why?</p></div>
       <ol class="steps">
-        <li>The first estimate is 6/10 = 0.60. The second is 520/1000 = 0.52.</li>
+        <li>The first estimate is 6/10 = 0.60. The second is 520/1000 = 0.52.</li>
         <li>A pile of 10 flips often lands far from the true share. The home experiment in section 1.7 gives counts such as 3 or 7 out of 10 for a fair coin.</li>
         <li>A pile of 1000 flips lands much closer, so 0.52 is the better estimate.</li>
       </ol>
@@ -125,8 +125,8 @@
       <div class="wh"><b>Problem 1.4</b> ★ · section 1.4</div>
       <div class="wq"><p>You are given 1000 qubits, all prepared the same way, but you are not told the tilt. You look at each one once and get 100 zeros. What is the height of the arrows, and what is their tilt? What would a second look at each qubit give?</p></div>
       <ol class="steps">
-        <li>The probability of 0 is about 100/1000 = 0.1.</li>
-        <li>From (1 + height)/2 = 0.1, the height is 2 × 0.1 − 1 = −0.8.</li>
+        <li>The probability of 0 is about 100/1000 = 0.1.</li>
+        <li>From (1 + height)/2 = 0.1, the height is 2 × 0.1 − 1 = −0.8.</li>
         <li>The tilt whose cosine is −0.8 is about 143°.</li>
         <li>After the first look every arrow points at its answer. The 100 qubits that read 0 read 0 again, and the other 900 read 1 again.</li>
       </ol>
@@ -139,7 +139,7 @@
         <li>Tip sideways takes the arrow from straight up to toward-you, on the equator.</li>
         <li>One quarter turn around the vertical axis moves it a quarter of the way around the equator, so it now points to your left or right.</li>
         <li>Tip sideways leaves the left-right line on the equator, as section 1.6 explains. The arrow stays at height 0.</li>
-        <li>So the probability of 0 is (1 + 0)/2 = 0.5. Two quarter turns gave a certain 1, and one quarter turn gives a coin.</li>
+        <li>So the probability of 0 is (1 + 0)/2 = 0.5. Two quarter turns gave a certain 1, and one quarter turn gives a coin.</li>
       </ol>
       <p class="wa">0.5, a fair coin.</p>
     </div>
@@ -155,7 +155,7 @@
     </div>
   </div>
   <div class="body"><div></div><div class="col">
-    <div class="prose"><p>The hidden direction of chapter 1 becomes the phase of a wave. The chapter builds a two-road interferometer out of two tip-sideways turns and then runs Grover's search on four boxes with scores that can be negative. Only real amplitudes with signs are used.</p></div>
+    <div class="prose"><p>The hidden direction of chapter 1 becomes the phase of a wave. The chapter builds a two-road interferometer out of two tip-sideways turns and then runs Grover’s search on four boxes with scores that can be negative. Only real amplitudes with signs are used.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Predict when two waves add up and when they cancel.</li>
@@ -165,11 +165,11 @@
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s1">Section 2.1</a></dt><dd>Superposition of two sinusoids of equal amplitude, sin(x) + sin(x + φ) = 2 cos(φ/2) sin(x + φ/2). The envelope 2 cos(φ/2) is what the readout reports. The important idea for what follows is that a phase is an angle and that 180° means cancellation. Students who know the identity can verify the readout. Those who do not can read it off the picture.</dd>
-      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s2">Section 2.2</a></dt><dd>The state (|0⟩ + e<sup>iφ</sup>|1⟩)/√2 with φ the azimuth of the Bloch vector. The wave drawn is cos(x + φ), a visual stand-in for the complex amplitude e<sup>iφ</sup>. It is a metaphor with a precise core. Relative phases between amplitudes combine exactly as phases of interfering waves, which is the content of section 2.3.</dd>
-      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s3">Section 2.3</a></dt><dd>The Mach–Zehnder interferometer, or equivalently the circuit H · R<sub>z</sub>(φ) · H. Output probability P(0) = cos²(φ/2) = (1 + cos φ)/2. The which-path point under the figure is the standard argument that the superposition is physical, since removing one arm destroys the interference. The word "score" is introduced here and made precise in section 2.4 as the amplitude.</dd>
-      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s4">Section 2.4</a></dt><dd>Real amplitudes for a two-qubit state, with the Born rule P = |a|². The bench renormalizes after each drag so that Σ a² = 1 is always visible. Complex phases are suppressed. Every example in this chapter, including Grover on four items, needs only real amplitudes with signs, which is a deliberate simplification that loses nothing for these cases.</dd>
-      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s5">Section 2.5</a></dt><dd>Grover's algorithm for N = 4, M = 1, which is exact after one iteration since ⌊(π/4)√4⌋ = 1. The oracle is a phase flip on the marked state and the diffusion operator 2|s⟩⟨s| − I is the "inversion about the mean". For larger N the speedup is √N, not exponential, and students should hear that. The 2.25 figure is the expected number of sequential openings with four boxes, (1 + 2 + 3 + 3)/4.</dd>
+      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s1">Section 2.1</a></dt><dd>Superposition of two sinusoids of equal amplitude, sin(<var>x</var>) + sin(<var>x</var> + <var>φ</var>) = 2 cos(<var>φ</var>/2) sin(<var>x</var> + <var>φ</var>/2). The envelope 2 cos(<var>φ</var>/2) is what the readout reports. The important idea for what follows is that a phase is an angle and that 180° means cancellation. Students who know the identity can verify the readout. Those who do not can read it off the picture.</dd>
+      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s2">Section 2.2</a></dt><dd>The state (|0⟩ + e<sup>i<var>φ</var></sup>|1⟩)/√2 with <var>φ</var> the azimuth of the Bloch vector. The wave drawn is cos(<var>x</var> + <var>φ</var>), a visual stand-in for the complex amplitude e<sup>i<var>φ</var></sup>. It is a metaphor with a precise core. Relative phases between amplitudes combine exactly as phases of interfering waves, which is the content of section 2.3.</dd>
+      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s3">Section 2.3</a></dt><dd>The Mach–Zehnder interferometer, or equivalently the circuit H · R<sub><var>z</var></sub>(<var>φ</var>) · H. Output probability P(0) = cos²(<var>φ</var>/2) = (1 + cos <var>φ</var>)/2. The which-path point under the figure is the standard argument that the superposition is physical, since removing one arm destroys the interference. The word “score” is introduced here and made precise in section 2.4 as the amplitude.</dd>
+      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s4">Section 2.4</a></dt><dd>Real amplitudes for a two-qubit state, with the Born rule P = |<var>a</var>|². The bench renormalizes after each drag so that Σ <var>a</var>² = 1 is always visible. Complex phases are suppressed. Every example in this chapter, including Grover on four items, needs only real amplitudes with signs, which is a deliberate simplification that loses nothing for these cases.</dd>
+      <dt><a href="HS2_Finding_an_Answer_with_Waves.html#s5">Section 2.5</a></dt><dd>Grover’s algorithm for <var>N</var> = 4, M = 1, which is exact after one iteration since ⌊(π/4)√4⌋ = 1. The oracle is a phase flip on the marked state and the diffusion operator 2|s⟩⟨s| − I is the “inversion about the mean”. For larger <var>N</var> the speedup is √<var>N</var>, not exponential, and students should hear that. The 2.25 figure is the expected number of sequential openings with four boxes, (1 + 2 + 3 + 3)/4.</dd>
     </dl>
     <h3 class="gh" id="sol2">Solutions to the problems</h3>
     <div class="worked" id="p2-1">
@@ -186,7 +186,7 @@
       <div class="wh"><b>Problem 2.2</b> · section 2.2</div>
       <div class="wq"><p>Arrow A has a phase of 30°, and arrow B has a phase of 210°. What is the difference between their phases? When their waves meet, do they add or cancel?</p></div>
       <ol class="steps">
-        <li>The difference is 210° − 30° = 180°.</li>
+        <li>The difference is 210° − 30° = 180°.</li>
         <li>A difference of 180° is half a cycle, so where one wave rises the other falls by the same amount. They cancel.</li>
       </ol>
       <p class="wa">180°, so they cancel.</p>
@@ -197,7 +197,7 @@
       <ol class="steps">
         <li>cos(delay) is 1, 0, −1, 0 and 1 at these delays.</li>
         <li>So the probability of detector 0 is 1, 0.5, 0, 0.5 and 1.</li>
-        <li>Each detector fires half the time where cos(delay) = 0, at 90° and 270°.</li>
+        <li>Each detector fires half the time where cos(delay) = 0, at 90° and 270°.</li>
       </ol>
       <p class="wa">1, 0.5, 0, 0.5, 1. Half and half at 90° and 270°.</p>
     </div>
@@ -207,7 +207,7 @@
       <ol class="steps">
         <li>The probabilities of the first three are 0.36, 0.36 and 0.16, which add to 0.88.</li>
         <li>The fourth probability must make the total 1, so it is 0.12.</li>
-        <li>The fourth score times itself is 0.12, so the score is √0.12 ≈ 0.35 or −0.35. Both give the same probability.</li>
+        <li>The fourth score times itself is 0.12, so the score is √0.12 ≈ 0.35 or −0.35. Both give the same probability.</li>
       </ol>
       <p class="wa">About 0.35 or −0.35.</p>
     </div>
@@ -216,8 +216,8 @@
       <div class="wq"><p>In the four-box search, run the two moves a second time. Start from the scores after the first round, 0 for each empty box and 1 for the prize. What is the probability of the prize now?</p></div>
       <ol class="steps">
         <li>The machine flips the prize score to −1. The scores are 0, 0, 0 and −1, and their average is −0.25.</li>
-        <li>Flipping about the average moves each score to 2 × (−0.25) − score. Each empty box goes to −0.5, and the prize goes to −0.5 + 1 = 0.5.</li>
-        <li>The prize probability is 0.5 × 0.5 = 0.25, and each empty box also has 0.25.</li>
+        <li>Flipping about the average moves each score to 2 × (−0.25) − score. Each empty box goes to −0.5, and the prize goes to −0.5 + 1 = 0.5.</li>
+        <li>The prize probability is 0.5 × 0.5 = 0.25, and each empty box also has 0.25.</li>
         <li>A second round undoes most of the first. The search must stop after the right number of rounds.</li>
       </ol>
       <p class="wa">0.25, down from 1.</p>
@@ -237,26 +237,26 @@
     <div class="prose"><p>The same interferometer, with the delay set by a field instead of by the reader. The chapter turns the stopwatch experiment into a sensor, adds the square-root rule for counting, and ends with the coherence time. It closes part 1.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
-        <li>Explain how a field turns a qubit's arrow like a clock hand.</li>
+        <li>Explain how a field turns a qubit’s arrow like a clock hand.</li>
         <li>Use the stopwatch experiment to turn a measured probability into a field.</li>
         <li>Say how many repeats a given precision needs.</li>
         <li>Explain why there is a best waiting time, and name sensors already in use.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="HS3_A_Qubit_as_a_Sensor.html#s1">Section 3.1</a></dt><dd>Larmor precession. The Bloch vector rotates about the field axis at ω = γB, with γ/2π ≈ 28 GHz/T for a free electron and about 42.6 MHz/T for a proton. The dial is the equatorial plane of the Bloch sphere, so its angle is the phase φ from chapter 1. Precession, not alignment, is the point students most often miss, since a compass needle is the only field-following object they have handled.</dd>
-      <dt><a href="HS3_A_Qubit_as_a_Sensor.html#s2">Section 3.2</a></dt><dd>This is the Ramsey sequence, a π/2 pulse, free evolution for τ, a second π/2 pulse, and a measurement. P(0) = cos²(γBτ/2) = (1 + cos γBτ)/2. It is the H · R<sub>z</sub>(φ) · H circuit of chapter 2, with a phase of size γBτ set by the environment. Its sign depends on conventions and does not change P. The cesium fountain clocks that define the second run exactly this sequence and adjust their oscillator until the fringe sits at its steepest point. Field units on the bench are relative. The footer of section 3.1 gives the real scale.</dd>
-      <dt><a href="HS3_A_Qubit_as_a_Sensor.html#s3">Section 3.3</a></dt><dd>Binomial statistics. The standard error of an estimated probability is √(p(1−p)/N), at most 1/(2√N). Propagated through the fringe at its steepest point, the phase uncertainty is 1/√N radians, which is the standard quantum limit. The bench biases the hidden field so the operating point sits on a steep part of the fringe. A real sensor does this deliberately. Entangled sensors can beat 1/√N, but that is beyond this chapter.</dd>
-      <dt><a href="HS3_A_Qubit_as_a_Sensor.html#s4">Section 3.4</a></dt><dd>Dephasing. Without an echo the decay time of the fringes is called T<sub>2</sub>*. If the fringe contrast decays as e<sup>−τ/T₂*</sup>, the best interrogation time for sensitivity is τ = T<sub>2</sub>*/2, and the same holds for a Gaussian decay e<sup>−(τ/T₂*)²</sup>. Chapter 14, <em>Why a Qubit Forgets</em>, develops this fully, including why fast-moving surroundings are less harmful than slow ones and how a spin echo undoes slow noise.</dd>
+      <dt><a href="HS3_A_Qubit_as_a_Sensor.html#s1">Section 3.1</a></dt><dd>Larmor precession. The Bloch vector rotates about the field axis at <var>ω</var> = <var>γB</var>, with <var>γ</var>/2π ≈ 28 GHz/T for a free electron and about 42.6 MHz/T for a proton. The dial is the equatorial plane of the Bloch sphere, so its angle is the phase <var>φ</var> from chapter 1. Precession, not alignment, is the point students most often miss, since a compass needle is the only field-following object they have handled.</dd>
+      <dt><a href="HS3_A_Qubit_as_a_Sensor.html#s2">Section 3.2</a></dt><dd>This is the Ramsey sequence, a π/2 pulse, free evolution for <var>τ</var>, a second π/2 pulse, and a measurement. P(0) = cos²(<var>γBτ</var>/2) = (1 + cos <var>γBτ</var>)/2. It is the H · R<sub><var>z</var></sub>(<var>φ</var>) · H circuit of chapter 2, with a phase of size <var>γBτ</var> set by the environment. Its sign depends on conventions and does not change P. The cesium fountain clocks that define the second run exactly this sequence and adjust their oscillator until the fringe sits at its steepest point. Field units on the bench are relative. The footer of section 3.1 gives the real scale.</dd>
+      <dt><a href="HS3_A_Qubit_as_a_Sensor.html#s3">Section 3.3</a></dt><dd>Binomial statistics. The standard error of an estimated probability is √(<var>p</var>(1−<var>p</var>)/<var>N</var>), at most 1/(2√<var>N</var>). Propagated through the fringe at its steepest point, the phase uncertainty is 1/√<var>N</var> radians, which is the standard quantum limit. The bench biases the hidden field so the operating point sits on a steep part of the fringe. A real sensor does this deliberately. Entangled sensors can beat 1/√<var>N</var>, but that is beyond this chapter.</dd>
+      <dt><a href="HS3_A_Qubit_as_a_Sensor.html#s4">Section 3.4</a></dt><dd>Dephasing. Without an echo the decay time of the fringes is called T<sub>2</sub>*. If the fringe contrast decays as e<sup>−<var>τ</var>/T₂*</sup>, the best interrogation time for sensitivity is <var>τ</var> = T<sub>2</sub>*/2, and the same holds for a Gaussian decay e<sup>−(<var>τ</var>/T₂*)²</sup>. Chapter 14, <em>Why a Qubit Forgets</em>, develops this fully, including why fast-moving surroundings are less harmful than slow ones and how a spin echo undoes slow noise.</dd>
     </dl>
     <h3 class="gh" id="sol3">Solutions to the problems</h3>
     <div class="worked" id="p3-1">
       <div class="wh"><b>Problem 3.1</b> · section 3.1</div>
-      <div class="wq"><p>A proton's hand goes round about 42.6 million times per second per tesla. How fast does it turn in a 3-tesla hospital MRI magnet? How much faster does an electron turn in the same magnet?</p></div>
+      <div class="wq"><p>A proton’s hand goes round about 42.6 million times per second per tesla. How fast does it turn in a 3-tesla hospital MRI magnet? How much faster does an electron turn in the same magnet?</p></div>
       <ol class="steps">
-        <li>The proton turns 42,600,000 × 3 ≈ 128,000,000 times per second, 128 million.</li>
-        <li>The electron turns 28,000,000,000 × 3 = 84 billion times per second.</li>
-        <li>The ratio is 28,000,000,000/42,600,000 ≈ 660.</li>
+        <li>The proton turns 42,600,000 × 3 ≈ 128,000,000 times per second, 128 million.</li>
+        <li>The electron turns 28,000,000,000 × 3 = 84 billion times per second.</li>
+        <li>The ratio is 28,000,000,000/42,600,000 ≈ 660.</li>
       </ol>
       <p class="wa">About 128 million turns per second. The electron turns about 660 times faster.</p>
     </div>
@@ -264,8 +264,8 @@
       <div class="wh"><b>Problem 3.2</b> · section 3.2</div>
       <div class="wq"><p>In the stopwatch experiment the hand turns 250,000 times per second. What is the probability of reading 0 after waits of 1, 2 and 4 millionths of a second? After what wait does the probability first return to 100 percent?</p></div>
       <ol class="steps">
-        <li>In 1 millionth of a second the hand turns 250,000 × 0.000001 = 0.25 turn, which is 90°.</li>
-        <li>Eq. (3.1) gives (1 + cos 90°)/2 = 0.5. After 2 millionths the angle is 180° and the probability is 0. After 4 millionths it is 360° and the probability is 1.</li>
+        <li>In 1 millionth of a second the hand turns 250,000 × 0.000001 = 0.25 turn, which is 90°.</li>
+        <li>Eq. (3.1) gives (1 + cos 90°)/2 = 0.5. After 2 millionths the angle is 180° and the probability is 0. After 4 millionths it is 360° and the probability is 1.</li>
         <li>The probability first returns to 1 after one full turn, at 4 millionths of a second.</li>
       </ol>
       <p class="wa">0.5, 0 and 1. It first returns to 100 percent at 4 millionths of a second.</p>
@@ -274,14 +274,14 @@
       <div class="wh"><b>Problem 3.3</b> · section 3.3</div>
       <div class="wq"><p>A sensor measures a probability of 0.62 from 400 looks. How large is the error on that probability? How many looks would halve the error?</p></div>
       <ol class="steps">
-        <li>The error is about 1/(2√N) = 1/(2 × 20) = 0.025, so the result is 0.62 ± 0.025.</li>
-        <li>Halving the error needs √N twice as large, so N four times as large, 1600 looks.</li>
+        <li>The error is about 1/(2√<var>N</var>) = 1/(2 × 20) = 0.025, so the result is 0.62 ± 0.025.</li>
+        <li>Halving the error needs √<var>N</var> twice as large, so <var>N</var> four times as large, 1600 looks.</li>
       </ol>
       <p class="wa">About 0.025, and 1600 looks to halve it.</p>
     </div>
     <div class="worked" id="p3-4">
       <div class="wh"><b>Problem 3.4</b> · section 3.4</div>
-      <div class="wq"><p>A qubit's coherence time is 10 millionths of a second. A designer proposes waiting a full thousandth of a second in every run, since the hand then turns 100 times further. What goes wrong?</p></div>
+      <div class="wq"><p>A qubit’s coherence time is 10 millionths of a second. A designer proposes waiting a full thousandth of a second in every run, since the hand then turns 100 times further. What goes wrong?</p></div>
       <ol class="steps">
         <li>A thousandth of a second is 100 coherence times.</li>
         <li>Long before that, the noise from nearby atoms has scrambled the hidden direction. The swings in the probability have faded away.</li>
@@ -295,7 +295,7 @@
       <ol class="steps">
         <li>Each second it is off by 1/9,192,631,770 of a second, about 1.1 × 10<sup>−10</sup> s.</li>
         <li>A year has about 31,557,600 seconds.</li>
-        <li>The total error is 31,557,600/9,192,631,770 ≈ 0.0034 s.</li>
+        <li>The total error is 31,557,600/9,192,631,770 ≈ 0.0034 s.</li>
       </ol>
       <p class="wa">About 3.4 thousandths of a second per year.</p>
     </div>
@@ -311,7 +311,7 @@
     </div>
   </div>
   <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 4 restarts the subject with numbers. Polarized light gives Malus's law, which read one photon at a time turns cos<sup>2</sup>α from an intensity fraction into a probability. From there the chapter builds the state a|0⟩ + b|1⟩, measurement along any direction, complex amplitudes and the Bloch sphere. Trigonometry, vectors and complex numbers are introduced where they are needed.</p></div>
+    <div class="prose"><p>Chapter 4 restarts the subject with numbers. Polarized light gives Malus’s law, which read one photon at a time turns cos<sup>2</sup><var>α</var> from an intensity fraction into a probability. From there the chapter builds the state <var>a</var>|0⟩ + <var>b</var>|1⟩, measurement along any direction, complex amplitudes and the Bloch sphere. Trigonometry, vectors and complex numbers are introduced where they are needed.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Describe a qubit as an arrow of length one, and say what each part of the arrow means.</li>
@@ -321,19 +321,19 @@
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="FY1_The_Qubit_and_Measurement.html#s2">Section 4.2</a></dt><dd>The difference between a probability and a measured frequency carries the whole book. The spread √(N p (1 − p)) returns in chapters 3, 6 and 13 as the 1/√N rule, so it is worth one worked example in class. Problem 4.1 practices it.</dd>
+      <dt><a href="FY1_The_Qubit_and_Measurement.html#s2">Section 4.2</a></dt><dd>The difference between a probability and a measured frequency carries the whole book. The spread √(<var>N</var> <var>p</var> (1 − <var>p</var>)) returns in chapters 3, 6 and 13 as the 1/√<var>N</var> rule, so it is worth one worked example in class. Problem 4.1 practices it.</dd>
       <dt><a href="FY1_The_Qubit_and_Measurement.html#s3">Section 4.3</a></dt><dd>Figure 4.2 is live on screen. Students can drag the second filter or press Turn it slowly. Ask the class to predict how bright the overlap is at 45° before anyone turns it, then check with the readout, which gives 50 percent of the light through one filter.</dd>
       <dt><a href="FY1_The_Qubit_and_Measurement.html#s6">Section 4.6</a></dt><dd>Example 4.8, light through polarizers at 0°, 30° and 90°, is the result the section builds toward. Ask for a prediction before showing it. A third filter placed between crossed polarizers lets light through, and Eq. (4.4) says why.</dd>
-      <dt><a href="FY1_The_Qubit_and_Measurement.html#s7">Section 4.7</a></dt><dd>Complex numbers enter only as arrows in a plane. A reader who has not met e<sup>iφ</sup> can still follow section 4.8 by working with the angle alone.</dd>
-      <dt><a href="FY1_The_Qubit_and_Measurement.html#s8">Section 4.8</a></dt><dd>The polar angle θ on the sphere is twice the polarization angle α, as the last check-up asks. The factor of 2 is worth a minute at the board. Perpendicular polarizations are 90° apart in the lab and 180° apart on the sphere.</dd>
+      <dt><a href="FY1_The_Qubit_and_Measurement.html#s7">Section 4.7</a></dt><dd>Complex numbers enter only as arrows in a plane. A reader who has not met e<sup>i<var>φ</var></sup> can still follow section 4.8 by working with the angle alone.</dd>
+      <dt><a href="FY1_The_Qubit_and_Measurement.html#s8">Section 4.8</a></dt><dd>The polar angle <var>θ</var> on the sphere is twice the polarization angle <var>α</var>, as the last check-up asks. The factor of 2 is worth a minute at the board. Perpendicular polarizations are 90° apart in the lab and 180° apart on the sphere.</dd>
     </dl>
     <h3 class="gh" id="sol4">Solutions to the problems</h3>
     <div class="worked" id="p4-1">
       <div class="wh"><b>Problem 4.1</b> · section 4.2</div>
       <div class="wq"><p>A detector should click with probability 0.30. In 1000 trials, what are the expected count and the spread? One run gives 345 clicks. Is that surprising?</p></div>
       <ol class="steps">
-        <li>The expected count is N p = 1000 × 0.30 = 300.</li>
-        <li>The spread is √(N p (1 − p)) = √(1000 × 0.30 × 0.70) = √210 ≈ 14.5.</li>
+        <li>The expected count is <var>N</var> <var>p</var> = 1000 × 0.30 = 300.</li>
+        <li>The spread is √(<var>N</var> <var>p</var> (1 − <var>p</var>)) = √(1000 × 0.30 × 0.70) = √210 ≈ 14.5.</li>
         <li>345 is 45 above the expected count, about 3.1 spreads. Counts that far out are rare, so either the run was unlucky or the probability is not 0.30.</li>
       </ol>
       <p class="wa">300 ± 14.5. Yes, 345 is about 3 spreads high.</p>
@@ -342,9 +342,9 @@
       <div class="wh"><b>Problem 4.2</b> · section 4.3</div>
       <div class="wq"><p>Vertically polarized light passes four polarizers in a row, at 22.5°, 45°, 67.5° and 90° from vertical. What fraction of the intensity gets through? What gets through a single polarizer at 90°?</p></div>
       <ol class="steps">
-        <li>Each step turns the polarization by 22.5°, so each polarizer passes cos<sup>2</sup>(22.5°) = 0.854 of what reaches it, by Eq. (4.2).</li>
+        <li>Each step turns the polarization by 22.5°, so each polarizer passes cos<sup>2</sup>(22.5°) = 0.854 of what reaches it, by Eq. (4.2).</li>
         <li>After four polarizers the fraction is 0.854<sup>4</sup> ≈ 0.53.</li>
-        <li>A single polarizer at 90° passes cos<sup>2</sup>(90°) = 0. Small steps let the light turn with the filters.</li>
+        <li>A single polarizer at 90° passes cos<sup>2</sup>(90°) = 0. Small steps let the light turn with the filters.</li>
       </ol>
       <p class="wa">About 53 percent through four, and none through one.</p>
     </div>
@@ -352,41 +352,41 @@
       <div class="wh"><b>Problem 4.3</b> · section 4.4</div>
       <div class="wq"><p>A beam of 10,000 photons per second, polarized at 0°, meets a polarizer at 70°. How many photons pass in one second, and how large is the spread from one second to the next?</p></div>
       <ol class="steps">
-        <li>Each photon passes with probability cos<sup>2</sup>(70°) = 0.117.</li>
-        <li>The expected count is 10,000 × 0.117 ≈ 1170 per second.</li>
-        <li>The spread is √(10,000 × 0.117 × 0.883) ≈ 32.</li>
+        <li>Each photon passes with probability cos<sup>2</sup>(70°) = 0.117.</li>
+        <li>The expected count is 10,000 × 0.117 ≈ 1170 per second.</li>
+        <li>The spread is √(10,000 × 0.117 × 0.883) ≈ 32.</li>
       </ol>
       <p class="wa">About 1170 ± 32 photons per second.</p>
     </div>
     <div class="worked" id="p4-4">
       <div class="wh"><b>Problem 4.4</b> · section 4.5</div>
-      <div class="wq"><p>A photon is polarized at 20° from horizontal. Write its state as a|0⟩ + b|1⟩. What is the probability that a polarizing beam splitter sends it out the side, as outcome 1?</p></div>
+      <div class="wq"><p>A photon is polarized at 20° from horizontal. Write its state as <var>a</var>|0⟩ + <var>b</var>|1⟩. What is the probability that a polarizing beam splitter sends it out the side, as outcome 1?</p></div>
       <ol class="steps">
-        <li>By Eq. (4.3), a = cos 20° = 0.940 and b = sin 20° = 0.342.</li>
-        <li>The state is 0.940|0⟩ + 0.342|1⟩, and a<sup>2</sup> + b<sup>2</sup> = 0.883 + 0.117 = 1.</li>
-        <li>Outcome 1 has probability b<sup>2</sup> = 0.117.</li>
+        <li>By Eq. (4.3), <var>a</var> = cos 20° = 0.940 and <var>b</var> = sin 20° = 0.342.</li>
+        <li>The state is 0.940|0⟩ + 0.342|1⟩, and <var>a</var><sup>2</sup> + <var>b</var><sup>2</sup> = 0.883 + 0.117 = 1.</li>
+        <li>Outcome 1 has probability <var>b</var><sup>2</sup> = 0.117.</li>
       </ol>
       <p class="wa">0.940|0⟩ + 0.342|1⟩, and 11.7 percent.</p>
     </div>
     <div class="worked" id="p4-5">
       <div class="wh"><b>Problem 4.5</b> · section 4.6</div>
-      <div class="wq"><p>Find the magnitude and phase of z = −1 + i√3. A qubit is in the state (|0⟩ + e<sup>i·120°</sup>|1⟩)/√2. What are P(0) and P(1)?</p></div>
+      <div class="wq"><p>Find the magnitude and phase of <var>z</var> = −1 + i√3. A qubit is in the state (|0⟩ + e<sup>i·120°</sup>|1⟩)/√2. What are <var>P</var>(0) and <var>P</var>(1)?</p></div>
       <ol class="steps">
-        <li>|z| = √((−1)<sup>2</sup> + 3) = √4 = 2.</li>
+        <li>|<var>z</var>| = √((−1)<sup>2</sup> + 3) = √4 = 2.</li>
         <li>The arrow points into the upper left, at an angle whose tangent is √3/(−1). That angle is 120°.</li>
-        <li>Both amplitudes of the qubit have magnitude 1/√2, so P(0) = P(1) = ½. The phase of 120° changes neither.</li>
+        <li>Both amplitudes of the qubit have magnitude 1/√2, so <var>P</var>(0) = <var>P</var>(1) = ½. The phase of 120° changes neither.</li>
       </ol>
-      <p class="wa">|z| = 2 and phase 120°. P(0) = P(1) = 0.5.</p>
+      <p class="wa">|<var>z</var>| = 2 and phase 120°. <var>P</var>(0) = <var>P</var>(1) = 0.5.</p>
     </div>
     <div class="worked" id="p4-6">
       <div class="wh"><b>Problem 4.6</b> ★ · section 4.7</div>
-      <div class="wq"><p>A state has P(0) = 0.9 and phase φ = 90°. Find θ on the Bloch sphere and write the state.</p></div>
+      <div class="wq"><p>A state has <var>P</var>(0) = 0.9 and phase <var>φ</var> = 90°. Find <var>θ</var> on the Bloch sphere and write the state.</p></div>
       <ol class="steps">
-        <li>P(0) = cos<sup>2</sup>(θ/2) = 0.9, so cos(θ/2) = 0.949 and θ/2 = 18.4°. So θ = 36.9°.</li>
-        <li>Then sin(θ/2) = 0.316, and e<sup>i·90°</sup> = i.</li>
+        <li><var>P</var>(0) = cos<sup>2</sup>(<var>θ</var>/2) = 0.9, so cos(<var>θ</var>/2) = 0.949 and <var>θ</var>/2 = 18.4°. So <var>θ</var> = 36.9°.</li>
+        <li>Then sin(<var>θ</var>/2) = 0.316, and e<sup>i·90°</sup> = i.</li>
         <li>By Eq. (4.7) the state is 0.949|0⟩ + 0.316i|1⟩.</li>
       </ol>
-      <p class="wa">θ ≈ 36.9°, and the state 0.949|0⟩ + 0.316i|1⟩.</p>
+      <p class="wa"><var>θ</var> ≈ 36.9°, and the state 0.949|0⟩ + 0.316i|1⟩.</p>
     </div>
   </div></div>
 </section>
@@ -413,7 +413,7 @@
       <dt><a href="FY2_Gates_and_Interference.html#s2">Section 5.2</a></dt><dd>A wave plate absorbs nothing, which is what makes it a gate. The first check-up asks how it differs from a polarizer.</dd>
       <dt><a href="FY2_Gates_and_Interference.html#s4">Section 5.4</a></dt><dd>Two Hadamards undoing each other is the first place where amplitudes cancel. Writing out the two contributions to the final amplitude of |1⟩, one +½ and one −½, makes the cancellation concrete.</dd>
       <dt><a href="FY2_Gates_and_Interference.html#s6">Section 5.6</a></dt><dd>Example 5.10 and the check-up on blocking one path carry the which-path idea that chapter 7 returns to with electrons.</dd>
-      <dt><a href="FY2_Gates_and_Interference.html#s7">Section 5.7</a></dt><dd>The rule "interfere, then measure" is the core of chapters 2, 3 and 13. Section 13.4 writes the same interferometer as the circuit H · R<sub>z</sub>(φ) · H, and problem 5.3 is a short version of it.</dd>
+      <dt><a href="FY2_Gates_and_Interference.html#s7">Section 5.7</a></dt><dd>The rule “interfere, then measure” is the core of chapters 2, 3 and 13. Section 13.4 writes the same interferometer as the circuit H · R<sub><var>z</var></sub>(<var>φ</var>) · H, and problem 5.3 is a short version of it.</dd>
     </dl>
     <h3 class="gh" id="sol5">Solutions to the problems</h3>
     <div class="worked" id="p5-1">
@@ -421,7 +421,7 @@
       <div class="wq"><p>Light polarized at 10° passes a half-wave plate whose axis is at 40°. What is its polarization afterwards?</p></div>
       <ol class="steps">
         <li>A half-wave plate mirrors the polarization across its axis.</li>
-        <li>The light is 30° below the axis, so afterwards it is 30° above it, at 40° + 30° = 70°.</li>
+        <li>The light is 30° below the axis, so afterwards it is 30° above it, at 40° + 30° = 70°.</li>
       </ol>
       <p class="wa">70°.</p>
     </div>
@@ -429,41 +429,41 @@
       <div class="wh"><b>Problem 5.2</b> ★ · section 5.2</div>
       <div class="wq"><p>Show that H, then X, then H acts like Z, by following |0⟩ and |1⟩ through the recipes.</p></div>
       <ol class="steps">
-        <li>Start with |0⟩. H gives |+⟩. X swaps the amplitudes of |+⟩, which are equal, so |+⟩ is unchanged. H takes |+⟩ back to |0⟩. Z also leaves |0⟩ alone.</li>
-        <li>Start with |1⟩. H gives |−⟩ = (|0⟩ − |1⟩)/√2. X swaps the amplitudes and gives (|1⟩ − |0⟩)/√2 = −|−⟩.</li>
-        <li>H takes −|−⟩ to −|1⟩, and Z also takes |1⟩ to −|1⟩. The two agree on both basis states, so they agree on every state.</li>
+        <li>Start with |0⟩. H gives <span class="nb">|+⟩</span>. X swaps the amplitudes of <span class="nb">|+⟩</span>, which are equal, so <span class="nb">|+⟩</span> is unchanged. H takes <span class="nb">|+⟩</span> back to |0⟩. Z also leaves |0⟩ alone.</li>
+        <li>Start with |1⟩. H gives <span class="nb">|−⟩</span> = (|0⟩ − |1⟩)/√2. X swaps the amplitudes and gives (|1⟩ − |0⟩)/√2 = −<span class="nb">|−⟩</span>.</li>
+        <li>H takes −<span class="nb">|−⟩</span> to −|1⟩, and Z also takes |1⟩ to −|1⟩. The two agree on both basis states, so they agree on every state.</li>
       </ol>
-      <p class="wa">HXH = Z. Example 5.11 showed the mirror case, HZH = X.</p>
+      <p class="wa">HXH = Z. Example 5.11 showed the mirror case, HZH = X.</p>
     </div>
     <div class="worked" id="p5-3">
       <div class="wh"><b>Problem 5.3</b> · section 5.3</div>
-      <div class="wq"><p>Start with |0⟩ and apply H, then S, then H. What are P(0) and P(1)?</p></div>
+      <div class="wq"><p>Start with |0⟩ and apply H, then S, then H. What are <var>P</var>(0) and <var>P</var>(1)?</p></div>
       <ol class="steps">
-        <li>H gives (|0⟩ + |1⟩)/√2. S multiplies b by i, giving (|0⟩ + i|1⟩)/√2.</li>
-        <li>H gives a′ = (1 + i)/2 and b′ = (1 − i)/2.</li>
-        <li>|1 + i|<sup>2</sup> = 2, so P(0) = 2/4 = 0.5, and likewise P(1) = 0.5.</li>
+        <li>H gives (|0⟩ + |1⟩)/√2. S multiplies <var>b</var> by i, giving (|0⟩ + i|1⟩)/√2.</li>
+        <li>H gives <var>a</var>′ = (1 + i)/2 and <var>b</var>′ = (1 − i)/2.</li>
+        <li>|1 + i|<sup>2</sup> = 2, so <var>P</var>(0) = 2/4 = 0.5, and likewise <var>P</var>(1) = 0.5.</li>
       </ol>
-      <p class="wa">P(0) = P(1) = 0.5. A quarter-turn phase reads as a fair coin.</p>
+      <p class="wa"><var>P</var>(0) = <var>P</var>(1) = 0.5. A quarter-turn phase reads as a fair coin.</p>
     </div>
     <div class="worked" id="p5-4">
       <div class="wh"><b>Problem 5.4</b> · section 5.4</div>
-      <div class="wq"><p>Two equal waves, each of amplitude A, meet with a phase difference of 60°. What is the amplitude of their sum? How bright is the sum compared with one wave alone?</p></div>
+      <div class="wq"><p>Two equal waves, each of amplitude <var>A</var>, meet with a phase difference of 60°. What is the amplitude of their sum? How bright is the sum compared with one wave alone?</p></div>
       <ol class="steps">
-        <li>The sum has amplitude 2A cos(60°/2) = 2A cos 30° = 1.73A.</li>
+        <li>The sum has amplitude 2<var>A</var> cos(60°/2) = 2<var>A</var> cos 30° = 1.73<var>A</var>.</li>
         <li>Intensity goes as amplitude squared, so the sum is (1.73)<sup>2</sup> = 3 times as bright as one wave.</li>
         <li>In step the sum would be 4 times as bright, and fully out of step it would be dark.</li>
       </ol>
-      <p class="wa">1.73A, three times as bright as one wave.</p>
+      <p class="wa">1.73<var>A</var>, three times as bright as one wave.</p>
     </div>
     <div class="worked" id="p5-5">
       <div class="wh"><b>Problem 5.5</b> · section 5.5</div>
-      <div class="wq"><p>In the interferometer, what delay φ sends 90 percent of the photons to D0? If 1000 photons go through, how many reach each detector, and with what spread?</p></div>
+      <div class="wq"><p>In the interferometer, what delay <var>φ</var> sends 90 percent of the photons to D0? If 1000 photons go through, how many reach each detector, and with what spread?</p></div>
       <ol class="steps">
-        <li>Following Eq. (5.2), the amplitude at D0 is (1 + e<sup>iφ</sup>)/2, so P(D0) = (1 + cos φ)/2.</li>
-        <li>(1 + cos φ)/2 = 0.9 gives cos φ = 0.8 and φ ≈ 36.9°.</li>
-        <li>Expect 900 at D0 and 100 at D1, with a spread of √(1000 × 0.9 × 0.1) ≈ 9.5 on each.</li>
+        <li>Following Eq. (5.2), the amplitude at D0 is (1 + e<sup>i<var>φ</var></sup>)/2, so <var>P</var>(D0) = (1 + cos <var>φ</var>)/2.</li>
+        <li>(1 + cos <var>φ</var>)/2 = 0.9 gives cos <var>φ</var> = 0.8 and <var>φ</var> ≈ 36.9°.</li>
+        <li>Expect 900 at D0 and 100 at D1, with a spread of √(1000 × 0.9 × 0.1) ≈ 9.5 on each.</li>
       </ol>
-      <p class="wa">φ ≈ 37°, and about 900 ± 9.5 at D0 and 100 ± 9.5 at D1.</p>
+      <p class="wa"><var>φ</var> ≈ 37°, and about 900 ± 9.5 at D0 and 100 ± 9.5 at D1.</p>
     </div>
   </div></div>
 </section>
@@ -477,7 +477,7 @@
     </div>
   </div>
   <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 6 counts information. It compares switches, dials and noisy dials with the quantum dial, whose readout is always one bit, and arrives at the Holevo bound. Copies bring the angle back with a 1/√N error, the phase adds a second angle, and registers need 2<sup>n+1</sup> − 2 real numbers. Superdense coding closes the chapter.</p></div>
+    <div class="prose"><p>Chapter 6 counts information. It compares switches, dials and noisy dials with the quantum dial, whose readout is always one bit, and arrives at the Holevo bound. Copies bring the angle back with a 1/√<var>N</var> error, the phase adds a second angle, and registers need 2<sup><var>n</var>+1</sup> − 2 real numbers. Superdense coding closes the chapter.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Count the bits that a switch, a dial and a noisy analog dial can hold.</li>
@@ -487,9 +487,9 @@
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s3">Section 6.3</a></dt><dd>The sentence "what a thing stores is what you can read back from it" prepares the Holevo bound of section 6.5. Problems 6.1 and 6.2 practice the counting.</dd>
+      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s3">Section 6.3</a></dt><dd>The sentence “what a thing stores is what you can read back from it” prepares the Holevo bound of section 6.5. Problems 6.1 and 6.2 practice the counting.</dd>
       <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s5">Section 6.5</a></dt><dd>The rotatable detector on the second bench reaches the Helstrom limit. Students can find the best angle by hand before reading the formula in the box under the figure. Example 6.4 and problem 6.3 work through two cases.</dd>
-      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s8">Section 6.8</a></dt><dd>This is the place to stress that the description grows as 2<sup>n</sup> while the readout stays at n bits. Problem 6.5 asks when the count passes a billion.</dd>
+      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s8">Section 6.8</a></dt><dd>This is the place to stress that the description grows as 2<sup><var>n</var></sup> while the readout stays at <var>n</var> bits. Problem 6.5 asks when the count passes a billion.</dd>
       <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s9">Section 6.9</a></dt><dd>Superdense coding respects the Holevo bound, since Bob ends up holding two qubits. Asking when the second qubit traveled is a good discussion question.</dd>
     </dl>
     <h3 class="gh" id="sol6">Solutions to the problems</h3>
@@ -497,29 +497,29 @@
       <div class="wh"><b>Problem 6.1</b> · section 6.1</div>
       <div class="wq"><p>A dial has 100 positions that a reader can tell apart. How many whole bits does it hold, and how many positions go unused?</p></div>
       <ol class="steps">
-        <li>log<sub>2</sub>100 = 6.64, so the dial holds 6 whole bits.</li>
+        <li>log<sub>2</sub>100 = 6.64, so the dial holds 6 whole bits.</li>
         <li>Six bits use 2<sup>6</sup> = 64 positions, so 36 go unused.</li>
       </ol>
       <p class="wa">6 bits, with 36 positions unused.</p>
     </div>
     <div class="worked" id="p6-2">
       <div class="wh"><b>Problem 6.2</b> · section 6.2</div>
-      <div class="wq"><p>A reader's noise is δ = 2°. Can one dial store a four-letter code from a 26-letter alphabet? If not, how many dials are needed?</p></div>
+      <div class="wq"><p>A reader’s noise is <var>δ</var> = 2°. Can one dial store a four-letter code from a 26-letter alphabet? If not, how many dials are needed?</p></div>
       <ol class="steps">
-        <li>There are 26<sup>4</sup> = 456,976 codes, which need log<sub>2</sub>456,976 = 18.8 bits.</li>
-        <li>The dial has 360°/2° = 180 usable positions, which hold 7 whole bits.</li>
+        <li>There are 26<sup>4</sup> = 456,976 codes, which need log<sub>2</sub>456,976 = 18.8 bits.</li>
+        <li>The dial has 360°/2° = 180 usable positions, which hold 7 whole bits.</li>
         <li>One dial is not enough. Three dials hold 21 bits, which is enough.</li>
       </ol>
       <p class="wa">No. Three dials are needed.</p>
     </div>
     <div class="worked" id="p6-3">
       <div class="wh"><b>Problem 6.3</b> ★ · section 6.3</div>
-      <div class="wq"><p>Alice sends either |0⟩ or the state at θ = 30°, each half the time. Bob measures 0 or 1 and guesses 30° only on a 1. How often is he right? What does the Helstrom limit allow?</p></div>
+      <div class="wq"><p>Alice sends either |0⟩ or the state at <var>θ</var> = 30°, each half the time. Bob measures 0 or 1 and guesses 30° only on a 1. How often is he right? What does the Helstrom limit allow?</p></div>
       <ol class="steps">
         <li>For |0⟩ Bob always reads 0 and is always right.</li>
-        <li>For θ = 30° he reads 1 with probability sin<sup>2</sup>(15°) = 0.067, so he is right only 6.7 percent of the time.</li>
-        <li>On average he is right ½ × 1 + ½ × 0.067 = 0.533 of the time.</li>
-        <li>The Helstrom limit is ½(1 + sin 15°) = 0.629. Close states are hard to tell apart even with the best detector.</li>
+        <li>For <var>θ</var> = 30° he reads 1 with probability sin<sup>2</sup>(15°) = 0.067, so he is right only 6.7 percent of the time.</li>
+        <li>On average he is right ½ × 1 + ½ × 0.067 = 0.533 of the time.</li>
+        <li>The Helstrom limit is ½(1 + sin 15°) = 0.629. Close states are hard to tell apart even with the best detector.</li>
       </ol>
       <p class="wa">53 percent with the 0-or-1 detector, and at most 63 percent with any detector.</p>
     </div>
@@ -527,7 +527,7 @@
       <div class="wh"><b>Problem 6.4</b> · section 6.4</div>
       <div class="wq"><p>How many copies are needed to find the angle to 0.1°? At 10,000 copies per second, how long does that take?</p></div>
       <ol class="steps">
-        <li>The error is 57.3°/√N = 0.1°, so √N = 573 and N ≈ 330,000.</li>
+        <li>The error is 57.3°/√<var>N</var> = 0.1°, so √<var>N</var> = 573 and <var>N</var> ≈ 330,000.</li>
         <li>At 10,000 copies per second that takes about 33 seconds.</li>
       </ol>
       <p class="wa">About 330,000 copies, which takes about 33 seconds.</p>
@@ -536,9 +536,9 @@
       <div class="wh"><b>Problem 6.5</b> · section 6.5</div>
       <div class="wq"><p>How many qubits does it take before a general state needs more than a billion real numbers to describe?</p></div>
       <ol class="steps">
-        <li>n qubits need 2<sup>n+1</sup> − 2 real numbers.</li>
-        <li>2<sup>30</sup> = 1,073,741,824 is just over a billion, so n + 1 = 30 is the first that works.</li>
-        <li>So n = 29 qubits.</li>
+        <li><var>n</var> qubits need 2<sup><var>n</var>+1</sup> − 2 real numbers.</li>
+        <li>2<sup>30</sup> = 1,073,741,824 is just over a billion, so <var>n</var> + 1 = 30 is the first that works.</li>
+        <li>So <var>n</var> = 29 qubits.</li>
       </ol>
       <p class="wa">29 qubits.</p>
     </div>
@@ -564,17 +564,17 @@
     </div>
   </div>
   <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 7 opens part 3, and calculus enters in chapter 8. The chapter moves from waves to photons through the photoelectric effect, gives matter a wavelength h/p, confirms it with electron diffraction, and runs the double slit one particle at a time.</p></div>
+    <div class="prose"><p>Chapter 7 opens part 3, and calculus enters in chapter 8. The chapter moves from waves to photons through the photoelectric effect, gives matter a wavelength <var>h</var>/<var>p</var>, confirms it with electron diffraction, and runs the double slit one particle at a time.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
-        <li>Use E = hf to explain the photoelectric effect and to compute photon energies.</li>
+        <li>Use <var>E</var> = <var>hf</var> to explain the photoelectric effect and to compute photon energies.</li>
         <li>Compute the de Broglie wavelength of an electron and compare it with the spacing of atoms.</li>
         <li>Predict where the bright spots of a diffraction or double-slit pattern fall.</li>
-        <li>Say what "a particle that acts like a wave" means, in terms of what a detector records.</li>
+        <li>Say what “a particle that acts like a wave” means, in terms of what a detector records.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="QF1_Particles_That_Act_Like_Waves.html#s2">Section 7.2</a></dt><dd>hc = 1240 eV·nm is used through chapter 12. Students who keep it at hand save time on every photon calculation.</dd>
+      <dt><a href="QF1_Particles_That_Act_Like_Waves.html#s2">Section 7.2</a></dt><dd><var>hc</var> = 1240 eV·nm is used through chapter 12. Students who keep it at hand save time on every photon calculation.</dd>
       <dt><a href="QF1_Particles_That_Act_Like_Waves.html#s5">Section 7.5</a></dt><dd>The Davisson and Germer numbers are the historical ones, 54 V and nickel rows 0.215 nm apart. Example 7.7 compares the predicted 51° with the measured 50°.</dd>
       <dt><a href="QF1_Particles_That_Act_Like_Waves.html#s6">Section 7.6</a></dt><dd>The pattern building up one particle at a time is the center of the chapter. The which-path check-up links back to section 5.6.</dd>
     </dl>
@@ -583,7 +583,7 @@
       <div class="wh"><b>Problem 7.1</b> · section 7.1</div>
       <div class="wq"><p>An FM radio station broadcasts at 98.1 MHz. What is the wavelength of its waves?</p></div>
       <ol class="steps">
-        <li>By Eq. (7.1), λ = c/f = (3.00 × 10<sup>8</sup> m/s)/(98.1 × 10<sup>6</sup> Hz).</li>
+        <li>By Eq. (7.1), <var>λ</var> = <var>c</var>/<var>f</var> = (3.00 × 10<sup>8</sup> m/s)/(98.1 × 10<sup>6</sup> Hz).</li>
         <li>That is 3.06 m.</li>
       </ol>
       <p class="wa">About 3.06 m.</p>
@@ -592,9 +592,9 @@
       <div class="wh"><b>Problem 7.2</b> · section 7.2</div>
       <div class="wq"><p>Cesium has a work function of 2.1 eV. Does red light of 650 nm free electrons from it? Does green light of 530 nm? If so, what stopping voltage is needed?</p></div>
       <ol class="steps">
-        <li>A photon of 650 nm has 1240/650 = 1.91 eV, less than 2.1 eV, so red light frees no electrons.</li>
-        <li>A photon of 530 nm has 1240/530 = 2.34 eV.</li>
-        <li>By Eq. (7.3) the fastest electrons have 2.34 − 2.1 = 0.24 eV, so the stopping voltage is 0.24 V.</li>
+        <li>A photon of 650 nm has 1240/650 = 1.91 eV, less than 2.1 eV, so red light frees no electrons.</li>
+        <li>A photon of 530 nm has 1240/530 = 2.34 eV.</li>
+        <li>By Eq. (7.3) the fastest electrons have 2.34 − 2.1 = 0.24 eV, so the stopping voltage is 0.24 V.</li>
       </ol>
       <p class="wa">Red no. Green yes, with a stopping voltage of 0.24 V.</p>
     </div>
@@ -602,9 +602,9 @@
       <div class="wh"><b>Problem 7.3</b> ★ · section 7.3</div>
       <div class="wq"><p>An LED lamp gives 5.0 W of light at an average wavelength of 550 nm. How many photons does it send out each second? What force does the light exert on a mirror that absorbs it all?</p></div>
       <ol class="steps">
-        <li>One photon carries 1240/550 = 2.25 eV = 3.61 × 10<sup>−19</sup> J.</li>
-        <li>The photon rate is 5.0 W/(3.61 × 10<sup>−19</sup> J) = 1.4 × 10<sup>19</sup> per second.</li>
-        <li>Each photon carries momentum E/c, so the light delivers momentum at the rate P/c = 5.0/(3.00 × 10<sup>8</sup>) = 1.7 × 10<sup>−8</sup> N.</li>
+        <li>One photon carries 1240/550 = 2.25 eV = 3.61 × 10<sup>−19</sup> J.</li>
+        <li>The photon rate is 5.0 W/(3.61 × 10<sup>−19</sup> J) = 1.4 × 10<sup>19</sup> per second.</li>
+        <li>Each photon carries momentum <var>E</var>/<var>c</var>, so the light delivers momentum at the rate P/<var>c</var> = 5.0/(3.00 × 10<sup>8</sup>) = 1.7 × 10<sup>−8</sup> N.</li>
       </ol>
       <p class="wa">About 1.4 × 10<sup>19</sup> photons per second and a force of about 1.7 × 10<sup>−8</sup> N.</p>
     </div>
@@ -612,7 +612,7 @@
       <div class="wh"><b>Problem 7.4</b> · section 7.4</div>
       <div class="wq"><p>Neutrons at room temperature move at about 2200 m/s. What is their de Broglie wavelength? Could they diffract from a crystal?</p></div>
       <ol class="steps">
-        <li>By Eq. (7.5), λ = h/(mv) = (6.63 × 10<sup>−34</sup>)/(1.675 × 10<sup>−27</sup> × 2200).</li>
+        <li>By Eq. (7.5), <var>λ</var> = <var>h</var>/(<var>mv</var>) = (6.63 × 10<sup>−34</sup>)/(1.675 × 10<sup>−27</sup> × 2200).</li>
         <li>That is 1.8 × 10<sup>−10</sup> m, 0.18 nm.</li>
         <li>This is close to the spacing of atoms in a crystal, so yes. Neutron diffraction is a standard way to find crystal structures.</li>
       </ol>
@@ -622,18 +622,18 @@
       <div class="wh"><b>Problem 7.5</b> · section 7.5</div>
       <div class="wq"><p>Electrons accelerated through 100 V hit a row of nickel atoms 0.215 nm apart. At what angle is the first bright direction?</p></div>
       <ol class="steps">
-        <li>λ = 1.226 nm/√100 = 0.123 nm.</li>
-        <li>By Eq. (7.6) with n = 1, sin θ = 0.123/0.215 = 0.570.</li>
-        <li>θ ≈ 34.8°.</li>
+        <li><var>λ</var> = 1.226 nm/√100 = 0.123 nm.</li>
+        <li>By Eq. (7.6) with <var>n</var> = 1, sin <var>θ</var> = 0.123/0.215 = 0.570.</li>
+        <li><var>θ</var> ≈ 34.8°.</li>
       </ol>
       <p class="wa">About 35°.</p>
     </div>
     <div class="worked" id="p7-6">
       <div class="wh"><b>Problem 7.6</b> · section 7.6</div>
-      <div class="wq"><p>Electrons with λ = 0.0050 nm pass two slits 1.0 µm apart and land on a screen 2.0 m away. How far apart are the bright fringes? What happens if the slits are moved twice as far apart?</p></div>
+      <div class="wq"><p>Electrons with <var>λ</var> = 0.0050 nm pass two slits 1.0 µm apart and land on a screen 2.0 m away. How far apart are the bright fringes? What happens if the slits are moved twice as far apart?</p></div>
       <ol class="steps">
-        <li>By Eq. (7.7), Δy = λL/d = (5.0 × 10<sup>−12</sup> m)(2.0 m)/(1.0 × 10<sup>−6</sup> m) = 1.0 × 10<sup>−5</sup> m, 10 µm.</li>
-        <li>Δy goes as 1/d, so doubling d halves the spacing to 5 µm.</li>
+        <li>By Eq. (7.7), Δ<var>y</var> = <var>λL</var>/<var>d</var> = (5.0 × 10<sup>−12</sup> m)(2.0 m)/(1.0 × 10<sup>−6</sup> m) = 1.0 × 10<sup>−5</sup> m, 10 µm.</li>
+        <li>Δ<var>y</var> goes as 1/<var>d</var>, so doubling <var>d</var> halves the spacing to 5 µm.</li>
       </ol>
       <p class="wa">10 µm, and 5 µm with the slits twice as far apart.</p>
     </div>
@@ -649,68 +649,68 @@
     </div>
   </div>
   <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 8 introduces the wave function as an amplitude at every place. It uses integrals for normalization, the average ⟨x⟩ and the spread Δx, and it links the turning phase of e<sup>ikx</sup> to momentum.</p></div>
+    <div class="prose"><p>Chapter 8 introduces the wave function as an amplitude at every place. It uses integrals for normalization, the average ⟨<var>x</var>⟩ and the spread Δ<var>x</var>, and it links the turning phase of e<sup>i<var>kx</var></sup> to momentum.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Turn a wave function into a probability density and find the probability of a region by integrating.</li>
         <li>Normalize a wave function.</li>
         <li>Compute the average position and the spread of a particle.</li>
-        <li>Connect the wavelength of a complex wave function to the particle's momentum.</li>
+        <li>Connect the wavelength of a complex wave function to the particle’s momentum.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
       <dt><a href="QF2_The_Wave_Function.html#s2">Section 8.2</a></dt><dd>Normalization is the first use of integrals in the book. Problems 8.1 and 8.2 are a short drill on the same wave function.</dd>
       <dt><a href="QF2_The_Wave_Function.html#s3">Section 8.3</a></dt><dd>The two-bump wave function, whose average position falls in the gap where the particle is never found, is a good discussion question about what an average means.</dd>
-      <dt><a href="QF2_The_Wave_Function.html#s4">Section 8.4</a></dt><dd>Euler's formula is derived from power series. If time is short it can be stated, since only e<sup>iθ</sup> = cos θ + i sin θ is used later.</dd>
+      <dt><a href="QF2_The_Wave_Function.html#s4">Section 8.4</a></dt><dd>Euler’s formula is derived from power series. If time is short it can be stated, since only e<sup>i<var>θ</var></sup> = cos <var>θ</var> + i sin <var>θ</var> is used later.</dd>
       <dt><a href="QF2_The_Wave_Function.html#s6">Section 8.6</a></dt><dd>Collapse in position prepares the uncertainty principle of chapter 9. Problem 8.5 asks why the collapsed peak spreads.</dd>
     </dl>
     <h3 class="gh" id="sol8">Solutions to the problems</h3>
     <div class="worked" id="p8-1">
       <div class="wh"><b>Problem 8.1</b> · section 8.1</div>
-      <div class="wq"><p>A particle on 0 &lt; x &lt; L has ψ(x) = A x, and ψ = 0 elsewhere. Find A. What is the probability of finding the particle in the left half of the region?</p></div>
+      <div class="wq"><p>A particle on 0 &lt; <var>x</var> &lt; <var>L</var> has <var>ψ</var>(<var>x</var>) = A <var>x</var>, and <var>ψ</var> = 0 elsewhere. Find <var>A</var>. What is the probability of finding the particle in the left half of the region?</p></div>
       <ol class="steps">
-        <li>Normalization, Eq. (8.1), needs ∫<sub>0</sub><sup>L</sup> A<sup>2</sup>x<sup>2</sup> dx = A<sup>2</sup>L<sup>3</sup>/3 = 1, so A = √(3/L<sup>3</sup>).</li>
-        <li>The left half gives ∫<sub>0</sub><sup>L/2</sup> 3x<sup>2</sup>/L<sup>3</sup> dx = (L/2)<sup>3</sup>/L<sup>3</sup> = 1/8.</li>
+        <li>Normalization, Eq. (8.1), needs ∫<sub>0</sub><sup><var>L</var></sup> <var>A</var><sup>2</sup><var>x</var><sup>2</sup> d<var>x</var> = <var>A</var><sup>2</sup><var>L</var><sup>3</sup>/3 = 1, so <var>A</var> = √(3/<var>L</var><sup>3</sup>).</li>
+        <li>The left half gives ∫<sub>0</sub><sup><var>L</var>/2</sup> 3<var>x</var><sup>2</sup>/<var>L</var><sup>3</sup> d<var>x</var> = (<var>L</var>/2)<sup>3</sup>/<var>L</var><sup>3</sup> = 1/8.</li>
       </ol>
-      <p class="wa">A = √(3/L<sup>3</sup>), and the probability is 1/8.</p>
+      <p class="wa"><var>A</var> = √(3/<var>L</var><sup>3</sup>), and the probability is 1/8.</p>
     </div>
     <div class="worked" id="p8-2">
       <div class="wh"><b>Problem 8.2</b> ★ · section 8.2</div>
-      <div class="wq"><p>For the wave function of problem 8.1, find ⟨x⟩ and Δx.</p></div>
+      <div class="wq"><p>For the wave function of problem 8.1, find ⟨<var>x</var>⟩ and Δ<var>x</var>.</p></div>
       <ol class="steps">
-        <li>⟨x⟩ = ∫<sub>0</sub><sup>L</sup> x · 3x<sup>2</sup>/L<sup>3</sup> dx = 3L/4.</li>
-        <li>⟨x<sup>2</sup>⟩ = ∫<sub>0</sub><sup>L</sup> x<sup>2</sup> · 3x<sup>2</sup>/L<sup>3</sup> dx = 3L<sup>2</sup>/5.</li>
-        <li>Δx = √(3/5 − 9/16) L = √(3/80) L ≈ 0.194L.</li>
+        <li>⟨<var>x</var>⟩ = ∫<sub>0</sub><sup><var>L</var></sup> <var>x</var> · 3<var>x</var><sup>2</sup>/<var>L</var><sup>3</sup> d<var>x</var> = 3<var>L</var>/4.</li>
+        <li>⟨<var>x</var><sup>2</sup>⟩ = ∫<sub>0</sub><sup><var>L</var></sup> <var>x</var><sup>2</sup> · 3<var>x</var><sup>2</sup>/<var>L</var><sup>3</sup> d<var>x</var> = 3<var>L</var><sup>2</sup>/5.</li>
+        <li>Δ<var>x</var> = √(3/5 − 9/16) <var>L</var> = √(3/80) <var>L</var> ≈ 0.194<var>L</var>.</li>
       </ol>
-      <p class="wa">⟨x⟩ = 0.75L and Δx ≈ 0.194L.</p>
+      <p class="wa">⟨<var>x</var>⟩ = 0.75<var>L</var> and Δ<var>x</var> ≈ 0.194<var>L</var>.</p>
     </div>
     <div class="worked" id="p8-3">
       <div class="wh"><b>Problem 8.3</b> · section 8.3</div>
-      <div class="wq"><p>A neutron has a wavelength of 0.18 nm. What are its wave number k and its momentum?</p></div>
+      <div class="wq"><p>A neutron has a wavelength of 0.18 nm. What are its wave number <var>k</var> and its momentum?</p></div>
       <ol class="steps">
-        <li>k = 2π/λ = 2π/0.18 nm = 34.9 nm<sup>−1</sup>.</li>
-        <li>By Eq. (8.2), p = ħk = (1.055 × 10<sup>−34</sup>)(3.49 × 10<sup>10</sup> m<sup>−1</sup>) = 3.7 × 10<sup>−24</sup> kg·m/s.</li>
-        <li>Check with h/λ = 6.63 × 10<sup>−34</sup>/(1.8 × 10<sup>−10</sup>) = 3.7 × 10<sup>−24</sup> kg·m/s.</li>
+        <li><var>k</var> = 2π/<var>λ</var> = 2π/0.18 nm = 34.9 nm<sup>−1</sup>.</li>
+        <li>By Eq. (8.2), <var>p</var> = <var>ħk</var> = (1.055 × 10<sup>−34</sup>)(3.49 × 10<sup>10</sup> m<sup>−1</sup>) = 3.7 × 10<sup>−24</sup> kg·m/s.</li>
+        <li>Check with <var>h</var>/<var>λ</var> = 6.63 × 10<sup>−34</sup>/(1.8 × 10<sup>−10</sup>) = 3.7 × 10<sup>−24</sup> kg·m/s.</li>
       </ol>
-      <p class="wa">k ≈ 34.9 nm<sup>−1</sup> and p ≈ 3.7 × 10<sup>−24</sup> kg·m/s.</p>
+      <p class="wa"><var>k</var> ≈ 34.9 nm<sup>−1</sup> and <var>p</var> ≈ 3.7 × 10<sup>−24</sup> kg·m/s.</p>
     </div>
     <div class="worked" id="p8-4">
       <div class="wh"><b>Problem 8.4</b> · section 8.4</div>
-      <div class="wq"><p>Two plane waves are added, one with k<sub>1</sub> = 20 nm<sup>−1</sup>. The stripes in the density are 1.0 nm apart. What can k<sub>2</sub> be?</p></div>
+      <div class="wq"><p>Two plane waves are added, one with <var>k</var><sub>1</sub> = 20 nm<sup>−1</sup>. The stripes in the density are 1.0 nm apart. What can <var>k</var><sub>2</sub> be?</p></div>
       <ol class="steps">
-        <li>By Eq. (8.4) the stripes repeat every 2π/|k<sub>1</sub> − k<sub>2</sub>|.</li>
-        <li>2π/|k<sub>1</sub> − k<sub>2</sub>| = 1.0 nm gives |k<sub>1</sub> − k<sub>2</sub>| = 6.28 nm<sup>−1</sup>.</li>
-        <li>So k<sub>2</sub> = 26.3 nm<sup>−1</sup> or 13.7 nm<sup>−1</sup>.</li>
+        <li>By Eq. (8.4) the stripes repeat every 2π/|<var>k</var><sub>1</sub> − <var>k</var><sub>2</sub>|.</li>
+        <li>2π/|<var>k</var><sub>1</sub> − <var>k</var><sub>2</sub>| = 1.0 nm gives |<var>k</var><sub>1</sub> − <var>k</var><sub>2</sub>| = 6.28 nm<sup>−1</sup>.</li>
+        <li>So <var>k</var><sub>2</sub> = 26.3 nm<sup>−1</sup> or 13.7 nm<sup>−1</sup>.</li>
       </ol>
       <p class="wa">26.3 or 13.7 nm<sup>−1</sup>.</p>
     </div>
     <div class="worked" id="p8-5">
       <div class="wh"><b>Problem 8.5</b> · section 8.5</div>
-      <div class="wq"><p>A position measurement finds an electron near x<sub>0</sub>. Explain why measuring again right away gives nearly the same place, while waiting a while before the second measurement does not.</p></div>
+      <div class="wq"><p>A position measurement finds an electron near <var>x</var><sub>0</sub>. Explain why measuring again right away gives nearly the same place, while waiting a while before the second measurement does not.</p></div>
       <ol class="steps">
-        <li>The first measurement collapses ψ to a narrow peak at x<sub>0</sub>, as in section 8.6. An immediate repeat finds the particle inside that peak.</li>
-        <li>A narrow peak is built from many plane waves with different k, so it holds a wide spread of momenta. Chapter 9 makes this exact.</li>
-        <li>Given time, those momenta carry the parts of ψ apart, and the peak spreads. A late measurement can find the particle well away from x<sub>0</sub>.</li>
+        <li>The first measurement collapses <var>ψ</var> to a narrow peak at <var>x</var><sub>0</sub>, as in section 8.6. An immediate repeat finds the particle inside that peak.</li>
+        <li>A narrow peak is built from many plane waves with different <var>k</var>, so it holds a wide spread of momenta. Chapter 9 makes this exact.</li>
+        <li>Given time, those momenta carry the parts of <var>ψ</var> apart, and the peak spreads. A late measurement can find the particle well away from <var>x</var><sub>0</sub>.</li>
       </ol>
       <p class="wa">The collapsed peak contains many momenta, so it spreads with time.</p>
     </div>
@@ -730,44 +730,44 @@
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Build a wave packet from plane waves and explain why it is localized.</li>
-        <li>Use Δx Δk ≥ ½ and Δx Δp ≥ ħ/2 to estimate the least momentum spread of a confined particle.</li>
+        <li>Use Δ<var>x</var> Δ<var>k</var> ≥ ½ and Δ<var>x</var> Δ<var>p</var> ≥ <var>ħ</var>/2 to estimate the least momentum spread of a confined particle.</li>
         <li>Explain single-slit diffraction as a consequence of the uncertainty principle.</li>
         <li>Estimate how fast a free wave packet spreads out.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
       <dt><a href="QF3_Wave_Packets_and_Uncertainty.html#s2">Section 9.2</a></dt><dd>Adding waves one at a time on the bench shows the Fourier idea before the integral appears.</dd>
-      <dt><a href="QF3_Wave_Packets_and_Uncertainty.html#s3">Section 9.3</a></dt><dd>Δx = 1/(2Δk) holds for Gaussian packets whose waves start in step, as the section states. Other shapes give a larger product.</dd>
+      <dt><a href="QF3_Wave_Packets_and_Uncertainty.html#s3">Section 9.3</a></dt><dd>Δ<var>x</var> = 1/(2Δ<var>k</var>) holds for Gaussian packets whose waves start in step, as the section states. Other shapes give a larger product.</dd>
       <dt><a href="QF3_Wave_Packets_and_Uncertainty.html#s4">Section 9.4</a></dt><dd>Examples 9.3 and 9.4 put numbers on why electrons show the principle and dust grains do not. Problem 9.3 extends this to a proton in a nucleus.</dd>
-      <dt><a href="QF3_Wave_Packets_and_Uncertainty.html#s6">Section 9.6</a></dt><dd>The spreading time τ = 2mΔx<sub>0</sub><sup>2</sup>/ħ is a fraction of a femtosecond for an electron and milliseconds for a cold atom, as problem 9.5 shows.</dd>
+      <dt><a href="QF3_Wave_Packets_and_Uncertainty.html#s6">Section 9.6</a></dt><dd>The spreading time <var>τ</var> = 2<var>m</var>Δ<var>x</var><sub>0</sub><sup>2</sup>/<var>ħ</var> is a fraction of a femtosecond for an electron and milliseconds for a cold atom, as problem 9.5 shows.</dd>
     </dl>
     <h3 class="gh" id="sol9">Solutions to the problems</h3>
     <div class="worked" id="p9-1">
       <div class="wh"><b>Problem 9.1</b> · section 9.1</div>
-      <div class="wq"><p>Plane waves with wave numbers spaced δk = 0.10 nm<sup>−1</sup> apart are added. How far apart are the repeated packets? What spacing pushes the repeats beyond 1 µm?</p></div>
+      <div class="wq"><p>Plane waves with wave numbers spaced <var>δk</var> = 0.10 nm<sup>−1</sup> apart are added. How far apart are the repeated packets? What spacing pushes the repeats beyond 1 µm?</p></div>
       <ol class="steps">
-        <li>The packets repeat every 2π/δk = 2π/0.10 nm<sup>−1</sup> = 63 nm.</li>
-        <li>For repeats beyond 1000 nm, δk must be less than 2π/1000 nm = 0.0063 nm<sup>−1</sup>.</li>
+        <li>The packets repeat every 2π/<var>δk</var> = 2π/0.10 nm<sup>−1</sup> = 63 nm.</li>
+        <li>For repeats beyond 1000 nm, <var>δk</var> must be less than 2π/1000 nm = 0.0063 nm<sup>−1</sup>.</li>
       </ol>
-      <p class="wa">63 nm, and δk below 0.0063 nm<sup>−1</sup>.</p>
+      <p class="wa">63 nm, and <var>δk</var> below 0.0063 nm<sup>−1</sup>.</p>
     </div>
     <div class="worked" id="p9-2">
       <div class="wh"><b>Problem 9.2</b> · section 9.2</div>
-      <div class="wq"><p>An electron's Gaussian packet has Δx = 0.50 nm. What are its Δk, its Δp and its spread in speed?</p></div>
+      <div class="wq"><p>An electron’s Gaussian packet has Δ<var>x</var> = 0.50 nm. What are its Δ<var>k</var>, its Δ<var>p</var> and its spread in speed?</p></div>
       <ol class="steps">
-        <li>By Eq. (9.2), Δk = 1/(2Δx) = 1.0 nm<sup>−1</sup>.</li>
-        <li>Δp = ħΔk = (1.055 × 10<sup>−34</sup>)(1.0 × 10<sup>9</sup>) = 1.1 × 10<sup>−25</sup> kg·m/s.</li>
-        <li>Δv = Δp/m = 1.1 × 10<sup>−25</sup>/9.11 × 10<sup>−31</sup> ≈ 1.2 × 10<sup>5</sup> m/s.</li>
+        <li>By Eq. (9.2), Δ<var>k</var> = 1/(2Δ<var>x</var>) = 1.0 nm<sup>−1</sup>.</li>
+        <li>Δ<var>p</var> = <var>ħ</var>Δ<var>k</var> = (1.055 × 10<sup>−34</sup>)(1.0 × 10<sup>9</sup>) = 1.1 × 10<sup>−25</sup> kg·m/s.</li>
+        <li>Δ<var>v</var> = Δ<var>p</var>/<var>m</var> = 1.1 × 10<sup>−25</sup>/9.11 × 10<sup>−31</sup> ≈ 1.2 × 10<sup>5</sup> m/s.</li>
       </ol>
-      <p class="wa">Δk = 1.0 nm<sup>−1</sup>, Δp ≈ 1.1 × 10<sup>−25</sup> kg·m/s, Δv ≈ 1.2 × 10<sup>5</sup> m/s.</p>
+      <p class="wa">Δ<var>k</var> = 1.0 nm<sup>−1</sup>, Δ<var>p</var> ≈ 1.1 × 10<sup>−25</sup> kg·m/s, Δ<var>v</var> ≈ 1.2 × 10<sup>5</sup> m/s.</p>
     </div>
     <div class="worked" id="p9-3">
       <div class="wh"><b>Problem 9.3</b> ★ · section 9.3</div>
-      <div class="wq"><p>A proton is held inside a nucleus, Δx ≈ 5 fm = 5 × 10<sup>−15</sup> m. Estimate its least momentum spread and the kinetic energy that goes with it. Compare with the few eV of an electron in an atom.</p></div>
+      <div class="wq"><p>A proton is held inside a nucleus, Δ<var>x</var> ≈ 5 fm = 5 × 10<sup>−15</sup> m. Estimate its least momentum spread and the kinetic energy that goes with it. Compare with the few eV of an electron in an atom.</p></div>
       <ol class="steps">
-        <li>By Eq. (9.3), Δp ≥ ħ/(2Δx) = 1.055 × 10<sup>−34</sup>/(1.0 × 10<sup>−14</sup>) = 1.1 × 10<sup>−20</sup> kg·m/s.</li>
-        <li>KE ≈ Δp<sup>2</sup>/(2m) = (1.1 × 10<sup>−20</sup>)<sup>2</sup>/(2 × 1.67 × 10<sup>−27</sup>) ≈ 3.3 × 10<sup>−14</sup> J.</li>
-        <li>That is about 0.2 MeV, roughly 10<sup>5</sup> times an electron's energy in an atom. Nuclear energies are measured in MeV for this reason.</li>
+        <li>By Eq. (9.3), Δ<var>p</var> ≥ <var>ħ</var>/(2Δ<var>x</var>) = 1.055 × 10<sup>−34</sup>/(1.0 × 10<sup>−14</sup>) = 1.1 × 10<sup>−20</sup> kg·m/s.</li>
+        <li>KE ≈ Δ<var>p</var><sup>2</sup>/(2<var>m</var>) = (1.1 × 10<sup>−20</sup>)<sup>2</sup>/(2 × 1.67 × 10<sup>−27</sup>) ≈ 3.3 × 10<sup>−14</sup> J.</li>
+        <li>That is about 0.2 MeV, roughly 10<sup>5</sup> times an electron’s energy in an atom. Nuclear energies are measured in MeV for this reason.</li>
       </ol>
       <p class="wa">About 0.2 MeV.</p>
     </div>
@@ -775,17 +775,17 @@
       <div class="wh"><b>Problem 9.4</b> · section 9.4</div>
       <div class="wq"><p>A 500 Hz tone has a wavelength of 0.69 m in air. It passes through a doorway 0.90 m wide. Use Eq. (9.4) to explain why you hear it around the corner, while light through the same door casts a sharp shadow.</p></div>
       <ol class="steps">
-        <li>sin θ = λ/a = 0.69/0.90 = 0.76, so θ ≈ 50°. The sound fans out widely.</li>
-        <li>For light λ ≈ 500 nm, so λ/a ≈ 6 × 10<sup>−7</sup>. The spread is far too small to see.</li>
+        <li>sin <var>θ</var> = <var>λ</var>/<var>a</var> = 0.69/0.90 = 0.76, so <var>θ</var> ≈ 50°. The sound fans out widely.</li>
+        <li>For light <var>λ</var> ≈ 500 nm, so <var>λ</var>/<var>a</var> ≈ 6 × 10<sup>−7</sup>. The spread is far too small to see.</li>
       </ol>
       <p class="wa">The sound spreads by about 50°, the light by a millionth of a radian.</p>
     </div>
     <div class="worked" id="p9-5">
       <div class="wh"><b>Problem 9.5</b> · section 9.5</div>
-      <div class="wq"><p>A cold rubidium atom, mass 1.44 × 10<sup>−25</sup> kg, is released as a packet 1.0 µm wide. What is its spreading time τ?</p></div>
+      <div class="wq"><p>A cold rubidium atom, mass 1.44 × 10<sup>−25</sup> kg, is released as a packet 1.0 µm wide. What is its spreading time <var>τ</var>?</p></div>
       <ol class="steps">
-        <li>By Eq. (9.5), τ = 2mΔx<sub>0</sub><sup>2</sup>/ħ = 2(1.44 × 10<sup>−25</sup>)(1.0 × 10<sup>−6</sup>)<sup>2</sup>/1.055 × 10<sup>−34</sup>.</li>
-        <li>τ ≈ 2.7 × 10<sup>−3</sup> s, about 3 ms. A heavy atom spreads slowly enough to watch, unlike the femtoseconds of an electron.</li>
+        <li>By Eq. (9.5), <var>τ</var> = 2<var>m</var>Δ<var>x</var><sub>0</sub><sup>2</sup>/<var>ħ</var> = 2(1.44 × 10<sup>−25</sup>)(1.0 × 10<sup>−6</sup>)<sup>2</sup>/1.055 × 10<sup>−34</sup>.</li>
+        <li><var>τ</var> ≈ 2.7 × 10<sup>−3</sup> s, about 3 ms. A heavy atom spreads slowly enough to watch, unlike the femtoseconds of an electron.</li>
       </ol>
       <p class="wa">About 2.7 ms.</p>
     </div>
@@ -801,7 +801,7 @@
     </div>
   </div>
   <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 10 presents the Schrödinger equation as energy bookkeeping, with kinetic energy read from the curvature of ψ. The particle in a box gives quantized energies, quantum dots give the color, and the time dependence shows a two-level superposition sloshing.</p></div>
+    <div class="prose"><p>Chapter 10 presents the Schrödinger equation as energy bookkeeping, with kinetic energy read from the curvature of <var>ψ</var>. The particle in a box gives quantized energies, quantum dots give the color, and the time dependence shows a two-level superposition sloshing.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Read the Schrödinger equation as kinetic plus potential energy equals total energy.</li>
@@ -811,28 +811,28 @@
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="QF4_The_Schrodinger_Equation.html#s1">Section 10.1</a></dt><dd>The equation is presented as energy bookkeeping, kinetic plus potential equals total, with kinetic energy read from the curvature of ψ. It is not derived.</dd>
-      <dt><a href="QF4_The_Schrodinger_Equation.html#s3">Section 10.3</a></dt><dd>0.376 eV for an electron in a 1 nm box is a handy reference. Every box energy follows from it, since E<sub>n</sub> goes as n<sup>2</sup>/L<sup>2</sup>.</dd>
+      <dt><a href="QF4_The_Schrodinger_Equation.html#s1">Section 10.1</a></dt><dd>The equation is presented as energy bookkeeping, kinetic plus potential equals total, with kinetic energy read from the curvature of <var>ψ</var>. It is not derived.</dd>
+      <dt><a href="QF4_The_Schrodinger_Equation.html#s3">Section 10.3</a></dt><dd>0.376 eV for an electron in a 1 nm box is a handy reference. Every box energy follows from it, since <var>E</var><sub><var>n</var></sub> goes as <var>n</var><sup>2</sup>/<var>L</var><sup>2</sup>.</dd>
       <dt><a href="QF4_The_Schrodinger_Equation.html#s4">Section 10.4</a></dt><dd>The box model treats a dot as a one-dimensional box whose length is the diameter. It reproduces the trend and the rough colors, which is all it is used for.</dd>
-      <dt><a href="QF4_The_Schrodinger_Equation.html#s5">Section 10.5</a></dt><dd>The sloshing of a two-level superposition is the qubit phase of chapter 4 turning at the rate (E<sub>2</sub> − E<sub>1</sub>)/ħ.</dd>
+      <dt><a href="QF4_The_Schrodinger_Equation.html#s5">Section 10.5</a></dt><dd>The sloshing of a two-level superposition is the qubit phase of chapter 4 turning at the rate (<var>E</var><sub>2</sub> − <var>E</var><sub>1</sub>)/<var>ħ</var>.</dd>
     </dl>
     <h3 class="gh" id="sol10">Solutions to the problems</h3>
     <div class="worked" id="p10-1">
       <div class="wh"><b>Problem 10.1</b> · section 10.1</div>
-      <div class="wq"><p>An electron is trapped in a box of length 0.50 nm. Find E<sub>1</sub>, E<sub>2</sub> and E<sub>3</sub>, and the wavelength of the photon emitted in the jump from n = 2 to n = 1.</p></div>
+      <div class="wq"><p>An electron is trapped in a box of length 0.50 nm. Find <var>E</var><sub>1</sub>, <var>E</var><sub>2</sub> and <var>E</var><sub>3</sub>, and the wavelength of the photon emitted in the jump from <var>n</var> = 2 to <var>n</var> = 1.</p></div>
       <ol class="steps">
-        <li>For 1 nm, E<sub>1</sub> = 0.376 eV (Example 10.2). Halving L multiplies every energy by 4, so E<sub>1</sub> = 1.50 eV.</li>
-        <li>By Eq. (10.3), E<sub>2</sub> = 4E<sub>1</sub> = 6.02 eV and E<sub>3</sub> = 9E<sub>1</sub> = 13.5 eV.</li>
-        <li>The photon has E<sub>2</sub> − E<sub>1</sub> = 4.51 eV, so λ = 1240/4.51 = 275 nm, in the ultraviolet.</li>
+        <li>For 1 nm, <var>E</var><sub>1</sub> = 0.376 eV (Example 10.2). Halving <var>L</var> multiplies every energy by 4, so <var>E</var><sub>1</sub> = 1.50 eV.</li>
+        <li>By Eq. (10.3), <var>E</var><sub>2</sub> = 4<var>E</var><sub>1</sub> = 6.02 eV and <var>E</var><sub>3</sub> = 9<var>E</var><sub>1</sub> = 13.5 eV.</li>
+        <li>The photon has <var>E</var><sub>2</sub> − <var>E</var><sub>1</sub> = 4.51 eV, so <var>λ</var> = 1240/4.51 = 275 nm, in the ultraviolet.</li>
       </ol>
       <p class="wa">1.50, 6.02 and 13.5 eV. The photon is at 275 nm.</p>
     </div>
     <div class="worked" id="p10-2">
       <div class="wh"><b>Problem 10.2</b> · section 10.2</div>
-      <div class="wq"><p>How long must a box be for an electron's jump from n = 2 to n = 1 to emit light of 500 nm?</p></div>
+      <div class="wq"><p>How long must a box be for an electron’s jump from <var>n</var> = 2 to <var>n</var> = 1 to emit light of 500 nm?</p></div>
       <ol class="steps">
-        <li>The photon energy is 1240/500 = 2.48 eV, and E<sub>2</sub> − E<sub>1</sub> = 3E<sub>1</sub>. So E<sub>1</sub> = 0.827 eV.</li>
-        <li>E<sub>1</sub> = 0.376 eV · nm<sup>2</sup>/L<sup>2</sup>, so L<sup>2</sup> = 0.376/0.827 nm<sup>2</sup> and L = 0.67 nm.</li>
+        <li>The photon energy is 1240/500 = 2.48 eV, and <var>E</var><sub>2</sub> − <var>E</var><sub>1</sub> = 3<var>E</var><sub>1</sub>. So <var>E</var><sub>1</sub> = 0.827 eV.</li>
+        <li><var>E</var><sub>1</sub> = 0.376 eV · nm<sup>2</sup>/<var>L</var><sup>2</sup>, so <var>L</var><sup>2</sup> = 0.376/0.827 nm<sup>2</sup> and <var>L</var> = 0.67 nm.</li>
       </ol>
       <p class="wa">About 0.67 nm.</p>
     </div>
@@ -840,30 +840,30 @@
       <div class="wh"><b>Problem 10.3</b> ★ · section 10.3</div>
       <div class="wq"><p>Using the box model of Example 10.4, what size of CdSe dot glows green, at 520 nm?</p></div>
       <ol class="steps">
-        <li>The photon energy is 1240/520 = 2.38 eV. Subtracting E<sub>g</sub> = 1.74 eV leaves 0.64 eV of confinement energy.</li>
-        <li>The confinement term of Eq. (10.4) is 0.376 eV · nm<sup>2</sup> × (1/0.13 + 1/0.45)/L<sup>2</sup> = 3.73 eV · nm<sup>2</sup>/L<sup>2</sup>.</li>
-        <li>3.73/L<sup>2</sup> = 0.64 gives L<sup>2</sup> = 5.8 nm<sup>2</sup> and L ≈ 2.4 nm. This sits between the 2 nm blue dot and the 3 nm yellow one.</li>
+        <li>The photon energy is 1240/520 = 2.38 eV. Subtracting <var>E</var><sub>g</sub> = 1.74 eV leaves 0.64 eV of confinement energy.</li>
+        <li>The confinement term of Eq. (10.4) is 0.376 eV · nm<sup>2</sup> × (1/0.13 + 1/0.45)/<var>L</var><sup>2</sup> = 3.73 eV · nm<sup>2</sup>/<var>L</var><sup>2</sup>.</li>
+        <li>3.73/<var>L</var><sup>2</sup> = 0.64 gives <var>L</var><sup>2</sup> = 5.8 nm<sup>2</sup> and <var>L</var> ≈ 2.4 nm. This sits between the 2 nm blue dot and the 3 nm yellow one.</li>
       </ol>
       <p class="wa">About 2.4 nm.</p>
     </div>
     <div class="worked" id="p10-4">
       <div class="wh"><b>Problem 10.4</b> · section 10.4</div>
-      <div class="wq"><p>An electron in the 0.50 nm box of problem 10.1 is in an equal superposition of n = 1 and n = 2. How long is the sloshing period?</p></div>
+      <div class="wq"><p>An electron in the 0.50 nm box of problem 10.1 is in an equal superposition of <var>n</var> = 1 and <var>n</var> = 2. How long is the sloshing period?</p></div>
       <ol class="steps">
-        <li>The period is h/(E<sub>2</sub> − E<sub>1</sub>) = (4.14 × 10<sup>−15</sup> eV·s)/(4.51 eV).</li>
+        <li>The period is <var>h</var>/(<var>E</var><sub>2</sub> − <var>E</var><sub>1</sub>) = (4.14 × 10<sup>−15</sup> eV·s)/(4.51 eV).</li>
         <li>That is 0.92 × 10<sup>−15</sup> s, under one femtosecond, four times faster than in the 1 nm box.</li>
       </ol>
       <p class="wa">About 0.92 fs.</p>
     </div>
     <div class="worked" id="p10-5">
       <div class="wh"><b>Problem 10.5</b> · section 10.5</div>
-      <div class="wq"><p>An electron with E = 5 eV moves where V = 2 eV, then reaches a region where V = 8 eV. Describe ψ in each region, and find the wavelength in the first.</p></div>
+      <div class="wq"><p>An electron with <var>E</var> = 5 eV moves where <var>V</var> = 2 eV, then reaches a region where <var>V</var> = 8 eV. Describe <var>ψ</var> in each region, and find the wavelength in the first.</p></div>
       <ol class="steps">
-        <li>Where V = 2 eV, E is above V, so ψ oscillates. The kinetic energy there is 3 eV.</li>
-        <li>λ = 1.226 nm/√3 = 0.71 nm, from section 7.4.</li>
-        <li>Where V = 8 eV, E is below V, so ψ decays instead of oscillating, as in section 10.2.</li>
+        <li>Where <var>V</var> = 2 eV, <var>E</var> is above <var>V</var>, so <var>ψ</var> oscillates. The kinetic energy there is 3 eV.</li>
+        <li><var>λ</var> = 1.226 nm/√3 = 0.71 nm, from section 7.4.</li>
+        <li>Where <var>V</var> = 8 eV, <var>E</var> is below <var>V</var>, so <var>ψ</var> decays instead of oscillating, as in section 10.2.</li>
       </ol>
-      <p class="wa">It oscillates with λ ≈ 0.71 nm, then decays.</p>
+      <p class="wa">It oscillates with <var>λ</var> ≈ 0.71 nm, then decays.</p>
     </div>
   </div></div>
 </section>
@@ -881,51 +881,51 @@
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Find how far a wave function leaks into a wall that a classical particle could not enter.</li>
-        <li>Estimate the probability that a particle tunnels through a barrier, and explain why it depends so steeply on the barrier's width.</li>
+        <li>Estimate the probability that a particle tunnels through a barrier, and explain why it depends so steeply on the barrier’s width.</li>
         <li>Explain how a scanning tunneling microscope sees single atoms.</li>
         <li>Use the energy levels of a spring to explain zero-point energy and the infrared lines of molecules such as HCl.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="QF5_Tunneling_and_Zero_Point_Motion.html#s2">Section 11.2</a></dt><dd>Inside a finite barrier both exponentials are needed. T ≈ e<sup>−2κa</sup> is the estimate for a wide barrier, and the section gives the prefactor, which is at most 4.</dd>
+      <dt><a href="QF5_Tunneling_and_Zero_Point_Motion.html#s2">Section 11.2</a></dt><dd>Inside a finite barrier both exponentials are needed. <var>T</var> ≈ e<sup>−2<var>κa</var></sup> is the estimate for a wide barrier, and the section gives the prefactor, which is at most 4.</dd>
       <dt><a href="QF5_Tunneling_and_Zero_Point_Motion.html#s3">Section 11.3</a></dt><dd>The factor of about 10 per 0.1 nm of gap is why an STM resolves single atoms. Problem 11.3 asks for the effect of a smaller step.</dd>
       <dt><a href="QF5_Tunneling_and_Zero_Point_Motion.html#s5">Section 11.5</a></dt><dd>HCl and DCl compare the spring model with measured lines. Problem 11.5 repeats the isotope reasoning for carbon monoxide.</dd>
     </dl>
     <h3 class="gh" id="sol11">Solutions to the problems</h3>
     <div class="worked" id="p11-1">
       <div class="wh"><b>Problem 11.1</b> · section 11.1</div>
-      <div class="wq"><p>An electron sits 0.5 eV below the top of the walls of a well. How far does ψ leak into the walls?</p></div>
+      <div class="wq"><p>An electron sits 0.5 eV below the top of the walls of a well. How far does <var>ψ</var> leak into the walls?</p></div>
       <ol class="steps">
-        <li>κ = 5.12 nm<sup>−1</sup> × √0.5 = 3.62 nm<sup>−1</sup>.</li>
-        <li>The penetration depth is 1/κ = 0.28 nm.</li>
+        <li><var>κ</var> = 5.12 nm<sup>−1</sup> × √0.5 = 3.62 nm<sup>−1</sup>.</li>
+        <li>The penetration depth is 1/<var>κ</var> = 0.28 nm.</li>
       </ol>
       <p class="wa">About 0.28 nm.</p>
     </div>
     <div class="worked" id="p11-2">
       <div class="wh"><b>Problem 11.2</b> · section 11.2</div>
-      <div class="wq"><p>An electron meets a barrier 0.80 nm wide that is 2.0 eV above its energy. Estimate T. Then raise the barrier to 3.0 eV above the electron's energy.</p></div>
+      <div class="wq"><p>An electron meets a barrier 0.80 nm wide that is 2.0 eV above its energy. Estimate <var>T</var>. Then raise the barrier to 3.0 eV above the electron’s energy.</p></div>
       <ol class="steps">
-        <li>For 2.0 eV, κ = 5.12 × √2 = 7.24 nm<sup>−1</sup>, and 2κa = 11.6. By Eq. (11.3), T ≈ e<sup>−11.6</sup> ≈ 9 × 10<sup>−6</sup>.</li>
-        <li>For 3.0 eV, κ = 5.12 × √3 = 8.87 nm<sup>−1</sup>, and 2κa = 14.2. T ≈ e<sup>−14.2</sup> ≈ 7 × 10<sup>−7</sup>.</li>
-        <li>One more eV of height cuts T by a factor of about 13.</li>
+        <li>For 2.0 eV, <var>κ</var> = 5.12 × √2 = 7.24 nm<sup>−1</sup>, and 2<var>κa</var> = 11.6. By Eq. (11.3), <var>T</var> ≈ e<sup>−11.6</sup> ≈ 9 × 10<sup>−6</sup>.</li>
+        <li>For 3.0 eV, <var>κ</var> = 5.12 × √3 = 8.87 nm<sup>−1</sup>, and 2<var>κa</var> = 14.2. <var>T</var> ≈ e<sup>−14.2</sup> ≈ 7 × 10<sup>−7</sup>.</li>
+        <li>One more eV of height cuts <var>T</var> by a factor of about 13.</li>
       </ol>
       <p class="wa">About 9 × 10<sup>−6</sup>, then about 7 × 10<sup>−7</sup>.</p>
     </div>
     <div class="worked" id="p11-3">
       <div class="wh"><b>Problem 11.3</b> · section 11.3</div>
-      <div class="wq"><p>An STM tip with W = 4.5 eV carries 1.0 nA. The tip moves 0.05 nm closer to the surface. What is the new current?</p></div>
+      <div class="wq"><p>An STM tip with <var>W</var> = 4.5 eV carries 1.0 nA. The tip moves 0.05 nm closer to the surface. What is the new current?</p></div>
       <ol class="steps">
-        <li>κ = 10.9 nm<sup>−1</sup> as in section 11.3, so by Eq. (11.4) the current changes by e<sup>2κ × 0.05 nm</sup> = e<sup>1.09</sup> ≈ 3.0.</li>
+        <li><var>κ</var> = 10.9 nm<sup>−1</sup> as in section 11.3, so by Eq. (11.4) the current changes by e<sup>2<var>κ</var> × 0.05 nm</sup> = e<sup>1.09</sup> ≈ 3.0.</li>
         <li>The current rises to about 3.0 nA.</li>
       </ol>
       <p class="wa">About 3 nA.</p>
     </div>
     <div class="worked" id="p11-4">
       <div class="wh"><b>Problem 11.4</b> · section 11.4</div>
-      <div class="wq"><p>The levels of an oscillator are 0.10 eV apart. What is its zero-point energy? What wavelength of light does it absorb in a jump from n = 0 to n = 1?</p></div>
+      <div class="wq"><p>The levels of an oscillator are 0.10 eV apart. What is its zero-point energy? What wavelength of light does it absorb in a jump from <var>n</var> = 0 to <var>n</var> = 1?</p></div>
       <ol class="steps">
-        <li>By Eq. (11.5), the zero-point energy is ½hf = 0.05 eV.</li>
-        <li>The photon has hf = 0.10 eV, so λ = 1240/0.10 nm = 12,400 nm = 12.4 µm, in the infrared.</li>
+        <li>By Eq. (11.5), the zero-point energy is ½<var>hf</var> = 0.05 eV.</li>
+        <li>The photon has <var>hf</var> = 0.10 eV, so <var>λ</var> = 1240/0.10 nm = 12,400 nm = 12.4 µm, in the infrared.</li>
       </ol>
       <p class="wa">0.05 eV, and 12.4 µm.</p>
     </div>
@@ -933,9 +933,9 @@
       <div class="wh"><b>Problem 11.5</b> · section 11.5</div>
       <div class="wq"><p>Carbon monoxide, <sup>12</sup>C<sup>16</sup>O, absorbs at 2143 cm<sup>−1</sup>. Predict the line of <sup>13</sup>C<sup>16</sup>O, with the same bond and a heavier carbon.</p></div>
       <ol class="steps">
-        <li>By Eq. (11.6), μ(<sup>12</sup>C<sup>16</sup>O) = 12 × 16/28 = 6.857 u and μ(<sup>13</sup>C<sup>16</sup>O) = 13 × 16/29 = 7.172 u.</li>
-        <li>The frequency goes as 1/√μ, so the ratio is √(6.857/7.172) = 0.978.</li>
-        <li>The predicted line is 2143 × 0.978 ≈ 2095 cm<sup>−1</sup>.</li>
+        <li>By Eq. (11.6), <var>μ</var>(<sup>12</sup>C<sup>16</sup>O) = 12 × 16/28 = 6.857 u and <var>μ</var>(<sup>13</sup>C<sup>16</sup>O) = 13 × 16/29 = 7.172 u.</li>
+        <li>The frequency goes as 1/√<var>μ</var>, so the ratio is √(6.857/7.172) = 0.978.</li>
+        <li>The predicted line is 2143 × 0.978 ≈ 2095 cm<sup>−1</sup>.</li>
       </ol>
       <p class="wa">About 2095 cm<sup>−1</sup>.</p>
     </div>
@@ -955,62 +955,62 @@
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Estimate the size and energy of a hydrogen atom from the uncertainty principle.</li>
-        <li>Use E<sub>n</sub> = −13.6 eV/n² to find energy levels and the wavelengths of the light hydrogen emits.</li>
+        <li>Use <var>E</var><sub><var>n</var></sub> = −13.6 eV/<var>n</var>² to find energy levels and the wavelengths of the light hydrogen emits.</li>
         <li>Explain why the electron is most likely found one Bohr radius from the proton, although its density is largest at the proton.</li>
         <li>Name the orbitals by their quantum numbers and count their nodes.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="QF6_The_Hydrogen_Atom.html#s1">Section 12.1</a></dt><dd>The uncertainty estimate gives a<sub>0</sub> and −13.6 eV exactly. The agreement depends on the choice of factors in E(r), and the estimate should be presented as an estimate.</dd>
-      <dt><a href="QF6_The_Hydrogen_Atom.html#s3">Section 12.3</a></dt><dd>The Balmer wavelengths quoted are measured in air. The formula with hc = 1240 eV·nm gives vacuum wavelengths, which differ in the fourth digit.</dd>
-      <dt><a href="QF6_The_Hydrogen_Atom.html#s4">Section 12.4</a></dt><dd>The density peaks at the proton, while the radial probability peaks at a<sub>0</sub>. This distinction is the main conceptual point of the section, and problem 12.4 adds the probability inside a<sub>0</sub>.</dd>
+      <dt><a href="QF6_The_Hydrogen_Atom.html#s1">Section 12.1</a></dt><dd>The uncertainty estimate gives <var>a</var><sub>0</sub> and −13.6 eV exactly. The agreement depends on the choice of factors in <var>E</var>(<var>r</var>), and the estimate should be presented as an estimate.</dd>
+      <dt><a href="QF6_The_Hydrogen_Atom.html#s3">Section 12.3</a></dt><dd>The Balmer wavelengths quoted are measured in air. The formula with <var>hc</var> = 1240 eV·nm gives vacuum wavelengths, which differ in the fourth digit.</dd>
+      <dt><a href="QF6_The_Hydrogen_Atom.html#s4">Section 12.4</a></dt><dd>The density peaks at the proton, while the radial probability peaks at <var>a</var><sub>0</sub>. This distinction is the main conceptual point of the section, and problem 12.4 adds the probability inside <var>a</var><sub>0</sub>.</dd>
     </dl>
     <h3 class="gh" id="sol12">Solutions to the problems</h3>
     <div class="worked" id="p12-1">
       <div class="wh"><b>Problem 12.1</b> · section 12.1</div>
-      <div class="wq"><p>How much energy frees an electron from level n = 2 of hydrogen? What is the longest wavelength of light that can do it?</p></div>
+      <div class="wq"><p>How much energy frees an electron from level <var>n</var> = 2 of hydrogen? What is the longest wavelength of light that can do it?</p></div>
       <ol class="steps">
-        <li>By Eq. (12.3), E<sub>2</sub> = −13.6/4 = −3.4 eV, so it takes 3.4 eV.</li>
-        <li>λ = 1240/3.4 = 365 nm, in the near ultraviolet.</li>
+        <li>By Eq. (12.3), <var>E</var><sub>2</sub> = −13.6/4 = −3.4 eV, so it takes 3.4 eV.</li>
+        <li><var>λ</var> = 1240/3.4 = 365 nm, in the near ultraviolet.</li>
       </ol>
       <p class="wa">3.4 eV, and 365 nm.</p>
     </div>
     <div class="worked" id="p12-2">
       <div class="wh"><b>Problem 12.2</b> · section 12.2</div>
-      <div class="wq"><p>The Paschen series ends on n = 3. Find its longest wavelength and its shortest, the series limit.</p></div>
+      <div class="wq"><p>The Paschen series ends on <var>n</var> = 3. Find its longest wavelength and its shortest, the series limit.</p></div>
       <ol class="steps">
-        <li>The longest comes from n = 4 to 3. By Eq. (12.4), 13.6 × (1/9 − 1/16) = 0.661 eV, so λ = 1240/0.661 = 1876 nm.</li>
-        <li>The series limit comes from a free electron at rest dropping to n = 3. That is 13.6/9 = 1.51 eV, so λ = 821 nm.</li>
+        <li>The longest comes from <var>n</var> = 4 to 3. By Eq. (12.4), 13.6 × (1/9 − 1/16) = 0.661 eV, so <var>λ</var> = 1240/0.661 = 1876 nm.</li>
+        <li>The series limit comes from a free electron at rest dropping to <var>n</var> = 3. That is 13.6/9 = 1.51 eV, so <var>λ</var> = 821 nm.</li>
         <li>All Paschen lines lie in the infrared, between 821 and 1876 nm.</li>
       </ol>
       <p class="wa">1876 nm and 821 nm, all in the infrared.</p>
     </div>
     <div class="worked" id="p12-3">
       <div class="wh"><b>Problem 12.3</b> ★ · section 12.3</div>
-      <div class="wq"><p>In muonic hydrogen a muon, 207 times heavier than an electron, takes the electron's place. Ignoring the proton's motion, how big is the atom and what is its ground-state energy?</p></div>
+      <div class="wq"><p>In muonic hydrogen a muon, 207 times heavier than an electron, takes the electron’s place. Ignoring the proton’s motion, how big is the atom and what is its ground-state energy?</p></div>
       <ol class="steps">
-        <li>a<sub>0</sub> = ħ<sup>2</sup>/(mke<sup>2</sup>) goes as 1/m, so the size is 0.0529 nm/207 ≈ 2.6 × 10<sup>−4</sup> nm, about 260 fm.</li>
-        <li>The energy −ke<sup>2</sup>/(2a<sub>0</sub>) goes as m, so E<sub>1</sub> = −13.6 × 207 ≈ −2.8 keV.</li>
-        <li>Including the proton's motion lowers the effective mass to 186 electron masses, so both answers change by about 10 percent.</li>
+        <li><var>a</var><sub>0</sub> = <var>ħ</var><sup>2</sup>/(<var>mke</var><sup>2</sup>) goes as 1/<var>m</var>, so the size is 0.0529 nm/207 ≈ 2.6 × 10<sup>−4</sup> nm, about 260 fm.</li>
+        <li>The energy −<var>ke</var><sup>2</sup>/(2<var>a</var><sub>0</sub>) goes as <var>m</var>, so <var>E</var><sub>1</sub> = −13.6 × 207 ≈ −2.8 keV.</li>
+        <li>Including the proton’s motion lowers the effective mass to 186 electron masses, so both answers change by about 10 percent.</li>
       </ol>
-      <p class="wa">About 260 fm across, and E<sub>1</sub> ≈ −2.8 keV.</p>
+      <p class="wa">About 260 fm across, and <var>E</var><sub>1</sub> ≈ −2.8 keV.</p>
     </div>
     <div class="worked" id="p12-4">
       <div class="wh"><b>Problem 12.4</b> ★ · section 12.4</div>
-      <div class="wq"><p>What is the probability that the electron in hydrogen's ground state is closer to the proton than a<sub>0</sub>?</p></div>
+      <div class="wq"><p>What is the probability that the electron in hydrogen’s ground state is closer to the proton than <var>a</var><sub>0</sub>?</p></div>
       <ol class="steps">
-        <li>By Eq. (12.6), P(r &lt; a<sub>0</sub>) = ∫<sub>0</sub><sup>a<sub>0</sub></sup> 4πr<sup>2</sup>|ψ<sub>1</sub>|<sup>2</sup> dr = (4/a<sub>0</sub><sup>3</sup>) ∫<sub>0</sub><sup>a<sub>0</sub></sup> r<sup>2</sup>e<sup>−2r/a<sub>0</sub></sup> dr.</li>
-        <li>With u = 2r/a<sub>0</sub>, this is ½ ∫<sub>0</sub><sup>2</sup> u<sup>2</sup>e<sup>−u</sup> du = 1 − e<sup>−2</sup>(1 + 2 + 2) = 1 − 5e<sup>−2</sup>.</li>
-        <li>That is 1 − 0.677 = 0.323.</li>
+        <li>By Eq. (12.6), <var>P</var>(<var>r</var> &lt; <var>a</var><sub>0</sub>) = ∫<sub>0</sub><sup><var>a</var><sub>0</sub></sup> 4π<var>r</var><sup>2</sup>|<var>ψ</var><sub>1</sub>|<sup>2</sup> d<var>r</var> = (4/<var>a</var><sub>0</sub><sup>3</sup>) ∫<sub>0</sub><sup><var>a</var><sub>0</sub></sup> <var>r</var><sup>2</sup>e<sup>−2<var>r</var>/<var>a</var><sub>0</sub></sup> d<var>r</var>.</li>
+        <li>With <var>u</var> = 2<var>r</var>/<var>a</var><sub>0</sub>, this is ½ ∫<sub>0</sub><sup>2</sup> u<sup>2</sup>e<sup>−<var>u</var></sup> d<var>u</var> = 1 − e<sup>−2</sup>(1 + 2 + 2) = 1 − 5e<sup>−2</sup>.</li>
+        <li>That is 1 − 0.677 = 0.323.</li>
       </ol>
       <p class="wa">About 32 percent.</p>
     </div>
     <div class="worked" id="p12-5">
       <div class="wh"><b>Problem 12.5</b> · section 12.5</div>
-      <div class="wq"><p>List the orbitals of level n = 4 by their l values. How many orbitals are there, and how many electrons can they hold?</p></div>
+      <div class="wq"><p>List the orbitals of level <var>n</var> = 4 by their <var>l</var> values. How many orbitals are there, and how many electrons can they hold?</p></div>
       <ol class="steps">
-        <li>l runs from 0 to 3, giving 4s, 4p, 4d and 4f.</li>
-        <li>Each l has 2l + 1 orbitals, so 1 + 3 + 5 + 7 = 16 = 4<sup>2</sup>.</li>
+        <li><var>l</var> runs from 0 to 3, giving 4s, 4p, 4d and 4<var>f</var>.</li>
+        <li>Each <var>l</var> has 2<var>l</var> + 1 orbitals, so 1 + 3 + 5 + 7 = 16 = 4<sup>2</sup>.</li>
         <li>Two electrons with opposite spins fit in each orbital, so 32 electrons.</li>
       </ol>
       <p class="wa">16 orbitals holding 32 electrons.</p>
@@ -1027,20 +1027,20 @@
     </div>
   </div>
   <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 13 retells the qubit for engineering readers. It starts from reversible logic, writes a qubit as a pair of phasors, treats gates as rotations, and then covers entanglement, Grover's search and quantum sensing up to the Heisenberg limit. It is denser than the earlier chapters.</p></div>
+    <div class="prose"><p>Chapter 13 retells the qubit for engineering readers. It starts from reversible logic, writes a qubit as a pair of phasors, treats gates as rotations, and then covers entanglement, Grover’s search and quantum sensing up to the Heisenberg limit. It is denser than the earlier chapters.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Explain why most classical gates lose information and quantum gates cannot.</li>
         <li>Write a qubit as two complex amplitudes and place it on the Bloch sphere.</li>
         <li>Treat gates as rotations, and an interferometer as the circuit H, phase, H.</li>
-        <li>Explain entanglement, Grover's search and the best waiting time of a quantum sensor.</li>
+        <li>Explain entanglement, Grover’s search and the best waiting time of a quantum sensor.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
-      <dt><a href="Bits_Qubits_and_Phase.html#s1">Section 13.1</a></dt><dd>Landauer's principle and reversibility give the reason every quantum gate can be run backwards, which section 13.5 uses.</dd>
+      <dt><a href="Bits_Qubits_and_Phase.html#s1">Section 13.1</a></dt><dd>Landauer’s principle and reversibility give the reason every quantum gate can be run backwards, which section 13.5 uses.</dd>
       <dt><a href="Bits_Qubits_and_Phase.html#s2">Section 13.2</a></dt><dd>The Jones vector links the qubit to the polarization of chapter 4 for readers who know optics.</dd>
       <dt><a href="Bits_Qubits_and_Phase.html#s6">Section 13.6</a></dt><dd>The shrunken Bloch arrow of an entangled qubit is the bridge to chapter 14, where noise does the same to a single qubit.</dd>
-      <dt><a href="Bits_Qubits_and_Phase.html#s8">Section 13.8</a></dt><dd>The best wait τ = T<sub>2</sub>*/2 follows from maximizing √τ e<sup>−τ/T₂*</sup>, a short calculus exercise for strong students.</dd>
+      <dt><a href="Bits_Qubits_and_Phase.html#s8">Section 13.8</a></dt><dd>The best wait <var>τ</var> = <var>T</var><sub>2</sub>*/2 follows from maximizing √<var>τ</var> e<sup>−<var>τ</var>/<var>T</var>₂*</sup>, a short calculus exercise for strong students.</dd>
     </dl>
     <h3 class="gh" id="sol13">Solutions to the problems</h3>
     <div class="worked" id="p13-1">
@@ -1048,39 +1048,39 @@
       <div class="wq"><p>A three-input majority gate outputs 1 when at least two inputs are 1. With uniform random inputs, how many bits does it erase?</p></div>
       <ol class="steps">
         <li>Four of the eight inputs give 1 and four give 0, so the output is a fair coin and carries 1 bit.</li>
-        <li>The inputs carried 3 bits, so the gate erases 3 − 1 = 2 bits.</li>
+        <li>The inputs carried 3 bits, so the gate erases 3 − 1 = 2 bits.</li>
       </ol>
       <p class="wa">2 bits.</p>
     </div>
     <div class="worked" id="p13-2">
       <div class="wh"><b>Problem 13.2</b> · section 13.2</div>
-      <div class="wq"><p>Find θ, φ and the Bloch vector for (|0⟩ − |1⟩)/√2 and for (√3|0⟩ + e<sup>i·45°</sup>|1⟩)/2.</p></div>
+      <div class="wq"><p>Find <var>θ</var>, <var>φ</var> and the Bloch vector for (|0⟩ − |1⟩)/√2 and for (√3|0⟩ + e<sup>i·45°</sup>|1⟩)/2.</p></div>
       <ol class="steps">
-        <li>For the first, cos(θ/2) = sin(θ/2) = 1/√2, so θ = 90°, and −1 = e<sup>i·180°</sup>, so φ = 180°. The vector is (−1, 0, 0).</li>
-        <li>For the second, cos(θ/2) = √3/2, so θ = 60°, and φ = 45°.</li>
-        <li>Its vector is (sin 60° cos 45°, sin 60° sin 45°, cos 60°) = (0.61, 0.61, 0.50).</li>
+        <li>For the first, cos(<var>θ</var>/2) = sin(<var>θ</var>/2) = 1/√2, so <var>θ</var> = 90°, and −1 = e<sup>i·180°</sup>, so <var>φ</var> = 180°. The vector is (−1, 0, 0).</li>
+        <li>For the second, cos(<var>θ</var>/2) = √3/2, so <var>θ</var> = 60°, and <var>φ</var> = 45°.</li>
+        <li>Its vector is (sin 60° cos 45°, sin 60° sin 45°, cos 60°) = (0.61, 0.61, 0.50).</li>
       </ol>
       <p class="wa">(−1, 0, 0), and (0.61, 0.61, 0.50).</p>
     </div>
     <div class="worked" id="p13-3">
       <div class="wh"><b>Problem 13.3</b> · section 13.3</div>
-      <div class="wq"><p>S is a quarter turn and T an eighth of a turn about the z axis. How many S gates in a row act like Z? How many T gates?</p></div>
+      <div class="wq"><p>S is a quarter turn and T an eighth of a turn about the <var>z</var> axis. How many S gates in a row act like Z? How many T gates?</p></div>
       <ol class="steps">
-        <li>Z is a half turn about the z axis.</li>
-        <li>Two quarter turns make a half turn, so S S = Z. Four eighth turns make a half turn, so four T gates act like Z.</li>
+        <li>Z is a half turn about the <var>z</var> axis.</li>
+        <li>Two quarter turns make a half turn, so S S = Z. Four eighth turns make a half turn, so four T gates act like Z.</li>
         <li>Equal up to a global phase, which changes nothing measurable.</li>
       </ol>
       <p class="wa">Two S gates, or four T gates.</p>
     </div>
     <div class="worked" id="p13-4">
       <div class="wh"><b>Problem 13.4</b> · section 13.4</div>
-      <div class="wq"><p>In the circuit H · R<sub>z</sub>(φ) · H, at which phase does P(1) change fastest with φ? Why do sensors work there?</p></div>
+      <div class="wq"><p>In the circuit H · R<sub><var>z</var></sub>(<var>φ</var>) · H, at which phase does <var>P</var>(1) change fastest with <var>φ</var>? Why do sensors work there?</p></div>
       <ol class="steps">
-        <li>By Eq. (13.3), P(1) = (1 − cos φ)/2, so dP(1)/dφ = (sin φ)/2.</li>
-        <li>This is largest at φ = 90°, where P(1) = 0.5.</li>
-        <li>A small change in φ there gives the largest change in the counts, so a sensor biased at 90° reads small fields best.</li>
+        <li>By Eq. (13.3), <var>P</var>(1) = (1 − cos <var>φ</var>)/2, so d<var>P</var>(1)/d<var>φ</var> = (sin <var>φ</var>)/2.</li>
+        <li>This is largest at <var>φ</var> = 90°, where <var>P</var>(1) = 0.5.</li>
+        <li>A small change in <var>φ</var> there gives the largest change in the counts, so a sensor biased at 90° reads small fields best.</li>
       </ol>
-      <p class="wa">At φ = 90°, halfway up the fringe.</p>
+      <p class="wa">At <var>φ</var> = 90°, halfway up the fringe.</p>
     </div>
     <div class="worked" id="p13-5">
       <div class="wh"><b>Problem 13.5</b> · section 13.5</div>
@@ -1094,13 +1094,13 @@
     </div>
     <div class="worked" id="p13-6">
       <div class="wh"><b>Problem 13.6</b> ★ · section 13.6</div>
-      <div class="wq"><p>Grover's search runs on N = 1024 items with one marked. How many rounds should it run, and what is the probability of success? How many tries does opening boxes one at a time take on average?</p></div>
+      <div class="wq"><p>Grover’s search runs on <var>N</var> = 1024 items with one marked. How many rounds should it run, and what is the probability of success? How many tries does opening boxes one at a time take on average?</p></div>
       <ol class="steps">
-        <li>⌊(π/4)√1024⌋ = ⌊25.1⌋ = 25 rounds.</li>
-        <li>sin α = 1/32 gives α = 1.79°, and after 25 rounds the angle is 51α = 91.3°. P = sin<sup>2</sup>(91.3°) = 0.9995.</li>
-        <li>Classically, on average (1 + 2 + … + 1023 + 1023)/1024 ≈ 512 tries.</li>
+        <li>⌊(π/4)√1024⌋ = ⌊25.1⌋ = 25 rounds.</li>
+        <li>sin <var>α</var> = 1/32 gives <var>α</var> = 1.79°, and after 25 rounds the angle is 51<var>α</var> = 91.3°. <var>P</var> = sin<sup>2</sup>(91.3°) = 0.9995.</li>
+        <li>Classically, on average (1 + 2 + … + 1023 + 1023)/1024 ≈ 512 tries.</li>
       </ol>
-      <p class="wa">25 rounds with P ≈ 0.9995, against about 512 tries.</p>
+      <p class="wa">25 rounds with <var>P</var> ≈ 0.9995, against about 512 tries.</p>
     </div>
   </div></div>
 </section>
@@ -1114,18 +1114,18 @@
     </div>
   </div>
   <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 14 explains decoherence with one model, a qubit whose rate is pushed around by its neighbors. Slow noise and fast noise give different decays, T<sub>1</sub> and T<sub>φ</sub> combine into T<sub>2</sub>, an echo undoes slow noise, and sweet spots reduce the damage. Three platforms close the book.</p></div>
+    <div class="prose"><p>Chapter 14 explains decoherence with one model, a qubit whose rate is pushed around by its neighbors. Slow noise and fast noise give different decays, <var>T</var><sub>1</sub> and <var>T</var><sub><var>φ</var></sub> combine into <var>T</var><sub>2</sub>, an echo undoes slow noise, and sweet spots reduce the damage. Three platforms close the book.</p></div>
     <h3 class="gh">Aims</h3>
     <ol class="gaims">
         <li>Explain why the field at a qubit wanders, and how that blurs its phase.</li>
         <li>Tell fast noise from slow noise, and say why fast noise does less harm.</li>
-        <li>Tell T<sub>1</sub> from T<sub>2</sub>, and use 1/T<sub>2</sub> = 1/(2T<sub>1</sub>) + 1/T<sub>φ</sub>.</li>
+        <li>Tell <var>T</var><sub>1</sub> from <var>T</var><sub>2</sub>, and use 1/<var>T</var><sub>2</sub> = 1/(2<var>T</var><sub>1</sub>) + 1/<var>T</var><sub><var>φ</var></sub>.</li>
         <li>Explain how an echo and a sweet spot protect a qubit.</li>
     </ol>
     <h3 class="gh">Section notes</h3>
     <dl class="gnotes">
       <dt><a href="Why_a_Qubit_Forgets.html#s3">Section 14.3</a></dt><dd>One slow neighbor gives revivals, many neighbors give a smooth decay. The fan of pointers on the bench is the picture to keep.</dd>
-      <dt><a href="Why_a_Qubit_Forgets.html#s5">Section 14.5</a></dt><dd>Motional narrowing, 1/T<sub>2</sub> = σ<sup>2</sup>τ<sub>c</sub>, is the surprising result that faster noise does less harm. Problem 14.3 puts numbers on both regimes.</dd>
+      <dt><a href="Why_a_Qubit_Forgets.html#s5">Section 14.5</a></dt><dd>Motional narrowing, 1/<var>T</var><sub>2</sub> = <var>σ</var><sup>2</sup><var>τ</var><sub>c</sub>, is the surprising result that faster noise does less harm. Problem 14.3 puts numbers on both regimes.</dd>
       <dt><a href="Why_a_Qubit_Forgets.html#s7">Section 14.7</a></dt><dd>Problem 14.5 extends the echo to two flips, the first step toward the multi-pulse sequences used in practice.</dd>
       <dt><a href="Why_a_Qubit_Forgets.html#s9">Section 14.9</a></dt><dd>The comparison of three platforms suits a short student presentation, one platform per group.</dd>
     </dl>
@@ -1134,8 +1134,8 @@
       <div class="wh"><b>Problem 14.1</b> · section 14.1</div>
       <div class="wq"><p>A qubit ticks at 5 GHz. How steady must its rate be, as a fraction, to keep the phase error under 10° for 100 µs?</p></div>
       <ol class="steps">
-        <li>10° is 1/36 of a turn. Gaining 1/36 of a turn in 100 µs means a rate error of (1/36)/(100 × 10<sup>−6</sup> s) ≈ 280 Hz.</li>
-        <li>As a fraction of 5 GHz that is 280/(5 × 10<sup>9</sup>) ≈ 6 × 10<sup>−8</sup>.</li>
+        <li>10° is 1/36 of a turn. Gaining 1/36 of a turn in 100 µs means a rate error of (1/36)/(100 × 10<sup>−6</sup> s) ≈ 280 Hz.</li>
+        <li>As a fraction of 5 GHz that is 280/(5 × 10<sup>9</sup>) ≈ 6 × 10<sup>−8</sup>.</li>
       </ol>
       <p class="wa">About 6 parts in 10<sup>8</sup>.</p>
     </div>
@@ -1143,7 +1143,7 @@
       <div class="wh"><b>Problem 14.2</b> · section 14.2</div>
       <div class="wq"><p>One slow neighbor makes the average arrow reach zero first at 2.0 µs. How large is the rate shift it causes? When does the average come back to full length?</p></div>
       <ol class="steps">
-        <li>The two branches are half a turn apart at 2.0 µs, so they separate at 0.5 turn/2.0 µs = 250 kHz.</li>
+        <li>The two branches are half a turn apart at 2.0 µs, so they separate at 0.5 turn/2.0 µs = 250 kHz.</li>
         <li>The shift is ±125 kHz.</li>
         <li>They are a full turn apart at 4.0 µs, when the average is back to full length.</li>
       </ol>
@@ -1151,36 +1151,36 @@
     </div>
     <div class="worked" id="p14-3">
       <div class="wh"><b>Problem 14.3</b> · section 14.3</div>
-      <div class="wq"><p>A qubit's rate wobbles with σ = 10<sup>6</sup> s<sup>−1</sup>. If the wobble is slow, when has the arrow shrunk to 1 percent? If it is fast, with τ<sub>c</sub> = 1 ns, what is T<sub>2</sub>?</p></div>
+      <div class="wq"><p>A qubit’s rate wobbles with <var>σ</var> = 10<sup>6</sup> s<sup>−1</sup>. If the wobble is slow, when has the arrow shrunk to 1 percent? If it is fast, with <var>τ</var><sub>c</sub> = 1 ns, what is <var>T</var><sub>2</sub>?</p></div>
       <ol class="steps">
-        <li>Slow noise gives e<sup>−(σt)<sup>2</sup>/2</sup> = 0.01, so (σt)<sup>2</sup> = 2 ln 100 = 9.2 and σt = 3.0. That is t = 3.0 µs.</li>
-        <li>Fast noise needs στ<sub>c</sub> ≪ 1, and here it is 10<sup>−3</sup>. Eq. (14.1) gives 1/T<sub>2</sub> = σ<sup>2</sup>τ<sub>c</sub> = 10<sup>12</sup> × 10<sup>−9</sup> = 1000 s<sup>−1</sup>.</li>
-        <li>So T<sub>2</sub> = 1 ms.</li>
+        <li>Slow noise gives e<sup>−(<var>σt</var>)<sup>2</sup>/2</sup> = 0.01, so (<var>σt</var>)<sup>2</sup> = 2 ln 100 = 9.2 and <var>σt</var> = 3.0. That is <var>t</var> = 3.0 µs.</li>
+        <li>Fast noise needs <var>στ</var><sub>c</sub> ≪ 1, and here it is 10<sup>−3</sup>. Eq. (14.1) gives 1/<var>T</var><sub>2</sub> = <var>σ</var><sup>2</sup><var>τ</var><sub>c</sub> = 10<sup>12</sup> × 10<sup>−9</sup> = 1000 s<sup>−1</sup>.</li>
+        <li>So <var>T</var><sub>2</sub> = 1 ms.</li>
       </ol>
-      <p class="wa">About 3 µs for slow noise, and T<sub>2</sub> = 1 ms for fast noise.</p>
+      <p class="wa">About 3 µs for slow noise, and <var>T</var><sub>2</sub> = 1 ms for fast noise.</p>
     </div>
     <div class="worked" id="p14-4">
       <div class="wh"><b>Problem 14.4</b> · section 14.4</div>
-      <div class="wq"><p>A qubit has T<sub>1</sub> = 80 µs. What is the longest possible T<sub>2</sub>? What is T<sub>2</sub> if T<sub>φ</sub> = 80 µs?</p></div>
+      <div class="wq"><p>A qubit has <var>T</var><sub>1</sub> = 80 µs. What is the longest possible <var>T</var><sub>2</sub>? What is <var>T</var><sub>2</sub> if <var>T</var><sub><var>φ</var></sub> = 80 µs?</p></div>
       <ol class="steps">
-        <li>T<sub>2</sub> can be at most 2T<sub>1</sub> = 160 µs.</li>
-        <li>Eq. (14.2) gives 1/T<sub>2</sub> = 1/160 + 1/80 = 3/160 per µs, so T<sub>2</sub> = 53 µs.</li>
+        <li><var>T</var><sub>2</sub> can be at most 2<var>T</var><sub>1</sub> = 160 µs.</li>
+        <li>Eq. (14.2) gives 1/<var>T</var><sub>2</sub> = 1/160 + 1/80 = 3/160 per µs, so <var>T</var><sub>2</sub> = 53 µs.</li>
       </ol>
-      <p class="wa">At most 160 µs, and 53 µs with T<sub>φ</sub> = 80 µs.</p>
+      <p class="wa">At most 160 µs, and 53 µs with <var>T</var><sub><var>φ</var></sub> = 80 µs.</p>
     </div>
     <div class="worked" id="p14-5">
       <div class="wh"><b>Problem 14.5</b> · section 14.5</div>
-      <div class="wq"><p>Instead of one flip at half time, flip the qubit twice, at T/4 and at 3T/4. Show that a steady rate error still cancels by the end.</p></div>
+      <div class="wq"><p>Instead of one flip at half time, flip the qubit twice, at <var>T</var>/4 and at 3<var>T</var>/4. Show that a steady rate error still cancels by the end.</p></div>
       <ol class="steps">
-        <li>Let the steady error add δ of phase per unit time. By T/4 the pointer is δT/4 ahead. The flip makes it δT/4 behind.</li>
-        <li>From T/4 to 3T/4 it gains δT/2 and ends δT/4 ahead. The second flip makes it δT/4 behind.</li>
-        <li>In the last quarter it gains δT/4 and ends at zero. More flips cancel a steady error just as well, and they also cancel noise that changes more slowly than the flips.</li>
+        <li>Let the steady error add <var>δ</var> of phase per unit time. By <var>T</var>/4 the pointer is <var>δT</var>/4 ahead. The flip makes it <var>δT</var>/4 behind.</li>
+        <li>From <var>T</var>/4 to 3<var>T</var>/4 it gains <var>δT</var>/2 and ends <var>δT</var>/4 ahead. The second flip makes it <var>δT</var>/4 behind.</li>
+        <li>In the last quarter it gains <var>δT</var>/4 and ends at zero. More flips cancel a steady error just as well, and they also cancel noise that changes more slowly than the flips.</li>
       </ol>
       <p class="wa">The phase ends at zero.</p>
     </div>
     <div class="worked" id="p14-6">
       <div class="wh"><b>Problem 14.6</b> · section 14.6</div>
-      <div class="wq"><p>Away from its sweet spot an electron spin qubit's rate changes by 28 MHz per mT of field. Suppose that at its sweet spot the rate changes by 1 MHz × (δB in mT)<sup>2</sup>. How large is the rate wobble from a 1 µT field wobble in each case?</p></div>
+      <div class="wq"><p>Away from its sweet spot an electron spin qubit’s rate changes by 28 MHz per mT of field. Suppose that at its sweet spot the rate changes by 1 MHz × (<var>δB</var> in mT)<sup>2</sup>. How large is the rate wobble from a 1 µT field wobble in each case?</p></div>
       <ol class="steps">
         <li>1 µT is 10<sup>−3</sup> mT.</li>
         <li>Away from the sweet spot the wobble is 28 MHz × 10<sup>−3</sup> = 28 kHz.</li>
@@ -1208,6 +1208,7 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="guide"></script>
+<script src="assets/quantum-text.js"></script>
 <script src="assets/quantum-core.js"></script>
 <script>
 QC.tocBuild();

@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,REDUCED}=QC;
+const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const HB=1.0546e-34,ME=9.109e-31;
 function animWhenVisible(el,step){
@@ -16,12 +16,12 @@ function supText(g,s,x,y,col,size,align,base,weight){
   for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
   if(cur)runs.push([cur,up]);
   size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
-  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let w=0;runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
   let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
-  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+  runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
 }
 const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
-function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function sci(v){const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return m.toFixed(2)+" × 10<sup>"+(e<0?"−":"")+Math.abs(e)+"</sup>";}
 function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)));}}
 
@@ -75,10 +75,10 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
   function upd(){
     const n=+N.value,s=+S.value,dk=n>1?5*s/(n-1):0;
     $("bpNV").textContent=n;$("bpSV").innerHTML='<span class="nocap">'+s.toFixed(1)+' nm<sup>−1</sup></span>';
-    $("bpRead").innerHTML=n===1?'<span class="k">one wave</span>a plane wave, the same density everywhere':
-      '<span class="k">spacing of the wave numbers</span><span class="nocap">δk</span> = '+dk.toFixed(3)+' nm<sup>−1</sup>'+
-      '<br><span class="k">packets repeat every <span class="nocap">2π/δk</span></span><span class="z">'+(2*Math.PI/dk).toFixed(1)+' nm</span>'+(2*Math.PI/dk>30?' (off the edge)':'')+
-      '<br><span class="k">width of each packet, about 1/(2 × spread)</span>'+(1/(2*s)).toFixed(2)+' nm';
+    $("bpRead").innerHTML=n===1?'<span class="k">One wave</span>a plane wave, the same density everywhere':
+      '<span class="k">Spacing of the wave numbers</span><span class="nocap">δk</span> = '+dk.toFixed(3)+' nm<sup>−1</sup>'+
+      '<br><span class="k">Packets repeat every <span class="nocap">2π/δk</span></span><span class="z">'+(2*Math.PI/dk).toFixed(1)+' nm</span>'+(2*Math.PI/dk>30?' (off the edge)':'')+
+      '<br><span class="k">Width of each packet, about 1/(2 × spread)</span>'+(1/(2*s)).toFixed(2)+' nm';
     draw();
   }
   N.oninput=upd;S.oninput=upd;redraws.push(draw);upd();
@@ -106,10 +106,10 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
     btn.forEach((b,i)=>b.classList.toggle("on",SH[i]===shape));
     const [dx,dk]=widths(),dp=HB*dk*1e9;
     $("unXV").innerHTML='<span class="nocap">'+dx.toFixed(2)+' nm</span>';
-    $("unRead").innerHTML='<span class="k">width in position, <span class="nocap">Δx</span></span>'+dx.toFixed(3)+' nm'+
-      '<br><span class="k">width in wave number, <span class="nocap">Δk</span></span>'+dk.toFixed(2)+' nm<sup>−1</sup>'+
-      '<br><span class="k">product <span class="nocap">Δx Δk</span></span><span class="p">'+(dx*dk).toFixed(3)+'</span>'+(shape==="Gaussian"?' (the smallest possible)':' (more than ½)')+
-      '<br><span class="k">for an electron, speed spread <span class="nocap">ħΔk/m</span></span>'+sci(dp/ME)+' m/s';
+    $("unRead").innerHTML='<span class="k">Width in position, <span class="nocap">Δx</span></span>'+dx.toFixed(3)+' nm'+
+      '<br><span class="k">Width in wave number, <span class="nocap">Δk</span></span>'+dk.toFixed(2)+' nm<sup>−1</sup>'+
+      '<br><span class="k">Product <span class="nocap">Δx Δk</span></span><span class="p">'+(dx*dk).toFixed(3)+'</span>'+(shape==="Gaussian"?' (the smallest possible)':' (more than ½)')+
+      '<br><span class="k">For an electron, speed spread <span class="nocap">ħΔk/m</span></span>'+sci(dp/ME)+' m/s';
     draw();
   }
   X0.oninput=upd;redraws.push(draw);upd();
@@ -135,9 +135,9 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
   function upd(){
     const x0=+X0.value,t=+T.value*1e-15,ta=tau(),dx=x0*Math.sqrt(1+Math.pow(t/ta,2));
     $("spXV").innerHTML='<span class="nocap">'+x0.toFixed(2)+' nm</span>';$("spTV").innerHTML='<span class="nocap">'+(+T.value).toFixed(1)+' fs</span>';
-    $("spRead").innerHTML='<span class="k">spreading time <span class="nocap">τ = 2mΔx₀²/ħ</span></span><span class="p">'+(ta*1e15).toFixed(2)+' fs</span>'+
-      '<br><span class="k">width now</span>Δx = '+dx.toFixed(2)+' nm, '+(dx/x0).toFixed(1)+' times the start'+
-      '<br><span class="k">center moves at <span class="nocap">ħk₀/m</span></span>'+(v/1e3).toFixed(0)+' km/s, so '+(v*t*1e9).toFixed(1)+' nm so far';
+    $("spRead").innerHTML='<span class="k">Spreading time <span class="nocap">τ = 2mΔx₀²/ħ</span></span><span class="p">'+(ta*1e15).toFixed(2)+' fs</span>'+
+      '<br><span class="k">Width now</span>Δx = '+dx.toFixed(2)+' nm, '+(dx/x0).toFixed(1)+' times the start'+
+      '<br><span class="k">Center moves at <span class="nocap">ħk₀/m</span></span>'+(v/1e3).toFixed(0)+' km/s, so '+(v*t*1e9).toFixed(1)+' nm so far';
     draw();
   }
   $("spPlay").onclick=function(){play=!play;this.textContent=play?"Pause":"Play";if(play&&+T.value>=40)T.value=0;if(REDUCED){T.value=40;play=false;this.textContent="Play";upd();}};

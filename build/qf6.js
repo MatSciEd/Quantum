@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,REDUCED}=QC;
+const {quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const RY=13.6;   /* eV */
 function animWhenVisible(el,step){
@@ -9,7 +9,7 @@ function animWhenVisible(el,step){
   if(!("IntersectionObserver" in window)){vis=true;raf=requestAnimationFrame(loop);return;}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)));}}
 function lightColor(nm){
   let r=0,g=0,b=0;
@@ -96,9 +96,9 @@ function samplePoint(k){ /* a 3D position, returned as its side view (x, z) and 
     bi.forEach((b,i)=>{const n=i+2;b.disabled=n<=nf;b.classList.toggle("on",n===ni);});
     bf.forEach((b,i)=>b.classList.toggle("on",i+1===nf));
     const e=RY*(1/(nf*nf)-1/(ni*ni)),nm=1240/e,ser={1:"Lyman",2:"Balmer",3:"Paschen"}[nf];
-    $("lnRead").innerHTML='<span class="k">drop</span>'+ni+' → '+nf+', '+ser+' series'+
-      '<br><span class="k">photon energy</span>'+e.toFixed(3)+' eV'+
-      '<br><span class="k">wavelength</span><span class="p">'+nm.toFixed(0)+' nm</span>, '+region(nm)+(region(nm)==="visible"?", "+colorName(nm):"");
+    $("lnRead").innerHTML='<span class="k">Drop</span>'+ni+' → '+nf+', '+ser+' series'+
+      '<br><span class="k">Photon energy</span>'+e.toFixed(3)+' eV'+
+      '<br><span class="k">Wavelength</span><span class="p">'+nm.toFixed(0)+' nm</span>, '+region(nm)+(region(nm)==="visible"?", "+colorName(nm):"");
     draw();
   }
   redraws.push(draw);upd();
@@ -134,10 +134,10 @@ function samplePoint(k){ /* a 3D position, returned as its side view (x, z) and 
   function upd(){
     bs.forEach(b=>b.classList.toggle("on",b.textContent===st));
     const s=ST[st],n=pts.length,m=n?pts.reduce((a,p)=>a+p.r,0)/n:0;
-    $("smRead").innerHTML='<span class="k">measurements</span>'+n+
-      '<br><span class="k">average distance, measured</span><span class="p">'+(n?m.toFixed(2)+' a₀':'none yet')+'</span>'+
-      '<br><span class="k">average distance, exact</span>'+s.mean.toFixed(1)+' a₀'+
-      '<br><span class="k">most likely distance</span>'+s.peak+' a₀';
+    $("smRead").innerHTML='<span class="k">Measurements</span>'+n+
+      '<br><span class="k">Average distance, measured</span><span class="p">'+(n?m.toFixed(2)+' a₀':'none yet')+'</span>'+
+      '<br><span class="k">Average distance, exact</span>'+s.mean.toFixed(1)+' a₀'+
+      '<br><span class="k">Most likely distance</span>'+s.peak+' a₀';
     draw();
   }
   redraws.push(draw);upd();
@@ -174,10 +174,10 @@ function samplePoint(k){ /* a 3D position, returned as its side view (x, z) and 
   function upd(){
     bs.forEach((b,i)=>b.classList.toggle("on",OR[i]===cur));
     const o=cur,lname=["s","p","d"][o.l];
-    $("orRead").innerHTML='<span class="k">quantum numbers</span>n = '+o.n+', l = '+o.l+' ('+lname+')'+
-      '<br><span class="k">energy</span><span class="z">E<sub>'+o.n+'</sub> = '+(-RY/(o.n*o.n)).toFixed(2).replace("-","−")+' eV</span>'+
-      '<br><span class="k">nodes</span>'+(o.n-1)+' in all, '+(o.n-o.l-1)+' sphere'+(o.n-o.l-1===1?'':'s')+' and '+o.l+' through the proton'+
-      '<br><span class="k">colors</span><span class="z">ψ &gt; 0</span> · <span class="o">ψ &lt; 0</span>';
+    $("orRead").innerHTML='<span class="k">Quantum numbers</span>n = '+o.n+', l = '+o.l+' ('+lname+')'+
+      '<br><span class="k">Energy</span><span class="z">E<sub>'+o.n+'</sub> = '+(-RY/(o.n*o.n)).toFixed(2).replace("-","−")+' eV</span>'+
+      '<br><span class="k">Nodes</span>'+(o.n-1)+' in all, '+(o.n-o.l-1)+' sphere'+(o.n-o.l-1===1?'':'s')+' and '+o.l+' through the proton'+
+      '<br><span class="k">Colors</span><span class="z">ψ &gt; 0</span> · <span class="o">ψ &lt; 0</span>';
     draw();
   }
   redraws.push(draw);upd();

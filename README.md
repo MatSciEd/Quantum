@@ -29,10 +29,11 @@ where they are needed. Part 3 uses calculus from chapter 8 on, with refresher bo
 on parts 2 and 3.
 
 Every chapter has live figures, check-up questions with solutions, worked examples, a takeaway for
-each section, a glossary and end-of-chapter problems. Several chapters add try-at-home experiments.
+each section, a glossary and end-of-chapter problems. Each chapter also has an experiment to try at home or with friends.
 The [instructor guide](https://matscied.github.io/Quantum/Instructor_Guide.html) has a summary and
 section notes for every chapter, and worked solutions to all the problems. The [preface](https://matscied.github.io/Quantum/Preface.html) suggests routes through the
-book, and the back of the book has a [glossary and index](https://matscied.github.io/Quantum/Glossary_and_Index.html) and
+book. The back of the book has a [glossary](https://matscied.github.io/Quantum/Glossary_and_Index.html), an
+[index](https://matscied.github.io/Quantum/Book_Index.html) of terms, people, experiments and applications, and
 [appendices](https://matscied.github.io/Quantum/Appendices.html) with symbols, constants, a math toolkit and further reading. Every chapter also has real-world examples, analogies that say where they break, a note from the history
 of physics, and an end card that points to what comes next. Every numerical claim was checked against a direct calculation.
 The four photos in `docs/assets/img/` are public domain (NASA, ESA, NIST, Erwin Rossen), with credits under each photo.

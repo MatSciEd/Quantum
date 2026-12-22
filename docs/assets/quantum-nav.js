@@ -35,7 +35,8 @@
   var PARTS = { 1: "Part 1 · A first look", 2: "Part 2 · The qubit in detail", 3: "Part 3 · Quantum foundations", 4: "Part 4 · Quantum technology" };
   var HOME = { file: "index.html", title: "Contents" };
   var PREFACE = { id: "preface", file: "Preface.html", title: "Preface" };
-  var BACK = [{ id: "glossary", file: "Glossary_and_Index.html", title: "Glossary and index" },
+  var BACK = [{ id: "glossary", file: "Glossary_and_Index.html", title: "Glossary" },
+              { id: "index-pages", file: "Book_Index.html", title: "Index" },
               { id: "appendices", file: "Appendices.html", title: "Appendices" }];
   var GUIDE = { id: "guide", file: "Instructor_Guide.html", title: "Instructor guide" };
   var EXTRA = [PREFACE, GUIDE].concat(BACK);

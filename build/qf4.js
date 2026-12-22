@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,REDUCED}=QC;
+const {quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const H_EV=4.1357e-15,E1_1NM=0.376;   /* eV·s, and E1 of an electron in a 1 nm box in eV */
 function animWhenVisible(el,step){
@@ -9,7 +9,7 @@ function animWhenVisible(el,step){
   if(!("IntersectionObserver" in window)){vis=true;raf=requestAnimationFrame(loop);return;}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)));}}
 function walls(g,xl,xr,yt,yb){g.fillStyle=C("ink-2");g.fillRect(xl-8,yt,8,yb-yt+3);g.fillRect(xr,yt,8,yb-yt+3);line(g,xl,yb,xr,yb,C("ink-2"),1.4);}
 function lightColor(nm){
@@ -57,9 +57,9 @@ const colorName=nm=>nm<450?"violet":nm<495?"blue":nm<570?"green":nm<590?"yellow"
   function upd(){
     const eps=+E.value,v=Math.sin(Math.PI*Math.sqrt(eps)),n=Math.sqrt(eps),ok=Math.abs(v)<0.03;
     $("shEV").innerHTML='<span class="nocap">'+eps.toFixed(2)+' E₁</span>';
-    $("shRead").innerHTML='<span class="k">half-waves that fit</span>√(E/E₁) = '+n.toFixed(3)+
-      '<br><span class="k">value at the right wall</span><span class="'+(ok?'z':'o')+'">'+v.toFixed(3)+'</span>'+(ok?' · allowed, n = '+Math.round(n):' · not allowed')+
-      '<br><span class="k">for an electron in a 1 nm box</span>E = '+(eps*E1_1NM).toFixed(3)+' eV';
+    $("shRead").innerHTML='<span class="k">Half-waves that fit</span>√(E/E₁) = '+n.toFixed(3)+
+      '<br><span class="k">Value at the right wall</span><span class="'+(ok?'z':'o')+'">'+v.toFixed(3)+'</span>'+(ok?' · allowed, n = '+Math.round(n):' · not allowed')+
+      '<br><span class="k">For an electron in a 1 nm box</span>E = '+(eps*E1_1NM).toFixed(3)+' eV';
     draw();
   }
   E.oninput=upd;redraws.push(draw);upd();
@@ -83,9 +83,9 @@ const colorName=nm=>nm<450?"violet":nm<495?"blue":nm<570?"green":nm<590?"yellow"
   function upd(){
     const l=+L.value,c=conf(l),E=EG+c,nm=1240/E;
     $("qdLV").innerHTML='<span class="nocap">'+l.toFixed(1)+' nm</span>';
-    $("qdRead").innerHTML='<span class="k">confinement energy, box model</span>'+c.toFixed(3)+' eV'+
-      '<br><span class="k">photon energy</span>1.74 + '+c.toFixed(2)+' = <span class="p">'+E.toFixed(2)+' eV</span>'+
-      '<br><span class="k">wavelength</span><span class="p">'+Math.round(nm)+' nm</span>, '+colorName(nm);
+    $("qdRead").innerHTML='<span class="k">Confinement energy, box model</span>'+c.toFixed(3)+' eV'+
+      '<br><span class="k">Photon energy</span>1.74 + '+c.toFixed(2)+' = <span class="p">'+E.toFixed(2)+' eV</span>'+
+      '<br><span class="k">Wavelength</span><span class="p">'+Math.round(nm)+' nm</span>, '+colorName(nm);
     draw();
   }
   L.oninput=upd;redraws.push(draw);upd();
@@ -110,9 +110,9 @@ const colorName=nm=>nm<450?"violet":nm<495?"blue":nm<570?"green":nm<590?"yellow"
   }
   function upd(){
     $("mxWV").textContent=Wt.value+"%";
-    $("mxRead").innerHTML='<span class="k">energy step, 1 nm box</span>E₂ − E₁ = '+(3*E1_1NM).toFixed(3)+' eV'+
-      '<br><span class="k">sloshing period <span class="nocap">h/(E₂ − E₁)</span></span><span class="p">'+T.toFixed(2)+' fs</span>'+
-      '<br><span class="k">average position now</span>⟨x⟩ = '+mean().toFixed(3)+' L';
+    $("mxRead").innerHTML='<span class="k">Energy step, 1 nm box</span>E₂ − E₁ = '+(3*E1_1NM).toFixed(3)+' eV'+
+      '<br><span class="k">Sloshing period <span class="nocap">h/(E₂ − E₁)</span></span><span class="p">'+T.toFixed(2)+' fs</span>'+
+      '<br><span class="k">Average position now</span>⟨x⟩ = '+mean().toFixed(3)+' L';
     draw();
   }
   $("mxPlay").onclick=function(){play=!play;this.textContent=play?"Pause":"Play";};

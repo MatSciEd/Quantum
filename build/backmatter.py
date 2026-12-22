@@ -1,6 +1,6 @@
 """Front and back matter: the preface, the merged glossary entries, the symbols and constants,
 the math toolkit and the further reading. build.py turns these into Preface.html,
-Glossary_and_Index.html and Appendices.html. Constants are CODATA 2018 values, rounded."""
+Glossary_and_Index.html (the glossary) and Appendices.html. The index is built from indexdata.py. Constants are CODATA 2018 values, rounded."""
 
 # ------------------------------------------------------------------ preface
 PREFACE = [
@@ -26,12 +26,28 @@ PREFACE = [
 <p>Every chapter opens with what you will be able to do by the end and what you need to know first. Each section opens with its main message and then explains it. Most sections have a live figure marked <b>Try it</b>, computed in your browser, where you can change the numbers and watch what happens. Worked examples show each step of a calculation. Check-up questions give hints when an answer is wrong and keep your answers in your own browser. A one-sentence takeaway closes each section.</p>
 <p>Along the way you will find real-world examples, analogies that say where they break, and notes from the history of physics. Every chapter also has an experiment to do at home or with friends, with everyday things such as a coin, a laser pointer, polarized sunglasses or a glass of water. Each chapter ends with problems and a glossary of the terms it defines.</p>
 """),
+ ("key", "Colors and boxes", """
+<p>Colors carry meaning in the figures. Wherever a figure shows the states 0 and 1, the same color marks the same state in every chapter. Where no qubit is shown, the colors only tell curves apart.</p>
+<div class="key">
+<div><span class="sw c0"></span><p><b>Teal</b> marks the state 0 and its probability.</p></div>
+<div><span class="sw c1"></span><p><b>Amber</b> marks the state 1 and its probability.</p></div>
+<div><span class="sw c2"></span><p><b>Violet</b> marks a phase or the direction of an axis.</p></div>
+</div>
+<p>The boxes in the text come in a few kinds, and each kind looks the same throughout the book.</p>
+<div class="key">
+<div><span class="sw core"></span><p><b>Blue panel.</b> A definition, or the takeaway of a section. These are the lines to remember.</p></div>
+<div><span class="sw ex"></span><p><b>Blue rule.</b> A worked example with numbered steps and an answer.</p></div>
+<div><span class="sw check"></span><p><b>Gray line.</b> A quick check to answer before you read on.</p></div>
+<div><span class="sw try"></span><p><b>Framed panel.</b> A live figure, marked Try it.</p></div>
+<div><span class="sw side"></span><p><b>Gray panel.</b> A refresher on math you may already know, an analogy, a real-world example, a note from history or an experiment for home. You can skip these at first and come back.</p></div>
+</div>
+"""),
  ("notation", "Numbers and notation", """
 <p>Sections, worked examples, figures, display equations and problems are numbered by chapter. Section 8.3 is the third section of chapter 8, Example 8.5 its fifth worked example, Eq. (8.2) its second numbered equation and Problem 8.2 its second end-of-chapter problem. A ★ marks a problem that takes more steps.</p>
-<p>Angles are in degrees unless they are marked as radians. From chapter 4 on a qubit's state is written with a ket, |ψ⟩ = a|0⟩ + b|1⟩. Appendix A lists the symbols and constants, and notes the letters that stand for more than one thing.</p>
+<p>Letters that stand for quantities are in italic, as in E = hf. Units, numbers, functions such as cos and the names of gates are upright. Angles are in degrees unless they are marked as radians. From chapter 4 on a qubit's state is written with a ket, |ψ⟩ = a|0⟩ + b|1⟩. Appendix A lists the symbols and constants, and notes the letters that stand for more than one thing.</p>
 """),
  ("back", "At the back of the book", """
-<p>The <a href="Glossary_and_Index.html">glossary and index</a> collects every defined term in one alphabetical list, with links to the sections that define and use it. The <a href="Appendices.html">appendices</a> hold the symbols and constants, a math toolkit with every rule the book uses, and suggestions for further reading. Instructors will find chapter summaries, teaching notes and worked solutions to all the problems in the <a href="Instructor_Guide.html">instructor guide</a>.</p>
+<p>The <a href="Glossary_and_Index.html">glossary</a> collects every defined term in one alphabetical list, with its definition and a link to the section that introduces it. The <a href="Book_Index.html">index</a> also covers people, experiments and applications, and links each entry to the sections that treat it. The <a href="Appendices.html">appendices</a> hold the symbols and constants, a math toolkit with every rule the book uses, and suggestions for further reading. Instructors will find chapter summaries, teaching notes and worked solutions to all the problems in the <a href="Instructor_Guide.html">instructor guide</a>.</p>
 """),
 ]
 

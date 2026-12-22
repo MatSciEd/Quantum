@@ -24,7 +24,7 @@
   <div class="herofig">
     <div class="cvwrap">
       <canvas id="heroSphere" width="330" height="330" aria-label="An arrow on a sphere, slowly turning. This is the picture of a qubit that this chapter builds up to."></canvas>
-      <div class="herohint">where we are going · drag to look around</div>
+      <div class="herohint">Where we are going · drag to look around</div>
     </div>
   </div>
 </header>
@@ -140,8 +140,8 @@
     <figure class="fig pzfig">
       <div class="screenonly">
         <div class="row" style="justify-content:center">
-          <div class="cvwrap"><canvas id="pzLamp" width="300" height="232" style="touch-action:none;cursor:grab" aria-label="Two polarizing filters over a lamp. The axis of the left filter is vertical. Drag the right filter to turn it. Where the filters overlap, the light is as bright as one filter when the axes are parallel, and dark when they are crossed"></canvas><div class="cvcap">the lamp · drag the right filter</div></div>
-          <div class="cvwrap"><canvas id="pzField" width="300" height="232" aria-label="The field that reaches the second filter, swinging up and down, split into a part along the second filter's axis, which passes, and a part across it, which is absorbed"></canvas><div class="cvcap">the field at the second filter</div></div>
+          <div class="cvwrap"><canvas id="pzLamp" width="300" height="232" style="touch-action:none;cursor:grab" aria-label="Two polarizing filters over a lamp. The axis of the left filter is vertical. Drag the right filter to turn it. Where the filters overlap, the light is as bright as one filter when the axes are parallel, and dark when they are crossed"></canvas><div class="cvcap">The lamp · drag the right filter</div></div>
+          <div class="cvwrap"><canvas id="pzField" width="300" height="232" aria-label="The field that reaches the second filter, swinging up and down, split into a part along the second filter's axis, which passes, and a part across it, which is absorbed"></canvas><div class="cvcap">The field at the second filter</div></div>
         </div>
         <div class="ctrl" style="max-width:600px;margin:14px auto 0"><label for="pzA"><span>Angle between the two axes</span> <span class="v" id="pzAV"></span></label><input type="range" id="pzA" min="0" max="180" value="45" step="1"></div>
         <div class="btnrow" style="justify-content:center;margin-top:10px"><button class="btn" type="button" data-pz="0">Parallel</button><button class="btn" type="button" data-pz="45">45°</button><button class="btn" type="button" data-pz="90">Crossed</button><button class="btn ghost" type="button" id="pzSpin">Turn it slowly</button></div>
@@ -175,7 +175,7 @@
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="plCv" width="300" height="300" aria-label="The polarizer seen face on, the horizontal incoming field, and the part of it along the polarizer axis"></canvas>
-            <div class="cvcap">looking along the beam</div>
+            <div class="cvcap">Looking along the beam</div>
           </div>
           <div class="grow stack" style="flex:1 1 250px">
             <div class="ctrl"><label for="plA"><span>Polarizer angle <span class="nocap">α</span></span> <span class="v" id="plAV"></span></label><input type="range" id="plA" min="0" max="180" value="30" step="1"></div>
@@ -305,7 +305,7 @@
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="svCv" width="300" height="300" aria-label="The state arrow in a circle of radius one, with its two components"></canvas>
-            <div class="cvcap" id="svCap">prepared, not yet measured</div>
+            <div class="cvcap" id="svCap">Prepared, not yet measured</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
             <div class="ctrl"><label for="svA"><span>Polarization angle <span class="nocap">α</span></span> <span class="v" id="svAV"></span></label><input type="range" id="svA" min="0" max="180" value="53" step="1"></div>
@@ -376,7 +376,7 @@
         <div class="cvwrap"><canvas id="tpCv" width="640" height="210" aria-label="A source, three polarizers and a detector, with the probability of getting past each stage"></canvas></div>
         <div class="row" style="margin-top:12px;align-items:flex-start">
           <div class="grow stack" style="flex:1 1 250px">
-            <label class="swrap"><input type="checkbox" id="tpOn" checked> middle polarizer in place</label>
+            <label class="swrap"><input type="checkbox" id="tpOn" checked> Middle polarizer in place</label>
             <div class="ctrl"><label for="tpB"><span>Middle polarizer angle <span class="nocap">β</span></span> <span class="v" id="tpBV"></span></label><input type="range" id="tpB" min="0" max="90" value="45" step="1"></div>
             <div class="btnrow"><button class="btn" id="tpRun">Send 1000 photons</button></div>
           </div>
@@ -541,7 +541,7 @@
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="bsCv" width="300" height="300" aria-label="The Bloch sphere with the state arrow set by the two angles"></canvas>
-            <div class="cvcap">drag to look around</div>
+            <div class="cvcap">Drag to look around</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
             <div class="ctrl"><label for="bsT"><span>Polar angle <span class="nocap">θ</span></span> <span class="v" id="bsTV"></span></label><input type="range" id="bsT" min="0" max="180" value="60" step="1"></div>

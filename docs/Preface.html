@@ -10,7 +10,7 @@
 <title>Preface</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
 <link rel="stylesheet" href="assets/quantum-firstyear.css">
@@ -31,7 +31,7 @@
   <div class="topin">
     <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>Preface</b> &nbsp;/&nbsp; front matter</div>
+    <div class="brand"><b>Preface</b>  /  front matter</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -102,9 +102,36 @@
   </div></div>
 </section>
 
-<section id="notation" data-title="Notation">
+<section id="key" data-title="Colors">
   <div class="shead">
     <div class="snum">4</div>
+    <div>
+      <h2>Colors and boxes</h2>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+<p>Colors carry meaning in the figures. Wherever a figure shows the states 0 and 1, the same color marks the same state in every chapter. Where no qubit is shown, the colors only tell curves apart.</p>
+<div class="key">
+<div><span class="sw c0"></span><p><b>Teal</b> marks the state 0 and its probability.</p></div>
+<div><span class="sw c1"></span><p><b>Amber</b> marks the state 1 and its probability.</p></div>
+<div><span class="sw c2"></span><p><b>Violet</b> marks a phase or the direction of an axis.</p></div>
+</div>
+<p>The boxes in the text come in a few kinds, and each kind looks the same throughout the book.</p>
+<div class="key">
+<div><span class="sw core"></span><p><b>Blue panel.</b> A definition, or the takeaway of a section. These are the lines to remember.</p></div>
+<div><span class="sw ex"></span><p><b>Blue rule.</b> A worked example with numbered steps and an answer.</p></div>
+<div><span class="sw check"></span><p><b>Gray line.</b> A quick check to answer before you read on.</p></div>
+<div><span class="sw try"></span><p><b>Framed panel.</b> A live figure, marked Try it.</p></div>
+<div><span class="sw side"></span><p><b>Gray panel.</b> A refresher on math you may already know, an analogy, a real-world example, a note from history or an experiment for home. You can skip these at first and come back.</p></div>
+</div>
+    </div>
+  </div></div>
+</section>
+
+<section id="notation" data-title="Notation">
+  <div class="shead">
+    <div class="snum">5</div>
     <div>
       <h2>Numbers and notation</h2>
     </div>
@@ -112,21 +139,21 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
 <p>Sections, worked examples, figures, display equations and problems are numbered by chapter. Section 8.3 is the third section of chapter 8, Example 8.5 its fifth worked example, Eq. (8.2) its second numbered equation and Problem 8.2 its second end-of-chapter problem. A ★ marks a problem that takes more steps.</p>
-<p>Angles are in degrees unless they are marked as radians. From chapter 4 on a qubit's state is written with a ket, |ψ⟩ = a|0⟩ + b|1⟩. Appendix A lists the symbols and constants, and notes the letters that stand for more than one thing.</p>
+<p>Letters that stand for quantities are in italic, as in <var>E</var> = <var>hf</var>. Units, numbers, functions such as cos and the names of gates are upright. Angles are in degrees unless they are marked as radians. From chapter 4 on a qubit’s state is written with a ket, |<var>ψ</var>⟩ = <var>a</var>|0⟩ + <var>b</var>|1⟩. Appendix A lists the symbols and constants, and notes the letters that stand for more than one thing.</p>
     </div>
   </div></div>
 </section>
 
 <section id="back" data-title="Back matter">
   <div class="shead">
-    <div class="snum">5</div>
+    <div class="snum">6</div>
     <div>
       <h2>At the back of the book</h2>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-<p>The <a href="Glossary_and_Index.html">glossary and index</a> collects every defined term in one alphabetical list, with links to the sections that define and use it. The <a href="Appendices.html">appendices</a> hold the symbols and constants, a math toolkit with every rule the book uses, and suggestions for further reading. Instructors will find chapter summaries, teaching notes and worked solutions to all the problems in the <a href="Instructor_Guide.html">instructor guide</a>.</p>
+<p>The <a href="Glossary_and_Index.html">glossary</a> collects every defined term in one alphabetical list, with its definition and a link to the section that introduces it. The <a href="Book_Index.html">index</a> also covers people, experiments and applications, and links each entry to the sections that treat it. The <a href="Appendices.html">appendices</a> hold the symbols and constants, a math toolkit with every rule the book uses, and suggestions for further reading. Instructors will find chapter summaries, teaching notes and worked solutions to all the problems in the <a href="Instructor_Guide.html">instructor guide</a>.</p>
     </div>
   </div></div>
 </section>
@@ -150,6 +177,7 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="preface"></script>
+<script src="assets/quantum-text.js"></script>
 <script src="assets/quantum-core.js"></script>
 <script>
 QC.tocBuild();

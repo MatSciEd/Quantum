@@ -10,25 +10,25 @@
 <title>MatSciEd · Quantum</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
 <link rel="stylesheet" href="assets/quantum-firstyear.css">
 <style>
 /* ---- index page only: the opening block and the module cards ---- */
-.hero.home{grid-template-columns:1fr;padding-block:56px 26px}
-.hero.home .stand{max-width:58ch}
+.hero.front{grid-template-columns:1fr;padding-block:56px 26px}
+.hero.front .stand{max-width:58ch}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:6px}
-.mod{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);box-shadow:var(--shadow);color:inherit;text-decoration:none;transition:border-color .13s}
+.mod{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:inherit;text-decoration:none;transition:border-color .13s}
 .mod:hover{border-color:var(--ink-2)}
-.mod .n{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--zero)}
+.mod .n{font-family:var(--sans);font-weight:600;font-size:.86rem;letter-spacing:.01em;color:var(--book)}
 .mod .t{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:1.19rem;font-weight:600;line-height:1.25;letter-spacing:-.008em;color:var(--ink)}
 .mod .d{font-size:1rem;line-height:1.5;color:var(--muted)}
 .note a{color:var(--ink-2)}
-.mod.start{border-color:var(--zero)}
+.mod.start{border-color:var(--book)}
 .need{font-size:1rem;color:var(--ink-2);margin:18px 0 0;max-width:58ch}
 .need b{color:var(--ink)}
-@media (max-width:880px){.hero.home{padding-block:40px 20px}}
+@media (max-width:880px){.hero.front{padding-block:40px 20px}}
 </style>
 <div class="ufbar">
   <div class="ufbar-in">
@@ -46,19 +46,19 @@
 <div class="top">
   <div class="topin">
     <div class="brand"><b>MatSciEd · Quantum</b> &nbsp;/&nbsp; contents</div>
-    <nav class="tocbar" aria-label="Parts"><a href="Preface.html">Preface</a><a href="#p1">Part 1</a><a href="#p2">Part 2</a><a href="#p3">Part 3</a><a href="#p4">Part 4</a><a href="Glossary_and_Index.html">Glossary</a><a href="Appendices.html">Appendices</a><a href="Instructor_Guide.html">Instructor guide</a></nav>
+    <nav class="tocbar" aria-label="Parts"><a href="Preface.html">Preface</a><a href="#p1">Part 1</a><a href="#p2">Part 2</a><a href="#p3">Part 3</a><a href="#p4">Part 4</a><a href="Glossary_and_Index.html">Glossary</a><a href="Book_Index.html">Index</a><a href="Appendices.html">Appendices</a><a href="Instructor_Guide.html">Instructor guide</a></nav>
   </div>
 </div>
 
 <div class="wrap">
 
-<header class="hero home">
+<header class="hero front">
   <div>
     <div class="kicker">MatSciEd · Quantum</div>
     <h1>Qubits and quantum physics, step by step</h1>
     <p class="stand">Fourteen interactive chapters in one reading path. The path starts from high-school math and physics and ends with quantum computers and sensors. Every figure is live, so you can drag it and change it, and nothing needs to be installed.</p>
     <p class="need"><b>Start with chapter 1</b> if you are new to quantum physics. Each part says which math it uses, so you can also start later. The Chapters menu at the top of every chapter and the links at the bottom of every chapter follow the same order.</p>
-    <p class="need">The <a href="Preface.html">preface</a> suggests routes through the book for different readers. At the back are a <a href="Glossary_and_Index.html">glossary and index</a> of every defined term, and <a href="Appendices.html">appendices</a> with symbols, constants, a math toolkit and further reading.</p>
+    <p class="need">The <a href="Preface.html">preface</a> suggests routes through the book for different readers. At the back are a <a href="Glossary_and_Index.html">glossary</a> of every defined term, an <a href="Book_Index.html">index</a>, and <a href="Appendices.html">appendices</a> with symbols, constants, a math toolkit and further reading.</p>
   </div>
 </header>
 
@@ -109,7 +109,7 @@
       <a class="mod" href="QF1_Particles_That_Act_Like_Waves.html"><span class="n">Chapter 7 of 14</span><span class="t">Particles That Act Like Waves</span><span class="d">The photoelectric effect and photons, de Broglie matter waves, electron diffraction from crystals, and the double slit one particle at a time.</span></a>
       <a class="mod" href="QF2_The_Wave_Function.html"><span class="n">Chapter 8 of 14</span><span class="t">The Wave Function</span><span class="d">The Born rule, probabilities as areas, normalization, average position and spread, plane waves and momentum, superposition.</span></a>
       <a class="mod" href="QF3_Wave_Packets_and_Uncertainty.html"><span class="n">Chapter 9 of 14</span><span class="t">Wave Packets and Uncertainty</span><span class="d">Building packets from plane waves, the Fourier transform, the uncertainty principle, single-slit diffraction, and how a free packet spreads.</span></a>
-      <a class="mod" href="QF4_The_Schrodinger_Equation.html"><span class="n">Chapter 10 of 14</span><span class="t">The Schrödinger Equation</span><span class="d">Energy written for a wave, how ψ bends, the particle in a box, quantum dots and their colors, and two levels that slosh.</span></a>
+      <a class="mod" href="QF4_The_Schrodinger_Equation.html"><span class="n">Chapter 10 of 14</span><span class="t">The Schrödinger Equation</span><span class="d">Energy written for a wave, how <var>ψ</var> bends, the particle in a box, quantum dots and their colors, and two levels that slosh.</span></a>
       <a class="mod" href="QF5_Tunneling_and_Zero_Point_Motion.html"><span class="n">Chapter 11 of 14</span><span class="t">Tunneling and Zero-Point Motion</span><span class="d">Wave functions that leak into walls, tunneling through barriers, the scanning tunneling microscope, a particle on a spring, and the vibrations of HCl.</span></a>
       <a class="mod" href="QF6_The_Hydrogen_Atom.html"><span class="n">Chapter 12 of 14</span><span class="t">The Hydrogen Atom</span><span class="d">Why the atom does not collapse, its energy levels and the colors it emits, the ground state wave function, and the shapes of s, p and d orbitals.</span></a>
     </div>

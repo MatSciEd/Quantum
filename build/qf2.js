@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,D2R,REDUCED}=QC;
+const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,D2R,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 function animWhenVisible(el,step){
   let vis=false,raf=0,last=0;
@@ -9,7 +9,7 @@ function animWhenVisible(el,step){
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
 function sci(v){const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return m.toFixed(2)+" × 10<sup>"+(e<0?"−":"")+Math.abs(e)+"</sup>";}
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function arrowLine(g,x1,y1,x2,y2,col,w){
   const L=Math.hypot(x2-x1,y2-y1);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||2;g.lineCap="round";
   if(L<3){g.beginPath();g.arc(x1,y1,2,0,7);g.fill();g.lineCap="butt";return;}
@@ -79,9 +79,9 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
     btn.forEach((b,i)=>b.classList.toggle("on",NAMES[i]===cur));
     const a=Math.min(+A.value,+B.value),b=Math.max(+A.value,+B.value),P=integ(cur,a,b),T=integ(cur,0,1);
     $("arAV").textContent=(+A.value).toFixed(2)+" L";$("arBV").textContent=(+B.value).toFixed(2)+" L";
-    $("arRead").innerHTML='<span class="k">probability between a and b</span>∫ |ψ|² dx = <span class="z">'+P.toFixed(3)+'</span>'+
-      '<br><span class="k">the same as a percentage</span>'+(100*P).toFixed(1)+'%'+
-      '<br><span class="k">total area, 0 to L</span>'+T.toFixed(3);
+    $("arRead").innerHTML='<span class="k">Probability between a and b</span>∫ |ψ|² dx = <span class="z">'+P.toFixed(3)+'</span>'+
+      '<br><span class="k">The same as a percentage</span>'+(100*P).toFixed(1)+'%'+
+      '<br><span class="k">Total area, 0 to L</span>'+T.toFixed(3);
     draw();
   }
   A.oninput=upd;B.oninput=upd;redraws.push(draw);upd();
@@ -108,9 +108,9 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
     btn.forEach((b,i)=>b.classList.toggle("on",NAMES[i]===cur));
     const [m,s]=moments(cur),N=xs.length;
     let sm=0,ss=0;xs.forEach(x=>{sm+=x;ss+=x*x;});const mu=N?sm/N:0,sd=N>1?Math.sqrt(Math.max(0,ss/N-mu*mu)):0;
-    $("smRead").innerHTML='<span class="k">measurements so far</span>'+N.toLocaleString()+
-      '<br><span class="k">their average · their spread</span>'+(N?mu.toFixed(3)+' L · '+sd.toFixed(3)+' L':'none yet')+
-      '<br><span class="k">predicted from the wave function</span>⟨x⟩ = <span class="o">'+m.toFixed(3)+' L</span> · Δx = <span class="o">'+s.toFixed(3)+' L</span>';
+    $("smRead").innerHTML='<span class="k">Measurements so far</span>'+N.toLocaleString()+
+      '<br><span class="k">Their average · their spread</span>'+(N?mu.toFixed(3)+' L · '+sd.toFixed(3)+' L':'none yet')+
+      '<br><span class="k">Predicted from the wave function</span>⟨x⟩ = <span class="o">'+m.toFixed(3)+' L</span> · Δx = <span class="o">'+s.toFixed(3)+' L</span>';
     draw();
   }
   const add=k=>{for(let i=0;i<k;i++)xs.push(sample(cur));upd();};
@@ -140,9 +140,9 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
     const kt=+K.value,k=kt*2*Math.PI,hb=1.0546e-34;
     $("pwKV").innerHTML='<span class="nocap">'+(k).toFixed(2)+' nm<sup>−1</sup></span>';
     $("pwRead").innerHTML=kt===0?'<span class="k"><span class="nocap">k = 0</span></span>no turning, no momentum, λ is infinite':
-      '<span class="k">wavelength <span class="nocap">λ = 2π/|k|</span></span><span class="z">'+(1/Math.abs(kt)).toFixed(3)+' nm</span>'+
-      '<br><span class="k">momentum <span class="nocap">p = ħk</span></span>'+sci(hb*Math.abs(k)*1e9)+' kg·m/s'+
-      '<br><span class="k">direction</span>'+(kt>0?'to the right':'to the left');
+      '<span class="k">Wavelength <span class="nocap">λ = 2π/|k|</span></span><span class="z">'+(1/Math.abs(kt)).toFixed(3)+' nm</span>'+
+      '<br><span class="k">Momentum <span class="nocap">p = ħk</span></span>'+sci(hb*Math.abs(k)*1e9)+' kg·m/s'+
+      '<br><span class="k">Direction</span>'+(kt>0?'to the right':'to the left');
     draw();
   }
   K.oninput=upd;redraws.push(draw);upd();
@@ -172,8 +172,8 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
   function upd(){
     const k1=+K1.value*2*Math.PI,k2=+K2.value*2*Math.PI,dk=Math.abs(k1-k2);
     $("twK1V").innerHTML='<span class="nocap">'+k1.toFixed(1)+' nm<sup>−1</sup></span>';$("twK2V").innerHTML='<span class="nocap">'+k2.toFixed(1)+' nm<sup>−1</sup></span>';$("twPV").textContent=P.value+"°";
-    $("twRead").innerHTML='<span class="k">difference <span class="nocap">|k₁ − k₂|</span></span>'+dk.toFixed(2)+' nm<sup>−1</sup>'+
-      '<br><span class="k">stripe spacing <span class="nocap">2π/|k₁ − k₂|</span></span><span class="p">'+(dk<1e-9?'none, the density is flat':(2*Math.PI/dk).toFixed(2)+' nm')+'</span>';
+    $("twRead").innerHTML='<span class="k">Difference <span class="nocap">|k₁ − k₂|</span></span>'+dk.toFixed(2)+' nm<sup>−1</sup>'+
+      '<br><span class="k">Stripe spacing <span class="nocap">2π/|k₁ − k₂|</span></span><span class="p">'+(dk<1e-9?'none, the density is flat':(2*Math.PI/dk).toFixed(2)+' nm')+'</span>';
     draw();
   }
   K1.oninput=upd;K2.oninput=upd;P.oninput=upd;redraws.push(draw);upd();

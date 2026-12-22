@@ -10,7 +10,7 @@
 <title>From a Bit to a Qubit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
 <link rel="stylesheet" href="assets/quantum-firstyear.css">
@@ -32,7 +32,7 @@
   <div class="topin">
     <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>From a Bit to a Qubit</b> &nbsp;/&nbsp; chapter 1 of 14</div>
+    <div class="brand"><b>From a Bit to a Qubit</b>  /  chapter 1 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -50,7 +50,7 @@
       <h4>By the end of this chapter you can</h4>
       <ol>
         <li>Count how many patterns a row of bits can hold.</li>
-        <li>Turn the height of a qubit's arrow into the probability of reading 0.</li>
+        <li>Turn the height of a qubit’s arrow into the probability of reading 0.</li>
         <li>Explain why looking at a qubit changes it.</li>
         <li>Show with one turn that two arrows of the same height can still be different.</li>
       </ol>
@@ -67,7 +67,7 @@
   <div class="herofig">
     <div class="cvwrap">
       <canvas id="heroSphere" width="330" height="330" aria-label="An arrow on a sphere, slowly turning"></canvas>
-      <div class="herohint">this is a qubit · drag to look around</div>
+      <div class="herohint">This is a qubit · drag to look around</div>
     </div>
   </div>
 </header>
@@ -87,7 +87,7 @@
       <p>Flip the switches below. Each switch is a <dfn id="d-bit">bit</dfn>, short for binary digit, and it is either 0 (off) or 1 (on). The row of zeros and ones is called a <dfn id="d-binary">binary number</dfn>, and the readout shows what it stands for in ordinary counting. Every letter you type and every pixel in a photo is stored as a pattern like this.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Four switches</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Four switches</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="toggles" id="reg"></div>
@@ -112,7 +112,7 @@
     </div>
     <aside class="real"><div class="pic drawn"><svg viewBox="0 0 320 200" role="img" aria-label="A phone whose screen is a grid of 800 bits. The bits that are on, in orange, draw an alligator on a blue background of bits that are off"><rect x="48" y="32" width="236" height="128" rx="16" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:2"/><rect x="59" y="43" width="206" height="106" rx="3" style="fill:var(--bench);stroke:var(--rule-strong)"/><path d="M62,46h4v4h-4zM67,46h4v4h-4zM72,46h4v4h-4zM77,46h4v4h-4zM82,46h4v4h-4zM87,46h4v4h-4zM92,46h4v4h-4zM97,46h4v4h-4zM102,46h4v4h-4zM107,46h4v4h-4zM112,46h4v4h-4zM117,46h4v4h-4zM122,46h4v4h-4zM127,46h4v4h-4zM132,46h4v4h-4zM137,46h4v4h-4zM142,46h4v4h-4zM147,46h4v4h-4zM152,46h4v4h-4zM157,46h4v4h-4zM162,46h4v4h-4zM167,46h4v4h-4zM172,46h4v4h-4zM177,46h4v4h-4zM182,46h4v4h-4zM187,46h4v4h-4zM192,46h4v4h-4zM197,46h4v4h-4zM202,46h4v4h-4zM207,46h4v4h-4zM212,46h4v4h-4zM217,46h4v4h-4zM222,46h4v4h-4zM227,46h4v4h-4zM232,46h4v4h-4zM237,46h4v4h-4zM242,46h4v4h-4zM247,46h4v4h-4zM252,46h4v4h-4zM257,46h4v4h-4zM62,51h4v4h-4zM67,51h4v4h-4zM72,51h4v4h-4zM77,51h4v4h-4zM82,51h4v4h-4zM87,51h4v4h-4zM92,51h4v4h-4zM97,51h4v4h-4zM102,51h4v4h-4zM107,51h4v4h-4zM112,51h4v4h-4zM117,51h4v4h-4zM122,51h4v4h-4zM127,51h4v4h-4zM132,51h4v4h-4zM137,51h4v4h-4zM142,51h4v4h-4zM147,51h4v4h-4zM152,51h4v4h-4zM157,51h4v4h-4zM162,51h4v4h-4zM167,51h4v4h-4zM172,51h4v4h-4zM177,51h4v4h-4zM182,51h4v4h-4zM187,51h4v4h-4zM192,51h4v4h-4zM197,51h4v4h-4zM202,51h4v4h-4zM207,51h4v4h-4zM212,51h4v4h-4zM217,51h4v4h-4zM222,51h4v4h-4zM227,51h4v4h-4zM232,51h4v4h-4zM237,51h4v4h-4zM242,51h4v4h-4zM247,51h4v4h-4zM252,51h4v4h-4zM257,51h4v4h-4zM62,56h4v4h-4zM67,56h4v4h-4zM72,56h4v4h-4zM77,56h4v4h-4zM82,56h4v4h-4zM87,56h4v4h-4zM92,56h4v4h-4zM97,56h4v4h-4zM102,56h4v4h-4zM107,56h4v4h-4zM112,56h4v4h-4zM117,56h4v4h-4zM122,56h4v4h-4zM127,56h4v4h-4zM132,56h4v4h-4zM137,56h4v4h-4zM142,56h4v4h-4zM147,56h4v4h-4zM152,56h4v4h-4zM157,56h4v4h-4zM162,56h4v4h-4zM167,56h4v4h-4zM172,56h4v4h-4zM177,56h4v4h-4zM182,56h4v4h-4zM187,56h4v4h-4zM192,56h4v4h-4zM197,56h4v4h-4zM202,56h4v4h-4zM207,56h4v4h-4zM212,56h4v4h-4zM217,56h4v4h-4zM222,56h4v4h-4zM227,56h4v4h-4zM232,56h4v4h-4zM237,56h4v4h-4zM242,56h4v4h-4zM247,56h4v4h-4zM252,56h4v4h-4zM257,56h4v4h-4zM62,61h4v4h-4zM67,61h4v4h-4zM72,61h4v4h-4zM77,61h4v4h-4zM82,61h4v4h-4zM87,61h4v4h-4zM92,61h4v4h-4zM97,61h4v4h-4zM102,61h4v4h-4zM107,61h4v4h-4zM112,61h4v4h-4zM117,61h4v4h-4zM122,61h4v4h-4zM127,61h4v4h-4zM132,61h4v4h-4zM137,61h4v4h-4zM142,61h4v4h-4zM147,61h4v4h-4zM152,61h4v4h-4zM157,61h4v4h-4zM162,61h4v4h-4zM167,61h4v4h-4zM172,61h4v4h-4zM177,61h4v4h-4zM182,61h4v4h-4zM187,61h4v4h-4zM192,61h4v4h-4zM197,61h4v4h-4zM202,61h4v4h-4zM207,61h4v4h-4zM212,61h4v4h-4zM217,61h4v4h-4zM222,61h4v4h-4zM227,61h4v4h-4zM232,61h4v4h-4zM237,61h4v4h-4zM242,61h4v4h-4zM247,61h4v4h-4zM252,61h4v4h-4zM257,61h4v4h-4zM62,66h4v4h-4zM67,66h4v4h-4zM72,66h4v4h-4zM77,66h4v4h-4zM82,66h4v4h-4zM87,66h4v4h-4zM92,66h4v4h-4zM97,66h4v4h-4zM102,66h4v4h-4zM107,66h4v4h-4zM112,66h4v4h-4zM117,66h4v4h-4zM122,66h4v4h-4zM127,66h4v4h-4zM132,66h4v4h-4zM137,66h4v4h-4zM142,66h4v4h-4zM147,66h4v4h-4zM152,66h4v4h-4zM157,66h4v4h-4zM162,66h4v4h-4zM167,66h4v4h-4zM172,66h4v4h-4zM177,66h4v4h-4zM182,66h4v4h-4zM187,66h4v4h-4zM192,66h4v4h-4zM197,66h4v4h-4zM202,66h4v4h-4zM207,66h4v4h-4zM212,66h4v4h-4zM217,66h4v4h-4zM222,66h4v4h-4zM227,66h4v4h-4zM232,66h4v4h-4zM237,66h4v4h-4zM242,66h4v4h-4zM247,66h4v4h-4zM252,66h4v4h-4zM257,66h4v4h-4zM62,71h4v4h-4zM67,71h4v4h-4zM72,71h4v4h-4zM77,71h4v4h-4zM82,71h4v4h-4zM87,71h4v4h-4zM92,71h4v4h-4zM97,71h4v4h-4zM102,71h4v4h-4zM107,71h4v4h-4zM112,71h4v4h-4zM117,71h4v4h-4zM122,71h4v4h-4zM127,71h4v4h-4zM132,71h4v4h-4zM137,71h4v4h-4zM142,71h4v4h-4zM147,71h4v4h-4zM152,71h4v4h-4zM157,71h4v4h-4zM162,71h4v4h-4zM167,71h4v4h-4zM172,71h4v4h-4zM177,71h4v4h-4zM182,71h4v4h-4zM187,71h4v4h-4zM192,71h4v4h-4zM217,71h4v4h-4zM222,71h4v4h-4zM227,71h4v4h-4zM232,71h4v4h-4zM237,71h4v4h-4zM242,71h4v4h-4zM247,71h4v4h-4zM252,71h4v4h-4zM257,71h4v4h-4zM62,76h4v4h-4zM67,76h4v4h-4zM72,76h4v4h-4zM77,76h4v4h-4zM82,76h4v4h-4zM87,76h4v4h-4zM92,76h4v4h-4zM97,76h4v4h-4zM102,76h4v4h-4zM107,76h4v4h-4zM112,76h4v4h-4zM117,76h4v4h-4zM122,76h4v4h-4zM127,76h4v4h-4zM132,76h4v4h-4zM137,76h4v4h-4zM142,76h4v4h-4zM147,76h4v4h-4zM152,76h4v4h-4zM157,76h4v4h-4zM162,76h4v4h-4zM167,76h4v4h-4zM172,76h4v4h-4zM177,76h4v4h-4zM182,76h4v4h-4zM187,76h4v4h-4zM202,76h4v4h-4zM222,76h4v4h-4zM227,76h4v4h-4zM232,76h4v4h-4zM237,76h4v4h-4zM242,76h4v4h-4zM247,76h4v4h-4zM252,76h4v4h-4zM257,76h4v4h-4zM62,81h4v4h-4zM67,81h4v4h-4zM72,81h4v4h-4zM77,81h4v4h-4zM82,81h4v4h-4zM87,81h4v4h-4zM92,81h4v4h-4zM97,81h4v4h-4zM107,81h4v4h-4zM117,81h4v4h-4zM127,81h4v4h-4zM137,81h4v4h-4zM147,81h4v4h-4zM157,81h4v4h-4zM167,81h4v4h-4zM177,81h4v4h-4zM232,81h4v4h-4zM237,81h4v4h-4zM242,81h4v4h-4zM247,81h4v4h-4zM252,81h4v4h-4zM257,81h4v4h-4zM62,86h4v4h-4zM67,86h4v4h-4zM72,86h4v4h-4zM77,86h4v4h-4zM82,86h4v4h-4zM87,86h4v4h-4zM242,86h4v4h-4zM247,86h4v4h-4zM252,86h4v4h-4zM257,86h4v4h-4zM62,91h4v4h-4zM67,91h4v4h-4zM72,91h4v4h-4zM257,91h4v4h-4zM62,96h4v4h-4zM212,96h4v4h-4zM217,96h4v4h-4zM227,96h4v4h-4zM232,96h4v4h-4zM242,96h4v4h-4zM247,96h4v4h-4zM252,96h4v4h-4zM62,101h4v4h-4zM67,101h4v4h-4zM72,101h4v4h-4zM242,101h4v4h-4zM247,101h4v4h-4zM252,101h4v4h-4zM257,101h4v4h-4zM62,106h4v4h-4zM67,106h4v4h-4zM72,106h4v4h-4zM77,106h4v4h-4zM82,106h4v4h-4zM87,106h4v4h-4zM92,106h4v4h-4zM97,106h4v4h-4zM217,106h4v4h-4zM222,106h4v4h-4zM227,106h4v4h-4zM232,106h4v4h-4zM237,106h4v4h-4zM242,106h4v4h-4zM247,106h4v4h-4zM252,106h4v4h-4zM257,106h4v4h-4zM62,111h4v4h-4zM67,111h4v4h-4zM72,111h4v4h-4zM77,111h4v4h-4zM82,111h4v4h-4zM87,111h4v4h-4zM92,111h4v4h-4zM97,111h4v4h-4zM102,111h4v4h-4zM107,111h4v4h-4zM112,111h4v4h-4zM132,111h4v4h-4zM137,111h4v4h-4zM142,111h4v4h-4zM147,111h4v4h-4zM152,111h4v4h-4zM157,111h4v4h-4zM162,111h4v4h-4zM167,111h4v4h-4zM172,111h4v4h-4zM192,111h4v4h-4zM197,111h4v4h-4zM202,111h4v4h-4zM207,111h4v4h-4zM212,111h4v4h-4zM217,111h4v4h-4zM222,111h4v4h-4zM227,111h4v4h-4zM232,111h4v4h-4zM237,111h4v4h-4zM242,111h4v4h-4zM247,111h4v4h-4zM252,111h4v4h-4zM257,111h4v4h-4zM62,116h4v4h-4zM67,116h4v4h-4zM72,116h4v4h-4zM77,116h4v4h-4zM82,116h4v4h-4zM87,116h4v4h-4zM92,116h4v4h-4zM97,116h4v4h-4zM102,116h4v4h-4zM107,116h4v4h-4zM112,116h4v4h-4zM132,116h4v4h-4zM137,116h4v4h-4zM142,116h4v4h-4zM147,116h4v4h-4zM152,116h4v4h-4zM157,116h4v4h-4zM162,116h4v4h-4zM167,116h4v4h-4zM172,116h4v4h-4zM192,116h4v4h-4zM197,116h4v4h-4zM202,116h4v4h-4zM207,116h4v4h-4zM212,116h4v4h-4zM217,116h4v4h-4zM222,116h4v4h-4zM227,116h4v4h-4zM232,116h4v4h-4zM237,116h4v4h-4zM242,116h4v4h-4zM247,116h4v4h-4zM252,116h4v4h-4zM257,116h4v4h-4zM62,121h4v4h-4zM67,121h4v4h-4zM72,121h4v4h-4zM77,121h4v4h-4zM82,121h4v4h-4zM87,121h4v4h-4zM92,121h4v4h-4zM97,121h4v4h-4zM102,121h4v4h-4zM107,121h4v4h-4zM137,121h4v4h-4zM142,121h4v4h-4zM147,121h4v4h-4zM152,121h4v4h-4zM157,121h4v4h-4zM162,121h4v4h-4zM167,121h4v4h-4zM197,121h4v4h-4zM202,121h4v4h-4zM207,121h4v4h-4zM212,121h4v4h-4zM217,121h4v4h-4zM222,121h4v4h-4zM227,121h4v4h-4zM232,121h4v4h-4zM237,121h4v4h-4zM242,121h4v4h-4zM247,121h4v4h-4zM252,121h4v4h-4zM257,121h4v4h-4zM62,126h4v4h-4zM67,126h4v4h-4zM72,126h4v4h-4zM77,126h4v4h-4zM82,126h4v4h-4zM87,126h4v4h-4zM92,126h4v4h-4zM97,126h4v4h-4zM102,126h4v4h-4zM107,126h4v4h-4zM112,126h4v4h-4zM117,126h4v4h-4zM122,126h4v4h-4zM127,126h4v4h-4zM132,126h4v4h-4zM137,126h4v4h-4zM142,126h4v4h-4zM147,126h4v4h-4zM152,126h4v4h-4zM157,126h4v4h-4zM162,126h4v4h-4zM167,126h4v4h-4zM172,126h4v4h-4zM177,126h4v4h-4zM182,126h4v4h-4zM187,126h4v4h-4zM192,126h4v4h-4zM197,126h4v4h-4zM202,126h4v4h-4zM207,126h4v4h-4zM212,126h4v4h-4zM217,126h4v4h-4zM222,126h4v4h-4zM227,126h4v4h-4zM232,126h4v4h-4zM237,126h4v4h-4zM242,126h4v4h-4zM247,126h4v4h-4zM252,126h4v4h-4zM257,126h4v4h-4zM62,131h4v4h-4zM67,131h4v4h-4zM72,131h4v4h-4zM77,131h4v4h-4zM82,131h4v4h-4zM87,131h4v4h-4zM92,131h4v4h-4zM97,131h4v4h-4zM102,131h4v4h-4zM107,131h4v4h-4zM112,131h4v4h-4zM117,131h4v4h-4zM122,131h4v4h-4zM127,131h4v4h-4zM132,131h4v4h-4zM137,131h4v4h-4zM142,131h4v4h-4zM147,131h4v4h-4zM152,131h4v4h-4zM157,131h4v4h-4zM162,131h4v4h-4zM167,131h4v4h-4zM172,131h4v4h-4zM177,131h4v4h-4zM182,131h4v4h-4zM187,131h4v4h-4zM192,131h4v4h-4zM197,131h4v4h-4zM202,131h4v4h-4zM207,131h4v4h-4zM212,131h4v4h-4zM217,131h4v4h-4zM222,131h4v4h-4zM227,131h4v4h-4zM232,131h4v4h-4zM237,131h4v4h-4zM242,131h4v4h-4zM247,131h4v4h-4zM252,131h4v4h-4zM257,131h4v4h-4zM62,136h4v4h-4zM67,136h4v4h-4zM72,136h4v4h-4zM77,136h4v4h-4zM82,136h4v4h-4zM87,136h4v4h-4zM92,136h4v4h-4zM97,136h4v4h-4zM102,136h4v4h-4zM107,136h4v4h-4zM112,136h4v4h-4zM117,136h4v4h-4zM122,136h4v4h-4zM127,136h4v4h-4zM132,136h4v4h-4zM137,136h4v4h-4zM142,136h4v4h-4zM147,136h4v4h-4zM152,136h4v4h-4zM157,136h4v4h-4zM162,136h4v4h-4zM167,136h4v4h-4zM172,136h4v4h-4zM177,136h4v4h-4zM182,136h4v4h-4zM187,136h4v4h-4zM192,136h4v4h-4zM197,136h4v4h-4zM202,136h4v4h-4zM207,136h4v4h-4zM212,136h4v4h-4zM217,136h4v4h-4zM222,136h4v4h-4zM227,136h4v4h-4zM232,136h4v4h-4zM237,136h4v4h-4zM242,136h4v4h-4zM247,136h4v4h-4zM252,136h4v4h-4zM257,136h4v4h-4zM62,141h4v4h-4zM67,141h4v4h-4zM72,141h4v4h-4zM77,141h4v4h-4zM82,141h4v4h-4zM87,141h4v4h-4zM92,141h4v4h-4zM97,141h4v4h-4zM102,141h4v4h-4zM107,141h4v4h-4zM112,141h4v4h-4zM117,141h4v4h-4zM122,141h4v4h-4zM127,141h4v4h-4zM132,141h4v4h-4zM137,141h4v4h-4zM142,141h4v4h-4zM147,141h4v4h-4zM152,141h4v4h-4zM157,141h4v4h-4zM162,141h4v4h-4zM167,141h4v4h-4zM172,141h4v4h-4zM177,141h4v4h-4zM182,141h4v4h-4zM187,141h4v4h-4zM192,141h4v4h-4zM197,141h4v4h-4zM202,141h4v4h-4zM207,141h4v4h-4zM212,141h4v4h-4zM217,141h4v4h-4zM222,141h4v4h-4zM227,141h4v4h-4zM232,141h4v4h-4zM237,141h4v4h-4zM242,141h4v4h-4zM247,141h4v4h-4zM252,141h4v4h-4zM257,141h4v4h-4z" style="fill:var(--zero);opacity:.8"/><path d="M197,71h4v4h-4zM202,71h4v4h-4zM207,71h4v4h-4zM212,71h4v4h-4zM192,76h4v4h-4zM197,76h4v4h-4zM207,76h4v4h-4zM212,76h4v4h-4zM217,76h4v4h-4zM102,81h4v4h-4zM112,81h4v4h-4zM122,81h4v4h-4zM132,81h4v4h-4zM142,81h4v4h-4zM152,81h4v4h-4zM162,81h4v4h-4zM172,81h4v4h-4zM182,81h4v4h-4zM187,81h4v4h-4zM192,81h4v4h-4zM197,81h4v4h-4zM202,81h4v4h-4zM207,81h4v4h-4zM212,81h4v4h-4zM217,81h4v4h-4zM222,81h4v4h-4zM227,81h4v4h-4zM92,86h4v4h-4zM97,86h4v4h-4zM102,86h4v4h-4zM107,86h4v4h-4zM112,86h4v4h-4zM117,86h4v4h-4zM122,86h4v4h-4zM127,86h4v4h-4zM132,86h4v4h-4zM137,86h4v4h-4zM142,86h4v4h-4zM147,86h4v4h-4zM152,86h4v4h-4zM157,86h4v4h-4zM162,86h4v4h-4zM167,86h4v4h-4zM172,86h4v4h-4zM177,86h4v4h-4zM182,86h4v4h-4zM187,86h4v4h-4zM192,86h4v4h-4zM197,86h4v4h-4zM202,86h4v4h-4zM207,86h4v4h-4zM212,86h4v4h-4zM217,86h4v4h-4zM222,86h4v4h-4zM227,86h4v4h-4zM232,86h4v4h-4zM237,86h4v4h-4zM77,91h4v4h-4zM82,91h4v4h-4zM87,91h4v4h-4zM92,91h4v4h-4zM97,91h4v4h-4zM102,91h4v4h-4zM107,91h4v4h-4zM112,91h4v4h-4zM117,91h4v4h-4zM122,91h4v4h-4zM127,91h4v4h-4zM132,91h4v4h-4zM137,91h4v4h-4zM142,91h4v4h-4zM147,91h4v4h-4zM152,91h4v4h-4zM157,91h4v4h-4zM162,91h4v4h-4zM167,91h4v4h-4zM172,91h4v4h-4zM177,91h4v4h-4zM182,91h4v4h-4zM187,91h4v4h-4zM192,91h4v4h-4zM197,91h4v4h-4zM202,91h4v4h-4zM207,91h4v4h-4zM212,91h4v4h-4zM217,91h4v4h-4zM222,91h4v4h-4zM227,91h4v4h-4zM232,91h4v4h-4zM237,91h4v4h-4zM242,91h4v4h-4zM247,91h4v4h-4zM252,91h4v4h-4zM67,96h4v4h-4zM72,96h4v4h-4zM77,96h4v4h-4zM82,96h4v4h-4zM87,96h4v4h-4zM92,96h4v4h-4zM97,96h4v4h-4zM102,96h4v4h-4zM107,96h4v4h-4zM112,96h4v4h-4zM117,96h4v4h-4zM122,96h4v4h-4zM127,96h4v4h-4zM132,96h4v4h-4zM137,96h4v4h-4zM142,96h4v4h-4zM147,96h4v4h-4zM152,96h4v4h-4zM157,96h4v4h-4zM162,96h4v4h-4zM167,96h4v4h-4zM172,96h4v4h-4zM177,96h4v4h-4zM182,96h4v4h-4zM187,96h4v4h-4zM192,96h4v4h-4zM197,96h4v4h-4zM202,96h4v4h-4zM207,96h4v4h-4zM222,96h4v4h-4zM237,96h4v4h-4zM257,96h4v4h-4zM77,101h4v4h-4zM82,101h4v4h-4zM87,101h4v4h-4zM92,101h4v4h-4zM97,101h4v4h-4zM102,101h4v4h-4zM107,101h4v4h-4zM112,101h4v4h-4zM117,101h4v4h-4zM122,101h4v4h-4zM127,101h4v4h-4zM132,101h4v4h-4zM137,101h4v4h-4zM142,101h4v4h-4zM147,101h4v4h-4zM152,101h4v4h-4zM157,101h4v4h-4zM162,101h4v4h-4zM167,101h4v4h-4zM172,101h4v4h-4zM177,101h4v4h-4zM182,101h4v4h-4zM187,101h4v4h-4zM192,101h4v4h-4zM197,101h4v4h-4zM202,101h4v4h-4zM207,101h4v4h-4zM212,101h4v4h-4zM217,101h4v4h-4zM222,101h4v4h-4zM227,101h4v4h-4zM232,101h4v4h-4zM237,101h4v4h-4zM102,106h4v4h-4zM107,106h4v4h-4zM112,106h4v4h-4zM117,106h4v4h-4zM122,106h4v4h-4zM127,106h4v4h-4zM132,106h4v4h-4zM137,106h4v4h-4zM142,106h4v4h-4zM147,106h4v4h-4zM152,106h4v4h-4zM157,106h4v4h-4zM162,106h4v4h-4zM167,106h4v4h-4zM172,106h4v4h-4zM177,106h4v4h-4zM182,106h4v4h-4zM187,106h4v4h-4zM192,106h4v4h-4zM197,106h4v4h-4zM202,106h4v4h-4zM207,106h4v4h-4zM212,106h4v4h-4zM117,111h4v4h-4zM122,111h4v4h-4zM127,111h4v4h-4zM177,111h4v4h-4zM182,111h4v4h-4zM187,111h4v4h-4zM117,116h4v4h-4zM122,116h4v4h-4zM127,116h4v4h-4zM177,116h4v4h-4zM182,116h4v4h-4zM187,116h4v4h-4zM112,121h4v4h-4zM117,121h4v4h-4zM122,121h4v4h-4zM127,121h4v4h-4zM132,121h4v4h-4zM172,121h4v4h-4zM177,121h4v4h-4zM182,121h4v4h-4zM187,121h4v4h-4zM192,121h4v4h-4z" style="fill:var(--one)"/><circle cx="275" cy="96" r="4" style="fill:none;stroke:var(--ink-2)"/><rect x="92" y="178" width="11" height="11" rx="1.5" style="fill:var(--zero);opacity:.8"/><text x="109" y="188">0, off</text><rect x="182" y="178" width="11" height="11" rx="1.5" style="fill:var(--one)"/><text x="199" y="188">1, on</text></svg></div><div class="txt"><div class="lab">In the real world</div><h4>The bits in one photo</h4><div class="big">25 million<small>bits in one phone photo</small></div><p>A 12-megapixel photo has 12 million dots of color. Saved on a phone, it takes about 3 megabytes, which is about 25 million bits, each one a tiny switch that is off or on.</p><p>The phone in the drawing shows the idea with only 800 bits, one per square. Off is blue and on is orange, and together they draw an alligator.</p><p>Every bit you add doubles the number of patterns. To describe 300 qubits completely, you would need one number for every pattern of 300 bits. That is 2<sup>300</sup> numbers, about 2 × 10<sup>90</sup>, more than the number of atoms in the observable universe.</p></div></aside>
     <div class="quiz" data-q="q1"></div>
-    <p class="takeaway">Each switch you add doubles the number of patterns, so n switches give 2<sup>n</sup>.</p>
+    <p class="takeaway">Each switch you add doubles the number of patterns, so <var>n</var> switches give 2<sup><var>n</var></sup>.</p>
   </div></div>
 </section>
 
@@ -131,7 +131,7 @@
       <p>This coin can be weighted. Slide the weight, flip it once, then flip it a hundred times. Notice that a single flip never tells you the weight. Only the pile of results does. Heads is 0 and tails is 1 from here on.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A weighted coin</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  A weighted coin</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="grow stack" style="flex:1 1 260px">
@@ -157,7 +157,7 @@
       <div class="wq"><p>A weighted coin lands heads 70 times in 100 flips. What is your best estimate of the probability of heads? About how many heads do you expect in 1000 flips?</p></div>
       <ol class="steps">
         <li>The probability is the share of flips that land heads, 70 out of 100, which is <b>0.70</b>, or 70 percent.</li>
-        <li>In 1000 flips, expect about 0.70 × 1000 = <b>700</b> heads.</li>
+        <li>In 1000 flips, expect about 0.70 × 1000 = <b>700</b> heads.</li>
         <li>Expect about 700, not exactly 700. Another pile of 1000 flips might give 690 or 712. The bigger the pile, the closer the share gets to the true weight, and section 3.3 shows how fast.</li>
       </ol>
       <p class="wa">About 0.70, and about 700 heads in 1000 flips.</p>
@@ -180,23 +180,23 @@
       <p class="msg">The height of the tip, on a ruler from −1 to +1, tells you the probability of reading 0.</p>
       <div class="eq">probability of 0 = (1 + height) / 2<br><span class="c">and, if you know cosine,</span><br>height = cos(tilt from straight up)<span class="eqn">(1.1)</span></div>
       <p>A <dfn id="d-qubit">qubit</dfn> is the quantum version of a bit, and we draw it as an arrow that can point in any direction. Tilt the arrow. When it points straight up the height is +1 and the probability of 0 is 100 percent. Straight down, the height is −1 and the probability of 0 is zero. Sideways, the height is 0 and it is a fair coin. The arrow lives on a sphere, and you can drag the sphere to see it from any side.</p>
-      <div class="note"><b>Why is 0 at the top?</b> It is a choice of drawing. In most quantum computers 0 is the qubit's resting state, the one with the lowest energy, and the usual picture puts it at the top. We do too. If you know digital electronics, where 0 is the low voltage and 1 is the high one, this feels backwards for about a day. Then it stops.</div>
+      <div class="note"><b>Why is 0 at the top?</b> It is a choice of drawing. In most quantum computers 0 is the qubit’s resting state, the one with the lowest energy, and the usual picture puts it at the top. We do too. If you know digital electronics, where 0 is the low voltage and 1 is the high one, this feels backwards for about a day. Then it stops.</div>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The arrow and its ruler</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  The arrow and its ruler</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="arSphere" width="270" height="270" aria-label="The qubit arrow on a sphere"></canvas>
-            <div class="cvcap">drag to look around</div>
+            <div class="cvcap">Drag to look around</div>
           </div>
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="arRuler" width="110" height="270" aria-label="A ruler from minus one to plus one showing the height of the arrow tip"></canvas>
-            <div class="cvcap">height of the tip</div>
+            <div class="cvcap">Height of the tip</div>
           </div>
           <div class="grow stack" style="flex:1 1 240px">
             <div class="ctrl"><label for="arTh">Tilt from straight up <span class="v" id="arThV"></span></label><input type="range" id="arTh" min="0" max="180" value="50" step="1"></div>
-            <div class="bigpct" id="arPct">75%<small>probability of reading 0</small></div>
+            <div class="bigpct" id="arPct">75%<small>Probability of reading 0</small></div>
             <div class="pbar" id="arbars"></div>
             <div class="btnrow" id="arPresets"></div>
           </div>
@@ -208,16 +208,16 @@
       <div class="wh"><b>Example 1.3</b> From tilt to probability</div>
       <div class="wq"><p>An arrow is tilted 120° from straight up. What is the probability of reading 0? What tilt gives a 90 percent probability of reading 0?</p></div>
       <ol class="steps">
-        <li>The height is cos 120° = <b>−0.5</b>, so the tip sits below the equator.</li>
-        <li>Eq. (1.1) gives a probability of 0 of (1 + (−0.5))/2 = 0.5/2 = <b>0.25</b>, or 25 percent.</li>
-        <li>For 90 percent, (1 + height)/2 = 0.9, so 1 + height = 1.8 and the height is <b>0.8</b>.</li>
-        <li>The tilt whose cosine is 0.8 is about <b>37°</b>. On a calculator, cos<sup>−1</sup>(0.8) = 36.9°.</li>
+        <li>The height is cos 120° = <b>−0.5</b>, so the tip sits below the equator.</li>
+        <li>Eq. (1.1) gives a probability of 0 of (1 + (−0.5))/2 = 0.5/2 = <b>0.25</b>, or 25 percent.</li>
+        <li>For 90 percent, (1 + height)/2 = 0.9, so 1 + height = 1.8 and the height is <b>0.8</b>.</li>
+        <li>The tilt whose cosine is 0.8 is about <b>37°</b>. On a calculator, cos<sup>−1</sup>(0.8) = 36.9°.</li>
       </ol>
       <p class="wa">25 percent at 120°. A tilt of about 37° gives 90 percent.</p>
     </div>
-    <aside class="history"><div class="yr">1995</div><div><div class="lab">From the history of physics</div><p>The word <b>qubit</b> was coined in jest by the physicist Benjamin Schumacher, during a conversation with his colleague William Wootters. It first appeared in print in April 1995, in Schumacher's paper <em>Quantum coding</em>.</p></div></aside>
+    <aside class="history"><div class="yr">1995</div><div><div class="lab">From the history of physics</div><p>The word <b>qubit</b> was coined in jest by the physicist Benjamin Schumacher, during a conversation with his colleague William Wootters. It first appeared in print in April 1995, in Schumacher’s paper <em>Quantum coding</em>.</p></div></aside>
     <div class="quiz" data-q="q2"></div>
-    <p class="takeaway">The height of a qubit's arrow sets the probability of reading 0, which is (1 + height)/2.</p>
+    <p class="takeaway">The height of a qubit’s arrow sets the probability of reading 0, which is (1 + height)/2.</p>
   </div></div>
 </section>
 
@@ -236,12 +236,12 @@
       <p>Set a tilt, then press Look. The arrow snaps to one of the poles, with the probabilities from the height rule. Press Look again and you get the same answer every time, since the arrow is now at a pole. To get a tilted arrow back you have to prepare it again. That is what Reset does. Physicists call a look a <dfn id="d-measurement">measurement</dfn>.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Prepare, look, look again</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Prepare, look, look again</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="lkSphere" width="270" height="270" aria-label="The qubit arrow, which snaps to a pole when looked at"></canvas>
-            <div class="cvcap" id="lkCap">prepared, not yet looked at</div>
+            <div class="cvcap" id="lkCap">Prepared, not yet looked at</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
             <div class="ctrl"><label for="lkTh">Tilt to prepare <span class="v" id="lkThV"></span></label><input type="range" id="lkTh" min="0" max="180" value="70" step="1"></div>
@@ -261,9 +261,9 @@
       <div class="wh"><b>Example 1.4</b> Looking twice</div>
       <div class="wq"><p>You prepare 400 qubits, each with the arrow tilted 120° as in Example 1.3. You look at each one, then look at it again. About how many read 0 the first time? What do those qubits read the second time?</p></div>
       <ol class="steps">
-        <li>Each qubit reads 0 with probability 0.25, so about 0.25 × 400 = <b>100</b> read 0 and about 300 read 1.</li>
+        <li>Each qubit reads 0 with probability 0.25, so about 0.25 × 400 = <b>100</b> read 0 and about 300 read 1.</li>
         <li>After a look the arrow points at the answer. The 100 qubits that read 0 now point straight up, at height +1.</li>
-        <li>At height +1 the probability of 0 is (1 + 1)/2 = 1. All <b>100</b> read 0 again, and the other 300 read 1 again.</li>
+        <li>At height +1 the probability of 0 is (1 + 1)/2 = 1. All <b>100</b> read 0 again, and the other 300 read 1 again.</li>
       </ol>
       <p class="wa">About 100 read 0, and every one of them reads 0 again.</p>
     </div>
@@ -285,15 +285,15 @@
     <div class="prose">
       <p class="msg">Every operation a quantum computer can do to one qubit is a rotation of the sphere.</p>
       <p>Press the buttons and watch. Each one is a turn around some axis, and the dashed line shows the axis while the turn happens. Physicists call each of these turns a <dfn id="d-gate">gate</dfn>.</p>
-      <p><b>Flip</b> is a half turn around a sideways axis. It turns the arrow upside down, which is the quantum version of NOT. <b>Quarter turn</b> is a quarter turn around the vertical axis. It changes where the arrow points around the sphere but not how high it is, so the probabilities do not change. <b>Tip sideways</b> is the odd one. It is a half turn around a <em>tilted</em> axis, the one that sits halfway between straight up and "toward you". A half turn around that axis swaps up with toward-you. So an arrow that points up ends up pointing toward you, flat on the equator, and a certain 0 becomes a fair coin. Do a turn, then look, and the probabilities follow the new height.</p>
+      <p><b>Flip</b> is a half turn around a sideways axis. It turns the arrow upside down, which is the quantum version of NOT. <b>Quarter turn</b> is a quarter turn around the vertical axis. It changes where the arrow points around the sphere but not how high it is, so the probabilities do not change. <b>Tip sideways</b> is the odd one. It is a half turn around a <em>tilted</em> axis, the one that sits halfway between straight up and “toward you”. A half turn around that axis swaps up with toward-you. So an arrow that points up ends up pointing toward you, flat on the equator, and a certain 0 becomes a fair coin. Do a turn, then look, and the probabilities follow the new height.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Three turns</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Three turns</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="gtSphere" width="290" height="290" aria-label="The qubit arrow being rotated by gates"></canvas>
-            <div class="cvcap">the dashed line is the axis of the turn</div>
+            <div class="cvcap">The dashed line is the axis of the turn</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
             <div class="stepper">
@@ -303,7 +303,7 @@
             </div>
             <div class="btnrow"><button class="btn ghost" id="gtUndo">Undo</button><button class="btn ghost" id="gtReset">Back to 0</button><button class="btn" id="gtLook">Look</button></div>
             <div class="circ" id="gtCirc"></div>
-            <div class="bigpct" id="gtPct">100%<small>probability of reading 0</small></div>
+            <div class="bigpct" id="gtPct">100%<small>Probability of reading 0</small></div>
           </div>
         </div>
       </div>
@@ -315,7 +315,7 @@
       <ol class="steps">
         <li>Flip is a half turn around a sideways axis, so the arrow goes from straight up to <b>straight down</b>.</li>
         <li>Tip sideways swaps up with toward-you. A turn keeps opposite directions opposite, so it also swaps down with away-from-you. The arrow now points <b>away from you</b>.</li>
-        <li>Away from you lies on the equator, at height 0. The probability of 0 is (1 + 0)/2 = <b>0.5</b>.</li>
+        <li>Away from you lies on the equator, at height 0. The probability of 0 is (1 + 0)/2 = <b>0.5</b>.</li>
       </ol>
       <p class="wa">50 percent, a fair coin.</p>
     </div>
@@ -336,22 +336,22 @@
     <div class="prose">
       <p class="msg">The arrow can point toward you or away from you, and the probabilities do not change. This <dfn id="d-hidden">hidden direction</dfn> is where quantum computing lives.</p>
       <p>The slider below sets the hidden direction of a second arrow. Both arrows lie flat on the equator, so both have height 0 and both read 0 half the time. Looking cannot tell them apart, no matter how many times you look. Are they really different, or is the hidden direction just a story?</p>
-      <p>Here is the experiment that settles it. Apply the same "tip sideways" from section 1.5 to both arrows, then look. Remember what that turn is, a half turn around the tilted axis halfway between up and toward-you, and it swaps those two directions. So the arrow that points toward you ends up straight up, a certain 0. The arrow that points away from you ends up straight down, a certain 1. Same height before, opposite heights after. The hidden direction was real, and one turn made it visible.</p>
+      <p>Here is the experiment that settles it. Apply the same “tip sideways” from section 1.5 to both arrows, then look. Remember what that turn is, a half turn around the tilted axis halfway between up and toward-you, and it swaps those two directions. So the arrow that points toward you ends up straight up, a certain 0. The arrow that points away from you ends up straight down, a certain 1. Same height before, opposite heights after. The hidden direction was real, and one turn made it visible.</p>
     </div>
-    <aside class="analogy"><div class="lab">An analogy</div><p><b>A qubit is a point on a globe.</b> The latitude, how far north or south the point sits, sets the probability of reading 0 or 1. The longitude, how far east or west, is the hidden direction. A look at the qubit depends only on the latitude. A sailor is in the same position with the North Star, whose height in the sky tells how far north the ship is and says nothing about how far east or west.</p><p class="breaks"><b>Where it breaks.</b> A sailor's measurement leaves the ship where it is. A look at a qubit gives only a 0 or a 1, and it moves the point to the North Pole or the South Pole. The old latitude and longitude are gone.</p></aside>
+    <aside class="analogy"><div class="lab">An analogy</div><p><b>A qubit is a point on a globe.</b> The latitude, how far north or south the point sits, sets the probability of reading 0 or 1. The longitude, how far east or west, is the hidden direction. A look at the qubit depends only on the latitude. A sailor is in the same position with the North Star, whose height in the sky tells how far north the ship is and says nothing about how far east or west.</p><p class="breaks"><b>Where it breaks.</b> A sailor’s measurement leaves the ship where it is. A look at a qubit gives only a 0 or a 1, and it moves the point to the North Pole or the South Pole. The old latitude and longitude are gone.</p></aside>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Same probabilities, different arrow</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Same probabilities, different arrow</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="hdSphere" width="290" height="290" aria-label="Two arrows with the same height but different hidden direction"></canvas>
-            <div class="cvcap" id="hdCap">both arrows flat, before the tip · drag to look around</div>
+            <div class="cvcap" id="hdCap">Both arrows flat, before the tip · drag to look around</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
             <div class="ctrl"><label for="hdPh">Hidden direction of the second arrow <span class="v" id="hdPhV"></span></label><input type="range" id="hdPh" min="0" max="360" value="180" step="1"></div>
             <div class="row" style="gap:18px">
-              <div class="bigpct" id="hdA">50%<small>arrow A reads 0</small></div>
-              <div class="bigpct" id="hdB">50%<small>arrow B reads 0</small></div>
+              <div class="bigpct" id="hdA">50%<small>Arrow A reads 0</small></div>
+              <div class="bigpct" id="hdB">50%<small>Arrow B reads 0</small></div>
             </div>
             <button class="btn big" id="hdTip">Tip both sideways, then look</button>
             <button class="btn ghost" id="hdLook" hidden>Look at both</button>
@@ -359,7 +359,7 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Back to the puzzle from section 1.5.</b> After the first tip the arrow lies flat, pointing toward you. Two quarter turns around the vertical axis spin it halfway round, so it now points away from you. Same height, same probabilities, but it is now arrow B from this bench. The second tip swaps away-from-you with straight down, and that is why you read 1 every time. Without the quarter turns it is arrow A, the second tip sends it back up, and you read 0.<br><br><b>Why only "toward" and "away" get separated.</b> The tilted axis swaps up with toward-you, and leaves left and right alone. So an arrow pointing left or right stays flat after the tip and still reads like a coin. Set the second arrow to 90° and try it. Only the toward-or-away part of the hidden direction turns into height. Physicists call the hidden direction the phase, and this experiment is how they check it is there.</div>
+      <div class="bfoot"><b>Back to the puzzle from section 1.5.</b> After the first tip the arrow lies flat, pointing toward you. Two quarter turns around the vertical axis spin it halfway round, so it now points away from you. Same height, same probabilities, but it is now arrow B from this bench. The second tip swaps away-from-you with straight down, and that is why you read 1 every time. Without the quarter turns it is arrow A, the second tip sends it back up, and you read 0.<br><br><b>Why only “toward” and “away” get separated.</b> The tilted axis swaps up with toward-you, and leaves left and right alone. So an arrow pointing left or right stays flat after the tip and still reads like a coin. Set the second arrow to 90° and try it. Only the toward-or-away part of the hidden direction turns into height. Physicists call the hidden direction the phase, and this experiment is how they check it is there.</div>
     </div>
     <div class="quiz" data-q="q4"></div>
     <p class="takeaway">Two arrows with the same height can point in different hidden directions, and the right turn makes the difference visible.</p>
@@ -386,14 +386,14 @@
       <p><b>A qubit is a bit with a direction, and direction is what waves have.</b> So a machine built from qubits can make wrong answers cancel out the way sound waves cancel in noise-cancelling headphones. We build such a machine in chapter 2. And since the arrow turns at a rate set by the field around it, a single qubit is also a sensor, which we use in chapter 3. Both ideas rest on the hidden direction you just saw.</p>
     </div>
     <div class="home">
-      <div class="hh"><b>Try this at home</b> &nbsp;two experiments, no lab needed</div>
+      <div class="hh"><b>Try this at home</b>  two experiments, no lab needed</div>
       <div class="hb">
         <div><h5>You need</h5><ul><li>A coin</li><li>Paper and a pen</li><li>Polarized sunglasses</li><li>A phone or laptop screen</li></ul></div>
         <div>
           <h5>Experiment 1, the pile of flips</h5>
           <ol><li>Flip the coin 10 times and count the heads. Write the number down.</li><li>Do it four more times. You will get numbers like 4, 6, 5, 7, 3.</li><li>Add them up. Out of 50 flips you will be close to 25, but no single group of 10 was reliably 5.</li></ol>
           <h5 style="margin-top:12px">Experiment 2, the hidden direction of light</h5>
-          <ol><li>Look at a phone screen through polarized sunglasses.</li><li>Slowly rotate the glasses. At one angle the screen goes dark.</li><li>Light from the screen has a direction you cannot see with your eyes. The glasses are a "tip sideways" that makes it visible, exactly like section 1.6.</li></ol>
+          <ol><li>Look at a phone screen through polarized sunglasses.</li><li>Slowly rotate the glasses. At one angle the screen goes dark.</li><li>Light from the screen has a direction you cannot see with your eyes. The glasses are a “tip sideways” that makes it visible, exactly like section 1.6.</li></ol>
         </div>
         <div class="why"><b>Why these two.</b> The first shows that probabilities only show up in a pile of results, never in one result. The second shows that a hidden direction can be real and invisible at the same time, until you do the right turn.</div>
       </div>
@@ -412,10 +412,10 @@
     <h3 style="margin-top:34px">Glossary</h3>
     <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
     <dl class="glossary" id="glossary">
-      <dt>binary number</dt><dd>A row of 0s and 1s read as a number in which each place is worth twice the one to its right. 101 means 4 + 0 + 1 = 5. <a href="#d-binary">section 1.1</a></dd>
+      <dt>binary number</dt><dd>A row of 0s and 1s read as a number in which each place is worth twice the one to its right. 101 means 4 + 0 + 1 = 5. <a href="#d-binary">section 1.1</a></dd>
       <dt>bit</dt><dd>A system with exactly two states that can be told apart reliably, labeled 0 and 1. <a href="#d-bit">section 1.1</a></dd>
-      <dt>gate</dt><dd>A deliberate change to the state of a qubit. It turns the qubit's arrow on the sphere and keeps the total probability at 1. <a href="#d-gate">section 1.5</a></dd>
-      <dt>hidden direction</dt><dd>The direction a qubit's arrow points around the vertical axis. A look cannot see it, and physicists call it the phase. <a href="#d-hidden">section 1.6</a></dd>
+      <dt>gate</dt><dd>A deliberate change to the state of a qubit. It turns the qubit’s arrow on the sphere and keeps the total probability at 1. <a href="#d-gate">section 1.5</a></dd>
+      <dt>hidden direction</dt><dd>The direction a qubit’s arrow points around the vertical axis. A look cannot see it, and physicists call it the phase. <a href="#d-hidden">section 1.6</a></dd>
       <dt>measurement</dt><dd>Asking a system a question that has a fixed set of possible outcomes. For a qubit there are two. <a href="#d-measurement">section 1.4</a></dd>
       <dt>probability</dt><dd>The fraction of trials that give an outcome when the number of trials is very large. A number from 0 to 1. <a href="#d-probability">section 1.2</a></dd>
       <dt>qubit</dt><dd>A quantum system that gives one of exactly two outcomes, 0 or 1, when measured. <a href="#d-qubit">section 1.3</a></dd>
@@ -440,6 +440,7 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="hs1"></script>
+<script src="assets/quantum-text.js"></script>
 <script>
 (function(){
 "use strict";
@@ -486,14 +487,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -547,7 +540,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -641,7 +634,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -654,7 +647,7 @@ function Sphere(cv,opt){
     if(S.second){arrow([0,0,0],S.second.r,S.second.c||C("phase"),b,2.6);
       if(S.second.label){tag(S.second.r.map(v=>v*1.18),S.second.label,S.second.c||C("phase"),b);}}
     if(S.mainLabel){tag(rv.map(v=>v*1.18),S.mainLabel,rv[2]>=0?C("zero"):C("one"),b);}
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -696,7 +689,7 @@ function frame(g,cv,m){
   return {l:m.l,r:cv._w-m.r,t:m.t,b:cv._h-m.b,w:cv._w-m.l-m.r,h:cv._h-m.t-m.b};
 }
 function axisText(g,txt,x,y,align,base,col,size){
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -738,7 +731,7 @@ function drawDial(g,cv,o){
   }
   /* labels */
   if(o.labels){
-    mono(g,11,500);g.textAlign="center";g.textBaseline="middle";
+    labelFont(g,11,500);g.textAlign="center";g.textBaseline="middle";
     const L=o.labels, r=d.R*1.22;
     if(L.t){g.fillStyle=L.tc||C("zero");const p=dialPt(d,0,r);g.fillText(L.t,p.x,p.y);}
     if(L.b){g.fillStyle=L.bc||C("one");const p=dialPt(d,180,r);g.fillText(L.b,p.x,p.y);}
@@ -753,11 +746,11 @@ function drawDial(g,cv,o){
     g.strokeStyle=col;g.lineWidth=p.w||2.6;g.lineCap="round";
     g.beginPath();g.moveTo(d.cx,d.cy);g.lineTo(tip.x,tip.y);g.stroke();g.lineCap="butt";
     g.fillStyle=col;g.beginPath();g.arc(tip.x,tip.y,4.2,0,7);g.fill();
-    if(p.label){mono(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
+    if(p.label){labelFont(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
       const q=dialPt(d,p.a,d.R*1.13);g.fillText(p.label,q.x,q.y);}
   });
   g.fillStyle=C("ink");g.beginPath();g.arc(d.cx,d.cy,3.2,0,7);g.fill();
-  if(o.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
+  if(o.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
 }
 function dialClick(cv,fn){
   const d=()=>dialGeom(cv);
@@ -878,7 +871,7 @@ function quizEngine(QUIZ,KEY){
     const done=QUIZ.filter(Q=>st(Q.id).done).length, first=QUIZ.filter(Q=>st(Q.id).done&&st(Q.id).first).length;
     el.className="verdict "+(done===QUIZ.length?"good":"");
     el.innerHTML="<b>Your quick checks.</b> "+done+" of "+QUIZ.length+" answered correctly"+(done?", "+first+" on the first try":"")+"."+
-      (done<QUIZ.length?" The unanswered ones are back in sections "+QUIZ.filter(Q=>!st(Q.id).done).map(Q=>Q.sec).join(", ")+".":" Every section's question is done.")+
+      (done<QUIZ.length?" The unanswered ones are back in sections "+QUIZ.filter(Q=>!st(Q.id).done).map(Q=>Q.sec).join(", ")+".":" Every section’s question is done.")+
       ' <button class="btn ghost" id="quizReset" style="margin-left:8px">Reset</button>';
     const r=document.getElementById("quizReset");
     if(r)r.onclick=()=>{state={};save();QUIZ.forEach(Q=>{const m=document.querySelector('.quiz[data-q="'+Q.id+'"]');if(m)render(Q,m);});tally();};
@@ -925,10 +918,10 @@ function drawRuler(g,cv,h,col){
       el.setAttribute("aria-label","switch worth "+[8,4,2,1][i]+" is "+b);el.onclick=()=>{bits[i]^=1;render();};reg.appendChild(el);});
     const v=bits.reduce((s,b)=>s*2+b,0);
     document.getElementById("regread").innerHTML=
-      '<span class="k">the pattern</span>'+bits.join("")+
-      '<br><span class="k">as a number</span>'+bits.map((b,i)=>b?[8,4,2,1][i]:null).filter(x=>x!==null).join(" + ")+(v?" = ":"")+'<span class="z">'+v+'</span>'+
-      '<br><span class="k">patterns four switches can make</span>2 × 2 × 2 × 2 = <span class="z">16</span>';
-    let h="<tr><th>switches</th><th>patterns</th></tr>";
+      '<span class="k">The pattern</span>'+bits.join("")+
+      '<br><span class="k">As a number</span>'+bits.map((b,i)=>b?[8,4,2,1][i]:null).filter(x=>x!==null).join(" + ")+(v?" = ":"")+'<span class="z">'+v+'</span>'+
+      '<br><span class="k">Patterns four switches can make</span>2 × 2 × 2 × 2 = <span class="z">16</span>';
+    let h="<tr><th>Switches</th><th>Patterns</th></tr>";
     [1,2,3,4,5,8,10,20].forEach(n=>{h+="<tr><td"+(n===4?' class="hi"':'')+">"+n+"</td><td class='out"+(n===4?" hi":"")+"'>"+(Math.pow(2,n)).toLocaleString()+"</td></tr>";});
     document.getElementById("pattbl").innerHTML=h;
   }
@@ -941,12 +934,12 @@ function drawRuler(g,cv,h,col){
   function paint(){
     const p=+W.value/100;
     document.getElementById("cnWV").textContent=W.value+"%";
-    document.getElementById("cnRow").innerHTML=last.length?last.map(r=>'<span class="coin '+(r?"o":"z")+'">'+r+'</span>').join(""):'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:.866rem;color:var(--muted)">no flips yet</span>';
+    document.getElementById("cnRow").innerHTML=last.length?last.map(r=>'<span class="coin '+(r?"o":"z")+'">'+r+'</span>').join(""):'<span style="font-size:.95rem;color:var(--muted)">no flips yet</span>';
     const z=last.filter(r=>r===0).length,n=last.length;
     pctBars(document.getElementById("cnbars"),n?z/n:p);
     document.getElementById("cnread").innerHTML=
-      '<span class="k">the weight, which you never see directly</span>'+W.value+'% heads'+
-      (n?'<br><span class="k">what the pile of '+n+' flips says</span><span class="z">'+Math.round(100*z/n)+'% heads</span>, '+z+' of '+n:'<br><span class="k">what one flip says</span>a 0 or a 1, and nothing about the weight');
+      '<span class="k">The weight, which you never see directly</span>'+W.value+'% heads'+
+      (n?'<br><span class="k">What the pile of '+n+' flips says</span><span class="z">'+Math.round(100*z/n)+'% heads</span>, '+z+' of '+n:'<br><span class="k">What one flip says</span>a 0 or a 1, and nothing about the weight');
   }
   document.getElementById("cnOne").onclick=()=>{const r=Math.random()<+W.value/100?0:1;const o=document.getElementById("cnOut");o.textContent=r;o.className="outcome "+(r?"o":"z");last.push(r);if(last.length>100)last.shift();paint();};
   document.getElementById("cnMany").onclick=()=>{last=[];for(let i=0;i<100;i++)last.push(Math.random()<+W.value/100?0:1);paint();};
@@ -967,7 +960,7 @@ function drawRuler(g,cv,h,col){
     sph.r=vecOf(th,25);sph.len=1;sph.draw();
     drawRuler(rg,rc,h,h>=0?C("zero"):C("one"));
     document.getElementById("arThV").textContent=th+"°";
-    document.getElementById("arPct").innerHTML=Math.round(100*p)+"%<small>probability of reading 0 · (1 + "+(h>=0?"":"−")+Math.abs(h).toFixed(2)+") / 2</small>";
+    document.getElementById("arPct").innerHTML=Math.round(100*p)+"%<small>Probability of reading 0 · (1 + "+(h>=0?"":"−")+Math.abs(h).toFixed(2)+") / 2</small>";
     pctBars(document.getElementById("arbars"),p);
   }
   TH.oninput=upd;redraws.push(upd);upd();
@@ -983,10 +976,10 @@ function drawRuler(g,cv,h,col){
     sph.r=state();sph.len=1;sph.ghost=looked!==null?vecOf(+TH.value,25):null;sph.draw();
     document.getElementById("lkThV").textContent=TH.value+"°";
     const p=p0h(Math.cos(+TH.value*D2R));
-    document.getElementById("lkCap").textContent=looked===null?"prepared, not yet looked at":"looked at: the arrow is now at "+looked+" and stays there";
+    document.getElementById("lkCap").textContent=looked===null?"Prepared, not yet looked at":"Looked at: the arrow is now at "+looked+" and stays there";
     document.getElementById("lkread").innerHTML=
-      '<span class="k">probability of 0 from the height</span>'+Math.round(100*p)+'%'+
-      (looked===null?'<br><span class="k">arrow</span>tilted, no one has looked':'<br><span class="k">arrow</span>at pole '+looked+'. Look again and you get '+looked+' for certain.');
+      '<span class="k">Probability of 0 from the height</span>'+Math.round(100*p)+'%'+
+      (looked===null?'<br><span class="k">Arrow</span>tilted, no one has looked':'<br><span class="k">Arrow</span>at pole '+looked+'. Look again and you get '+looked+' for certain.');
   }
   function look(){
     if(looked===null){const p=p0h(Math.cos(+TH.value*D2R));looked=Math.random()<p?0:1;}
@@ -995,7 +988,7 @@ function drawRuler(g,cv,h,col){
   document.getElementById("lkLook").onclick=look;
   document.getElementById("lkReset").onclick=()=>{looked=null;const o=document.getElementById("lkOut");o.textContent="·";o.className="outcome";paint();};
   document.getElementById("lkMany").onclick=()=>{const p=p0h(Math.cos(+TH.value*D2R));let z=0;for(let i=0;i<200;i++)if(Math.random()<p)z++;
-    document.getElementById("lkread").innerHTML+='<br><span class="k">200 fresh arrows, each looked at once</span>0 × <span class="z">'+z+'</span>&nbsp;&nbsp;1 × <span class="o">'+(200-z)+'</span> &nbsp;(expected about '+Math.round(200*p)+' zeros)';};
+    document.getElementById("lkread").innerHTML+='<br><span class="k">200 fresh arrows, each looked at once</span>0 × <span class="z">'+z+'</span>  1 × <span class="o">'+(200-z)+'</span>  (expected about '+Math.round(200*p)+' zeros)';};
   TH.oninput=()=>{looked=null;const o=document.getElementById("lkOut");o.textContent="·";o.className="outcome";paint();};
   redraws.push(paint);paint();
 })();
@@ -1018,7 +1011,7 @@ function drawRuler(g,cv,h,col){
   function paint(){
     sph.r=r;sph.len=1;sph.draw();
     const p=p0h(r[2]);
-    document.getElementById("gtPct").innerHTML=Math.round(100*p)+"%<small>probability of reading 0</small>";
+    document.getElementById("gtPct").innerHTML=Math.round(100*p)+"%<small>Probability of reading 0</small>";
     let h='<span class="ket">start at 0</span><span class="wire"></span>';hist.forEach(x=>{h+='<span class="op'+(x.k==="Z"?" ph":"")+'">'+GATES[x.k].label+'</span><span class="wire"></span>';});h+='<span class="mtr">look</span>';
     document.getElementById("gtCirc").innerHTML=h;
   }
@@ -1042,16 +1035,16 @@ function drawRuler(g,cv,h,col){
     sph.r=A;sph.len=1;sph.ghost=null;sph.mainLabel="A";sph.second={r:B,c:C("phase"),label:"B"};sph.draw();
     const pa=p0h(A[2]),pb=p0h(B[2]);
     document.getElementById("hdPhV").textContent=ph+"°"+(ph===0?" (toward you, same as A)":ph===180?" (away from you)":ph===90||ph===270?" (to the side)":"");
-    document.getElementById("hdA").innerHTML=(outA===null?Math.round(100*pa)+"%":outA)+"<small>"+(outA===null?"arrow A reads 0":"arrow A read this")+"</small>";
-    document.getElementById("hdB").innerHTML=(outB===null?Math.round(100*pb)+"%":outB)+"<small>"+(outB===null?"arrow B reads 0":"arrow B read this")+"</small>";
+    document.getElementById("hdA").innerHTML=(outA===null?Math.round(100*pa)+"%":outA)+"<small>"+(outA===null?"Arrow A reads 0":"Arrow A read this")+"</small>";
+    document.getElementById("hdB").innerHTML=(outB===null?Math.round(100*pb)+"%":outB)+"<small>"+(outB===null?"Arrow B reads 0":"Arrow B read this")+"</small>";
     const side=Math.abs(Math.sin(ph*D2R))>0.99;
-    document.getElementById("hdCap").textContent=tipped?"after the tip · drag to look around":anim?"turning around the dashed axis":"both arrows flat, before the tip · drag to look around";
+    document.getElementById("hdCap").textContent=tipped?"After the tip · drag to look around":anim?"Turning around the dashed axis":"Both arrows flat, before the tip · drag to look around";
     document.getElementById("hdread").innerHTML=tipped
-      ?'<span class="k">after the same tip</span>A is at height '+A[2].toFixed(2)+', B is at height '+B[2].toFixed(2)+'.'+
+      ?'<span class="k">After the same tip</span>A is at height '+A[2].toFixed(2)+', B is at height '+B[2].toFixed(2)+'.'+
         (Math.abs(ph-180)<3?' <span class="z">Opposite poles. A look now tells them apart every time.</span>'
         :side?' B pointed to the side, and the tilted axis leaves left and right alone, so B is still flat and still a coin.'
         :' Different heights, so a look now separates them most of the time.')
-      :'<span class="k">before any tip</span>both arrows are flat. Same height, same probabilities, different hidden direction. The tip is a half turn around the dashed axis.';
+      :'<span class="k">Before any tip</span>both arrows are flat. Same height, same probabilities, different hidden direction. The tip is a half turn around the dashed axis.';
   }
   function tip(){
     if(anim||tipped)return;
@@ -1077,14 +1070,14 @@ quizEngine([
           :v===25?"That is 5 × 5. Try 2 × 2 × 2 × 2 × 2."
           :v===16?"16 is four switches. Add one more and it doubles."
           :"Each switch doubles the number of patterns. Start from 2 and double it five times.",
-   sol:"2 × 2 × 2 × 2 × 2 = <b>32</b>. Every switch you add doubles the count, which is why 10 switches already give 1024 patterns."},
+   sol:"2 × 2 × 2 × 2 × 2 = <b>32</b>. Every switch you add doubles the count, which is why 10 switches already give 1024 patterns."},
   {id:"q2",sec:"1.3",type:"num",unit:"percent",q:"The arrow tip sits at a height of +0.5 on the ruler. What is the probability, in units of percent, of reading 0?",
    ok:v=>v>=74&&v<=76,
    hint:v=>v===50?"50% would be a height of exactly 0, sideways. This arrow is above the middle."
           :v===25?"That is the probability of reading 1. The question asks for 0."
           :v===0.75?"Right idea. The question asks for a percentage."
-          :"Use the rule: probability of 0 = (1 + height) / 2.",
-   sol:"(1 + 0.5) / 2 = 0.75, so <b>75%</b>. If you know cosine, a height of 0.5 is a tilt of 60° from straight up, since cos 60° = 0.5."},
+          :"Use the rule: probability of 0 = (1 + height) / 2.",
+   sol:"(1 + 0.5) / 2 = 0.75, so <b>75%</b>. If you know cosine, a height of 0.5 is a tilt of 60° from straight up, since cos 60° = 0.5."},
   {id:"q3",sec:"1.4",type:"mc",q:"You prepare a tilted arrow, look, and read a 0. You look again right away. What do you get?",
    opts:[["A 0, for certain",null],
          ["A 0 or a 1, with the same probabilities as before","Looking moved the arrow to the 0 pole. It no longer has a tilt, so the outcome is certain. Try it on the bench. Look, then Look again."],

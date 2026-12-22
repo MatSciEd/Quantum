@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,rr,D2R,REDUCED}=QC;
+const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,rr,D2R,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 function barRows(el,rows,labW){
   el.innerHTML=rows.map(r=>'<div class="pb"'+(labW?' style="grid-template-columns:'+labW+'px minmax(0,1fr) 52px"':'')+'><span class="lbl">'+r[0]+
@@ -20,12 +20,12 @@ function supText(g,s,x,y,col,size,align,base,weight){
   for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
   if(cur)runs.push([cur,up]);
   size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
-  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let w=0;runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
   let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
-  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+  runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
 }
 const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
-function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 /* scientific notation as HTML, e.g. 3.3 × 10<sup>15</sup> */
 function sci(v,d){if(v===0)return "0";const e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);
   if(e>=-2&&e<=3)return String(+v.toPrecision(d||3));return m.toFixed((d||3)-1)+" × 10<sup>"+(e<0?"−":"")+Math.abs(e)+"</sup>";}
@@ -119,12 +119,12 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
     btn.forEach((b,i)=>b.classList.toggle("on",i===mi));
     const e=E(),w=Wf(),ke=e-w;
     $("peLV").innerHTML='<span class="nocap">'+L.value+" nm</span>";$("peIV").textContent=I.value+"%";
-    $("peRead").innerHTML='<span class="k">one photon carries</span>E = 1240/'+L.value+' = <span class="p">'+e.toFixed(2)+' eV</span>'+
-      '<br><span class="k">work function of '+METALS[mi][0]+'</span>W = '+w.toFixed(1)+' eV'+
-      (ke>0?'<br><span class="k">fastest electron</span>KE<sub>max</sub> = '+e.toFixed(2)+' − '+w.toFixed(1)+' = <span class="z">'+ke.toFixed(2)+' eV</span>'+
-            '<br><span class="k">stopping voltage</span><span class="z">'+ke.toFixed(2)+' V</span>':
-            '<br><span class="k">fastest electron</span><span class="o">none. E is less than W.</span>')+
-      '<br><span class="k">longest wavelength that works</span>1240/'+w.toFixed(1)+' = '+Math.round(1240/w)+' nm';
+    $("peRead").innerHTML='<span class="k">One photon carries</span>E = 1240/'+L.value+' = <span class="p">'+e.toFixed(2)+' eV</span>'+
+      '<br><span class="k">Work function of '+METALS[mi][0]+'</span>W = '+w.toFixed(1)+' eV'+
+      (ke>0?'<br><span class="k">Fastest electron</span>KE<sub>max</sub> = '+e.toFixed(2)+' − '+w.toFixed(1)+' = <span class="z">'+ke.toFixed(2)+' eV</span>'+
+            '<br><span class="k">Stopping voltage</span><span class="z">'+ke.toFixed(2)+' V</span>':
+            '<br><span class="k">Fastest electron</span><span class="o">none. E is less than W.</span>')+
+      '<br><span class="k">Longest wavelength that works</span>1240/'+w.toFixed(1)+' = '+Math.round(1240/w)+' nm';
     plot();scene();
   }
   L.oninput=upd;I.oninput=upd;redraws.push(upd);upd();
@@ -152,10 +152,10 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
     btn.forEach((b,i)=>b.classList.toggle("on",i===pi));
     const m=PARTS[pi][1],v=speed(),p=m*v,lam=6.62607e-34/p,ke=0.5*m*v*v/1.602177e-19;
     $("dbVV").innerHTML='<span class="nocap">'+(v<1e4?String(+v.toPrecision(2)):sci(v,2))+' m/s</span>';
-    $("dbRead").innerHTML='<span class="k">momentum <span class="nocap">p = mv</span></span>'+sci(p,3)+' kg·m/s'+
-      '<br><span class="k">wavelength <span class="nocap">λ = h/p</span></span><span class="o">'+(lam>1e-12&&lam<1e-6?(lam*1e9).toPrecision(3)+' nm':sci(lam,3)+' m')+'</span>'+
-      (pi===0?'<br><span class="k">same as an electron pulled through</span>'+sci(ke,3)+' V':'')+
-      '<br><span class="k">compared with the spacing of atoms</span>'+sci(lam/2.15e-10,2)+' times';
+    $("dbRead").innerHTML='<span class="k">Momentum <span class="nocap">p = mv</span></span>'+sci(p,3)+' kg·m/s'+
+      '<br><span class="k">Wavelength <span class="nocap">λ = h/p</span></span><span class="o">'+(lam>1e-12&&lam<1e-6?(lam*1e9).toPrecision(3)+' nm':sci(lam,3)+' m')+'</span>'+
+      (pi===0?'<br><span class="k">Same as an electron pulled through</span>'+sci(ke,3)+' V':'')+
+      '<br><span class="k">Compared with the spacing of atoms</span>'+sci(lam/2.15e-10,2)+' times';
     draw(lam);
   }
   V.oninput=upd;redraws.push(upd);upd();
@@ -180,9 +180,9 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
   function upd(){
     const v=+V.value,lam=1.226/Math.sqrt(v),s=lam/d;
     $("dfVV").textContent=v+" V";
-    $("dfRead").innerHTML='<span class="k">electron wavelength</span>1.226/√'+v+' = <span class="o">'+lam.toFixed(3)+' nm</span>'+
-      '<br><span class="k">atom spacing in nickel</span>d = 0.215 nm'+
-      '<br><span class="k">first bright direction</span>'+(s<=1?'sin θ = λ/d = '+s.toFixed(3)+', θ = <span class="o">'+(Math.asin(s)/D2R).toFixed(1)+'°</span>':'none, since λ/d = '+s.toFixed(2)+' is more than 1');
+    $("dfRead").innerHTML='<span class="k">Electron wavelength</span>1.226/√'+v+' = <span class="o">'+lam.toFixed(3)+' nm</span>'+
+      '<br><span class="k">Atom spacing in nickel</span>d = 0.215 nm'+
+      '<br><span class="k">First bright direction</span>'+(s<=1?'sin θ = λ/d = '+s.toFixed(3)+', θ = <span class="o">'+(Math.asin(s)/D2R).toFixed(1)+'°</span>':'none, since λ/d = '+s.toFixed(2)+' is more than 1');
     draw();
   }
   $("df54").onclick=()=>{V.value=54;upd();};
@@ -227,9 +227,9 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
   }
   function paint(){
     $("dsDV").textContent=(+D.value).toFixed(1)+" units";
-    $("dsRead").innerHTML='<span class="k">particles on the screen</span>'+hits.length.toLocaleString()+
-      '<br><span class="k">what to expect</span>'+(WT.checked?'one smooth hump, no fringes':'bright fringes '+(fringe()/10).toFixed(1)+' mm apart on this screen. Δy = λL/d, so a larger d brings them closer')+
-      (hits.length&&hits.length<30?'<br><span class="k">so far</span>scattered dots, no visible pattern':'');
+    $("dsRead").innerHTML='<span class="k">Particles on the screen</span>'+hits.length.toLocaleString()+
+      '<br><span class="k">What to expect</span>'+(WT.checked?'one smooth hump, no fringes':'bright fringes '+(fringe()/10).toFixed(1)+' mm apart on this screen. Δy = λL/d, so a larger d brings them closer')+
+      (hits.length&&hits.length<30?'<br><span class="k">So far</span>scattered dots, no visible pattern':'');
   }
   function addN(n){const w=WT.checked,f=fringe();for(let i=0;i<n;i++)hits.push([sampleY(f,w,YM),Math.random()]);paint();draw();}
   function send1(){

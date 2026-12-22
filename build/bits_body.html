@@ -6,9 +6,9 @@
     <h1>Bits, qubits, and phase</h1>
     <p class="stand">In the previous chapter we met the spin of the electron, a natural qubit. In this chapter we put qubits to work, in the language of electrical engineering. A qubit is a phasor you are allowed to rotate but not to read. A phasor is the complex arrow of section 4.7, the number that engineers use for the amplitude and phase of a wave. Everything strange about quantum computing and quantum sensing follows from that one sentence. We build it up from things you already use. Complex amplitudes. Phase. Interference. Truth tables. Every figure below is live, so drag it and change it.</p>
     <div class="claims">
-      <div class="claim"><span class="n">THE OBJECT</span><span class="t">A normalized pair of complex amplitudes. Two real degrees of freedom. A point on a sphere.</span></div>
-      <div class="claim"><span class="n">THE OPERATION</span><span class="t">A rotation of that sphere. Reversible by construction, which is why <span class="inl">AND</span> has no direct quantum twin.</span></div>
-      <div class="claim"><span class="n">THE PAYOFF</span><span class="t">Phase you cannot read directly, but can convert into a measurable outcome by interference.</span></div>
+      <div class="claim"><span class="n">The object</span><span class="t">A normalized pair of complex amplitudes. Two real degrees of freedom. A point on a sphere.</span></div>
+      <div class="claim"><span class="n">The operation</span><span class="t">A rotation of that sphere. Reversible by construction, which is why <span class="inl">AND</span> has no direct quantum twin.</span></div>
+      <div class="claim"><span class="n">The payoff</span><span class="t">Phase you cannot read directly, but can convert into a measurable outcome by interference.</span></div>
     </div>
     <div class="goals">
       <h4>By the end of this chapter you can</h4>
@@ -30,7 +30,7 @@
   <div class="herofig">
     <div class="cvwrap">
       <canvas id="heroSphere" width="340" height="340" aria-label="A rotating Bloch sphere showing a qubit state vector"></canvas>
-      <div class="herohint">drag to rotate</div>
+      <div class="herohint">Drag to rotate</div>
     </div>
   </div>
 </header>
@@ -187,7 +187,7 @@
         <div class="row">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="g1Sphere" width="320" height="320" aria-label="Bloch sphere showing the state after the applied gate sequence"></canvas>
-            <div class="cvcap">drag to rotate the view</div>
+            <div class="cvcap">Drag to rotate the view</div>
           </div>
           <div class="grow stack" style="flex:1 1 290px">
             <div class="btnrow" id="gpal" role="group" aria-label="Apply a gate"></div>
@@ -264,7 +264,7 @@
         <div class="row" style="margin-top:14px;align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="mzSphere" width="230" height="230" aria-label="Bloch sphere at the selected stage of the interferometer"></canvas>
-            <div class="cvcap" id="mzStageCap">state at the selected stage</div>
+            <div class="cvcap" id="mzStageCap">State at the selected stage</div>
           </div>
           <div class="cvwrap grow" style="flex:1 1 300px">
             <canvas id="mzFringe" width="430" height="230" aria-label="Output probability versus phase, the interference fringe"></canvas>
@@ -273,7 +273,7 @@
         <div class="ctrls" style="margin-top:14px">
           <div class="ctrl" style="flex:2 1 260px"><label for="mzphi">Arm phase &phi; <span class="v" id="mzphiV"></span></label><input type="range" id="mzphi" min="0" max="720" value="110" step="1"></div>
           <div class="stack" style="gap:7px">
-            <span style="font-family:'IBM Plex Mono',monospace;font-size:.812rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)">Show state after</span>
+            <span style="font-family:var(--sans);font-weight:600;font-size:.86rem;color:var(--muted)">Show state after</span>
             <div class="seg" id="mzstage" role="group" aria-label="Pick the stage to display"></div>
           </div>
           <button class="btn" id="mzsweep">Sweep &phi;</button>
@@ -373,11 +373,11 @@
         <div class="row">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="e2A" width="196" height="196" aria-label="Bloch sphere for qubit A alone"></canvas>
-            <div class="cvcap">qubit A alone</div>
+            <div class="cvcap">Qubit A alone</div>
           </div>
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="e2B" width="196" height="196" aria-label="Bloch sphere for qubit B alone"></canvas>
-            <div class="cvcap">qubit B alone</div>
+            <div class="cvcap">Qubit B alone</div>
           </div>
           <div class="cvwrap grow" style="flex:1 1 290px">
             <canvas id="e2Amp" width="410" height="196" aria-label="Signed amplitudes of the four basis states"></canvas>
@@ -496,7 +496,7 @@
         <div class="row">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="rmSphere" width="228" height="228" aria-label="Bloch sphere showing the precessing and decaying qubit"></canvas>
-            <div class="cvcap">during the free evolution</div>
+            <div class="cvcap">During the free evolution</div>
           </div>
           <div class="cvwrap grow" style="flex:1 1 330px">
             <canvas id="rmFringe" width="470" height="228" aria-label="Ramsey fringe, output probability versus free evolution time"></canvas>
@@ -562,7 +562,7 @@
           </div>
           <div class="grow stack" style="flex:1 1 230px">
             <div class="ctrl"><label for="slN">Number of probes N <span class="v" id="slNV"></span></label><input type="range" id="slN" min="0" max="10" value="6" step="1"></div>
-            <label class="swrap"><input type="checkbox" id="slnoise"> include decoherence, GHZ dephasing N&times; faster</label>
+            <label class="swrap"><input type="checkbox" id="slnoise"> Include decoherence, GHZ dephasing N&times; faster</label>
             <div class="read" id="slread"></div>
             <div class="legend">
               <span><i style="background:var(--zero)"></i>independent probes, 1/&radic;N</span>
@@ -603,12 +603,12 @@
       <p>From there the work looks familiar.</p>
     </div>
     <div class="roles">
-      <div class="role"><span class="n">CONTROL</span><h5>Microwave and pulse engineering</h5><p>Gates are shaped pulses. Amplitude and phase errors of a fraction of a percent are the difference between a working and a useless processor.</p></div>
-      <div class="role"><span class="n">SIGNAL CHAIN</span><h5>Cryogenic electronics</h5><p>Attenuation, filtering, and heat budgets between 300 K and 10 mK. A microwatt in the wrong place ends the experiment.</p></div>
-      <div class="role"><span class="n">FEEDBACK</span><h5>Real time classical compute</h5><p>Error correction needs syndrome decoding inside the coherence time. That is a problem for fast programmable electronics, with a hard deadline.</p></div>
-      <div class="role"><span class="n">CODING</span><h5>Error correction</h5><p>Surface codes are linear codes on bits, with arithmetic modulo 2 and a geometric constraint. Anyone who knows the error-correcting codes of communications is most of the way there.</p></div>
-      <div class="role"><span class="n">MATERIALS</span><h5>Coherence by design</h5><p>Coherence times are set by two-level defects, surface chemistry, and dielectric loss. Section 13.8 showed why every factor of two here is worth chasing.</p></div>
-      <div class="role"><span class="n">METROLOGY</span><h5>Calibration and characterization</h5><p>Tomography, randomized benchmarking, and drift tracking. This is instrumentation engineering with a quantum readout.</p></div>
+      <div class="role"><span class="n">Control</span><h5>Microwave and pulse engineering</h5><p>Gates are shaped pulses. Amplitude and phase errors of a fraction of a percent are the difference between a working and a useless processor.</p></div>
+      <div class="role"><span class="n">Signal chain</span><h5>Cryogenic electronics</h5><p>Attenuation, filtering, and heat budgets between 300 K and 10 mK. A microwatt in the wrong place ends the experiment.</p></div>
+      <div class="role"><span class="n">Feedback</span><h5>Real time classical compute</h5><p>Error correction needs syndrome decoding inside the coherence time. That is a problem for fast programmable electronics, with a hard deadline.</p></div>
+      <div class="role"><span class="n">Coding</span><h5>Error correction</h5><p>Surface codes are linear codes on bits, with arithmetic modulo 2 and a geometric constraint. Anyone who knows the error-correcting codes of communications is most of the way there.</p></div>
+      <div class="role"><span class="n">Materials</span><h5>Coherence by design</h5><p>Coherence times are set by two-level defects, surface chemistry, and dielectric loss. Section 13.8 showed why every factor of two here is worth chasing.</p></div>
+      <div class="role"><span class="n">Metrology</span><h5>Calibration and characterization</h5><p>Tomography, randomized benchmarking, and drift tracking. This is instrumentation engineering with a quantum readout.</p></div>
     </div>
     <div class="verdict" id="quizTally" style="margin-top:26px"></div>
     <div class="prose" style="margin-top:22px">

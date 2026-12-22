@@ -10,7 +10,7 @@
 <title>The Wave Function</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
 <link rel="stylesheet" href="assets/quantum-firstyear.css">
@@ -31,7 +31,7 @@
   <div class="topin">
     <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>The Wave Function</b> &nbsp;/&nbsp; chapter 8 of 14</div>
+    <div class="brand"><b>The Wave Function</b>  /  chapter 8 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -44,20 +44,20 @@
     <div class="kicker">One amplitude for every place</div>
     <h1>The wave function</h1>
     <p class="bigq">If an electron is a wave, what exactly is waving?</p>
-    <p class="stand">We ended the previous chapter with a rule. A particle is detected at one place, and the probability of each place comes from adding amplitudes and squaring. In this chapter we give that amplitude a name, the wave function ψ(x), and learn how to get numbers out of it. Probabilities become areas under a curve, and averages become integrals. We define every new word where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
+    <p class="stand">We ended the previous chapter with a rule. A particle is detected at one place, and the probability of each place comes from adding amplitudes and squaring. In this chapter we give that amplitude a name, the wave function <var>ψ</var>(<var>x</var>), and learn how to get numbers out of it. Probabilities become areas under a curve, and averages become integrals. We define every new word where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
     <div class="goals">
       <h4>By the end of this chapter you can</h4>
       <ol>
         <li>Turn a wave function into a probability density and find the probability of a region by integrating.</li>
         <li>Normalize a wave function.</li>
         <li>Compute the average position and the spread of a particle.</li>
-        <li>Connect the wavelength of a complex wave function to the particle's momentum.</li>
+        <li>Connect the wavelength of a complex wave function to the particle’s momentum.</li>
       </ol>
     </div>
     <div class="goals">
       <h4>What you need to know</h4>
       <ol>
-        <li><b>Chapter 7.</b> Wave-particle duality and the de Broglie wavelength, λ = h/p.</li>
+        <li><b>Chapter 7.</b> Wave-particle duality and the de Broglie wavelength, <var>λ</var> = <var>h</var>/<var>p</var>.</li>
         <li><b>Calculus 1 and some of Calculus 2.</b> A definite integral as an area, and integrals of powers, exponentials, sine and cosine. Refresher boxes cover what is used.</li>
       </ol>
     </div>
@@ -65,7 +65,7 @@
   <div class="herofig">
     <div class="cvwrap">
       <canvas id="heroWF" width="330" height="330" aria-label="A wave function. Its real part wiggles inside an envelope, and the shaded hump underneath is the probability density."></canvas>
-      <div class="herohint">the wiggles turn, the shaded density stays put</div>
+      <div class="herohint">The wiggles turn, the shaded density stays put</div>
     </div>
   </div>
 </header>
@@ -76,37 +76,37 @@
     <div class="snum">8.1</div>
     <div>
       <h2>An amplitude at every place</h2>
-      <p class="sdek">For a <a href="FY1_The_Qubit_and_Measurement.html#s5">qubit</a> there were two amplitudes, a and b. A particle moving along a line can be found at any position, so it needs an amplitude for every position.</p>
+      <p class="sdek">For a <a href="FY1_The_Qubit_and_Measurement.html#s5">qubit</a> there were two amplitudes, <var>a</var> and <var>b</var>. A particle moving along a line can be found at any position, so it needs an amplitude for every position.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">The wave function ψ(x) gives an amplitude at each position x. Its square |ψ(x)|² is a probability density. Multiply it by a small length dx to get the probability of finding the particle there.</p>
-      <p>Think of a particle that can only move along a line, such as an electron in a thin wire. Its state is described by a function, written ψ(x) and read "psi of x". This is the <dfn id="d-wavefunction">wave function</dfn>. At each position x it gives one amplitude, which can be a complex number, just as a and b could be for a qubit.</p>
-      <p>There is a catch. A line has infinitely many points, so the probability of finding the particle at one exact point is zero. What makes sense is the probability of finding it in a small stretch from x to x + dx. That probability is |ψ(x)|² dx. So |ψ(x)|² is a probability per unit length, called a <dfn id="d-density">probability density</dfn>. This rule, that the squared magnitude of the wave function gives the probability density, is the <dfn id="d-born">Born rule</dfn>, after Max Born, who proposed it in 1926.</p>
+      <p class="msg">The wave function <var>ψ</var>(<var>x</var>) gives an amplitude at each position <var>x</var>. Its square |<var>ψ</var>(<var>x</var>)|² is a probability density. Multiply it by a small length d<var>x</var> to get the probability of finding the particle there.</p>
+      <p>Think of a particle that can only move along a line, such as an electron in a thin wire. Its state is described by a function, written <var>ψ</var>(<var>x</var>) and read “psi of <var>x</var>”. This is the <dfn id="d-wavefunction">wave function</dfn>. At each position <var>x</var> it gives one amplitude, which can be a complex number, just as <var>a</var> and <var>b</var> could be for a qubit.</p>
+      <p>There is a catch. A line has infinitely many points, so the probability of finding the particle at one exact point is zero. What makes sense is the probability of finding it in a small stretch from <var>x</var> to <var>x</var> + d<var>x</var>. That probability is |<var>ψ</var>(<var>x</var>)|² d<var>x</var>. So |<var>ψ</var>(<var>x</var>)|² is a probability per unit length, called a <dfn id="d-density">probability density</dfn>. This rule, that the squared magnitude of the wave function gives the probability density, is the <dfn id="d-born">Born rule</dfn>, after Max Born, who proposed it in 1926.</p>
     </div>
     <div class="refresh">
       <span class="lab">Refresher · densities from Physics 1</span>
-      <p>A thin rod whose mass is not spread evenly has a mass per unit length, μ(x), in kg/m. A short piece of length dx has mass μ(x) dx. The whole rod has mass ∫ μ(x) dx. A probability density works the same way. Replace "mass" by "probability" and the total must be 1, since the particle is certainly somewhere.</p>
-      <p>The units follow. |ψ|² is a probability per meter, so ψ itself has units of 1/√m. In this chapter we measure lengths in nanometers, so ψ is in nm<sup>−1/2</sup>.</p>
+      <p>A thin rod whose mass is not spread evenly has a mass per unit length, <var>μ</var>(<var>x</var>), in kg/m. A short piece of length d<var>x</var> has mass <var>μ</var>(<var>x</var>) d<var>x</var>. The whole rod has mass ∫ <var>μ</var>(<var>x</var>) d<var>x</var>. A probability density works the same way. Replace “mass” by “probability” and the total must be 1, since the particle is certainly somewhere.</p>
+      <p>The units follow. |<var>ψ</var>|² is a probability per meter, so <var>ψ</var> itself has units of 1/√m. In this chapter we measure lengths in nanometers, so <var>ψ</var> is in nm<sup>−1/2</sup>.</p>
     </div>
     <figure class="fig">
-      <svg viewBox="0 0 660 260" role="img" aria-label="A probability density curve. A thin strip of width dx at x has area |psi|^2 dx. The shaded area between a and b is the probability of finding the particle there"><g transform="translate(20,0)"><line class="ink" x1="50.0" y1="230.0" x2="619.0" y2="230.0" stroke-width="1.4"/><path class="fill-ink" d="M626.0,230.0 L615.9,234.3 L615.9,225.7 Z"/><line class="ink" x1="50.0" y1="230.0" x2="50.0" y2="43.0" stroke-width="1.4"/><path class="fill-ink" d="M50.0,36.0 L54.3,46.1 L45.7,46.1 Z"/><text class="small" x="628.0" y="246.0" text-anchor="end" dominant-baseline="middle">position x</text><text x="58.0" y="34.0" text-anchor="start" dominant-baseline="middle">probability density |ψ(x)|²</text><path class="fill-soft" d="M358.0,230 L358.0,70.4 L360.3,71.1 L362.7,71.8 L365.0,72.6 L367.3,73.4 L369.7,74.3 L372.0,75.3 L374.3,76.3 L376.7,77.3 L379.0,78.4 L381.3,79.6 L383.7,80.8 L386.0,82.0 L388.3,83.3 L390.7,84.6 L393.0,86.0 L395.3,87.4 L397.7,88.8 L400.0,90.3 L402.3,91.9 L404.7,93.4 L407.0,95.0 L409.3,96.7 L411.7,98.4 L414.0,100.1 L416.3,101.8 L418.7,103.6 L421.0,105.4 L423.3,107.3 L425.7,109.1 L428.0,111.0 L430.3,113.0 L432.7,114.9 L435.0,116.9 L437.3,118.9 L439.7,120.9 L442.0,122.9 L444.3,124.9 L446.7,127.0 L449.0,129.1 L451.3,131.2 L453.7,133.3 L456.0,135.4 L458.3,137.5 L460.7,139.6 L463.0,141.8 L465.3,143.9 L467.7,146.0 L470.0,148.2 L472.3,150.3 L474.7,152.5 L477.0,154.6 L479.3,156.7 L481.7,158.9 L484.0,161.0 L486.3,163.1 L488.7,165.2 L491.0,167.3 L493.3,169.4 L495.7,171.4 L498.0,173.5 L498.0,230 Z"/><rect class="fill-one" x="173.2" y="163.5" width="14.0" height="66.5" opacity="0.8"/><path class="zero" stroke-width="2.6" d="M50.0,230.0 L52.8,230.0 L55.6,229.8 L58.4,229.6 L61.2,229.4 L64.0,229.0 L66.8,228.6 L69.6,228.0 L72.4,227.4 L75.2,226.8 L78.0,226.0 L80.8,225.2 L83.6,224.3 L86.4,223.3 L89.2,222.2 L92.0,221.1 L94.8,219.9 L97.6,218.6 L100.4,217.3 L103.2,215.9 L106.0,214.4 L108.8,212.8 L111.6,211.2 L114.4,209.6 L117.2,207.8 L120.0,206.0 L122.8,204.2 L125.6,202.3 L128.4,200.3 L131.2,198.3 L134.0,196.3 L136.8,194.2 L139.6,192.0 L142.4,189.8 L145.2,187.6 L148.0,185.3 L150.8,183.0 L153.6,180.7 L156.4,178.3 L159.2,175.9 L162.0,173.5 L164.8,171.0 L167.6,168.5 L170.4,166.0 L173.2,163.5 L176.0,161.0 L178.8,158.4 L181.6,155.9 L184.4,153.3 L187.2,150.8 L190.0,148.2 L192.8,145.6 L195.6,143.0 L198.4,140.5 L201.2,137.9 L204.0,135.4 L206.8,132.9 L209.6,130.3 L212.4,127.8 L215.2,125.4 L218.0,122.9 L220.8,120.5 L223.6,118.1 L226.4,115.7 L229.2,113.3 L232.0,111.0 L234.8,108.8 L237.6,106.5 L240.4,104.3 L243.2,102.2 L246.0,100.1 L248.8,98.0 L251.6,96.0 L254.4,94.1 L257.2,92.2 L260.0,90.3 L262.8,88.5 L265.6,86.8 L268.4,85.1 L271.2,83.5 L274.0,82.0 L276.8,80.5 L279.6,79.1 L282.4,77.8 L285.2,76.5 L288.0,75.3 L290.8,74.2 L293.6,73.1 L296.4,72.1 L299.2,71.2 L302.0,70.4 L304.8,69.6 L307.6,68.9 L310.4,68.3 L313.2,67.8 L316.0,67.4 L318.8,67.0 L321.6,66.7 L324.4,66.5 L327.2,66.4 L330.0,66.4 L332.8,66.4 L335.6,66.5 L338.4,66.7 L341.2,67.0 L344.0,67.4 L346.8,67.8 L349.6,68.3 L352.4,68.9 L355.2,69.6 L358.0,70.4 L360.8,71.2 L363.6,72.1 L366.4,73.1 L369.2,74.2 L372.0,75.3 L374.8,76.5 L377.6,77.8 L380.4,79.1 L383.2,80.5 L386.0,82.0 L388.8,83.5 L391.6,85.1 L394.4,86.8 L397.2,88.5 L400.0,90.3 L402.8,92.2 L405.6,94.1 L408.4,96.0 L411.2,98.0 L414.0,100.1 L416.8,102.2 L419.6,104.3 L422.4,106.5 L425.2,108.8 L428.0,111.0 L430.8,113.3 L433.6,115.7 L436.4,118.1 L439.2,120.5 L442.0,122.9 L444.8,125.4 L447.6,127.8 L450.4,130.3 L453.2,132.9 L456.0,135.4 L458.8,137.9 L461.6,140.5 L464.4,143.0 L467.2,145.6 L470.0,148.2 L472.8,150.8 L475.6,153.3 L478.4,155.9 L481.2,158.4 L484.0,161.0 L486.8,163.5 L489.6,166.0 L492.4,168.5 L495.2,171.0 L498.0,173.5 L500.8,175.9 L503.6,178.3 L506.4,180.7 L509.2,183.0 L512.0,185.3 L514.8,187.6 L517.6,189.8 L520.4,192.0 L523.2,194.2 L526.0,196.3 L528.8,198.3 L531.6,200.3 L534.4,202.3 L537.2,204.2 L540.0,206.0 L542.8,207.8 L545.6,209.6 L548.4,211.2 L551.2,212.8 L554.0,214.4 L556.8,215.9 L559.6,217.3 L562.4,218.6 L565.2,219.9 L568.0,221.1 L570.8,222.2 L573.6,223.3 L576.4,224.3 L579.2,225.2 L582.0,226.0 L584.8,226.8 L587.6,227.4 L590.4,228.0 L593.2,228.6 L596.0,229.0 L598.8,229.4 L601.6,229.6 L604.4,229.8 L607.2,230.0 L610.0,230.0"/><text class="t-one small" x="167.2" y="101.5" text-anchor="end" dominant-baseline="middle">thin strip of width dx:</text><text class="t-one small" x="167.2" y="117.5" text-anchor="end" dominant-baseline="middle">probability |ψ(x)|² dx</text><line class="one" x1="180.2" y1="125.5" x2="180.2" y2="157.5" stroke-width="1"/><text class="t-zero small" x="428.0" y="190.0" text-anchor="middle" dominant-baseline="middle">area = P(a < x < b)</text><line class="ink" x1="358.0" y1="230.0" x2="358.0" y2="236.0" stroke-width="1.2"/><text x="358.0" y="248.0" text-anchor="middle" dominant-baseline="middle">a</text><line class="ink" x1="498.0" y1="230.0" x2="498.0" y2="236.0" stroke-width="1.2"/><text x="498.0" y="248.0" text-anchor="middle" dominant-baseline="middle">b</text><text class="t-one" x="180.2" y="248.0" text-anchor="middle" dominant-baseline="middle">x</text></g></svg>
-      <figcaption><b>Figure 8.1 · Reading a probability density.</b> The curve is |ψ(x)|². The thin strip of width dx at x has area |ψ(x)|² dx, the probability of finding the particle in that strip. The shaded area between a and b is the probability of finding it anywhere between a and b.</figcaption>
+      <svg viewBox="0 0 660 260" role="img" aria-label="A probability density curve. A thin strip of width dx at x has area |psi|^2 dx. The shaded area between a and b is the probability of finding the particle there"><g transform="translate(20,0)"><line class="ink" x1="50.0" y1="230.0" x2="619.0" y2="230.0" stroke-width="1.4"/><path class="fill-ink" d="M626.0,230.0 L615.9,234.3 L615.9,225.7 Z"/><line class="ink" x1="50.0" y1="230.0" x2="50.0" y2="43.0" stroke-width="1.4"/><path class="fill-ink" d="M50.0,36.0 L54.3,46.1 L45.7,46.1 Z"/><text class="small" x="628.0" y="246.0" text-anchor="end" dominant-baseline="middle">position <tspan class="mv">x</tspan></text><text x="58.0" y="34.0" text-anchor="start" dominant-baseline="middle">probability density |<tspan class="mv">ψ</tspan>(<tspan class="mv">x</tspan>)|²</text><path class="fill-soft" d="M358.0,230 L358.0,70.4 L360.3,71.1 L362.7,71.8 L365.0,72.6 L367.3,73.4 L369.7,74.3 L372.0,75.3 L374.3,76.3 L376.7,77.3 L379.0,78.4 L381.3,79.6 L383.7,80.8 L386.0,82.0 L388.3,83.3 L390.7,84.6 L393.0,86.0 L395.3,87.4 L397.7,88.8 L400.0,90.3 L402.3,91.9 L404.7,93.4 L407.0,95.0 L409.3,96.7 L411.7,98.4 L414.0,100.1 L416.3,101.8 L418.7,103.6 L421.0,105.4 L423.3,107.3 L425.7,109.1 L428.0,111.0 L430.3,113.0 L432.7,114.9 L435.0,116.9 L437.3,118.9 L439.7,120.9 L442.0,122.9 L444.3,124.9 L446.7,127.0 L449.0,129.1 L451.3,131.2 L453.7,133.3 L456.0,135.4 L458.3,137.5 L460.7,139.6 L463.0,141.8 L465.3,143.9 L467.7,146.0 L470.0,148.2 L472.3,150.3 L474.7,152.5 L477.0,154.6 L479.3,156.7 L481.7,158.9 L484.0,161.0 L486.3,163.1 L488.7,165.2 L491.0,167.3 L493.3,169.4 L495.7,171.4 L498.0,173.5 L498.0,230 Z"/><rect class="fill-one" x="173.2" y="163.5" width="14.0" height="66.5" opacity="0.8"/><path class="zero" stroke-width="2.6" d="M50.0,230.0 L52.8,230.0 L55.6,229.8 L58.4,229.6 L61.2,229.4 L64.0,229.0 L66.8,228.6 L69.6,228.0 L72.4,227.4 L75.2,226.8 L78.0,226.0 L80.8,225.2 L83.6,224.3 L86.4,223.3 L89.2,222.2 L92.0,221.1 L94.8,219.9 L97.6,218.6 L100.4,217.3 L103.2,215.9 L106.0,214.4 L108.8,212.8 L111.6,211.2 L114.4,209.6 L117.2,207.8 L120.0,206.0 L122.8,204.2 L125.6,202.3 L128.4,200.3 L131.2,198.3 L134.0,196.3 L136.8,194.2 L139.6,192.0 L142.4,189.8 L145.2,187.6 L148.0,185.3 L150.8,183.0 L153.6,180.7 L156.4,178.3 L159.2,175.9 L162.0,173.5 L164.8,171.0 L167.6,168.5 L170.4,166.0 L173.2,163.5 L176.0,161.0 L178.8,158.4 L181.6,155.9 L184.4,153.3 L187.2,150.8 L190.0,148.2 L192.8,145.6 L195.6,143.0 L198.4,140.5 L201.2,137.9 L204.0,135.4 L206.8,132.9 L209.6,130.3 L212.4,127.8 L215.2,125.4 L218.0,122.9 L220.8,120.5 L223.6,118.1 L226.4,115.7 L229.2,113.3 L232.0,111.0 L234.8,108.8 L237.6,106.5 L240.4,104.3 L243.2,102.2 L246.0,100.1 L248.8,98.0 L251.6,96.0 L254.4,94.1 L257.2,92.2 L260.0,90.3 L262.8,88.5 L265.6,86.8 L268.4,85.1 L271.2,83.5 L274.0,82.0 L276.8,80.5 L279.6,79.1 L282.4,77.8 L285.2,76.5 L288.0,75.3 L290.8,74.2 L293.6,73.1 L296.4,72.1 L299.2,71.2 L302.0,70.4 L304.8,69.6 L307.6,68.9 L310.4,68.3 L313.2,67.8 L316.0,67.4 L318.8,67.0 L321.6,66.7 L324.4,66.5 L327.2,66.4 L330.0,66.4 L332.8,66.4 L335.6,66.5 L338.4,66.7 L341.2,67.0 L344.0,67.4 L346.8,67.8 L349.6,68.3 L352.4,68.9 L355.2,69.6 L358.0,70.4 L360.8,71.2 L363.6,72.1 L366.4,73.1 L369.2,74.2 L372.0,75.3 L374.8,76.5 L377.6,77.8 L380.4,79.1 L383.2,80.5 L386.0,82.0 L388.8,83.5 L391.6,85.1 L394.4,86.8 L397.2,88.5 L400.0,90.3 L402.8,92.2 L405.6,94.1 L408.4,96.0 L411.2,98.0 L414.0,100.1 L416.8,102.2 L419.6,104.3 L422.4,106.5 L425.2,108.8 L428.0,111.0 L430.8,113.3 L433.6,115.7 L436.4,118.1 L439.2,120.5 L442.0,122.9 L444.8,125.4 L447.6,127.8 L450.4,130.3 L453.2,132.9 L456.0,135.4 L458.8,137.9 L461.6,140.5 L464.4,143.0 L467.2,145.6 L470.0,148.2 L472.8,150.8 L475.6,153.3 L478.4,155.9 L481.2,158.4 L484.0,161.0 L486.8,163.5 L489.6,166.0 L492.4,168.5 L495.2,171.0 L498.0,173.5 L500.8,175.9 L503.6,178.3 L506.4,180.7 L509.2,183.0 L512.0,185.3 L514.8,187.6 L517.6,189.8 L520.4,192.0 L523.2,194.2 L526.0,196.3 L528.8,198.3 L531.6,200.3 L534.4,202.3 L537.2,204.2 L540.0,206.0 L542.8,207.8 L545.6,209.6 L548.4,211.2 L551.2,212.8 L554.0,214.4 L556.8,215.9 L559.6,217.3 L562.4,218.6 L565.2,219.9 L568.0,221.1 L570.8,222.2 L573.6,223.3 L576.4,224.3 L579.2,225.2 L582.0,226.0 L584.8,226.8 L587.6,227.4 L590.4,228.0 L593.2,228.6 L596.0,229.0 L598.8,229.4 L601.6,229.6 L604.4,229.8 L607.2,230.0 L610.0,230.0"/><text class="t-one small" x="167.2" y="101.5" text-anchor="end" dominant-baseline="middle">thin strip of width d<tspan class="mv">x</tspan>:</text><text class="t-one small" x="167.2" y="117.5" text-anchor="end" dominant-baseline="middle">probability |<tspan class="mv">ψ</tspan>(<tspan class="mv">x</tspan>)|² d<tspan class="mv">x</tspan></text><line class="one" x1="180.2" y1="125.5" x2="180.2" y2="157.5" stroke-width="1"/><text class="t-zero small" x="428.0" y="190.0" text-anchor="middle" dominant-baseline="middle">area = <tspan class="mv">P</tspan>(<tspan class="mv">a</tspan> < <tspan class="mv">x</tspan> < <tspan class="mv">b</tspan>)</text><line class="ink" x1="358.0" y1="230.0" x2="358.0" y2="236.0" stroke-width="1.2"/><text x="358.0" y="248.0" text-anchor="middle" dominant-baseline="middle"><tspan class="mv">a</tspan></text><line class="ink" x1="498.0" y1="230.0" x2="498.0" y2="236.0" stroke-width="1.2"/><text x="498.0" y="248.0" text-anchor="middle" dominant-baseline="middle"><tspan class="mv">b</tspan></text><text class="t-one" x="180.2" y="248.0" text-anchor="middle" dominant-baseline="middle"><tspan class="mv">x</tspan></text></g></svg>
+      <figcaption><b>Figure 8.1 · Reading a probability density.</b> The curve is |<var>ψ</var>(<var>x</var>)|². The thin strip of width d<var>x</var> at <var>x</var> has area |<var>ψ</var>(<var>x</var>)|² d<var>x</var>, the probability of finding the particle in that strip. The shaded area between <var>a</var> and <var>b</var> is the probability of finding it anywhere between <var>a</var> and <var>b</var>.</figcaption>
     </figure>
     <div class="worked">
       <div class="wh"><b>Example 8.1</b> A thin strip</div>
-      <div class="wq"><p>At x = 0.30 nm an electron's probability density is |ψ|² = 1.6 nm<sup>−1</sup>. What is the probability of finding it between 0.30 nm and 0.31 nm?</p></div>
+      <div class="wq"><p>At <var>x</var> = 0.30 nm an electron’s probability density is |<var>ψ</var>|² = 1.6 nm<sup>−1</sup>. What is the probability of finding it between 0.30 nm and 0.31 nm?</p></div>
       <ol class="steps">
-        <li>The strip is narrow, dx = 0.01 nm, so the density is about constant across it.</li>
-        <li>P ≈ |ψ|² dx = 1.6 nm<sup>−1</sup> × 0.01 nm = <b>0.016</b>.</li>
+        <li>The strip is narrow, d<var>x</var> = 0.01 nm, so the density is about constant across it.</li>
+        <li><var>P</var> ≈ |<var>ψ</var>|² d<var>x</var> = 1.6 nm<sup>−1</sup> × 0.01 nm = <b>0.016</b>.</li>
       </ol>
       <p class="wa">About 1.6%. The units cancel, as a probability must have none.</p>
     </div>
-    <aside class="analogy"><div class="lab">An analogy</div><p><b>A map of the probability of rain.</b> A weather map that colors each town by the probability of rain tomorrow does not say where the rain will fall. It says where rain is likely. |ψ(x)|² is such a map for a particle. Where it is large, the particle is often found, and where it is zero, never.</p><p class="breaks"><b>Where it breaks.</b> A rain map is made of probabilities, and probabilities only add. ψ itself is an amplitude. It can be negative or complex, and two wave functions can cancel at a place where each alone would give a high probability. That is the double slit of chapter 7.</p></aside>
-    <aside class="history"><div class="yr">1926</div><div><div class="lab">From the history of physics</div><p>Max Born proposed in 1926 that the wave function gives probabilities. In his paper he first wrote that ψ itself gives the probability, and then corrected it in a note added at the proof stage. The probability goes as the square. The 1954 Nobel Prize in Physics cited this idea in particular.</p></div></aside>
+    <aside class="analogy"><div class="lab">An analogy</div><p><b>A map of the probability of rain.</b> A weather map that colors each town by the probability of rain tomorrow does not say where the rain will fall. It says where rain is likely. |<var>ψ</var>(<var>x</var>)|² is such a map for a particle. Where it is large, the particle is often found, and where it is zero, never.</p><p class="breaks"><b>Where it breaks.</b> A rain map is made of probabilities, and probabilities only add. <var>ψ</var> itself is an amplitude. It can be negative or complex, and two wave functions can cancel at a place where each alone would give a high probability. That is the double slit of chapter 7.</p></aside>
+    <aside class="history"><div class="yr">1926</div><div><div class="lab">From the history of physics</div><p>Max Born proposed in 1926 that the wave function gives probabilities. In his paper he first wrote that <var>ψ</var> itself gives the probability, and then corrected it in a note added at the proof stage. The probability goes as the square. The 1954 Nobel Prize in Physics cited this idea in particular.</p></div></aside>
     <div class="quiz" data-q="q1"></div>
-    <p class="takeaway">The wave function ψ(x) is an amplitude at each place, and |ψ(x)|² dx is the probability of finding the particle in a stretch dx.</p>
+    <p class="takeaway">The wave function <var>ψ</var>(<var>x</var>) is an amplitude at each place, and |<var>ψ</var>(<var>x</var>)|² d<var>x</var> is the probability of finding the particle in a stretch d<var>x</var>.</p>
   </div></div>
 </section>
 
@@ -116,60 +116,60 @@
     <div class="snum">8.2</div>
     <div>
       <h2>Probabilities are areas</h2>
-      <p class="sdek">Adding up many thin strips is exactly what an integral does. So the probability of a region is an integral of |ψ|², and the integral over everything must be 1.</p>
+      <p class="sdek">Adding up many thin strips is exactly what an integral does. So the probability of a region is an integral of |<var>ψ</var>|², and the integral over everything must be 1.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">P(a &lt; x &lt; b) is the area under |ψ(x)|² from a to b. A wave function is normalized when the total area is 1.</p>
-      <div class="eq">P(a &lt; x &lt; b) = ∫<sub>a</sub><sup>b</sup> |ψ(x)|² dx<br>∫ |ψ(x)|² dx = 1<span class="eqn">(8.1)</span></div>
-      <p>The second condition is called <dfn id="d-normalization">normalization</dfn>, as for the qubit, where |a|² + |b|² = 1. The integral runs over every place the particle could be. Often you are handed a wave function with an unknown constant in front. Normalization fixes the constant, as the worked examples show.</p>
+      <p class="msg"><var>P</var>(<var>a</var> &lt; <var>x</var> &lt; <var>b</var>) is the area under |<var>ψ</var>(<var>x</var>)|² from <var>a</var> to <var>b</var>. A wave function is normalized when the total area is 1.</p>
+      <div class="eq"><var>P</var>(<var>a</var> &lt; <var>x</var> &lt; <var>b</var>) = ∫<sub><var>a</var></sub><sup><var>b</var></sup> |<var>ψ</var>(<var>x</var>)|² d<var>x</var><br>∫ |<var>ψ</var>(<var>x</var>)|² d<var>x</var> = 1<span class="eqn">(8.1)</span></div>
+      <p>The second condition is called <dfn id="d-normalization">normalization</dfn>, as for the qubit, where |<var>a</var>|² + |<var>b</var>|² = 1. The integral runs over every place the particle could be. Often you are handed a wave function with an unknown constant in front. Normalization fixes the constant, as the worked examples show.</p>
     </div>
     <div class="refresh">
       <span class="lab">Refresher · what an integral is, and two used below</span>
-      <p>The integral ∫<sub>a</sub><sup>b</sup> f(x) dx is the area under f between a and b, the sum of many thin strips of height f(x) and width dx. If F is a function whose derivative is f, the area is F(b) − F(a). For example, the derivative of e<sup>cx</sup>/c is e<sup>cx</sup>, for any constant c.</p>
-      <p>An integral of a constant over a length is the constant times the length, ∫<sub>0</sub><sup>L</sup> A² dx = A²L.</p>
-      <p>For an exponential, ∫<sub>0</sub><sup>∞</sup> e<sup>−x/s</sup> dx = s. And ∫<sub>0</sub><sup>b</sup> e<sup>−x/s</sup> dx = s(1 − e<sup>−b/s</sup>).</p>
+      <p>The integral ∫<sub><var>a</var></sub><sup><var>b</var></sup> <var>f</var>(<var>x</var>) d<var>x</var> is the area under <var>f</var> between <var>a</var> and <var>b</var>, the sum of many thin strips of height <var>f</var>(<var>x</var>) and width d<var>x</var>. If <var>F</var> is a function whose derivative is <var>f</var>, the area is <var>F</var>(<var>b</var>) − <var>F</var>(<var>a</var>). For example, the derivative of e<sup><var>cx</var></sup>/<var>c</var> is e<sup><var>cx</var></sup>, for any constant <var>c</var>.</p>
+      <p>An integral of a constant over a length is the constant times the length, ∫<sub>0</sub><sup><var>L</var></sup> <var>A</var>² d<var>x</var> = <var>A</var>²<var>L</var>.</p>
+      <p>For an exponential, ∫<sub>0</sub><sup>∞</sup> e<sup>−<var>x</var>/<var>s</var></sup> d<var>x</var> = <var>s</var>. And ∫<sub>0</sub><sup><var>b</var></sup> e<sup>−<var>x</var>/<var>s</var></sup> d<var>x</var> = <var>s</var>(1 − e<sup>−<var>b</var>/<var>s</var></sup>).</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The area under the density curve</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  The area under the density curve</div>
       <div class="bbody">
         <div class="cvwrap"><canvas id="arCv" width="640" height="250" aria-label="A probability density curve with the region between a and b shaded and its area shown"></canvas></div>
         <div class="row" style="margin-top:12px;align-items:flex-start">
           <div class="grow stack" style="flex:1 1 260px">
             <div class="btnrow" id="arShape"></div>
-            <div class="ctrl"><label for="arA"><span>Left edge a</span> <span class="v" id="arAV"></span></label><input type="range" id="arA" min="0" max="1" value="0.2" step="0.01"></div>
-            <div class="ctrl"><label for="arB"><span>Right edge b</span> <span class="v" id="arBV"></span></label><input type="range" id="arB" min="0" max="1" value="0.5" step="0.01"></div>
+            <div class="ctrl"><label for="arA"><span>Left edge <var>a</var></span> <span class="v" id="arAV"></span></label><input type="range" id="arA" min="0" max="1" value="0.2" step="0.01"></div>
+            <div class="ctrl"><label for="arB"><span>Right edge <var>b</var></span> <span class="v" id="arBV"></span></label><input type="range" id="arB" min="0" max="1" value="0.5" step="0.01"></div>
           </div>
           <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="arRead"></div></div>
         </div>
       </div>
-      <div class="bfoot"><b>Check two things.</b> Drag a to 0 and b to 1. The area is always 1, since each wave function here is normalized. For the "flat" shape, the probability is just the width b − a, since |ψ|² = 1 everywhere.</div>
+      <div class="bfoot"><b>Check two things.</b> Drag <var>a</var> to 0 and <var>b</var> to 1. The area is always 1, since each wave function here is normalized. For the “flat” shape, the probability is just the width <var>b</var> − <var>a</var>, since |<var>ψ</var>|² = 1 everywhere.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 8.2</b> A particle spread evenly</div>
-      <div class="wq"><p>A particle is equally likely to be anywhere between x = 0 and x = L, and never outside. So ψ(x) = A for 0 &lt; x &lt; L and 0 elsewhere. Find A, and the probability of finding the particle in the first quarter.</p></div>
+      <div class="wq"><p>A particle is equally likely to be anywhere between <var>x</var> = 0 and <var>x</var> = <var>L</var>, and never outside. So <var>ψ</var>(<var>x</var>) = <var>A</var> for 0 &lt; <var>x</var> &lt; <var>L</var> and 0 elsewhere. Find <var>A</var>, and the probability of finding the particle in the first quarter.</p></div>
       <ol class="steps">
-        <li>Normalize: ∫<sub>0</sub><sup>L</sup> A² dx = A²L = 1, so <b>A = 1/√L</b>.</li>
-        <li>First quarter: ∫<sub>0</sub><sup>L/4</sup> (1/L) dx = (1/L)(L/4) = <b>1/4</b>.</li>
+        <li>Normalize: ∫<sub>0</sub><sup><var>L</var></sup> <var>A</var>² d<var>x</var> = <var>A</var>²<var>L</var> = 1, so <b><var>A</var> = 1/√<var>L</var></b>.</li>
+        <li>First quarter: ∫<sub>0</sub><sup><var>L</var>/4</sup> (1/<var>L</var>) d<var>x</var> = (1/<var>L</var>)(<var>L</var>/4) = <b>1/4</b>.</li>
       </ol>
-      <p class="wa">A = 1/√L, and P = 0.25, as common sense says.</p>
+      <p class="wa"><var>A</var> = 1/√<var>L</var>, and <var>P</var> = 0.25, as common sense says.</p>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 8.3</b> An electron held by a single point</div>
-      <div class="wq"><p>An electron bound to a point at x = 0 has ψ(x) = A e<sup>−|x|/a</sup>, with a = 0.2 nm. Find A, and the probability of finding the electron within a distance a of the point.</p></div>
+      <div class="wq"><p>An electron bound to a point at <var>x</var> = 0 has <var>ψ</var>(<var>x</var>) = <var>A</var> e<sup>−|<var>x</var>|/<var>a</var></sup>, with <var>a</var> = 0.2 nm. Find <var>A</var>, and the probability of finding the electron within a distance <var>a</var> of the point.</p></div>
       <ol class="steps">
-        <li>|ψ|² = A² e<sup>−2|x|/a</sup>. The two sides, x &gt; 0 and x &lt; 0, give equal areas, so ∫ |ψ|² dx = 2A² ∫<sub>0</sub><sup>∞</sup> e<sup>−2x/a</sup> dx = 2A² (a/2) = A²a.</li>
-        <li>Normalize: A²a = 1, so A = 1/√a = 1/√0.2 = <b>2.24 nm<sup>−1/2</sup></b>.</li>
-        <li>Within distance a: P = 2A² ∫<sub>0</sub><sup>a</sup> e<sup>−2x/a</sup> dx = 2A² (a/2)(1 − e<sup>−2</sup>) = 1 − e<sup>−2</sup> = <b>0.865</b>.</li>
+        <li>|<var>ψ</var>|² = <var>A</var>² e<sup>−2|<var>x</var>|/<var>a</var></sup>. The two sides, <var>x</var> &gt; 0 and <var>x</var> &lt; 0, give equal areas, so ∫ |<var>ψ</var>|² d<var>x</var> = 2<var>A</var>² ∫<sub>0</sub><sup>∞</sup> e<sup>−2<var>x</var>/<var>a</var></sup> d<var>x</var> = 2<var>A</var>² (<var>a</var>/2) = <var>A</var>²<var>a</var>.</li>
+        <li>Normalize: <var>A</var>²<var>a</var> = 1, so <var>A</var> = 1/√<var>a</var> = 1/√0.2 = <b>2.24 nm<sup>−1/2</sup></b>.</li>
+        <li>Within distance <var>a</var>: <var>P</var> = 2<var>A</var>² ∫<sub>0</sub><sup><var>a</var></sup> e<sup>−2<var>x</var>/<var>a</var></sup> d<var>x</var> = 2<var>A</var>² (<var>a</var>/2)(1 − e<sup>−2</sup>) = 1 − e<sup>−2</sup> = <b>0.865</b>.</li>
       </ol>
-      <p class="wa">A = 2.24 nm<sup>−1/2</sup>. The electron is within 0.2 nm of the point 86.5% of the time.</p>
+      <p class="wa"><var>A</var> = 2.24 nm<sup>−1/2</sup>. The electron is within 0.2 nm of the point 86.5% of the time.</p>
     </div>
     <aside class="real"><div class="pic drawn"><svg viewBox="0 0 320 200" role="img" aria-label="A contour map of electron density around two atoms, with density shared between them in the bond"><path d="M118.0,37.9 L122.0,37.6 L126.0,37.5 L130.0,37.6 L134.0,37.8 L137.0,38.1 L141.0,38.5 L145.0,38.9 L148.0,39.2 L152.0,39.5 L156.0,39.7 L160.0,39.8 L164.0,39.7 L168.0,39.5 L172.0,39.2 L175.0,38.9 L179.0,38.5 L183.0,38.1 L186.0,37.8 L190.0,37.6 L194.0,37.5 L198.0,37.6 L202.0,37.9 L205.0,38.3 L209.0,39.0 L212.0,39.6 L215.0,40.5 L218.0,41.4 L221.0,42.6 L224.0,43.9 L226.3,45.0 L229.0,46.5 L231.4,48.0 L234.0,49.8 L236.0,51.3 L238.1,53.0 L240.4,55.0 L242.4,57.0 L244.2,59.0 L246.0,61.1 L248.0,63.7 L249.6,66.0 L251.0,68.2 L252.6,71.0 L254.0,73.9 L255.0,76.2 L256.1,79.0 L257.1,82.0 L258.0,85.3 L258.8,89.0 L259.3,92.0 L259.7,96.0 L259.8,100.0 L259.7,104.0 L259.3,108.0 L258.8,111.0 L258.0,114.7 L257.1,118.0 L256.1,121.0 L255.0,123.8 L254.0,126.1 L252.6,129.0 L251.0,131.8 L249.6,134.0 L248.0,136.3 L246.0,138.9 L244.2,141.0 L242.4,143.0 L240.4,145.0 L238.1,147.0 L236.0,148.7 L234.0,150.2 L231.4,152.0 L229.0,153.5 L226.3,155.0 L224.0,156.1 L221.0,157.4 L218.0,158.6 L215.0,159.5 L212.0,160.4 L209.0,161.0 L205.0,161.7 L202.0,162.1 L198.0,162.4 L194.0,162.5 L190.0,162.4 L186.0,162.2 L183.0,161.9 L179.0,161.5 L175.0,161.1 L172.0,160.8 L168.0,160.5 L164.0,160.3 L160.0,160.2 L156.0,160.3 L152.0,160.5 L148.0,160.8 L145.0,161.1 L141.0,161.5 L137.0,161.9 L134.0,162.2 L130.0,162.4 L126.0,162.5 L122.0,162.4 L118.0,162.1 L115.0,161.7 L111.0,161.0 L108.0,160.4 L105.0,159.5 L102.0,158.6 L99.0,157.4 L96.0,156.1 L93.7,155.0 L91.0,153.5 L88.6,152.0 L86.0,150.2 L84.0,148.7 L81.9,147.0 L79.6,145.0 L77.6,143.0 L75.8,141.0 L74.0,138.9 L72.0,136.3 L70.4,134.0 L69.0,131.8 L67.4,129.0 L66.0,126.1 L65.0,123.8 L63.9,121.0 L62.9,118.0 L62.0,114.7 L61.2,111.0 L60.7,108.0 L60.3,104.0 L60.2,100.0 L60.3,96.0 L60.7,92.0 L61.2,89.0 L62.0,85.3 L62.9,82.0 L63.9,79.0 L65.0,76.2 L66.0,73.9 L67.4,71.0 L69.0,68.2 L70.4,66.0 L72.0,63.7 L74.0,61.1 L75.8,59.0 L77.6,57.0 L79.6,55.0 L81.9,53.0 L84.0,51.3 L86.0,49.8 L88.6,48.0 L91.0,46.5 L93.7,45.0 L96.0,43.9 L99.0,42.6 L102.0,41.4 L105.0,40.5 L108.0,39.6 L111.0,39.0 L115.0,38.3 L118.0,37.9 Z" style="fill:var(--zero);fill-opacity:0.07;stroke:var(--zero);stroke-opacity:0.25;stroke-width:1.4"/><path d="M119.0,52.9 L123.0,52.6 L127.0,52.6 L131.0,52.7 L134.4,53.0 L138.0,53.4 L142.0,53.9 L145.0,54.3 L149.0,54.9 L152.0,55.2 L156.0,55.5 L160.0,55.6 L164.0,55.5 L168.0,55.2 L171.0,54.9 L175.0,54.3 L178.0,53.9 L182.0,53.4 L185.6,53.0 L189.0,52.7 L193.0,52.6 L197.0,52.6 L201.0,52.9 L204.0,53.4 L207.2,54.0 L210.9,55.0 L213.8,56.0 L216.3,57.0 L219.0,58.3 L222.0,60.0 L224.0,61.3 L226.4,63.0 L228.8,65.0 L230.9,67.0 L232.8,69.0 L234.5,71.0 L236.0,73.1 L237.9,76.0 L239.1,78.0 L240.5,81.0 L241.7,84.0 L242.7,87.0 L243.5,90.0 L244.0,93.0 L244.5,97.0 L244.6,101.0 L244.3,105.0 L243.9,108.0 L243.0,112.0 L242.1,115.0 L241.0,117.9 L240.0,120.1 L238.5,123.0 L237.0,125.5 L235.2,128.0 L233.6,130.0 L231.9,132.0 L229.9,134.0 L227.6,136.0 L225.0,138.0 L223.0,139.4 L220.3,141.0 L218.0,142.2 L215.0,143.5 L212.0,144.6 L209.0,145.6 L206.0,146.3 L202.0,146.9 L199.0,147.2 L195.0,147.4 L191.0,147.4 L187.0,147.1 L184.0,146.8 L180.0,146.4 L177.0,145.9 L173.0,145.4 L169.8,145.0 L166.0,144.6 L162.0,144.4 L158.0,144.4 L154.0,144.6 L150.2,145.0 L147.0,145.4 L143.0,145.9 L140.0,146.4 L136.0,146.8 L133.0,147.1 L129.0,147.4 L125.0,147.4 L121.0,147.2 L118.0,146.9 L114.0,146.3 L111.0,145.6 L108.0,144.6 L105.0,143.5 L102.0,142.2 L99.7,141.0 L97.0,139.4 L95.0,138.0 L92.4,136.0 L90.1,134.0 L88.1,132.0 L86.4,130.0 L84.8,128.0 L83.0,125.5 L81.5,123.0 L80.0,120.1 L79.0,117.9 L77.9,115.0 L77.0,112.0 L76.1,108.0 L75.7,105.0 L75.4,101.0 L75.5,97.0 L76.0,93.0 L76.5,90.0 L77.3,87.0 L78.3,84.0 L79.5,81.0 L80.9,78.0 L82.1,76.0 L84.0,73.1 L85.5,71.0 L87.2,69.0 L89.1,67.0 L91.2,65.0 L93.6,63.0 L96.0,61.3 L98.0,60.0 L101.0,58.3 L103.7,57.0 L106.2,56.0 L109.1,55.0 L112.8,54.0 L116.0,53.4 L119.0,52.9 Z" style="fill:var(--zero);fill-opacity:0.12;stroke:var(--zero);stroke-opacity:0.40;stroke-width:1.4"/><path d="M124.0,66.0 L128.0,66.0 L131.0,66.2 L135.0,66.6 L138.0,67.1 L142.0,67.9 L145.0,68.5 L148.0,69.1 L152.0,69.7 L155.0,70.1 L159.0,70.3 L163.0,70.2 L166.0,70.0 L170.0,69.4 L173.0,68.9 L177.0,68.1 L180.0,67.5 L183.0,66.9 L187.0,66.4 L191.0,66.0 L194.0,66.0 L197.0,66.1 L201.0,66.5 L204.0,67.1 L207.2,68.0 L210.0,69.0 L213.0,70.5 L215.6,72.0 L218.0,73.7 L220.0,75.4 L222.0,77.4 L224.0,79.8 L225.6,82.0 L227.0,84.5 L228.2,87.0 L229.3,90.0 L230.1,93.0 L230.7,97.0 L230.9,101.0 L230.5,105.0 L229.9,108.0 L229.0,111.0 L227.8,114.0 L226.2,117.0 L224.9,119.0 L223.0,121.4 L221.0,123.6 L219.0,125.4 L217.0,127.0 L214.0,129.0 L212.0,130.0 L209.0,131.4 L206.0,132.4 L203.0,133.1 L199.0,133.8 L196.0,134.0 L192.0,134.0 L189.0,133.8 L185.0,133.4 L182.0,132.9 L178.0,132.1 L175.0,131.5 L172.0,130.9 L168.0,130.3 L165.0,129.9 L161.0,129.7 L157.0,129.8 L154.0,130.0 L150.0,130.6 L147.0,131.1 L143.0,131.9 L140.0,132.5 L137.0,133.1 L133.0,133.6 L129.0,134.0 L126.0,134.0 L123.0,133.9 L119.0,133.5 L116.0,132.9 L112.8,132.0 L110.0,131.0 L107.0,129.5 L104.4,128.0 L102.0,126.3 L100.0,124.6 L98.0,122.6 L96.0,120.2 L94.4,118.0 L93.0,115.5 L91.8,113.0 L90.7,110.0 L89.9,107.0 L89.3,103.0 L89.1,99.0 L89.5,95.0 L90.1,92.0 L91.0,89.0 L92.2,86.0 L93.8,83.0 L95.1,81.0 L97.0,78.6 L99.0,76.4 L101.0,74.6 L103.0,73.0 L106.0,71.0 L108.0,70.0 L111.0,68.6 L114.0,67.6 L117.0,66.9 L121.0,66.2 L124.0,66.0 Z" style="fill:var(--zero);fill-opacity:0.17;stroke:var(--zero);stroke-opacity:0.55;stroke-width:1.4"/><path d="M126.0,78.0 L129.0,78.1 L133.0,78.6 L136.0,79.3 L139.0,80.1 L142.0,81.1 L145.0,82.1 L148.0,83.2 L151.0,84.2 L154.2,85.0 L158.0,85.6 L162.0,85.6 L165.8,85.0 L169.0,84.2 L172.0,83.2 L175.0,82.1 L178.0,81.1 L181.0,80.1 L184.0,79.3 L187.0,78.6 L191.0,78.1 L194.0,78.0 L197.0,78.1 L201.0,78.8 L204.0,79.8 L206.7,81.0 L209.0,82.4 L211.0,84.0 L213.0,86.0 L215.0,88.6 L216.3,91.0 L217.5,94.0 L218.1,97.0 L218.3,101.0 L218.0,104.0 L217.0,107.4 L215.8,110.0 L214.0,112.8 L212.1,115.0 L210.0,116.8 L208.0,118.2 L205.0,119.8 L202.0,120.9 L199.0,121.6 L195.0,122.0 L192.8,122.0 L189.0,121.7 L185.3,121.0 L182.0,120.2 L179.0,119.2 L176.0,118.2 L173.0,117.2 L170.0,116.2 L167.0,115.3 L164.0,114.7 L160.0,114.3 L156.0,114.7 L153.0,115.3 L150.0,116.2 L147.0,117.2 L144.0,118.2 L141.0,119.2 L138.0,120.2 L134.7,121.0 L131.0,121.7 L127.2,122.0 L125.0,122.0 L121.0,121.6 L118.0,120.9 L115.0,119.8 L112.0,118.2 L110.0,116.8 L107.9,115.0 L106.0,112.8 L104.2,110.0 L103.0,107.4 L102.0,104.0 L101.7,101.0 L101.9,97.0 L102.5,94.0 L103.7,91.0 L105.0,88.6 L107.0,86.0 L109.0,84.0 L111.0,82.4 L113.3,81.0 L116.0,79.8 L119.0,78.8 L123.0,78.1 L126.0,78.0 Z" style="fill:var(--zero);fill-opacity:0.22;stroke:var(--zero);stroke-opacity:0.70;stroke-width:1.4"/><path d="M124.0,86.9 L128.0,86.8 L131.0,87.3 L134.0,88.2 L137.0,89.6 L139.4,91.0 L141.9,93.0 L143.8,95.0 L145.1,97.0 L145.7,101.0 L144.5,104.0 L143.0,106.0 L140.8,108.0 L138.0,109.9 L135.8,111.0 L133.0,112.1 L129.3,113.0 L126.0,113.2 L123.0,113.0 L119.5,112.0 L117.0,110.7 L114.9,109.0 L113.0,106.7 L111.7,104.0 L111.0,100.0 L111.7,96.0 L113.0,93.3 L114.9,91.0 L117.0,89.3 L119.5,88.0 L123.0,87.0 Z" style="fill:var(--zero);fill-opacity:0.27;stroke:var(--zero);stroke-opacity:0.85;stroke-width:1.4"/><path d="M191.0,87.0 L195.0,86.8 L198.0,87.2 L201.0,88.2 L204.0,90.0 L206.0,91.9 L207.4,94.0 L208.6,97.0 L209.0,101.0 L208.0,104.8 L206.8,107.0 L205.0,109.1 L202.5,111.0 L200.0,112.2 L196.9,113.0 L193.0,113.2 L190.0,112.9 L186.7,112.0 L184.0,110.9 L181.0,109.2 L179.0,107.8 L177.0,106.0 L175.0,103.2 L174.2,100.0 L175.0,96.8 L177.0,94.0 L179.0,92.2 L181.0,90.8 L184.0,89.1 L186.7,88.0 L190.0,87.1 Z" style="fill:var(--zero);fill-opacity:0.27;stroke:var(--zero);stroke-opacity:0.85;stroke-width:1.4"/><circle cx="122" cy="100" r="4" style="fill:var(--ink-2)"/><circle cx="198" cy="100" r="4" style="fill:var(--ink-2)"/><text x="122" y="174" text-anchor="middle">atom</text><text x="198" y="174" text-anchor="middle">atom</text><text x="160" y="28" text-anchor="middle">bond</text><line x1="160" y1="34" x2="160" y2="90" style="stroke:var(--ink-2);stroke-width:1;stroke-dasharray:2 3"/></svg></div><div class="txt"><div class="lab">In the real world</div><h4>Maps of where electrons are</h4><p>X-ray crystallography sends X-rays through a crystal and records how they scatter. The electrons do the scattering, so the pattern reveals the electron density, the probability density of this chapter added up over all the electrons. Peaks in the density mark the atoms, and the density between them shows the bonds.</p><p>X-ray studies of this kind revealed the double helix of DNA and the shapes of most of the proteins that medicines are designed to fit.</p></div></aside>
     <div class="quiz" data-q="q2"></div>
     <div class="quiz" data-q="q3"></div>
-    <div class="home"><div class="hh"><b>Try this at home</b> &nbsp;where a pendulum spends its time</div><div class="hb"><div><h5>You need</h5><ul><li>A small weight on a string, such as a key on a shoelace</li><li>A ruler, or a strip of paper marked every centimeter</li><li>A phone that films video</li></ul></div><div><h5>Steps</h5><ol><li>Hang the pendulum in front of the ruler and let it swing about 10 cm to each side.</li><li>Film about 20 swings.</li><li>Step through the video and stop at 50 frames picked without looking at the pendulum, for example every 7th frame. Each time, write down which fifth of the swing the weight is in.</li><li>Draw a bar chart of the five counts.</li></ol></div><div class="why"><b>What you should find.</b> The bars are tallest at the two ends and lowest in the middle, since the weight moves slowly near the turning points and fast through the center. For an ideal pendulum about 30 percent of the frames fall in each outer fifth and about 13 percent in the middle fifth. Your bar chart is a probability density measured the way this section describes, from many position measurements. In chapter 11 the quantum ground state of a spring does the opposite and is most likely found in the middle.</div></div></div>
-    <p class="takeaway">The probability of a region is the area under |ψ|² over that region, and normalization makes the total area 1.</p>
+    <div class="home"><div class="hh"><b>Try this at home</b>  where a pendulum spends its time</div><div class="hb"><div><h5>You need</h5><ul><li>A small weight on a string, such as a key on a shoelace</li><li>A ruler, or a strip of paper marked every centimeter</li><li>A phone that films video</li></ul></div><div><h5>Steps</h5><ol><li>Hang the pendulum in front of the ruler and let it swing about 10 cm to each side.</li><li>Film about 20 swings.</li><li>Step through the video and stop at 50 frames picked without looking at the pendulum, for example every 7th frame. Each time, write down which fifth of the swing the weight is in.</li><li>Draw a bar chart of the five counts.</li></ol></div><div class="why"><b>What you should find.</b> The bars are tallest at the two ends and lowest in the middle, since the weight moves slowly near the turning points and fast through the center. For an ideal pendulum about 30 percent of the frames fall in each outer fifth and about 13 percent in the middle fifth. Your bar chart is a probability density measured the way this section describes, from many position measurements. In chapter 11 the quantum ground state of a spring does the opposite and is most likely found in the middle.</div></div></div>
+    <p class="takeaway">The probability of a region is the area under |<var>ψ</var>|² over that region, and normalization makes the total area 1.</p>
   </div></div>
 </section>
 
@@ -179,22 +179,22 @@
     <div class="snum">8.3</div>
     <div>
       <h2>Average position and spread</h2>
-      <p class="sdek">Prepare the same wave function many times and measure the position each time. The results scatter. Their average and their spread can be computed from ψ in advance.</p>
+      <p class="sdek">Prepare the same wave function many times and measure the position each time. The results scatter. Their average and their spread can be computed from <var>ψ</var> in advance.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">The average of many position measurements is ⟨x⟩ = ∫ x |ψ|² dx. The spread is Δx = √(⟨x²⟩ − ⟨x⟩²).</p>
-      <p>Each measurement of position gives one number. Repeat it on many copies of the same state and the results pile up into a histogram shaped like |ψ(x)|², just as the dots in chapter 7 piled up into fringes. The average of all those results is called the <dfn id="d-expectation">expectation value</dfn> of x, written ⟨x⟩. The typical distance of a result from that average is the <dfn id="d-uncertainty">uncertainty</dfn> Δx, which is the standard deviation, or spread, of <a href="FY1_The_Qubit_and_Measurement.html#s2">section 4.2</a>.</p>
+      <p class="msg">The average of many position measurements is ⟨<var>x</var>⟩ = ∫ <var>x</var> |<var>ψ</var>|² d<var>x</var>. The spread is Δ<var>x</var> = √(⟨<var>x</var>²⟩ − ⟨<var>x</var>⟩²).</p>
+      <p>Each measurement of position gives one number. Repeat it on many copies of the same state and the results pile up into a histogram shaped like |<var>ψ</var>(<var>x</var>)|², just as the dots in chapter 7 piled up into fringes. The average of all those results is called the <dfn id="d-expectation">expectation value</dfn> of <var>x</var>, written ⟨<var>x</var>⟩. The typical distance of a result from that average is the <dfn id="d-uncertainty">uncertainty</dfn> Δ<var>x</var>, which is the standard deviation, or spread, of <a href="FY1_The_Qubit_and_Measurement.html#s2">section 4.2</a>.</p>
     </div>
     <div class="refresh">
       <span class="lab">Refresher · averages from a distribution</span>
-      <p>If a die shows face x<sub>i</sub> with probability P<sub>i</sub>, the average is Σ x<sub>i</sub> P<sub>i</sub>. For a continuous position, P<sub>i</sub> becomes |ψ(x)|² dx and the sum becomes an integral.</p>
-      <div class="eq">⟨x⟩ = ∫ x |ψ(x)|² dx<br>⟨x²⟩ = ∫ x² |ψ(x)|² dx</div>
-      <p>The spread is the square root of the average squared distance from the mean. Expanding the square gives ⟨(x − ⟨x⟩)²⟩ = ⟨x²⟩ − 2⟨x⟩⟨x⟩ + ⟨x⟩² = ⟨x²⟩ − ⟨x⟩², so Δx = √(⟨x²⟩ − ⟨x⟩²).</p>
+      <p>If a die shows face <var>x</var><sub><var>i</var></sub> with probability <var>P</var><sub><var>i</var></sub>, the average is Σ <var>x</var><sub><var>i</var></sub> <var>P</var><sub><var>i</var></sub>. For a continuous position, <var>P</var><sub><var>i</var></sub> becomes |<var>ψ</var>(<var>x</var>)|² d<var>x</var> and the sum becomes an integral.</p>
+      <div class="eq">⟨<var>x</var>⟩ = ∫ <var>x</var> |<var>ψ</var>(<var>x</var>)|² d<var>x</var><br>⟨<var>x</var>²⟩ = ∫ <var>x</var>² |<var>ψ</var>(<var>x</var>)|² d<var>x</var></div>
+      <p>The spread is the square root of the average squared distance from the mean. Expanding the square gives ⟨(<var>x</var> − ⟨<var>x</var>⟩)²⟩ = ⟨<var>x</var>²⟩ − 2⟨<var>x</var>⟩⟨<var>x</var>⟩ + ⟨<var>x</var>⟩² = ⟨<var>x</var>²⟩ − ⟨<var>x</var>⟩², so Δ<var>x</var> = √(⟨<var>x</var>²⟩ − ⟨<var>x</var>⟩²).</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Measure the position many times</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Measure the position many times</div>
       <div class="bbody">
         <div class="cvwrap"><canvas id="smCv" width="640" height="250" aria-label="A histogram of measured positions building up toward the probability density"></canvas></div>
         <div class="row" style="margin-top:12px;align-items:flex-start">
@@ -205,35 +205,35 @@
           <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="smRead"></div></div>
         </div>
       </div>
-      <div class="bfoot"><b>Try "two bumps".</b> The average lands in the middle, where the particle is almost never found. An expectation value is an average over many measurements, not a prediction of any single one.</div>
+      <div class="bfoot"><b>Try “two bumps”.</b> The average lands in the middle, where the particle is almost never found. An expectation value is an average over many measurements, not a prediction of any single one.</div>
     </div>
     <figure class="fig">
-      <svg viewBox="0 0 640 228" role="img" aria-label="A probability density with two bumps. The average position sits in the gap between them, where the particle is almost never found"><line class="ink" x1="50.0" y1="200.0" x2="619.0" y2="200.0" stroke-width="1.4"/><path class="fill-ink" d="M626.0,200.0 L615.9,204.3 L615.9,195.7 Z"/><path class="zero" stroke-width="2.6" d="M50.0,199.8 L52.8,199.7 L55.6,199.6 L58.4,199.5 L61.2,199.3 L64.0,199.2 L66.8,199.0 L69.6,198.7 L72.4,198.4 L75.2,198.0 L78.0,197.5 L80.8,197.0 L83.6,196.3 L86.4,195.6 L89.2,194.7 L92.0,193.6 L94.8,192.4 L97.6,191.0 L100.4,189.3 L103.2,187.5 L106.0,185.4 L108.8,183.0 L111.6,180.3 L114.4,177.3 L117.2,174.1 L120.0,170.5 L122.8,166.5 L125.6,162.3 L128.4,157.7 L131.2,152.8 L134.0,147.6 L136.8,142.1 L139.6,136.4 L142.4,130.4 L145.2,124.3 L148.0,118.1 L150.8,111.8 L153.6,105.5 L156.4,99.3 L159.2,93.2 L162.0,87.3 L164.8,81.7 L167.6,76.5 L170.4,71.6 L173.2,67.3 L176.0,63.5 L178.8,60.4 L181.6,57.8 L184.4,56.0 L187.2,54.9 L190.0,54.5 L192.8,54.9 L195.6,56.0 L198.4,57.8 L201.2,60.4 L204.0,63.5 L206.8,67.3 L209.6,71.6 L212.4,76.5 L215.2,81.7 L218.0,87.3 L220.8,93.2 L223.6,99.3 L226.4,105.5 L229.2,111.8 L232.0,118.1 L234.8,124.3 L237.6,130.4 L240.4,136.4 L243.2,142.1 L246.0,147.6 L248.8,152.8 L251.6,157.7 L254.4,162.3 L257.2,166.5 L260.0,170.5 L262.8,174.1 L265.6,177.3 L268.4,180.3 L271.2,183.0 L274.0,185.4 L276.8,187.5 L279.6,189.3 L282.4,191.0 L285.2,192.4 L288.0,193.6 L290.8,194.7 L293.6,195.6 L296.4,196.3 L299.2,197.0 L302.0,197.5 L304.8,198.0 L307.6,198.4 L310.4,198.7 L313.2,198.9 L316.0,199.1 L318.8,199.3 L321.6,199.4 L324.4,199.4 L327.2,199.5 L330.0,199.5 L332.8,199.5 L335.6,199.4 L338.4,199.4 L341.2,199.3 L344.0,199.1 L346.8,198.9 L349.6,198.7 L352.4,198.4 L355.2,198.0 L358.0,197.5 L360.8,197.0 L363.6,196.3 L366.4,195.6 L369.2,194.7 L372.0,193.6 L374.8,192.4 L377.6,191.0 L380.4,189.3 L383.2,187.5 L386.0,185.4 L388.8,183.0 L391.6,180.3 L394.4,177.3 L397.2,174.1 L400.0,170.5 L402.8,166.5 L405.6,162.3 L408.4,157.7 L411.2,152.8 L414.0,147.6 L416.8,142.1 L419.6,136.4 L422.4,130.4 L425.2,124.3 L428.0,118.1 L430.8,111.8 L433.6,105.5 L436.4,99.3 L439.2,93.2 L442.0,87.3 L444.8,81.7 L447.6,76.5 L450.4,71.6 L453.2,67.3 L456.0,63.5 L458.8,60.4 L461.6,57.8 L464.4,56.0 L467.2,54.9 L470.0,54.5 L472.8,54.9 L475.6,56.0 L478.4,57.8 L481.2,60.4 L484.0,63.5 L486.8,67.3 L489.6,71.6 L492.4,76.5 L495.2,81.7 L498.0,87.3 L500.8,93.2 L503.6,99.3 L506.4,105.5 L509.2,111.8 L512.0,118.1 L514.8,124.3 L517.6,130.4 L520.4,136.4 L523.2,142.1 L526.0,147.6 L528.8,152.8 L531.6,157.7 L534.4,162.3 L537.2,166.5 L540.0,170.5 L542.8,174.1 L545.6,177.3 L548.4,180.3 L551.2,183.0 L554.0,185.4 L556.8,187.5 L559.6,189.3 L562.4,191.0 L565.2,192.4 L568.0,193.6 L570.8,194.7 L573.6,195.6 L576.4,196.3 L579.2,197.0 L582.0,197.5 L584.8,198.0 L587.6,198.4 L590.4,198.7 L593.2,199.0 L596.0,199.2 L598.8,199.3 L601.6,199.5 L604.4,199.6 L607.2,199.7 L610.0,199.8"/><line class="one" x1="330.0" y1="200.0" x2="330.0" y2="34.0" stroke-width="2" stroke-dasharray="6 4"/><text class="t-one small" x="330.0" y="24.0" text-anchor="middle" dominant-baseline="middle">average position ⟨x⟩</text><text class="t-one small" x="330.0" y="218.0" text-anchor="middle" dominant-baseline="middle">rarely here</text><text class="t-zero small" x="190.0" y="218.0" text-anchor="middle" dominant-baseline="middle">often found here</text><text class="t-zero small" x="470.0" y="218.0" text-anchor="middle" dominant-baseline="middle">often found here</text></svg>
+      <svg viewBox="0 0 640 228" role="img" aria-label="A probability density with two bumps. The average position sits in the gap between them, where the particle is almost never found"><line class="ink" x1="50.0" y1="200.0" x2="619.0" y2="200.0" stroke-width="1.4"/><path class="fill-ink" d="M626.0,200.0 L615.9,204.3 L615.9,195.7 Z"/><path class="zero" stroke-width="2.6" d="M50.0,199.8 L52.8,199.7 L55.6,199.6 L58.4,199.5 L61.2,199.3 L64.0,199.2 L66.8,199.0 L69.6,198.7 L72.4,198.4 L75.2,198.0 L78.0,197.5 L80.8,197.0 L83.6,196.3 L86.4,195.6 L89.2,194.7 L92.0,193.6 L94.8,192.4 L97.6,191.0 L100.4,189.3 L103.2,187.5 L106.0,185.4 L108.8,183.0 L111.6,180.3 L114.4,177.3 L117.2,174.1 L120.0,170.5 L122.8,166.5 L125.6,162.3 L128.4,157.7 L131.2,152.8 L134.0,147.6 L136.8,142.1 L139.6,136.4 L142.4,130.4 L145.2,124.3 L148.0,118.1 L150.8,111.8 L153.6,105.5 L156.4,99.3 L159.2,93.2 L162.0,87.3 L164.8,81.7 L167.6,76.5 L170.4,71.6 L173.2,67.3 L176.0,63.5 L178.8,60.4 L181.6,57.8 L184.4,56.0 L187.2,54.9 L190.0,54.5 L192.8,54.9 L195.6,56.0 L198.4,57.8 L201.2,60.4 L204.0,63.5 L206.8,67.3 L209.6,71.6 L212.4,76.5 L215.2,81.7 L218.0,87.3 L220.8,93.2 L223.6,99.3 L226.4,105.5 L229.2,111.8 L232.0,118.1 L234.8,124.3 L237.6,130.4 L240.4,136.4 L243.2,142.1 L246.0,147.6 L248.8,152.8 L251.6,157.7 L254.4,162.3 L257.2,166.5 L260.0,170.5 L262.8,174.1 L265.6,177.3 L268.4,180.3 L271.2,183.0 L274.0,185.4 L276.8,187.5 L279.6,189.3 L282.4,191.0 L285.2,192.4 L288.0,193.6 L290.8,194.7 L293.6,195.6 L296.4,196.3 L299.2,197.0 L302.0,197.5 L304.8,198.0 L307.6,198.4 L310.4,198.7 L313.2,198.9 L316.0,199.1 L318.8,199.3 L321.6,199.4 L324.4,199.4 L327.2,199.5 L330.0,199.5 L332.8,199.5 L335.6,199.4 L338.4,199.4 L341.2,199.3 L344.0,199.1 L346.8,198.9 L349.6,198.7 L352.4,198.4 L355.2,198.0 L358.0,197.5 L360.8,197.0 L363.6,196.3 L366.4,195.6 L369.2,194.7 L372.0,193.6 L374.8,192.4 L377.6,191.0 L380.4,189.3 L383.2,187.5 L386.0,185.4 L388.8,183.0 L391.6,180.3 L394.4,177.3 L397.2,174.1 L400.0,170.5 L402.8,166.5 L405.6,162.3 L408.4,157.7 L411.2,152.8 L414.0,147.6 L416.8,142.1 L419.6,136.4 L422.4,130.4 L425.2,124.3 L428.0,118.1 L430.8,111.8 L433.6,105.5 L436.4,99.3 L439.2,93.2 L442.0,87.3 L444.8,81.7 L447.6,76.5 L450.4,71.6 L453.2,67.3 L456.0,63.5 L458.8,60.4 L461.6,57.8 L464.4,56.0 L467.2,54.9 L470.0,54.5 L472.8,54.9 L475.6,56.0 L478.4,57.8 L481.2,60.4 L484.0,63.5 L486.8,67.3 L489.6,71.6 L492.4,76.5 L495.2,81.7 L498.0,87.3 L500.8,93.2 L503.6,99.3 L506.4,105.5 L509.2,111.8 L512.0,118.1 L514.8,124.3 L517.6,130.4 L520.4,136.4 L523.2,142.1 L526.0,147.6 L528.8,152.8 L531.6,157.7 L534.4,162.3 L537.2,166.5 L540.0,170.5 L542.8,174.1 L545.6,177.3 L548.4,180.3 L551.2,183.0 L554.0,185.4 L556.8,187.5 L559.6,189.3 L562.4,191.0 L565.2,192.4 L568.0,193.6 L570.8,194.7 L573.6,195.6 L576.4,196.3 L579.2,197.0 L582.0,197.5 L584.8,198.0 L587.6,198.4 L590.4,198.7 L593.2,199.0 L596.0,199.2 L598.8,199.3 L601.6,199.5 L604.4,199.6 L607.2,199.7 L610.0,199.8"/><line class="one" x1="330.0" y1="200.0" x2="330.0" y2="34.0" stroke-width="2" stroke-dasharray="6 4"/><text class="t-one small" x="330.0" y="24.0" text-anchor="middle" dominant-baseline="middle">average position ⟨<tspan class="mv">x</tspan>⟩</text><text class="t-one small" x="330.0" y="218.0" text-anchor="middle" dominant-baseline="middle">rarely here</text><text class="t-zero small" x="190.0" y="218.0" text-anchor="middle" dominant-baseline="middle">often found here</text><text class="t-zero small" x="470.0" y="218.0" text-anchor="middle" dominant-baseline="middle">often found here</text></svg>
       <figcaption><b>Figure 8.2 · The average need not be likely.</b> With two bumps, measurements land near one bump or the other. Their average falls in the gap between them.</figcaption>
     </figure>
     <div class="worked">
       <div class="wh"><b>Example 8.4</b> The evenly spread particle</div>
-      <div class="wq"><p>For ψ = 1/√L on 0 &lt; x &lt; L (Example 8.2), find ⟨x⟩ and Δx.</p></div>
+      <div class="wq"><p>For <var>ψ</var> = 1/√<var>L</var> on 0 &lt; <var>x</var> &lt; <var>L</var> (Example 8.2), find ⟨<var>x</var>⟩ and Δ<var>x</var>.</p></div>
       <ol class="steps">
-        <li>⟨x⟩ = ∫<sub>0</sub><sup>L</sup> x (1/L) dx = (1/L)(L²/2) = <b>L/2</b>, the middle, as expected.</li>
-        <li>⟨x²⟩ = ∫<sub>0</sub><sup>L</sup> x² (1/L) dx = (1/L)(L³/3) = L²/3.</li>
-        <li>Δx = √(L²/3 − L²/4) = √(L²/12) = L/√12 = <b>0.289 L</b>.</li>
+        <li>⟨<var>x</var>⟩ = ∫<sub>0</sub><sup><var>L</var></sup> <var>x</var> (1/<var>L</var>) d<var>x</var> = (1/<var>L</var>)(<var>L</var>²/2) = <b><var>L</var>/2</b>, the middle, as expected.</li>
+        <li>⟨<var>x</var>²⟩ = ∫<sub>0</sub><sup><var>L</var></sup> <var>x</var>² (1/<var>L</var>) d<var>x</var> = (1/<var>L</var>)(<var>L</var>³/3) = <var>L</var>²/3.</li>
+        <li>Δ<var>x</var> = √(<var>L</var>²/3 − <var>L</var>²/4) = √(<var>L</var>²/12) = <var>L</var>/√12 = <b>0.289 <var>L</var></b>.</li>
       </ol>
-      <p class="wa">⟨x⟩ = L/2 and Δx = 0.289 L.</p>
+      <p class="wa">⟨<var>x</var>⟩ = <var>L</var>/2 and Δ<var>x</var> = 0.289 <var>L</var>.</p>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 8.5</b> An electron in a thin wire</div>
-      <div class="wq"><p>An electron in a wire of length L has ψ(x) = √(2/L) sin(πx/L). We see where this comes from in chapter 10. Find ⟨x⟩ and Δx.</p></div>
+      <div class="wq"><p>An electron in a wire of length <var>L</var> has <var>ψ</var>(<var>x</var>) = √(2/<var>L</var>) sin(π<var>x</var>/<var>L</var>). We see where this comes from in chapter 10. Find ⟨<var>x</var>⟩ and Δ<var>x</var>.</p></div>
       <ol class="steps">
-        <li>|ψ|² is symmetric about the middle of the wire, so <b>⟨x⟩ = L/2</b>.</li>
-        <li>⟨x²⟩ = (2/L) ∫<sub>0</sub><sup>L</sup> x² sin²(πx/L) dx. The integral ∫<sub>0</sub><sup>L</sup> x² sin²(πx/L) dx = L³(1/6 − 1/(4π²)) can be looked up in a table of integrals, or found by integrating by parts twice. So ⟨x²⟩ = L²(1/3 − 1/(2π²)) = 0.2827 L².</li>
-        <li>Δx = √(0.2827 L² − 0.25 L²) = √(0.0327) L = <b>0.181 L</b>.</li>
+        <li>|<var>ψ</var>|² is symmetric about the middle of the wire, so <b>⟨<var>x</var>⟩ = <var>L</var>/2</b>.</li>
+        <li>⟨<var>x</var>²⟩ = (2/<var>L</var>) ∫<sub>0</sub><sup><var>L</var></sup> <var>x</var>² sin²(π<var>x</var>/<var>L</var>) d<var>x</var>. The integral ∫<sub>0</sub><sup><var>L</var></sup> <var>x</var>² sin²(π<var>x</var>/<var>L</var>) d<var>x</var> = <var>L</var>³(1/6 − 1/(4π²)) can be looked up in a table of integrals, or found by integrating by parts twice. So ⟨<var>x</var>²⟩ = <var>L</var>²(1/3 − 1/(2π²)) = 0.2827 <var>L</var>².</li>
+        <li>Δ<var>x</var> = √(0.2827 <var>L</var>² − 0.25 <var>L</var>²) = √(0.0327) <var>L</var> = <b>0.181 <var>L</var></b>.</li>
       </ol>
-      <p class="wa">⟨x⟩ = L/2 and Δx = 0.181 L, narrower than the even spread, since this ψ is small near the ends.</p>
+      <p class="wa">⟨<var>x</var>⟩ = <var>L</var>/2 and Δ<var>x</var> = 0.181 <var>L</var>, narrower than the even spread, since this <var>ψ</var> is small near the ends.</p>
     </div>
     <div class="quiz" data-q="q4"></div>
     <div class="quiz" data-q="q5"></div>
-    <p class="takeaway">From ψ you can predict the average ⟨x⟩ and the spread Δx of many position measurements, but not the result of a single one.</p>
+    <p class="takeaway">From <var>ψ</var> you can predict the average ⟨<var>x</var>⟩ and the spread Δ<var>x</var> of many position measurements, but not the result of a single one.</p>
   </div></div>
 </section>
 
@@ -243,53 +243,53 @@
     <div class="snum">8.4</div>
     <div>
       <h2>Complex wave functions and momentum</h2>
-      <p class="sdek">Where does the de Broglie wavelength live in ψ? In how fast its phase turns as you move along x.</p>
+      <p class="sdek">Where does the de Broglie wavelength live in <var>ψ</var>? In how fast its phase turns as you move along <var>x</var>.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">The wave function e<sup>ikx</sup> describes a particle with definite momentum p = ħk. Its phase turns once every wavelength, and its density is the same everywhere.</p>
-      <p>A wave function can be complex. Then the density uses the magnitude squared, |ψ|² = ψ*ψ. The star marks the <dfn id="d-conjugate">complex conjugate</dfn>, the same number with i replaced by −i. For z = x + iy, z*z = x² + y², which is |z|², the squared length of its arrow.</p>
+      <p class="msg">The wave function e<sup>i<var>kx</var></sup> describes a particle with definite momentum <var>p</var> = <var>ħk</var>. Its phase turns once every wavelength, and its density is the same everywhere.</p>
+      <p>A wave function can be complex. Then the density uses the magnitude squared, |<var>ψ</var>|² = <var>ψ</var>*<var>ψ</var>. The star marks the <dfn id="d-conjugate">complex conjugate</dfn>, the same number with i replaced by −i. For <var>z</var> = <var>x</var> + i<var>y</var>, <var>z</var>*<var>z</var> = <var>x</var>² + <var>y</var>², which is |<var>z</var>|², the squared length of its arrow.</p>
     </div>
     <div class="refresh">
-      <span class="lab">Refresher · Euler's formula, now with Calculus 2</span>
-      <p>In chapters 4 and 5 we used e<sup>iθ</sup> as a name for the arrow of length 1 at angle θ. With power series we can now show why. The series e<sup>u</sup> = 1 + u + u²/2! + u³/3! + … holds for any number u. Put u = iθ and use i² = −1, i³ = −i, i<sup>4</sup> = 1. The real terms are 1 − θ²/2! + θ<sup>4</sup>/4! − …, the series for cos θ. The imaginary terms are θ − θ³/3! + …, the series for sin θ.</p>
-      <div class="eq">e<sup>iθ</sup> = cos θ + i sin θ</div>
+      <span class="lab">Refresher · Euler’s formula, now with Calculus 2</span>
+      <p>In chapters 4 and 5 we used e<sup>i<var>θ</var></sup> as a name for the arrow of length 1 at angle <var>θ</var>. With power series we can now show why. The series e<sup><var>u</var></sup> = 1 + <var>u</var> + <var>u</var>²/2! + <var>u</var>³/3! + … holds for any number <var>u</var>. Put <var>u</var> = i<var>θ</var> and use i² = −1, i³ = −i, i<sup>4</sup> = 1. The real terms are 1 − <var>θ</var>²/2! + <var>θ</var><sup>4</sup>/4! − …, the series for cos <var>θ</var>. The imaginary terms are <var>θ</var> − <var>θ</var>³/3! + …, the series for sin <var>θ</var>.</p>
+      <div class="eq">e<sup>i<var>θ</var></sup> = cos <var>θ</var> + i sin <var>θ</var></div>
     </div>
     <div class="prose">
-      <p>Now take ψ(x) = A e<sup>ikx</sup>, a <dfn id="d-planewave">plane wave</dfn>. At each x it is an arrow of length A at angle kx. Moving along x turns the arrow. It makes one full turn, 2π, when x grows by 2π/k. So the wavelength is λ = 2π/k. The number k is the <dfn id="d-wavenumber">wave number</dfn>, measured in radians per meter. With de Broglie's p = h/λ this gives</p>
-      <div class="eq">p = h/λ = (h/2π) k = ħ k<span class="eqn">(8.2)</span></div>
-      <p>The combination ħ = h/2π = 1.055 × 10<sup>−34</sup> J·s is called <dfn id="d-hbar">h-bar</dfn>. It appears so often that physicists hardly ever write h alone. Notice that |A e<sup>ikx</sup>|² = A² is the same everywhere. A particle with an exactly known momentum could be anywhere. In the next chapter we make this trade-off precise.</p>
+      <p>Now take <var>ψ</var>(<var>x</var>) = <var>A</var> e<sup>i<var>kx</var></sup>, a <dfn id="d-planewave">plane wave</dfn>. At each <var>x</var> it is an arrow of length <var>A</var> at angle <var>kx</var>. Moving along <var>x</var> turns the arrow. It makes one full turn, 2π, when <var>x</var> grows by 2π/<var>k</var>. So the wavelength is <var>λ</var> = 2π/<var>k</var>. The number <var>k</var> is the <dfn id="d-wavenumber">wave number</dfn>, measured in radians per meter. With de Broglie’s <var>p</var> = <var>h</var>/<var>λ</var> this gives</p>
+      <div class="eq"><var>p</var> = <var>h</var>/<var>λ</var> = (<var>h</var>/2π) <var>k</var> = <var>ħ</var> <var>k</var><span class="eqn">(8.2)</span></div>
+      <p>The combination <var>ħ</var> = <var>h</var>/2π = 1.055 × 10<sup>−34</sup> J·s is called <dfn id="d-hbar"><var>h</var>-bar</dfn>. It appears so often that physicists hardly ever write <var>h</var> alone. Notice that |<var>A</var> e<sup>i<var>kx</var></sup>|² = <var>A</var>² is the same everywhere. A particle with an exactly known momentum could be anywhere. In the next chapter we make this trade-off precise.</p>
     </div>
     <figure class="fig">
-      <svg viewBox="0 0 640 272" role="img" aria-label="A row of arrows of equal length, each turned a little more than the last. Below, their horizontal parts trace a cosine wave"><line class="grid" x1="40.0" y1="110.0" x2="630.0" y2="110.0" stroke-width="1.2"/><circle class="grid" cx="40.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="40.0" y1="110.0" x2="67.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M74.0,110.0 L63.9,114.3 L63.9,105.7 Z"/><circle class="grid" cx="76.2" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="76.2" y1="110.0" x2="95.3" y2="90.9" stroke-width="1.8"/><path class="fill-phase" d="M100.3,86.0 L96.2,96.2 L90.1,90.1 Z"/><circle class="grid" cx="112.5" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="112.5" y1="110.0" x2="112.5" y2="83.0" stroke-width="1.8"/><path class="fill-phase" d="M112.5,76.0 L116.8,86.1 L108.2,86.1 Z"/><circle class="grid" cx="148.8" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="148.8" y1="110.0" x2="129.7" y2="90.9" stroke-width="1.8"/><path class="fill-phase" d="M124.7,86.0 L134.9,90.1 L128.8,96.2 Z"/><circle class="grid" cx="185.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="185.0" y1="110.0" x2="158.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M151.0,110.0 L161.1,105.7 L161.1,114.3 Z"/><circle class="grid" cx="221.2" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="221.2" y1="110.0" x2="202.2" y2="129.1" stroke-width="1.8"/><path class="fill-phase" d="M197.2,134.0 L201.3,123.8 L207.4,129.9 Z"/><circle class="grid" cx="257.5" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="257.5" y1="110.0" x2="257.5" y2="137.0" stroke-width="1.8"/><path class="fill-phase" d="M257.5,144.0 L253.2,133.9 L261.8,133.9 Z"/><circle class="grid" cx="293.8" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="293.8" y1="110.0" x2="312.8" y2="129.1" stroke-width="1.8"/><path class="fill-phase" d="M317.8,134.0 L307.6,129.9 L313.7,123.8 Z"/><circle class="grid" cx="330.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="330.0" y1="110.0" x2="357.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M364.0,110.0 L353.9,114.3 L353.9,105.7 Z"/><circle class="grid" cx="366.2" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="366.2" y1="110.0" x2="385.3" y2="90.9" stroke-width="1.8"/><path class="fill-phase" d="M390.3,86.0 L386.2,96.2 L380.1,90.1 Z"/><circle class="grid" cx="402.5" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="402.5" y1="110.0" x2="402.5" y2="83.0" stroke-width="1.8"/><path class="fill-phase" d="M402.5,76.0 L406.8,86.1 L398.2,86.1 Z"/><circle class="grid" cx="438.8" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="438.8" y1="110.0" x2="419.7" y2="90.9" stroke-width="1.8"/><path class="fill-phase" d="M414.7,86.0 L424.9,90.1 L418.8,96.2 Z"/><circle class="grid" cx="475.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="475.0" y1="110.0" x2="448.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M441.0,110.0 L451.1,105.7 L451.1,114.3 Z"/><circle class="grid" cx="511.2" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="511.2" y1="110.0" x2="492.2" y2="129.1" stroke-width="1.8"/><path class="fill-phase" d="M487.2,134.0 L491.3,123.8 L497.4,129.9 Z"/><circle class="grid" cx="547.5" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="547.5" y1="110.0" x2="547.5" y2="137.0" stroke-width="1.8"/><path class="fill-phase" d="M547.5,144.0 L543.2,133.9 L551.8,133.9 Z"/><circle class="grid" cx="583.8" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="583.8" y1="110.0" x2="602.8" y2="129.1" stroke-width="1.8"/><path class="fill-phase" d="M607.8,134.0 L597.6,129.9 L603.7,123.8 Z"/><circle class="grid" cx="620.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="620.0" y1="110.0" x2="647.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M654.0,110.0 L643.9,114.3 L643.9,105.7 Z"/><line class="grid" x1="40.0" y1="200.0" x2="630.0" y2="200.0" stroke-width="1.2"/><path class="zero" stroke-width="2.4" d="M40.0,170.0 L42.9,170.1 L45.8,170.2 L48.7,170.5 L51.6,170.9 L54.5,171.5 L57.4,172.1 L60.3,172.9 L63.2,173.7 L66.1,174.7 L69.0,175.7 L71.9,176.9 L74.8,178.1 L77.7,179.5 L80.6,180.9 L83.5,182.4 L86.4,183.9 L89.3,185.5 L92.2,187.2 L95.1,189.0 L98.0,190.7 L100.9,192.5 L103.8,194.4 L106.7,196.2 L109.6,198.1 L112.5,200.0 L115.4,201.9 L118.3,203.8 L121.2,205.6 L124.1,207.5 L127.0,209.3 L129.9,211.0 L132.8,212.8 L135.7,214.5 L138.6,216.1 L141.5,217.6 L144.4,219.1 L147.3,220.5 L150.2,221.9 L153.1,223.1 L156.0,224.3 L158.9,225.3 L161.8,226.3 L164.7,227.1 L167.6,227.9 L170.5,228.5 L173.4,229.1 L176.3,229.5 L179.2,229.8 L182.1,229.9 L185.0,230.0 L187.9,229.9 L190.8,229.8 L193.7,229.5 L196.6,229.1 L199.5,228.5 L202.4,227.9 L205.3,227.1 L208.2,226.3 L211.1,225.3 L214.0,224.3 L216.9,223.1 L219.8,221.9 L222.7,220.5 L225.6,219.1 L228.5,217.6 L231.4,216.1 L234.3,214.5 L237.2,212.8 L240.1,211.0 L243.0,209.3 L245.9,207.5 L248.8,205.6 L251.7,203.8 L254.6,201.9 L257.5,200.0 L260.4,198.1 L263.3,196.2 L266.2,194.4 L269.1,192.5 L272.0,190.7 L274.9,189.0 L277.8,187.2 L280.7,185.5 L283.6,183.9 L286.5,182.4 L289.4,180.9 L292.3,179.5 L295.2,178.1 L298.1,176.9 L301.0,175.7 L303.9,174.7 L306.8,173.7 L309.7,172.9 L312.6,172.1 L315.5,171.5 L318.4,170.9 L321.3,170.5 L324.2,170.2 L327.1,170.1 L330.0,170.0 L332.9,170.1 L335.8,170.2 L338.7,170.5 L341.6,170.9 L344.5,171.5 L347.4,172.1 L350.3,172.9 L353.2,173.7 L356.1,174.7 L359.0,175.7 L361.9,176.9 L364.8,178.1 L367.7,179.5 L370.6,180.9 L373.5,182.4 L376.4,183.9 L379.3,185.5 L382.2,187.2 L385.1,189.0 L388.0,190.7 L390.9,192.5 L393.8,194.4 L396.7,196.2 L399.6,198.1 L402.5,200.0 L405.4,201.9 L408.3,203.8 L411.2,205.6 L414.1,207.5 L417.0,209.3 L419.9,211.0 L422.8,212.8 L425.7,214.5 L428.6,216.1 L431.5,217.6 L434.4,219.1 L437.3,220.5 L440.2,221.9 L443.1,223.1 L446.0,224.3 L448.9,225.3 L451.8,226.3 L454.7,227.1 L457.6,227.9 L460.5,228.5 L463.4,229.1 L466.3,229.5 L469.2,229.8 L472.1,229.9 L475.0,230.0 L477.9,229.9 L480.8,229.8 L483.7,229.5 L486.6,229.1 L489.5,228.5 L492.4,227.9 L495.3,227.1 L498.2,226.3 L501.1,225.3 L504.0,224.3 L506.9,223.1 L509.8,221.9 L512.7,220.5 L515.6,219.1 L518.5,217.6 L521.4,216.1 L524.3,214.5 L527.2,212.8 L530.1,211.0 L533.0,209.3 L535.9,207.5 L538.8,205.6 L541.7,203.8 L544.6,201.9 L547.5,200.0 L550.4,198.1 L553.3,196.2 L556.2,194.4 L559.1,192.5 L562.0,190.7 L564.9,189.0 L567.8,187.2 L570.7,185.5 L573.6,183.9 L576.5,182.4 L579.4,180.9 L582.3,179.5 L585.2,178.1 L588.1,176.9 L591.0,175.7 L593.9,174.7 L596.8,173.7 L599.7,172.9 L602.6,172.1 L605.5,171.5 L608.4,170.9 L611.3,170.5 L614.2,170.2 L617.1,170.1 L620.0,170.0"/><text class="t-zero small" x="40.0" y="162.0" text-anchor="start" dominant-baseline="middle">real part, A cos(kx)</text><text class="t-phase small" x="40.0" y="18.0" text-anchor="start" dominant-baseline="middle">ψ(x) = A e<tspan dy='-6' font-size='10'>ikx</tspan><tspan dy='6'></tspan>: an arrow of fixed length A that turns as x grows</text><line class="ink" x1="40.0" y1="244.0" x2="330.0" y2="244.0" stroke-width="1.2"/><line class="ink" x1="40.0" y1="238.0" x2="40.0" y2="250.0" stroke-width="1.2"/><line class="ink" x1="330.0" y1="238.0" x2="330.0" y2="250.0" stroke-width="1.2"/><text class="small" x="185.0" y="260.0" text-anchor="middle" dominant-baseline="middle">one full turn = one wavelength λ = 2π/k</text></svg>
-      <figcaption><b>Figure 8.3 · A plane wave.</b> At each place ψ is an arrow of the same length, turned by an angle kx. One full turn takes one wavelength. The real part, below, is a cosine. The density |ψ|², the arrow's length squared, is the same everywhere.</figcaption>
+      <svg viewBox="0 0 640 272" role="img" aria-label="A row of arrows of equal length, each turned a little more than the last. Below, their horizontal parts trace a cosine wave"><line class="grid" x1="40.0" y1="110.0" x2="630.0" y2="110.0" stroke-width="1.2"/><circle class="grid" cx="40.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="40.0" y1="110.0" x2="67.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M74.0,110.0 L63.9,114.3 L63.9,105.7 Z"/><circle class="grid" cx="76.2" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="76.2" y1="110.0" x2="95.3" y2="90.9" stroke-width="1.8"/><path class="fill-phase" d="M100.3,86.0 L96.2,96.2 L90.1,90.1 Z"/><circle class="grid" cx="112.5" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="112.5" y1="110.0" x2="112.5" y2="83.0" stroke-width="1.8"/><path class="fill-phase" d="M112.5,76.0 L116.8,86.1 L108.2,86.1 Z"/><circle class="grid" cx="148.8" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="148.8" y1="110.0" x2="129.7" y2="90.9" stroke-width="1.8"/><path class="fill-phase" d="M124.7,86.0 L134.9,90.1 L128.8,96.2 Z"/><circle class="grid" cx="185.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="185.0" y1="110.0" x2="158.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M151.0,110.0 L161.1,105.7 L161.1,114.3 Z"/><circle class="grid" cx="221.2" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="221.2" y1="110.0" x2="202.2" y2="129.1" stroke-width="1.8"/><path class="fill-phase" d="M197.2,134.0 L201.3,123.8 L207.4,129.9 Z"/><circle class="grid" cx="257.5" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="257.5" y1="110.0" x2="257.5" y2="137.0" stroke-width="1.8"/><path class="fill-phase" d="M257.5,144.0 L253.2,133.9 L261.8,133.9 Z"/><circle class="grid" cx="293.8" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="293.8" y1="110.0" x2="312.8" y2="129.1" stroke-width="1.8"/><path class="fill-phase" d="M317.8,134.0 L307.6,129.9 L313.7,123.8 Z"/><circle class="grid" cx="330.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="330.0" y1="110.0" x2="357.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M364.0,110.0 L353.9,114.3 L353.9,105.7 Z"/><circle class="grid" cx="366.2" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="366.2" y1="110.0" x2="385.3" y2="90.9" stroke-width="1.8"/><path class="fill-phase" d="M390.3,86.0 L386.2,96.2 L380.1,90.1 Z"/><circle class="grid" cx="402.5" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="402.5" y1="110.0" x2="402.5" y2="83.0" stroke-width="1.8"/><path class="fill-phase" d="M402.5,76.0 L406.8,86.1 L398.2,86.1 Z"/><circle class="grid" cx="438.8" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="438.8" y1="110.0" x2="419.7" y2="90.9" stroke-width="1.8"/><path class="fill-phase" d="M414.7,86.0 L424.9,90.1 L418.8,96.2 Z"/><circle class="grid" cx="475.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="475.0" y1="110.0" x2="448.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M441.0,110.0 L451.1,105.7 L451.1,114.3 Z"/><circle class="grid" cx="511.2" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="511.2" y1="110.0" x2="492.2" y2="129.1" stroke-width="1.8"/><path class="fill-phase" d="M487.2,134.0 L491.3,123.8 L497.4,129.9 Z"/><circle class="grid" cx="547.5" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="547.5" y1="110.0" x2="547.5" y2="137.0" stroke-width="1.8"/><path class="fill-phase" d="M547.5,144.0 L543.2,133.9 L551.8,133.9 Z"/><circle class="grid" cx="583.8" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="583.8" y1="110.0" x2="602.8" y2="129.1" stroke-width="1.8"/><path class="fill-phase" d="M607.8,134.0 L597.6,129.9 L603.7,123.8 Z"/><circle class="grid" cx="620.0" cy="110" r="34" stroke-width="0.8"/><line class="phase" x1="620.0" y1="110.0" x2="647.0" y2="110.0" stroke-width="1.8"/><path class="fill-phase" d="M654.0,110.0 L643.9,114.3 L643.9,105.7 Z"/><line class="grid" x1="40.0" y1="200.0" x2="630.0" y2="200.0" stroke-width="1.2"/><path class="zero" stroke-width="2.4" d="M40.0,170.0 L42.9,170.1 L45.8,170.2 L48.7,170.5 L51.6,170.9 L54.5,171.5 L57.4,172.1 L60.3,172.9 L63.2,173.7 L66.1,174.7 L69.0,175.7 L71.9,176.9 L74.8,178.1 L77.7,179.5 L80.6,180.9 L83.5,182.4 L86.4,183.9 L89.3,185.5 L92.2,187.2 L95.1,189.0 L98.0,190.7 L100.9,192.5 L103.8,194.4 L106.7,196.2 L109.6,198.1 L112.5,200.0 L115.4,201.9 L118.3,203.8 L121.2,205.6 L124.1,207.5 L127.0,209.3 L129.9,211.0 L132.8,212.8 L135.7,214.5 L138.6,216.1 L141.5,217.6 L144.4,219.1 L147.3,220.5 L150.2,221.9 L153.1,223.1 L156.0,224.3 L158.9,225.3 L161.8,226.3 L164.7,227.1 L167.6,227.9 L170.5,228.5 L173.4,229.1 L176.3,229.5 L179.2,229.8 L182.1,229.9 L185.0,230.0 L187.9,229.9 L190.8,229.8 L193.7,229.5 L196.6,229.1 L199.5,228.5 L202.4,227.9 L205.3,227.1 L208.2,226.3 L211.1,225.3 L214.0,224.3 L216.9,223.1 L219.8,221.9 L222.7,220.5 L225.6,219.1 L228.5,217.6 L231.4,216.1 L234.3,214.5 L237.2,212.8 L240.1,211.0 L243.0,209.3 L245.9,207.5 L248.8,205.6 L251.7,203.8 L254.6,201.9 L257.5,200.0 L260.4,198.1 L263.3,196.2 L266.2,194.4 L269.1,192.5 L272.0,190.7 L274.9,189.0 L277.8,187.2 L280.7,185.5 L283.6,183.9 L286.5,182.4 L289.4,180.9 L292.3,179.5 L295.2,178.1 L298.1,176.9 L301.0,175.7 L303.9,174.7 L306.8,173.7 L309.7,172.9 L312.6,172.1 L315.5,171.5 L318.4,170.9 L321.3,170.5 L324.2,170.2 L327.1,170.1 L330.0,170.0 L332.9,170.1 L335.8,170.2 L338.7,170.5 L341.6,170.9 L344.5,171.5 L347.4,172.1 L350.3,172.9 L353.2,173.7 L356.1,174.7 L359.0,175.7 L361.9,176.9 L364.8,178.1 L367.7,179.5 L370.6,180.9 L373.5,182.4 L376.4,183.9 L379.3,185.5 L382.2,187.2 L385.1,189.0 L388.0,190.7 L390.9,192.5 L393.8,194.4 L396.7,196.2 L399.6,198.1 L402.5,200.0 L405.4,201.9 L408.3,203.8 L411.2,205.6 L414.1,207.5 L417.0,209.3 L419.9,211.0 L422.8,212.8 L425.7,214.5 L428.6,216.1 L431.5,217.6 L434.4,219.1 L437.3,220.5 L440.2,221.9 L443.1,223.1 L446.0,224.3 L448.9,225.3 L451.8,226.3 L454.7,227.1 L457.6,227.9 L460.5,228.5 L463.4,229.1 L466.3,229.5 L469.2,229.8 L472.1,229.9 L475.0,230.0 L477.9,229.9 L480.8,229.8 L483.7,229.5 L486.6,229.1 L489.5,228.5 L492.4,227.9 L495.3,227.1 L498.2,226.3 L501.1,225.3 L504.0,224.3 L506.9,223.1 L509.8,221.9 L512.7,220.5 L515.6,219.1 L518.5,217.6 L521.4,216.1 L524.3,214.5 L527.2,212.8 L530.1,211.0 L533.0,209.3 L535.9,207.5 L538.8,205.6 L541.7,203.8 L544.6,201.9 L547.5,200.0 L550.4,198.1 L553.3,196.2 L556.2,194.4 L559.1,192.5 L562.0,190.7 L564.9,189.0 L567.8,187.2 L570.7,185.5 L573.6,183.9 L576.5,182.4 L579.4,180.9 L582.3,179.5 L585.2,178.1 L588.1,176.9 L591.0,175.7 L593.9,174.7 L596.8,173.7 L599.7,172.9 L602.6,172.1 L605.5,171.5 L608.4,170.9 L611.3,170.5 L614.2,170.2 L617.1,170.1 L620.0,170.0"/><text class="t-zero small" x="40.0" y="162.0" text-anchor="start" dominant-baseline="middle">real part, <tspan class="mv">A</tspan> cos(<tspan class="mv">kx</tspan>)</text><text class="t-phase small" x="40.0" y="18.0" text-anchor="start" dominant-baseline="middle"><tspan class="mv">ψ</tspan>(<tspan class="mv">x</tspan>) = <tspan class="mv">A</tspan> e<tspan dy='-6' font-size='10'>i<tspan class="mv">kx</tspan></tspan><tspan dy='6'></tspan>: an arrow of fixed length A that turns as <tspan class="mv">x</tspan> grows</text><line class="ink" x1="40.0" y1="244.0" x2="330.0" y2="244.0" stroke-width="1.2"/><line class="ink" x1="40.0" y1="238.0" x2="40.0" y2="250.0" stroke-width="1.2"/><line class="ink" x1="330.0" y1="238.0" x2="330.0" y2="250.0" stroke-width="1.2"/><text class="small" x="185.0" y="260.0" text-anchor="middle" dominant-baseline="middle">one full turn = one wavelength <tspan class="mv">λ</tspan> = 2π/<tspan class="mv">k</tspan></text></svg>
+      <figcaption><b>Figure 8.3 · A plane wave.</b> At each place <var>ψ</var> is an arrow of the same length, turned by an angle <var>kx</var>. One full turn takes one wavelength. The real part, below, is a cosine. The density |<var>ψ</var>|², the arrow’s length squared, is the same everywhere.</figcaption>
     </figure>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A plane wave as turning arrows</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  A plane wave as turning arrows</div>
       <div class="bbody">
         <div class="cvwrap"><canvas id="pwCv" width="640" height="230" aria-label="Arrows along x turning with position and time, with the real part drawn as a wave"></canvas></div>
         <div class="row" style="margin-top:12px;align-items:flex-start">
           <div class="grow stack" style="flex:1 1 260px">
-            <div class="ctrl"><label for="pwK"><span>Wave number <span class="nocap">k</span></span> <span class="v" id="pwKV"></span></label><input type="range" id="pwK" min="-3" max="3" value="1" step="0.25"></div>
+            <div class="ctrl"><label for="pwK"><span>Wave number <span class="nocap"><var>k</var></span></span> <span class="v" id="pwKV"></span></label><input type="range" id="pwK" min="-3" max="3" value="1" step="0.25"></div>
           </div>
           <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="pwRead"></div></div>
         </div>
       </div>
-      <div class="bfoot"><b>Notice.</b> A larger k packs more turns into the same length, so a shorter wavelength and a larger momentum. A negative k turns the other way, and the crests move to the left. The momentum points left.</div>
+      <div class="bfoot"><b>Notice.</b> A larger <var>k</var> packs more turns into the same length, so a shorter wavelength and a larger momentum. A negative <var>k</var> turns the other way, and the crests move to the left. The momentum points left.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 8.6</b> The Davisson and Germer electron again</div>
-      <div class="wq"><p>The 54 eV electron of chapter 7 has λ = 0.167 nm. Find its wave number and check that ħk gives the momentum found there, 3.97 × 10<sup>−24</sup> kg·m/s.</p></div>
+      <div class="wq"><p>The 54 eV electron of chapter 7 has <var>λ</var> = 0.167 nm. Find its wave number and check that <var>ħk</var> gives the momentum found there, 3.97 × 10<sup>−24</sup> kg·m/s.</p></div>
       <ol class="steps">
-        <li>k = 2π/λ = 2π/(1.67 × 10<sup>−10</sup> m) = <b>3.76 × 10<sup>10</sup> m<sup>−1</sup></b>.</li>
-        <li>p = ħk = 1.055 × 10<sup>−34</sup> × 3.76 × 10<sup>10</sup> = <b>3.97 × 10<sup>−24</sup> kg·m/s</b>. It matches.</li>
+        <li><var>k</var> = 2π/<var>λ</var> = 2π/(1.67 × 10<sup>−10</sup> m) = <b>3.76 × 10<sup>10</sup> m<sup>−1</sup></b>.</li>
+        <li><var>p</var> = <var>ħk</var> = 1.055 × 10<sup>−34</sup> × 3.76 × 10<sup>10</sup> = <b>3.97 × 10<sup>−24</sup> kg·m/s</b>. It matches.</li>
       </ol>
-      <p class="wa">k = 3.76 × 10<sup>10</sup> m<sup>−1</sup>, which is 37.6 radians per nanometer. The arrow makes about 6 full turns in each nanometer.</p>
+      <p class="wa"><var>k</var> = 3.76 × 10<sup>10</sup> m<sup>−1</sup>, which is 37.6 radians per nanometer. The arrow makes about 6 full turns in each nanometer.</p>
     </div>
     <div class="quiz" data-q="q6"></div>
     <div class="quiz" data-q="q7"></div>
-    <p class="takeaway">In e<sup>ikx</sup> the phase turns once per wavelength, and the rate of turning k gives the momentum p = ħk.</p>
+    <p class="takeaway">In e<sup>i<var>kx</var></sup> the phase turns once per wavelength, and the rate of turning <var>k</var> gives the momentum <var>p</var> = <var>ħk</var>.</p>
   </div></div>
 </section>
 
@@ -304,35 +304,35 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">The sum of two plane waves has a density that rises and falls in stripes with period 2π/|k₁ − k₂|. The relative phase slides the stripes sideways.</p>
-      <p>If ψ₁ and ψ₂ are possible wave functions, so is their sum. That is the <dfn id="d-superposition-wf">superposition principle</dfn> for wave functions. The density of the sum is not the sum of the densities, since the cross terms add to it.</p>
-      <div class="eq">|ψ₁ + ψ₂|²<br>= |ψ₁|² + |ψ₂|² + 2 Re(ψ₁*ψ₂)<span class="eqn">(8.3)</span></div>
-      <p>The last term is the interference term, where "Re" means the real part. For ψ₁ = e<sup>ik₁x</sup> and ψ₂ = e<sup>ik₂x</sup> it gives</p>
-      <div class="eq">|ψ|² = 2 + 2 cos((k₁ − k₂) x)<span class="eqn">(8.4)</span></div>
-      <p>This is a stripe pattern with period 2π/|k₁ − k₂|. Two slits in chapter 7 sent waves toward the screen at two slightly different angles, so with two slightly different k along the screen. These are the same stripes.</p>
+      <p class="msg">The sum of two plane waves has a density that rises and falls in stripes with period 2π/|<var>k</var>₁ − <var>k</var>₂|. The relative phase slides the stripes sideways.</p>
+      <p>If <var>ψ</var>₁ and <var>ψ</var>₂ are possible wave functions, so is their sum. That is the <dfn id="d-superposition-wf">superposition principle</dfn> for wave functions. The density of the sum is not the sum of the densities, since the cross terms add to it.</p>
+      <div class="eq">|<var>ψ</var>₁ + <var>ψ</var>₂|²<br>= |<var>ψ</var>₁|² + |<var>ψ</var>₂|² + 2 Re(<var>ψ</var>₁*<var>ψ</var>₂)<span class="eqn">(8.3)</span></div>
+      <p>The last term is the interference term, where “Re” means the real part. For <var>ψ</var>₁ = e<sup>i<var>k</var>₁<var>x</var></sup> and <var>ψ</var>₂ = e<sup>i<var>k</var>₂<var>x</var></sup> it gives</p>
+      <div class="eq">|<var>ψ</var>|² = 2 + 2 cos((<var>k</var>₁ − <var>k</var>₂) <var>x</var>)<span class="eqn">(8.4)</span></div>
+      <p>This is a stripe pattern with period 2π/|<var>k</var>₁ − <var>k</var>₂|. Two slits in chapter 7 sent waves toward the screen at two slightly different angles, so with two slightly different <var>k</var> along the screen. These are the same stripes.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Two plane waves</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Two plane waves</div>
       <div class="bbody">
         <div class="cvwrap"><canvas id="twCv" width="640" height="290" aria-label="The real parts of two plane waves, the real part of their sum, and the density of the sum"></canvas></div>
         <div class="row" style="margin-top:12px;align-items:flex-start">
           <div class="grow stack" style="flex:1 1 260px">
-            <div class="ctrl"><label for="twK1"><span class="nocap">k₁</span> <span class="v" id="twK1V"></span></label><input type="range" id="twK1" min="0" max="6" value="3" step="0.25"></div>
-            <div class="ctrl"><label for="twK2"><span class="nocap">k₂</span> <span class="v" id="twK2V"></span></label><input type="range" id="twK2" min="0" max="6" value="4" step="0.25"></div>
+            <div class="ctrl"><label for="twK1"><span class="nocap"><var>k</var>₁</span> <span class="v" id="twK1V"></span></label><input type="range" id="twK1" min="0" max="6" value="3" step="0.25"></div>
+            <div class="ctrl"><label for="twK2"><span class="nocap"><var>k</var>₂</span> <span class="v" id="twK2V"></span></label><input type="range" id="twK2" min="0" max="6" value="4" step="0.25"></div>
             <div class="ctrl"><label for="twP"><span>Relative phase</span> <span class="v" id="twPV"></span></label><input type="range" id="twP" min="0" max="360" value="0" step="5"></div>
           </div>
           <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="twRead"></div></div>
         </div>
       </div>
-      <div class="bfoot"><b>Try this.</b> Make k₁ and k₂ equal. The stripes disappear and the density is flat. Pull them apart and the stripes crowd together. Change only the relative phase and the stripes slide without changing their spacing.</div>
+      <div class="bfoot"><b>Try this.</b> Make <var>k</var>₁ and <var>k</var>₂ equal. The stripes disappear and the density is flat. Pull them apart and the stripes crowd together. Change only the relative phase and the stripes slide without changing their spacing.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 8.7</b> Stripe spacing</div>
-      <div class="wq"><p>Two plane waves have k₁ = 10.0 nm<sup>−1</sup> and k₂ = 10.5 nm<sup>−1</sup>. How far apart are the bright stripes of the density?</p></div>
+      <div class="wq"><p>Two plane waves have <var>k</var>₁ = 10.0 nm<sup>−1</sup> and <var>k</var>₂ = 10.5 nm<sup>−1</sup>. How far apart are the bright stripes of the density?</p></div>
       <ol class="steps">
-        <li>|k₁ − k₂| = 0.5 nm<sup>−1</sup>.</li>
-        <li>Period: 2π/0.5 = <b>12.6 nm</b>.</li>
-        <li>Each wave alone has a wavelength of only about 0.6 nm. The stripes are twenty times longer, since they come from the small <em>difference</em> in k.</li>
+        <li>|<var>k</var>₁ − <var>k</var>₂| = 0.5 nm<sup>−1</sup>.</li>
+        <li>Period: 2π/0.5 = <b>12.6 nm</b>.</li>
+        <li>Each wave alone has a wavelength of only about 0.6 nm. The stripes are twenty times longer, since they come from the small <em>difference</em> in <var>k</var>.</li>
       </ol>
       <p class="wa">12.6 nm between bright stripes.</p>
     </div>
@@ -347,19 +347,19 @@
   <div class="shead">
     <div class="snum">8.6</div>
     <div>
-      <h2>Measuring position changes ψ</h2>
+      <h2>Measuring position changes <var>ψ</var></h2>
       <p class="sdek">The qubit collapsed to the outcome you measured. A wave function does the same, onto the place where the particle was found.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">After a position measurement, ψ is squeezed into a narrow peak at the place found. A second measurement right away finds the particle there again.</p>
-      <p>Suppose a detector finds the electron near x₀, within its resolution of, say, 0.01 nm. Right afterwards, the wave function is no longer the broad one you started with. It is a narrow peak around x₀, about as wide as the detector's resolution. This is the same <dfn id="d-collapse">collapse</dfn> as for a qubit in chapter 4. Measure again at once and you find the electron near x₀ again. Wait, and the narrow peak spreads out, as we see in chapter 9.</p>
-      <p>Two warnings help avoid common confusions. First, ψ is not a cloud of electron material. A single electron is always detected whole, at one place. Second, ψ is not merely our ignorance of where a definite particle already sits. The interference stripes of section 8.5 and of the double slit show that the amplitudes from different places combine before anything is measured.</p>
+      <p class="msg">After a position measurement, <var>ψ</var> is squeezed into a narrow peak at the place found. A second measurement right away finds the particle there again.</p>
+      <p>Suppose a detector finds the electron near <var>x</var>₀, within its resolution of, say, 0.01 nm. Right afterwards, the wave function is no longer the broad one you started with. It is a narrow peak around <var>x</var>₀, about as wide as the detector’s resolution. This is the same <dfn id="d-collapse">collapse</dfn> as for a qubit in chapter 4. Measure again at once and you find the electron near <var>x</var>₀ again. Wait, and the narrow peak spreads out, as we see in chapter 9.</p>
+      <p>Two warnings help avoid common confusions. First, <var>ψ</var> is not a cloud of electron material. A single electron is always detected whole, at one place. Second, <var>ψ</var> is not merely our ignorance of where a definite particle already sits. The interference stripes of section 8.5 and of the double slit show that the amplitudes from different places combine before anything is measured.</p>
     </div>
     <div class="quiz" data-q="q10"></div>
     <div class="quiz" data-q="q11"></div>
-    <p class="takeaway">A position measurement collapses ψ to a narrow peak at the place found, so an immediate repeat gives the same place.</p>
+    <p class="takeaway">A position measurement collapses <var>ψ</var> to a narrow peak at the place found, so an immediate repeat gives the same place.</p>
   </div></div>
 </section>
 
@@ -374,38 +374,38 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="answer">
-      <div class="line"><div class="q">Born rule</div><div class="v">|ψ(x)|² dx = probability in a stretch dx<small>|ψ|² is a probability per unit length. ψ has units of 1/√length.</small></div></div>
-      <div class="line"><div class="q">Areas</div><div class="v">P(a &lt; x &lt; b) = ∫<sub>a</sub><sup>b</sup> |ψ|² dx, and ∫ |ψ|² dx = 1<small>Normalization fixes the constant in front of ψ.</small></div></div>
-      <div class="line"><div class="q">Average and spread</div><div class="v">⟨x⟩ = ∫ x|ψ|² dx, Δx = √(⟨x²⟩ − ⟨x⟩²)<small>Averages over many measurements, not predictions of one.</small></div></div>
-      <div class="line"><div class="q">Momentum</div><div class="v">e<sup>ikx</sup> has p = ħk, with λ = 2π/k<small>Definite momentum, but equally likely to be anywhere.</small></div></div>
-      <div class="line"><div class="q">Superposition</div><div class="v">ψ₁ + ψ₂ gives stripes with period 2π/|k₁ − k₂|<small>Measuring position collapses ψ to the place found.</small></div></div>
+      <div class="line"><div class="q">Born rule</div><div class="v">|<var>ψ</var>(<var>x</var>)|² d<var>x</var> = probability in a stretch d<var>x</var><small>|<var>ψ</var>|² is a probability per unit length. <var>ψ</var> has units of 1/√length.</small></div></div>
+      <div class="line"><div class="q">Areas</div><div class="v"><var>P</var>(<var>a</var> &lt; <var>x</var> &lt; <var>b</var>) = ∫<sub><var>a</var></sub><sup><var>b</var></sup> |<var>ψ</var>|² d<var>x</var>, and ∫ |<var>ψ</var>|² d<var>x</var> = 1<small>Normalization fixes the constant in front of <var>ψ</var>.</small></div></div>
+      <div class="line"><div class="q">Average and spread</div><div class="v">⟨<var>x</var>⟩ = ∫ <var>x</var>|<var>ψ</var>|² d<var>x</var>, Δ<var>x</var> = √(⟨<var>x</var>²⟩ − ⟨<var>x</var>⟩²)<small>Averages over many measurements, not predictions of one.</small></div></div>
+      <div class="line"><div class="q">Momentum</div><div class="v">e<sup>i<var>kx</var></sup> has <var>p</var> = <var>ħk</var>, with <var>λ</var> = 2π/<var>k</var><small>Definite momentum, but equally likely to be anywhere.</small></div></div>
+      <div class="line"><div class="q">Superposition</div><div class="v"><var>ψ</var>₁ + <var>ψ</var>₂ gives stripes with period 2π/|<var>k</var>₁ − <var>k</var>₂|<small>Measuring position collapses <var>ψ</var> to the place found.</small></div></div>
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
-    <aside class="nextup"><div class="lab">Coming up in chapter 9</div><p class="q">How can a particle be in one place and also be moving?</p><p>In the next chapter we build a particle that is both localized and moving by adding many plane waves. The price is Heisenberg's uncertainty principle.</p><a class="go" href="QF3_Wave_Packets_and_Uncertainty.html">Read chapter 9</a></aside>
+    <aside class="nextup"><div class="lab">Coming up in chapter 9</div><p class="q">How can a particle be in one place and also be moving?</p><p>In the next chapter we build a particle that is both localized and moving by adding many plane waves. The price is Heisenberg’s uncertainty principle.</p><a class="go" href="QF3_Wave_Packets_and_Uncertainty.html">Read chapter 9</a></aside>
     <h3 style="margin-top:34px" id="problems">Problems</h3>
     <p class="prose" style="color:var(--muted);font-size:1rem">Worked solutions are in the <a href="Instructor_Guide.html#ch8">instructor guide</a>. A ★ marks a problem that takes more steps.</p>
     <ol class="problems">
-      <li id="p8-1"><div class="ph"><b>Problem 8.1</b><a href="#s1">section 8.1</a></div><p>A particle on 0 &lt; x &lt; L has ψ(x) = A x, and ψ = 0 elsewhere. Find A. What is the probability of finding the particle in the left half of the region?</p></li>
-      <li id="p8-2"><div class="ph"><b>Problem 8.2</b> <span class="star" title="takes more steps">★</span><a href="#s2">section 8.2</a></div><p>For the wave function of problem 8.1, find ⟨x⟩ and Δx.</p></li>
-      <li id="p8-3"><div class="ph"><b>Problem 8.3</b><a href="#s3">section 8.3</a></div><p>A neutron has a wavelength of 0.18 nm. What are its wave number k and its momentum?</p></li>
-      <li id="p8-4"><div class="ph"><b>Problem 8.4</b><a href="#s4">section 8.4</a></div><p>Two plane waves are added, one with k<sub>1</sub> = 20 nm<sup>−1</sup>. The stripes in the density are 1.0 nm apart. What can k<sub>2</sub> be?</p></li>
-      <li id="p8-5"><div class="ph"><b>Problem 8.5</b><a href="#s5">section 8.5</a></div><p>A position measurement finds an electron near x<sub>0</sub>. Explain why measuring again right away gives nearly the same place, while waiting a while before the second measurement does not.</p></li>
+      <li id="p8-1"><div class="ph"><b>Problem 8.1</b><a href="#s1">section 8.1</a></div><p>A particle on 0 &lt; <var>x</var> &lt; <var>L</var> has <var>ψ</var>(<var>x</var>) = A <var>x</var>, and <var>ψ</var> = 0 elsewhere. Find <var>A</var>. What is the probability of finding the particle in the left half of the region?</p></li>
+      <li id="p8-2"><div class="ph"><b>Problem 8.2</b> <span class="star" title="takes more steps">★</span><a href="#s2">section 8.2</a></div><p>For the wave function of problem 8.1, find ⟨<var>x</var>⟩ and Δ<var>x</var>.</p></li>
+      <li id="p8-3"><div class="ph"><b>Problem 8.3</b><a href="#s3">section 8.3</a></div><p>A neutron has a wavelength of 0.18 nm. What are its wave number <var>k</var> and its momentum?</p></li>
+      <li id="p8-4"><div class="ph"><b>Problem 8.4</b><a href="#s4">section 8.4</a></div><p>Two plane waves are added, one with <var>k</var><sub>1</sub> = 20 nm<sup>−1</sup>. The stripes in the density are 1.0 nm apart. What can <var>k</var><sub>2</sub> be?</p></li>
+      <li id="p8-5"><div class="ph"><b>Problem 8.5</b><a href="#s5">section 8.5</a></div><p>A position measurement finds an electron near <var>x</var><sub>0</sub>. Explain why measuring again right away gives nearly the same place, while waiting a while before the second measurement does not.</p></li>
     </ol>
     <h3 style="margin-top:34px">Glossary</h3>
     <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
     <dl class="glossary" id="glossary">
-      <dt>Born rule</dt><dd>The rule that |ψ(x)|² is the probability density for finding the particle at x. <a href="#d-born">section 8.1</a></dd>
+      <dt>Born rule</dt><dd>The rule that |<var>ψ</var>(<var>x</var>)|² is the probability density for finding the particle at <var>x</var>. <a href="#d-born">section 8.1</a></dd>
       <dt>collapse</dt><dd>The change of a state into the outcome just measured. <a href="#d-collapse">section 8.6</a></dd>
-      <dt>complex conjugate</dt><dd>The complex number with i replaced by −i, written z*. Then z*z = |z|². <a href="#d-conjugate">section 8.4</a></dd>
-      <dt>expectation value</dt><dd>The average of many measurements of a quantity on the same state, such as ⟨x⟩ = ∫ x |ψ|² dx. <a href="#d-expectation">section 8.3</a></dd>
-      <dt>h-bar ħ</dt><dd>Planck's constant divided by 2π, ħ = 1.055 × 10<sup>−34</sup> J·s. <a href="#d-hbar">section 8.4</a></dd>
-      <dt>normalization</dt><dd>Choosing the constant in ψ so that the total probability, ∫ |ψ|² dx, is 1. <a href="#d-normalization">section 8.2</a></dd>
-      <dt>plane wave</dt><dd>The wave function A e<sup>ikx</sup>, with definite momentum ħk and the same density everywhere. <a href="#d-planewave">section 8.4</a></dd>
-      <dt>probability density</dt><dd>Probability per unit length. |ψ(x)|² dx is the probability of finding the particle between x and x + dx. <a href="#d-density">section 8.1</a></dd>
+      <dt>complex conjugate</dt><dd>The complex number with i replaced by −i, written <var>z</var>*. Then <var>z</var>*<var>z</var> = |<var>z</var>|². <a href="#d-conjugate">section 8.4</a></dd>
+      <dt>expectation value</dt><dd>The average of many measurements of a quantity on the same state, such as ⟨<var>x</var>⟩ = ∫ <var>x</var> |<var>ψ</var>|² d<var>x</var>. <a href="#d-expectation">section 8.3</a></dd>
+      <dt><var>h</var>-bar <var>ħ</var></dt><dd>Planck’s constant divided by 2π, <var>ħ</var> = 1.055 × 10<sup>−34</sup> J·s. <a href="#d-hbar">section 8.4</a></dd>
+      <dt>normalization</dt><dd>Choosing the constant in <var>ψ</var> so that the total probability, ∫ |<var>ψ</var>|² d<var>x</var>, is 1. <a href="#d-normalization">section 8.2</a></dd>
+      <dt>plane wave</dt><dd>The wave function <var>A</var> e<sup>i<var>kx</var></sup>, with definite momentum <var>ħk</var> and the same density everywhere. <a href="#d-planewave">section 8.4</a></dd>
+      <dt>probability density</dt><dd>Probability per unit length. |<var>ψ</var>(<var>x</var>)|² d<var>x</var> is the probability of finding the particle between <var>x</var> and <var>x</var> + d<var>x</var>. <a href="#d-density">section 8.1</a></dd>
       <dt>superposition principle</dt><dd>The sum of two possible wave functions is also a possible wave function. <a href="#d-superposition-wf">section 8.5</a></dd>
-      <dt>uncertainty Δx</dt><dd>The spread of many position measurements, Δx = √(⟨x²⟩ − ⟨x⟩²). <a href="#d-uncertainty">section 8.3</a></dd>
-      <dt>wave function</dt><dd>The function ψ(x) that gives a particle's amplitude at each position x. <a href="#d-wavefunction">section 8.1</a></dd>
-      <dt>wave number k</dt><dd>How fast a wave's phase turns along x, in radians per length. k = 2π/λ. <a href="#d-wavenumber">section 8.4</a></dd>
+      <dt>uncertainty Δ<var>x</var></dt><dd>The spread of many position measurements, Δ<var>x</var> = √(⟨<var>x</var>²⟩ − ⟨<var>x</var>⟩²). <a href="#d-uncertainty">section 8.3</a></dd>
+      <dt>wave function</dt><dd>The function <var>ψ</var>(<var>x</var>) that gives a particle’s amplitude at each position <var>x</var>. <a href="#d-wavefunction">section 8.1</a></dd>
+      <dt>wave number <var>k</var></dt><dd>How fast a wave’s phase turns along <var>x</var>, in radians per length. <var>k</var> = 2π/<var>λ</var>. <a href="#d-wavenumber">section 8.4</a></dd>
     </dl>
   </div></div>
 </section>
@@ -427,11 +427,12 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="qf2"></script>
+<script src="assets/quantum-text.js" data-symbols="AFLP"></script>
 <script src="assets/quantum-core.js"></script>
 <script>
 (function(){
 "use strict";
-const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,D2R,REDUCED}=QC;
+const {frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,D2R,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 function animWhenVisible(el,step){
   let vis=false,raf=0,last=0;
@@ -440,7 +441,7 @@ function animWhenVisible(el,step){
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
 function sci(v){const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return m.toFixed(2)+" × 10<sup>"+(e<0?"−":"")+Math.abs(e)+"</sup>";}
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function arrowLine(g,x1,y1,x2,y2,col,w){
   const L=Math.hypot(x2-x1,y2-y1);g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||2;g.lineCap="round";
   if(L<3){g.beginPath();g.arc(x1,y1,2,0,7);g.fill();g.lineCap="butt";return;}
@@ -510,9 +511,9 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
     btn.forEach((b,i)=>b.classList.toggle("on",NAMES[i]===cur));
     const a=Math.min(+A.value,+B.value),b=Math.max(+A.value,+B.value),P=integ(cur,a,b),T=integ(cur,0,1);
     $("arAV").textContent=(+A.value).toFixed(2)+" L";$("arBV").textContent=(+B.value).toFixed(2)+" L";
-    $("arRead").innerHTML='<span class="k">probability between a and b</span>∫ |ψ|² dx = <span class="z">'+P.toFixed(3)+'</span>'+
-      '<br><span class="k">the same as a percentage</span>'+(100*P).toFixed(1)+'%'+
-      '<br><span class="k">total area, 0 to L</span>'+T.toFixed(3);
+    $("arRead").innerHTML='<span class="k">Probability between <var>a</var> and <var>b</var></span>∫ |<var>ψ</var>|² d<var>x</var> = <span class="z">'+P.toFixed(3)+'</span>'+
+      '<br><span class="k">The same as a percentage</span>'+(100*P).toFixed(1)+'%'+
+      '<br><span class="k">Total area, 0 to <var>L</var></span>'+T.toFixed(3);
     draw();
   }
   A.oninput=upd;B.oninput=upd;redraws.push(draw);upd();
@@ -539,9 +540,9 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
     btn.forEach((b,i)=>b.classList.toggle("on",NAMES[i]===cur));
     const [m,s]=moments(cur),N=xs.length;
     let sm=0,ss=0;xs.forEach(x=>{sm+=x;ss+=x*x;});const mu=N?sm/N:0,sd=N>1?Math.sqrt(Math.max(0,ss/N-mu*mu)):0;
-    $("smRead").innerHTML='<span class="k">measurements so far</span>'+N.toLocaleString()+
-      '<br><span class="k">their average · their spread</span>'+(N?mu.toFixed(3)+' L · '+sd.toFixed(3)+' L':'none yet')+
-      '<br><span class="k">predicted from the wave function</span>⟨x⟩ = <span class="o">'+m.toFixed(3)+' L</span> · Δx = <span class="o">'+s.toFixed(3)+' L</span>';
+    $("smRead").innerHTML='<span class="k">Measurements so far</span>'+N.toLocaleString()+
+      '<br><span class="k">Their average · their spread</span>'+(N?mu.toFixed(3)+' <var>L</var> · '+sd.toFixed(3)+' L':'none yet')+
+      '<br><span class="k">Predicted from the wave function</span>⟨<var>x</var>⟩ = <span class="o">'+m.toFixed(3)+' <var>L</var></span> · Δ<var>x</var> = <span class="o">'+s.toFixed(3)+' <var>L</var></span>';
     draw();
   }
   const add=k=>{for(let i=0;i<k;i++)xs.push(sample(cur));upd();};
@@ -570,10 +571,10 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
   function upd(){
     const kt=+K.value,k=kt*2*Math.PI,hb=1.0546e-34;
     $("pwKV").innerHTML='<span class="nocap">'+(k).toFixed(2)+' nm<sup>−1</sup></span>';
-    $("pwRead").innerHTML=kt===0?'<span class="k"><span class="nocap">k = 0</span></span>no turning, no momentum, λ is infinite':
-      '<span class="k">wavelength <span class="nocap">λ = 2π/|k|</span></span><span class="z">'+(1/Math.abs(kt)).toFixed(3)+' nm</span>'+
-      '<br><span class="k">momentum <span class="nocap">p = ħk</span></span>'+sci(hb*Math.abs(k)*1e9)+' kg·m/s'+
-      '<br><span class="k">direction</span>'+(kt>0?'to the right':'to the left');
+    $("pwRead").innerHTML=kt===0?'<span class="k"><span class="nocap"><var>k</var> = 0</span></span>no turning, no momentum, <var>λ</var> is infinite':
+      '<span class="k">Wavelength <span class="nocap"><var>λ</var> = 2π/|<var>k</var>|</span></span><span class="z">'+(1/Math.abs(kt)).toFixed(3)+' nm</span>'+
+      '<br><span class="k">Momentum <span class="nocap"><var>p</var> = <var>ħk</var></span></span>'+sci(hb*Math.abs(k)*1e9)+' kg·m/s'+
+      '<br><span class="k">Direction</span>'+(kt>0?'to the right':'to the left');
     draw();
   }
   K.oninput=upd;redraws.push(draw);upd();
@@ -603,8 +604,8 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
   function upd(){
     const k1=+K1.value*2*Math.PI,k2=+K2.value*2*Math.PI,dk=Math.abs(k1-k2);
     $("twK1V").innerHTML='<span class="nocap">'+k1.toFixed(1)+' nm<sup>−1</sup></span>';$("twK2V").innerHTML='<span class="nocap">'+k2.toFixed(1)+' nm<sup>−1</sup></span>';$("twPV").textContent=P.value+"°";
-    $("twRead").innerHTML='<span class="k">difference <span class="nocap">|k₁ − k₂|</span></span>'+dk.toFixed(2)+' nm<sup>−1</sup>'+
-      '<br><span class="k">stripe spacing <span class="nocap">2π/|k₁ − k₂|</span></span><span class="p">'+(dk<1e-9?'none, the density is flat':(2*Math.PI/dk).toFixed(2)+' nm')+'</span>';
+    $("twRead").innerHTML='<span class="k">Difference <span class="nocap">|<var>k</var>₁ − <var>k</var>₂|</span></span>'+dk.toFixed(2)+' nm<sup>−1</sup>'+
+      '<br><span class="k">Stripe spacing <span class="nocap">2π/|<var>k</var>₁ − <var>k</var>₂|</span></span><span class="p">'+(dk<1e-9?'none, the density is flat':(2*Math.PI/dk).toFixed(2)+' nm')+'</span>';
     draw();
   }
   K1.oninput=upd;K2.oninput=upd;P.oninput=upd;redraws.push(draw);upd();
@@ -613,68 +614,68 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
 /* ================= check-ups ================= */
 const near=(v,x,tol)=>Math.abs(v-x)<=tol;
 quizEngine([
-  {id:"q1",sec:"8.1",type:"mc",q:"What does |ψ(x)|² tell you at a point x?",
-   opts:[["The probability that the particle is exactly at x","On a line that probability is zero. |ψ|² must be multiplied by a length dx to give a probability."],
-         ["The probability per unit length of finding the particle near x",null],
-         ["How much of the particle's mass is at x","The particle is never split up. It is always detected whole, at one place."],
-         ["It is always 1 where the particle can be","Only the total area under |ψ|² is 1. The value at a point can be bigger or smaller than 1."]],
+  {id:"q1",sec:"8.1",type:"mc",q:"What does |<var>ψ</var>(<var>x</var>)|² tell you at a point <var>x</var>?",
+   opts:[["The probability that the particle is exactly at <var>x</var>","On a line that probability is zero. |<var>ψ</var>|² must be multiplied by a length d<var>x</var> to give a probability."],
+         ["The probability per unit length of finding the particle near <var>x</var>",null],
+         ["How much of the particle’s mass is at <var>x</var>","The particle is never split up. It is always detected whole, at one place."],
+         ["It is always 1 where the particle can be","Only the total area under |<var>ψ</var>|² is 1. The value at a point can be bigger or smaller than 1."]],
    ans:1,
-   sol:"|ψ(x)|² is a probability density. The probability of finding the particle between x and x + dx is |ψ(x)|² dx."},
-  {id:"q2",sec:"8.2",type:"num",unit:"1/√nm",q:"A particle is equally likely anywhere between x = 0 and x = 2 nm, so ψ = A there and 0 elsewhere. What is A, in units of 1/√nm?",
+   sol:"|<var>ψ</var>(<var>x</var>)|² is a probability density. The probability of finding the particle between <var>x</var> and <var>x</var> + d<var>x</var> is |<var>ψ</var>(<var>x</var>)|² d<var>x</var>."},
+  {id:"q2",sec:"8.2",type:"num",unit:"1/√nm",q:"A particle is equally likely anywhere between <var>x</var> = 0 and <var>x</var> = 2 nm, so <var>ψ</var> = A there and 0 elsewhere. What is <var>A</var>, in units of 1/√nm?",
    ok:v=>near(v,0.707,0.005),
-   hint:v=>near(v,0.5,0.005)?"0.5 is A². The question asks for A itself.":near(v,2,0.01)||near(v,1.414,0.01)?"Normalization needs A² × 2 nm = 1.":"Use ∫ A² dx = A² × (2 nm) = 1.",
-   sol:"A² × 2 nm = 1, so A² = 0.5 per nm and A = 1/√2 = 0.707 per √nm."},
-  {id:"q3",sec:"8.2",type:"num",unit:"%",q:"For ψ = A e^(−|x|/a) from Example 8.3, what is the probability, in percent, of finding the electron within a/2 of the point?",
+   hint:v=>near(v,0.5,0.005)?"0.5 is <var>A</var>². The question asks for A itself.":near(v,2,0.01)||near(v,1.414,0.01)?"Normalization needs <var>A</var>² × 2 nm = 1.":"Use ∫ <var>A</var>² d<var>x</var> = <var>A</var>² × (2 nm) = 1.",
+   sol:"<var>A</var>² × 2 nm = 1, so <var>A</var>² = 0.5 per nm and <var>A</var> = 1/√2 = 0.707 per √nm."},
+  {id:"q3",sec:"8.2",type:"num",unit:"%",q:"For <var>ψ</var> = <var>A</var> e<sup>−|<var>x</var>|/<var>a</var></sup> from Example 8.3, what is the probability, in percent, of finding the electron within <var>a</var>/2 of the point?",
    ok:v=>near(v,63.2,0.6),near:v=>near(v,0.632,0.006),nearMsg:"That is the right value as a fraction. As a percentage it is 63.2%.",
-   hint:v=>near(v,86.5,0.6)?"86.5% is the probability within a. Here the limit is a/2.":near(v,39.3,0.6)?"You may have dropped the factor 2 in the exponent. |ψ|² = A² e^(−2|x|/a).":"Follow Example 8.3 with the upper limit a/2 instead of a. The result is 1 − e^(−1).",
-   sol:"P = 2A² ∫₀^(a/2) e^(−2x/a) dx = 2(1/a)(a/2)(1 − e^(−1)) = 1 − e^(−1) = 0.632, so 63.2%."},
-  {id:"q4",sec:"8.3",type:"num",unit:"",q:"A particle on 0 < x < 1 has density |ψ|² = 2x. What is its average position ⟨x⟩?",
+   hint:v=>near(v,86.5,0.6)?"86.5% is the probability within <var>a</var>. Here the limit is <var>a</var>/2.":near(v,39.3,0.6)?"You may have dropped the factor 2 in the exponent. |<var>ψ</var>|² = <var>A</var>² e<sup>−2|<var>x</var>|/<var>a</var></sup>.":"Follow Example 8.3 with the upper limit <var>a</var>/2 instead of <var>a</var>. The result is 1 − e<sup>−1</sup>.",
+   sol:"<var>P</var> = 2<var>A</var>² ∫₀<sup><var>a</var>/2</sup> e<sup>−2<var>x</var>/<var>a</var></sup> d<var>x</var> = 2(1/<var>a</var>)(<var>a</var>/2)(1 − e<sup>−1</sup>) = 1 − e<sup>−1</sup> = 0.632, so 63.2%."},
+  {id:"q4",sec:"8.3",type:"num",unit:"",q:"A particle on 0 &lt; <var>x</var> &lt; 1 has density |<var>ψ</var>|² = 2<var>x</var>. What is its average position ⟨<var>x</var>⟩?",
    ok:v=>near(v,0.667,0.005),
-   hint:v=>near(v,0.5,0.005)?"0.5 is the middle, but the density is larger on the right, so the average sits further right.":near(v,1,0.01)?"You integrated 2x itself. ⟨x⟩ = ∫ x · 2x dx.":"Compute ∫₀¹ x · 2x dx.",
-   sol:"⟨x⟩ = ∫₀¹ 2x² dx = 2/3 ≈ 0.667. The density is normalized, since ∫₀¹ 2x dx = 1."},
-  {id:"q5",sec:"8.3",type:"mc",q:"For the two-bump wave function, ⟨x⟩ = L/2 falls in the gap where |ψ|² is almost zero. What does this mean?",
-   opts:[["The particle is most often found at L/2","The density at L/2 is almost zero, so it is rarely found there."],
-         ["⟨x⟩ is the average of many measurements, and no single measurement need be near it",null],
-         ["The calculation must be wrong","It is right. The two bumps are symmetric about L/2, so their average is L/2."],
-         ["The particle moves back and forth through L/2","Nothing here says how the particle moves. ⟨x⟩ is only an average over many measurements."]],
+   hint:v=>near(v,0.5,0.005)?"0.5 is the middle, but the density is larger on the right, so the average sits further right.":near(v,1,0.01)?"You integrated 2<var>x</var> itself. ⟨<var>x</var>⟩ = ∫ <var>x</var> · 2<var>x</var> d<var>x</var>.":"Compute ∫₀¹ <var>x</var> · 2<var>x</var> d<var>x</var>.",
+   sol:"⟨<var>x</var>⟩ = ∫₀¹ 2<var>x</var>² d<var>x</var> = 2/3 ≈ 0.667. The density is normalized, since ∫₀¹ 2<var>x</var> d<var>x</var> = 1."},
+  {id:"q5",sec:"8.3",type:"mc",q:"For the two-bump wave function, ⟨<var>x</var>⟩ = <var>L</var>/2 falls in the gap where |<var>ψ</var>|² is almost zero. What does this mean?",
+   opts:[["The particle is most often found at <var>L</var>/2","The density at <var>L</var>/2 is almost zero, so it is rarely found there."],
+         ["⟨<var>x</var>⟩ is the average of many measurements, and no single measurement need be near it",null],
+         ["The calculation must be wrong","It is right. The two bumps are symmetric about <var>L</var>/2, so their average is <var>L</var>/2."],
+         ["The particle moves back and forth through <var>L</var>/2","Nothing here says how the particle moves. ⟨<var>x</var>⟩ is only an average over many measurements."]],
    ans:1,
-   sol:"Half the measurements land near L/4 and half near 3L/4. Their average is L/2, a place where almost none of them land. An expectation value is an average, not a likely value."},
-  {id:"q6",sec:"8.4",type:"num",unit:"nm<sup>−1</sup>",q:"An electron has a de Broglie wavelength of 0.50 nm. What is its wave number k, in nm<sup>−1</sup>?",
+   sol:"Half the measurements land near <var>L</var>/4 and half near 3<var>L</var>/4. Their average is <var>L</var>/2, a place where almost none of them land. An expectation value is an average, not a likely value."},
+  {id:"q6",sec:"8.4",type:"num",unit:"nm<sup>−1</sup>",q:"An electron has a de Broglie wavelength of 0.50 nm. What is its wave number <var>k</var>, in nm<sup>−1</sup>?",
    ok:v=>near(v,12.57,0.07),
-   hint:v=>near(v,2,0.01)?"1/λ = 2 counts turns per nm. k counts radians, so multiply by 2π.":"Use k = 2π/λ.",
-   sol:"k = 2π/0.50 nm = 12.6 nm<sup>−1</sup>."},
-  {id:"q7",sec:"8.4",type:"mc",q:"A particle has the wave function ψ = A e^(ikx) over a long region. Where is it most likely to be found?",
-   opts:[["At the crests of the wave","The real part has crests, but the density |ψ|² = A² has none."],
+   hint:v=>near(v,2,0.01)?"1/<var>λ</var> = 2 counts turns per nm. <var>k</var> counts radians, so multiply by 2π.":"Use <var>k</var> = 2π/<var>λ</var>.",
+   sol:"<var>k</var> = 2π/0.50 nm = 12.6 nm<sup>−1</sup>."},
+  {id:"q7",sec:"8.4",type:"mc",q:"A particle has the wave function <var>ψ</var> = <var>A</var> e<sup>i<var>kx</var></sup> over a long region. Where is it most likely to be found?",
+   opts:[["At the crests of the wave","The real part has crests, but the density |<var>ψ</var>|² = <var>A</var>² has none."],
          ["Equally likely anywhere in the region",null],
-         ["Near x = 0","Nothing singles out x = 0. The density is the same everywhere."],
+         ["Near <var>x</var> = 0","Nothing singles out <var>x</var> = 0. The density is the same everywhere."],
          ["It moves, so it cannot be found","It can be found. Each measurement gives one place, equally likely anywhere."]],
    ans:1,
-   sol:"|A e^(ikx)|² = A², the same at every x. A plane wave has a definite momentum ħk and no preferred position. That trade-off is the subject of chapter 9."},
-  {id:"q8",sec:"8.5",type:"num",unit:"nm",q:"Two plane waves with k₁ = 10 nm<sup>−1</sup> and k₂ = 12 nm<sup>−1</sup> are added. How far apart are the bright stripes of the density, in nm?",
+   sol:"|<var>A</var> e<sup>i<var>kx</var></sup>|² = <var>A</var>², the same at every <var>x</var>. A plane wave has a definite momentum <var>ħk</var> and no preferred position. That trade-off is the subject of chapter 9."},
+  {id:"q8",sec:"8.5",type:"num",unit:"nm",q:"Two plane waves with <var>k</var>₁ = 10 nm<sup>−1</sup> and <var>k</var>₂ = 12 nm<sup>−1</sup> are added. How far apart are the bright stripes of the density, in nm?",
    ok:v=>near(v,3.14,0.03),
-   hint:v=>near(v,0.5,0.01)?"That is 1/|k₁ − k₂|. Multiply by 2π.":near(v,0.57,0.02)||near(v,0.29,0.02)?"Use the difference of the wave numbers, not their sum.":"Use period = 2π/|k₁ − k₂|.",
-   sol:"|k₁ − k₂| = 2 nm<sup>−1</sup>, so the period is 2π/2 = 3.14 nm."},
+   hint:v=>near(v,0.5,0.01)?"That is 1/|<var>k</var>₁ − <var>k</var>₂|. Multiply by 2π.":near(v,0.57,0.02)||near(v,0.29,0.02)?"Use the difference of the wave numbers, not their sum.":"Use period = 2π/|<var>k</var>₁ − <var>k</var>₂|.",
+   sol:"|<var>k</var>₁ − <var>k</var>₂| = 2 nm<sup>−1</sup>, so the period is 2π/2 = 3.14 nm."},
   {id:"q9",sec:"8.5",type:"mc",q:"You change only the relative phase between the two plane waves. What happens to the stripes in the density?",
    opts:[["They slide sideways, keeping the same spacing",null],
-         ["They get closer together","The spacing is 2π/|k₁ − k₂|, which does not involve the phase."],
-         ["They disappear","They disappear only when k₁ = k₂."],
-         ["Nothing at all","The phase appears in cos((k₁ − k₂)x − φ), so it shifts where the bright stripes are."]],
+         ["They get closer together","The spacing is 2π/|<var>k</var>₁ − <var>k</var>₂|, which does not involve the phase."],
+         ["They disappear","They disappear only when <var>k</var>₁ = <var>k</var>₂."],
+         ["Nothing at all","The phase appears in cos((<var>k</var>₁ − <var>k</var>₂)<var>x</var> − <var>φ</var>), so it shifts where the bright stripes are."]],
    ans:0,
-   sol:"|ψ|² = 2 + 2 cos((k₁ − k₂)x − φ). Changing φ shifts the whole cosine sideways. The spacing depends only on k₁ − k₂."},
-  {id:"q10",sec:"8.6",type:"mc",q:"A detector finds an electron near x₀. A moment later you measure its position again. What do you expect?",
-   opts:[["A fresh random position drawn from the original |ψ|²","The first measurement changed ψ. The original density no longer applies."],
-         ["A position near x₀",null],
-         ["Exactly the average ⟨x⟩ of the original ψ","The original ψ is gone after the first measurement."],
+   sol:"|<var>ψ</var>|² = 2 + 2 cos((<var>k</var>₁ − <var>k</var>₂)<var>x</var> − <var>φ</var>). Changing <var>φ</var> shifts the whole cosine sideways. The spacing depends only on <var>k</var>₁ − <var>k</var>₂."},
+  {id:"q10",sec:"8.6",type:"mc",q:"A detector finds an electron near <var>x</var>₀. A moment later you measure its position again. What do you expect?",
+   opts:[["A fresh random position drawn from the original |<var>ψ</var>|²","The first measurement changed <var>ψ</var>. The original density no longer applies."],
+         ["A position near <var>x</var>₀",null],
+         ["Exactly the average ⟨<var>x</var>⟩ of the original <var>ψ</var>","The original <var>ψ</var> is gone after the first measurement."],
          ["Nothing, since the electron was used up","Detecting position does not destroy the electron here. It changes its wave function."]],
    ans:1,
-   sol:"After the first measurement, ψ collapsed to a narrow peak around x₀. A second measurement right away finds the electron near x₀ again. Over time the peak spreads out."},
+   sol:"After the first measurement, <var>ψ</var> collapsed to a narrow peak around <var>x</var>₀. A second measurement right away finds the electron near <var>x</var>₀ again. Over time the peak spreads out."},
   {id:"q11",sec:"8.6",type:"mc",q:"Which statement about the wave function is right?",
-   opts:[["ψ is a cloud of electron material spread through space","An electron is always detected whole, at one place, never as a fraction of a cloud."],
-         ["ψ only expresses our ignorance of where the particle already is","Then the amplitudes could not interfere. The stripes of section 8.5 show that they do."],
-         ["ψ is an amplitude at each place, whose squared magnitude gives the probability of finding the particle there",null],
-         ["ψ is the path the particle follows","ψ gives no path, only amplitudes for finding the particle at each place."]],
+   opts:[["<var>ψ</var> is a cloud of electron material spread through space","An electron is always detected whole, at one place, never as a fraction of a cloud."],
+         ["<var>ψ</var> only expresses our ignorance of where the particle already is","Then the amplitudes could not interfere. The stripes of section 8.5 show that they do."],
+         ["<var>ψ</var> is an amplitude at each place, whose squared magnitude gives the probability of finding the particle there",null],
+         ["<var>ψ</var> is the path the particle follows","<var>ψ</var> gives no path, only amplitudes for finding the particle at each place."]],
    ans:2,
-   sol:"ψ(x) is an amplitude. Amplitudes from different places or paths combine and can interfere. Squaring the total gives the probability density of where the particle will be detected."}
+   sol:"<var>ψ</var>(<var>x</var>) is an amplitude. Amplitudes from different places or paths combine and can interfere. Squaring the total gives the probability density of where the particle will be detected."}
 ],"qf2-quiz-v1");
 
 tocBuild();

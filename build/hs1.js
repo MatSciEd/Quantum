@@ -43,14 +43,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -104,7 +96,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -198,7 +190,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -211,7 +203,7 @@ function Sphere(cv,opt){
     if(S.second){arrow([0,0,0],S.second.r,S.second.c||C("phase"),b,2.6);
       if(S.second.label){tag(S.second.r.map(v=>v*1.18),S.second.label,S.second.c||C("phase"),b);}}
     if(S.mainLabel){tag(rv.map(v=>v*1.18),S.mainLabel,rv[2]>=0?C("zero"):C("one"),b);}
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -253,7 +245,7 @@ function frame(g,cv,m){
   return {l:m.l,r:cv._w-m.r,t:m.t,b:cv._h-m.b,w:cv._w-m.l-m.r,h:cv._h-m.t-m.b};
 }
 function axisText(g,txt,x,y,align,base,col,size){
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -295,7 +287,7 @@ function drawDial(g,cv,o){
   }
   /* labels */
   if(o.labels){
-    mono(g,11,500);g.textAlign="center";g.textBaseline="middle";
+    labelFont(g,11,500);g.textAlign="center";g.textBaseline="middle";
     const L=o.labels, r=d.R*1.22;
     if(L.t){g.fillStyle=L.tc||C("zero");const p=dialPt(d,0,r);g.fillText(L.t,p.x,p.y);}
     if(L.b){g.fillStyle=L.bc||C("one");const p=dialPt(d,180,r);g.fillText(L.b,p.x,p.y);}
@@ -310,11 +302,11 @@ function drawDial(g,cv,o){
     g.strokeStyle=col;g.lineWidth=p.w||2.6;g.lineCap="round";
     g.beginPath();g.moveTo(d.cx,d.cy);g.lineTo(tip.x,tip.y);g.stroke();g.lineCap="butt";
     g.fillStyle=col;g.beginPath();g.arc(tip.x,tip.y,4.2,0,7);g.fill();
-    if(p.label){mono(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
+    if(p.label){labelFont(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
       const q=dialPt(d,p.a,d.R*1.13);g.fillText(p.label,q.x,q.y);}
   });
   g.fillStyle=C("ink");g.beginPath();g.arc(d.cx,d.cy,3.2,0,7);g.fill();
-  if(o.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
+  if(o.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
 }
 function dialClick(cv,fn){
   const d=()=>dialGeom(cv);
@@ -482,10 +474,10 @@ function drawRuler(g,cv,h,col){
       el.setAttribute("aria-label","switch worth "+[8,4,2,1][i]+" is "+b);el.onclick=()=>{bits[i]^=1;render();};reg.appendChild(el);});
     const v=bits.reduce((s,b)=>s*2+b,0);
     document.getElementById("regread").innerHTML=
-      '<span class="k">the pattern</span>'+bits.join("")+
-      '<br><span class="k">as a number</span>'+bits.map((b,i)=>b?[8,4,2,1][i]:null).filter(x=>x!==null).join(" + ")+(v?" = ":"")+'<span class="z">'+v+'</span>'+
-      '<br><span class="k">patterns four switches can make</span>2 × 2 × 2 × 2 = <span class="z">16</span>';
-    let h="<tr><th>switches</th><th>patterns</th></tr>";
+      '<span class="k">The pattern</span>'+bits.join("")+
+      '<br><span class="k">As a number</span>'+bits.map((b,i)=>b?[8,4,2,1][i]:null).filter(x=>x!==null).join(" + ")+(v?" = ":"")+'<span class="z">'+v+'</span>'+
+      '<br><span class="k">Patterns four switches can make</span>2 × 2 × 2 × 2 = <span class="z">16</span>';
+    let h="<tr><th>Switches</th><th>Patterns</th></tr>";
     [1,2,3,4,5,8,10,20].forEach(n=>{h+="<tr><td"+(n===4?' class="hi"':'')+">"+n+"</td><td class='out"+(n===4?" hi":"")+"'>"+(Math.pow(2,n)).toLocaleString()+"</td></tr>";});
     document.getElementById("pattbl").innerHTML=h;
   }
@@ -498,12 +490,12 @@ function drawRuler(g,cv,h,col){
   function paint(){
     const p=+W.value/100;
     document.getElementById("cnWV").textContent=W.value+"%";
-    document.getElementById("cnRow").innerHTML=last.length?last.map(r=>'<span class="coin '+(r?"o":"z")+'">'+r+'</span>').join(""):'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:.866rem;color:var(--muted)">no flips yet</span>';
+    document.getElementById("cnRow").innerHTML=last.length?last.map(r=>'<span class="coin '+(r?"o":"z")+'">'+r+'</span>').join(""):'<span style="font-size:.95rem;color:var(--muted)">no flips yet</span>';
     const z=last.filter(r=>r===0).length,n=last.length;
     pctBars(document.getElementById("cnbars"),n?z/n:p);
     document.getElementById("cnread").innerHTML=
-      '<span class="k">the weight, which you never see directly</span>'+W.value+'% heads'+
-      (n?'<br><span class="k">what the pile of '+n+' flips says</span><span class="z">'+Math.round(100*z/n)+'% heads</span>, '+z+' of '+n:'<br><span class="k">what one flip says</span>a 0 or a 1, and nothing about the weight');
+      '<span class="k">The weight, which you never see directly</span>'+W.value+'% heads'+
+      (n?'<br><span class="k">What the pile of '+n+' flips says</span><span class="z">'+Math.round(100*z/n)+'% heads</span>, '+z+' of '+n:'<br><span class="k">What one flip says</span>a 0 or a 1, and nothing about the weight');
   }
   document.getElementById("cnOne").onclick=()=>{const r=Math.random()<+W.value/100?0:1;const o=document.getElementById("cnOut");o.textContent=r;o.className="outcome "+(r?"o":"z");last.push(r);if(last.length>100)last.shift();paint();};
   document.getElementById("cnMany").onclick=()=>{last=[];for(let i=0;i<100;i++)last.push(Math.random()<+W.value/100?0:1);paint();};
@@ -524,7 +516,7 @@ function drawRuler(g,cv,h,col){
     sph.r=vecOf(th,25);sph.len=1;sph.draw();
     drawRuler(rg,rc,h,h>=0?C("zero"):C("one"));
     document.getElementById("arThV").textContent=th+"°";
-    document.getElementById("arPct").innerHTML=Math.round(100*p)+"%<small>probability of reading 0 · (1 + "+(h>=0?"":"−")+Math.abs(h).toFixed(2)+") / 2</small>";
+    document.getElementById("arPct").innerHTML=Math.round(100*p)+"%<small>Probability of reading 0 · (1 + "+(h>=0?"":"−")+Math.abs(h).toFixed(2)+") / 2</small>";
     pctBars(document.getElementById("arbars"),p);
   }
   TH.oninput=upd;redraws.push(upd);upd();
@@ -540,10 +532,10 @@ function drawRuler(g,cv,h,col){
     sph.r=state();sph.len=1;sph.ghost=looked!==null?vecOf(+TH.value,25):null;sph.draw();
     document.getElementById("lkThV").textContent=TH.value+"°";
     const p=p0h(Math.cos(+TH.value*D2R));
-    document.getElementById("lkCap").textContent=looked===null?"prepared, not yet looked at":"looked at: the arrow is now at "+looked+" and stays there";
+    document.getElementById("lkCap").textContent=looked===null?"Prepared, not yet looked at":"Looked at: the arrow is now at "+looked+" and stays there";
     document.getElementById("lkread").innerHTML=
-      '<span class="k">probability of 0 from the height</span>'+Math.round(100*p)+'%'+
-      (looked===null?'<br><span class="k">arrow</span>tilted, no one has looked':'<br><span class="k">arrow</span>at pole '+looked+'. Look again and you get '+looked+' for certain.');
+      '<span class="k">Probability of 0 from the height</span>'+Math.round(100*p)+'%'+
+      (looked===null?'<br><span class="k">Arrow</span>tilted, no one has looked':'<br><span class="k">Arrow</span>at pole '+looked+'. Look again and you get '+looked+' for certain.');
   }
   function look(){
     if(looked===null){const p=p0h(Math.cos(+TH.value*D2R));looked=Math.random()<p?0:1;}
@@ -575,7 +567,7 @@ function drawRuler(g,cv,h,col){
   function paint(){
     sph.r=r;sph.len=1;sph.draw();
     const p=p0h(r[2]);
-    document.getElementById("gtPct").innerHTML=Math.round(100*p)+"%<small>probability of reading 0</small>";
+    document.getElementById("gtPct").innerHTML=Math.round(100*p)+"%<small>Probability of reading 0</small>";
     let h='<span class="ket">start at 0</span><span class="wire"></span>';hist.forEach(x=>{h+='<span class="op'+(x.k==="Z"?" ph":"")+'">'+GATES[x.k].label+'</span><span class="wire"></span>';});h+='<span class="mtr">look</span>';
     document.getElementById("gtCirc").innerHTML=h;
   }
@@ -599,16 +591,16 @@ function drawRuler(g,cv,h,col){
     sph.r=A;sph.len=1;sph.ghost=null;sph.mainLabel="A";sph.second={r:B,c:C("phase"),label:"B"};sph.draw();
     const pa=p0h(A[2]),pb=p0h(B[2]);
     document.getElementById("hdPhV").textContent=ph+"°"+(ph===0?" (toward you, same as A)":ph===180?" (away from you)":ph===90||ph===270?" (to the side)":"");
-    document.getElementById("hdA").innerHTML=(outA===null?Math.round(100*pa)+"%":outA)+"<small>"+(outA===null?"arrow A reads 0":"arrow A read this")+"</small>";
-    document.getElementById("hdB").innerHTML=(outB===null?Math.round(100*pb)+"%":outB)+"<small>"+(outB===null?"arrow B reads 0":"arrow B read this")+"</small>";
+    document.getElementById("hdA").innerHTML=(outA===null?Math.round(100*pa)+"%":outA)+"<small>"+(outA===null?"Arrow A reads 0":"Arrow A read this")+"</small>";
+    document.getElementById("hdB").innerHTML=(outB===null?Math.round(100*pb)+"%":outB)+"<small>"+(outB===null?"Arrow B reads 0":"Arrow B read this")+"</small>";
     const side=Math.abs(Math.sin(ph*D2R))>0.99;
-    document.getElementById("hdCap").textContent=tipped?"after the tip · drag to look around":anim?"turning around the dashed axis":"both arrows flat, before the tip · drag to look around";
+    document.getElementById("hdCap").textContent=tipped?"After the tip · drag to look around":anim?"Turning around the dashed axis":"Both arrows flat, before the tip · drag to look around";
     document.getElementById("hdread").innerHTML=tipped
-      ?'<span class="k">after the same tip</span>A is at height '+A[2].toFixed(2)+', B is at height '+B[2].toFixed(2)+'.'+
+      ?'<span class="k">After the same tip</span>A is at height '+A[2].toFixed(2)+', B is at height '+B[2].toFixed(2)+'.'+
         (Math.abs(ph-180)<3?' <span class="z">Opposite poles. A look now tells them apart every time.</span>'
         :side?' B pointed to the side, and the tilted axis leaves left and right alone, so B is still flat and still a coin.'
         :' Different heights, so a look now separates them most of the time.')
-      :'<span class="k">before any tip</span>both arrows are flat. Same height, same probabilities, different hidden direction. The tip is a half turn around the dashed axis.';
+      :'<span class="k">Before any tip</span>both arrows are flat. Same height, same probabilities, different hidden direction. The tip is a half turn around the dashed axis.';
   }
   function tip(){
     if(anim||tipped)return;

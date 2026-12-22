@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-const {Sphere,bars,frame,axisText,quizEngine,tocBuild,C,redraws,hex,mono,setup,clear,line,dash,D2R,R2D,REDUCED}=QC;
+const {Sphere,bars,frame,axisText,quizEngine,tocBuild,C,redraws,hex,setup,clear,line,dash,D2R,R2D,REDUCED}=QC;
 const $=id=>document.getElementById(id);
 const f3=v=>(Math.abs(v)<5e-4?0:v).toFixed(3);
 const sgn=v=>(v<-5e-4?"−":"")+Math.abs(v).toFixed(3);
@@ -26,7 +26,7 @@ function animWhenVisible(el,step){
   if(!("IntersectionObserver" in window)){vis=true;raf=requestAnimationFrame(loop);return;}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+function txt(g,s,x,y,col,size,align,base,weight){labelFont(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 
 /* ================= hero ================= */
 (function(){
@@ -78,10 +78,10 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
     }else axisText(g,"no flips yet",(f.l+f.r)/2,(f.t+f.b)/2,"center","middle",C("faint"),10);
     const ex=N*q,sp=Math.sqrt(N*q*(1-q));
     $("cnRead").innerHTML=N?
-      '<span class="k">flips so far</span>N = '+N.toLocaleString()+', heads = '+heads.toLocaleString()+
-      '<br><span class="k">fraction of heads</span><span class="o">'+(heads/N).toFixed(3)+'</span> &nbsp;(p = '+q.toFixed(2)+')'+
-      '<br><span class="k">expected heads N × p, ± spread</span>'+ex.toFixed(1)+' ± '+sp.toFixed(1):
-      '<span class="k">flips so far</span>none. Press a button to flip.';
+      '<span class="k">Flips so far</span>N = '+N.toLocaleString()+', heads = '+heads.toLocaleString()+
+      '<br><span class="k">Fraction of heads</span><span class="o">'+(heads/N).toFixed(3)+'</span> &nbsp;(p = '+q.toFixed(2)+')'+
+      '<br><span class="k">Expected heads N × p, ± spread</span>'+ex.toFixed(1)+' ± '+sp.toFixed(1):
+      '<span class="k">Flips so far</span>none. Press a button to flip.';
     $("cnRow").innerHTML=last.map(r=>'<span class="coin '+(r?"z":"o")+'">'+(r?"H":"T")+'</span>').join("");
   }
   $("cn1").onclick=()=>flip(1);$("cn10").onclick=()=>flip(10);$("cn100").onclick=()=>flip(100);$("cn1000").onclick=()=>flip(1000);
@@ -139,8 +139,8 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
   function upd(){
     const al=ang,c=Math.cos(al*D2R);
     A.value=Math.round(al);$("pzAV").textContent=Math.round(al)+"°";
-    $("pzRead").innerHTML='<span class="k">field that passes the second filter</span><span class="z">'+Math.round(100*Math.abs(c))+'%</span> of the field that reaches it'+
-      '<br><span class="k">light in the overlap</span><span class="z">'+Math.round(100*c*c)+'%</span> of the light through one filter';
+    $("pzRead").innerHTML='<span class="k">Field that passes the second filter</span><span class="z">'+Math.round(100*Math.abs(c))+'%</span> of the field that reaches it'+
+      '<br><span class="k">Light in the overlap</span><span class="z">'+Math.round(100*c*c)+'%</span> of the light through one filter';
     lamp();field();
   }
   function fromPointer(e){const b=cl.getBoundingClientRect(),x=(e.clientX-b.left)*cl._w/b.width,y=(e.clientY-b.top)*cl._h/b.height;return [x,y];}
@@ -188,8 +188,8 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
     const al=+A.value,c=Math.cos(al*D2R),I=c*c;
     $("plAV").textContent=al+"°";
     $("plPct").innerHTML=(100*I).toFixed(1)+"%<small>of the intensity gets through</small>";
-    $("plRead").innerHTML='<span class="k">part of the field along the axis</span>E cos α = <span class="z">'+sgn(c)+'</span> E'+
-      '<br><span class="k">fraction of the intensity</span>cos²α = ('+sgn(c)+')² = <span class="z">'+f3(I)+'</span>';
+    $("plRead").innerHTML='<span class="k">Part of the field along the axis</span>E cos α = <span class="z">'+sgn(c)+'</span> E'+
+      '<br><span class="k">Fraction of the intensity</span>cos²α = ('+sgn(c)+')² = <span class="z">'+f3(I)+'</span>';
     draw();
   }
   A.oninput=upd;redraws.push(draw);upd();
@@ -255,9 +255,9 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
     const q=prob(),done=passed+absorbed;
     $("phAV").textContent=A.value+"°";
     const sp=done?Math.sqrt(q*(1-q)/done):0;
-    $("phRead").innerHTML='<span class="k">predicted, one photon</span>P(pass) = cos²'+A.value+'° = <span class="z">'+f3(q)+'</span>'+
-      (done?'<br><span class="k">fraction that passed</span><span class="z">'+(passed/done).toFixed(3)+'</span> of '+done+' &nbsp;(expected '+q.toFixed(3)+' ± '+sp.toFixed(3)+')':
-       '<br><span class="k">fraction that passed</span>no photons yet');
+    $("phRead").innerHTML='<span class="k">Predicted, one photon</span>P(pass) = cos²'+A.value+'° = <span class="z">'+f3(q)+'</span>'+
+      (done?'<br><span class="k">Fraction that passed</span><span class="z">'+(passed/done).toFixed(3)+'</span> of '+done+' &nbsp;(expected '+q.toFixed(3)+' ± '+sp.toFixed(3)+')':
+       '<br><span class="k">Fraction that passed</span>no photons yet');
     barRows($("phBars"),[["passed",done?passed/done:0,C("zero")],["absorbed",done?absorbed/done:0,C("one")]],76);
   }
   $("ph1").onclick=()=>send(1);$("ph100").onclick=()=>send(100);$("ph1000").onclick=()=>send(1000);
@@ -295,12 +295,12 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
     $("svAV").textContent=al+"°";
     if(mode==="prep"){
       $("svAmps").innerHTML='<span class="z">a</span> = cos α = '+sgn(a)+' &nbsp; <span class="o">b</span> = sin α = '+sgn(b)+
-        '<br><span class="k">check</span> a² + b² = '+f3(a*a)+' + '+f3(b*b)+' = 1';
-      $("svCap").textContent="prepared, not yet measured";
+        '<br><span class="k">Check</span> a² + b² = '+f3(a*a)+' + '+f3(b*b)+' = 1';
+      $("svCap").textContent="Prepared, not yet measured";
     }else{
       $("svAmps").innerHTML='<span class="z">a</span> = '+Math.round(a)+' &nbsp; <span class="o">b</span> = '+Math.round(b)+
-        '<br><span class="k">now</span> the state is |'+out+'⟩'+(a<-0.5?' (an overall minus sign changes no probability)':'');
-      $("svCap").textContent=repeats>1?"measured again · "+out+" again ("+repeats+" times)":"measured "+out+" · collapsed to |"+out+"⟩";
+        '<br><span class="k">Now</span> the state is |'+out+'⟩'+(a<-0.5?' (an overall minus sign changes no probability)':'');
+      $("svCap").textContent=repeats>1?"Measured again · "+out+" again ("+repeats+" times)":"Measured "+out+" · collapsed to |"+out+"⟩";
     }
     bars($("svBars"),P0,1-P0);
   }
@@ -361,9 +361,9 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
     const s=stages(),b=+B.value,tot=s[0]*s[1]*s[2];
     $("tpBV").textContent=ON.checked?b+"°":"off";B.disabled=!ON.checked;
     $("tpPct").innerHTML=(100*tot).toFixed(1)+"%<small>reach the detector</small>";
-    $("tpRead").innerHTML=(ON.checked?'<span class="k">stage by stage</span>1 × cos²'+b+'° × cos²'+(90-b)+'°<br>= 1 × '+s[1].toFixed(3)+' × '+s[2].toFixed(3)+' = <span class="z">'+tot.toFixed(4)+'</span>':
-      '<span class="k">stage by stage</span>1 × cos²90° = 1 × 0 = <span class="o">0</span>')+
-      (lastRun?'<br><span class="k">your run of 1000</span><span class="z">'+lastRun+'</span> reached the detector':'');
+    $("tpRead").innerHTML=(ON.checked?'<span class="k">Stage by stage</span>1 × cos²'+b+'° × cos²'+(90-b)+'°<br>= 1 × '+s[1].toFixed(3)+' × '+s[2].toFixed(3)+' = <span class="z">'+tot.toFixed(4)+'</span>':
+      '<span class="k">Stage by stage</span>1 × cos²90° = 1 × 0 = <span class="o">0</span>')+
+      (lastRun?'<br><span class="k">Your run of 1000</span><span class="z">'+lastRun+'</span> reached the detector':'');
     draw();
   }
   $("tpRun").onclick=()=>{const s=stages();let n=0;for(let i=0;i<1000;i++){if(Math.random()<s[0]&&Math.random()<s[1]&&Math.random()<s[2])n++;}lastRun=n;upd();};
@@ -423,7 +423,7 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
     sph.r=vecOf(th,ph);sph.draw();
     $("bsAmps").innerHTML='<span class="z">a</span> = cos(θ/2) = '+f3(a)+
       '<br><span class="o">b</span> = e<sup>iφ</sup> sin(θ/2), size '+f3(m)+' at angle <span class="p">'+ph+'°</span>'+
-      '<br><span class="k">height</span> z = cos θ = '+sgn(z)+' &nbsp;→&nbsp; P(0) = (1 + z)/2 = <span class="z">'+f3(P0)+'</span>';
+      '<br><span class="k">Height</span> z = cos θ = '+sgn(z)+' &nbsp;→&nbsp; P(0) = (1 + z)/2 = <span class="z">'+f3(P0)+'</span>';
     bars($("bsBars"),P0,1-P0);
   }
   T.oninput=upd;Ph.oninput=upd;redraws.push(upd);upd();

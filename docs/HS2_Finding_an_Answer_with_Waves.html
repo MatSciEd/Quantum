@@ -10,7 +10,7 @@
 <title>Finding an Answer with Waves</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
 <link rel="stylesheet" href="assets/quantum-firstyear.css">
@@ -32,7 +32,7 @@
   <div class="topin">
     <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>Finding an Answer with Waves</b> &nbsp;/&nbsp; chapter 2 of 14</div>
+    <div class="brand"><b>Finding an Answer with Waves</b>  /  chapter 2 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -45,7 +45,7 @@
     <div class="kicker">How a quantum computer finds an answer</div>
     <h1>Finding an answer with waves</h1>
     <p class="bigq">Can a computer find the right answer by making the wrong ones cancel?</p>
-    <p class="stand">In the previous chapter we met the hidden direction of a qubit's arrow, which a look cannot see. In this chapter we put it to work. A normal computer checks possibilities one at a time. A quantum computer gives every possibility a score, lets the scores add and cancel like waves, and reads out whatever is left standing. We build that idea step by step, from ripples in a pond to a search that finds one box out of four in a single try.</p>
+    <p class="stand">In the previous chapter we met the hidden direction of a qubit’s arrow, which a look cannot see. In this chapter we put it to work. A normal computer checks possibilities one at a time. A quantum computer gives every possibility a score, lets the scores add and cancel like waves, and reads out whatever is left standing. We build that idea step by step, from ripples in a pond to a search that finds one box out of four in a single try.</p>
     <div class="goals">
       <h4>By the end of this chapter you can</h4>
       <ol>
@@ -67,7 +67,7 @@
   <div class="herofig">
     <div class="cvwrap">
       <canvas id="heroWave" width="340" height="300" aria-label="Two waves sliding past each other, adding and cancelling"></canvas>
-      <div class="herohint" id="heroCap">two waves, adding and cancelling</div>
+      <div class="herohint" id="heroCap">Two waves, adding and cancelling</div>
     </div>
   </div>
 </header>
@@ -87,7 +87,7 @@
       <p>The slider shifts the second wave along. At zero shift the two waves sit on top of each other and their sum is twice as tall. At a half-wave shift, which is 180 degrees, one rises exactly where the other falls, and the sum is a flat line. Physicists call this adding and cancelling of waves <dfn id="d-interference">interference</dfn>. Everything in this chapter is a way of using that flat line.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Two waves and their sum</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Two waves and their sum</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap grow" style="flex:1 1 380px">
@@ -95,7 +95,7 @@
           </div>
           <div class="grow stack" style="flex:1 1 240px">
             <div class="ctrl"><label for="wvPh">Shift between the waves <span class="v" id="wvPhV"></span></label><input type="range" id="wvPh" min="0" max="360" value="60" step="1"></div>
-            <div class="bigpct" id="wvPct">1.73<small>height of the sum, where 2 is the most</small></div>
+            <div class="bigpct" id="wvPct">1.73<small>Height of the sum, where 2 is the most</small></div>
             <div class="btnrow" id="wvPresets"></div>
           </div>
         </div>
@@ -134,25 +134,25 @@
     </div>
     <aside class="analogy"><div class="lab">An analogy</div><p><b>Pushing a swing.</b> Push a swing each time it reaches you and starts to move away, and the swinging grows, since every push arrives in step. Push each time it is still coming toward you, and every push slows it down. The push is just as strong both times. Only its timing changed, and the timing of a wave is its phase.</p><p class="breaks"><b>Where it breaks.</b> A swing slowed by your push gives its energy to your hands. When two waves cancel at one place, their energy is not lost. It shows up at other places, where the same two waves arrive in step and add.</p></aside>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The arrow and its wave</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  The arrow and its wave</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="phSphere" width="250" height="250" aria-label="A sideways arrow spun around the vertical axis"></canvas>
-            <div class="cvcap">drag to look around</div>
+            <div class="cvcap">Drag to look around</div>
           </div>
           <div class="cvwrap grow" style="flex:1 1 300px">
             <canvas id="phWave" width="380" height="180" aria-label="A wave whose position follows the arrow's hidden direction"></canvas>
           </div>
           <div class="grow stack" style="flex:1 1 200px">
             <div class="ctrl"><label for="phSl">Hidden direction <span class="v" id="phV"></span></label><input type="range" id="phSl" min="0" max="360" value="60" step="1"></div>
-            <div class="bigpct" id="phPct">50%<small>probability of reading 0, unchanged</small></div>
+            <div class="bigpct" id="phPct">50%<small>Probability of reading 0, unchanged</small></div>
           </div>
         </div>
       </div>
       <div class="bfoot"><b>Two names, one thing.</b> Hidden direction of the arrow, or phase of the wave. From here on we use the word phase.</div>
     </div>
-    <p class="takeaway">The hidden direction of a qubit's arrow is its phase, and phases decide whether two waves add or cancel.</p>
+    <p class="takeaway">The hidden direction of a qubit’s arrow is its phase, and phases decide whether two waves add or cancel.</p>
   </div></div>
 </section>
 
@@ -168,11 +168,11 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Tip sideways to split the arrow onto two roads. Add a phase on one road. Tip sideways again to rejoin. The waves from the two roads add or cancel at the detectors.</p>
-      <div class="eq">probability of detector 0<br>&nbsp;&nbsp;= (1 + cos(delay)) / 2<span class="eqn">(2.1)</span></div>
+      <div class="eq">probability of detector 0<br>  = (1 + cos(delay)) / 2<span class="eqn">(2.1)</span></div>
       <p>Slide the delay. At zero delay the roads rejoin in step and detector 0 fires every time. At 180 degrees they rejoin out of step and detector 1 fires every time. The delay never changed the probabilities while the qubit was on the road. It only changed what happened at the rejoin. This is the whole trick, and every quantum algorithm uses it.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The fork in the road</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  The fork in the road</div>
       <div class="bbody">
         <div class="cvwrap"><canvas id="mzCanvas" width="760" height="230" aria-label="A qubit split onto two roads, a delay on one road, and two detectors where they rejoin"></canvas></div>
         <div class="row" style="margin-top:14px;align-items:center">
@@ -192,7 +192,7 @@
       <div class="wh"><b>Example 2.2</b> Choosing the delay</div>
       <div class="wq"><p>What delay on the upper road makes detector 0 fire one time in four? What happens at that delay if you block the lower road?</p></div>
       <ol class="steps">
-        <li>Eq. (2.1) says (1 + cos(delay))/2 = 0.25, so 1 + cos(delay) = 0.5 and cos(delay) = <b>−0.5</b>.</li>
+        <li>Eq. (2.1) says (1 + cos(delay))/2 = 0.25, so 1 + cos(delay) = 0.5 and cos(delay) = <b>−0.5</b>.</li>
         <li>The angle whose cosine is −0.5 is <b>120°</b>. A delay of 240° works too, since it has the same cosine.</li>
         <li>With the lower road blocked nothing can cancel. The qubits that get through go to each detector <b>half</b> the time, whatever the delay.</li>
       </ol>
@@ -214,11 +214,11 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">Probability = score × score. A negative score is just as likely as a positive one, but negative and positive scores can cancel.</p>
+      <p class="msg">Probability = score × score. A negative score is just as likely as a positive one, but negative and positive scores can cancel.</p>
       <p>Each possible pattern gets a number called its <dfn id="d-score">score</dfn>, which physicists call its amplitude. Below are four scores, one per pattern. Drag them. The probabilities update, and they always add to 100 percent, so the figure keeps the scores in balance for you. Notice that a score of −0.5 gives the same probability as +0.5. Now read the next section, where a negative score is made to cancel a positive one on purpose.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Four patterns, four scores</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Four patterns, four scores</div>
       <div class="bbody">
         <div class="row" style="align-items:flex-start">
           <div class="cvwrap grow" style="flex:1 1 380px">
@@ -240,15 +240,15 @@
       <div class="wh"><b>Example 2.3</b> Two roads, opposite scores</div>
       <div class="wq"><p>A pattern can be reached by two roads. One road gives it a score of +0.5, and the other a score of −0.5. What is the probability of reading that pattern? What would it be if the probabilities from the two roads simply added?</p></div>
       <ol class="steps">
-        <li>Scores from the two roads add, so the total score is 0.5 + (−0.5) = <b>0</b>.</li>
-        <li>Probability = score × score = 0 × 0 = <b>0</b>. The pattern never shows up.</li>
-        <li>Each road alone would give 0.5 × 0.5 = 0.25. Adding probabilities would give 0.25 + 0.25 = <b>0.5</b>.</li>
+        <li>Scores from the two roads add, so the total score is 0.5 + (−0.5) = <b>0</b>.</li>
+        <li>Probability = score × score = 0 × 0 = <b>0</b>. The pattern never shows up.</li>
+        <li>Each road alone would give 0.5 × 0.5 = 0.25. Adding probabilities would give 0.25 + 0.25 = <b>0.5</b>.</li>
         <li>This is detector 0 in section 2.3 at a delay of 180°. Each road gives it a score of 0.5, and the delay turns one of them into −0.5.</li>
       </ol>
       <p class="wa">0 when the scores add, against 0.5 if the probabilities added.</p>
     </div>
     <div class="quiz" data-q="q3"></div>
-    <p class="takeaway">Each pattern's probability is its score times itself, and scores can cancel where probabilities cannot.</p>
+    <p class="takeaway">Each pattern’s probability is its score times itself, and scores can cancel where probabilities cannot.</p>
   </div></div>
 </section>
 
@@ -264,10 +264,10 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Give every box the same score. Flip the sign of the prize box. Flip every score about the average. The prize box ends up with all of the probability.</p>
-      <p>You are not allowed to see which box has the prize. You are only allowed to ask a machine one question, and the machine answers by flipping the sign of the prize box's score. That sounds useless, since a sign flip does not change any probability. Then the "flip about the average" move turns the one negative score into the only score left. Step through it and watch the bars.</p>
+      <p>You are not allowed to see which box has the prize. You are only allowed to ask a machine one question, and the machine answers by flipping the sign of the prize box’s score. That sounds useless, since a sign flip does not change any probability. Then the “flip about the average” move turns the one negative score into the only score left. Step through it and watch the bars.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The four-box search</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  The four-box search</div>
       <div class="bbody">
         <div class="row" style="align-items:flex-start">
           <div class="cvwrap grow" style="flex:1 1 400px">
@@ -282,21 +282,21 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>What "flip about the average" means.</b> Work out the average of the four scores. Every score is moved to the other side of that average by the same distance it was from it. Three scores that were slightly above the average land on zero. The one that was far below lands far above. Try it with numbers. The average of 0.5, 0.5, −0.5 and 0.5 is 0.25.</div>
+      <div class="bfoot"><b>What “flip about the average” means.</b> Work out the average of the four scores. Every score is moved to the other side of that average by the same distance it was from it. Three scores that were slightly above the average land on zero. The one that was far below lands far above. Try it with numbers. The average of 0.5, 0.5, −0.5 and 0.5 is 0.25.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 2.4</b> Eight boxes</div>
       <div class="wq"><p>Use the score trick of this section with eight boxes instead of four. What is the probability of finding the prize after one round of the two moves?</p></div>
       <ol class="steps">
-        <li>The eight scores start equal, and their squares add to 1. So 8 × s × s = 1, which gives s × s = 1/8 and s ≈ <b>0.354</b>.</li>
-        <li>The machine flips the prize box to −s. The average of the eight scores is (7s − s)/8 = 6s/8 = <b>0.75s</b>.</li>
-        <li>Flipping about the average moves each score to the other side by the same distance. An empty box is 0.25s above the average, so it lands at 0.75s − 0.25s = <b>0.5s</b>. The prize box is 1.75s below the average, so it lands at 0.75s + 1.75s = <b>2.5s</b>.</li>
-        <li>The probability of the prize is 2.5s × 2.5s = 6.25 × 1/8 ≈ <b>0.78</b>. The seven empty boxes share the other 0.22.</li>
-        <li>A second round raises the prize to about 0.95. The number of rounds needed grows like √N for N boxes, so a million boxes need about 800 rounds instead of up to a million looks.</li>
+        <li>The eight scores start equal, and their squares add to 1. So 8 × <var>s</var> × <var>s</var> = 1, which gives <var>s</var> × <var>s</var> = 1/8 and <var>s</var> ≈ <b>0.354</b>.</li>
+        <li>The machine flips the prize box to −<var>s</var>. The average of the eight scores is (7s − <var>s</var>)/8 = 6s/8 = <b>0.75s</b>.</li>
+        <li>Flipping about the average moves each score to the other side by the same distance. An empty box is 0.25s above the average, so it lands at 0.75s − 0.25<var>s</var> = <b>0.5s</b>. The prize box is 1.75s below the average, so it lands at 0.75s + 1.75<var>s</var> = <b>2.5s</b>.</li>
+        <li>The probability of the prize is 2.5<var>s</var> × 2.5<var>s</var> = 6.25 × 1/8 ≈ <b>0.78</b>. The seven empty boxes share the other 0.22.</li>
+        <li>A second round raises the prize to about 0.95. The number of rounds needed grows like √<var>N</var> for <var>N</var> boxes, so a million boxes need about 800 rounds instead of up to a million looks.</li>
       </ol>
       <p class="wa">About 78 percent after one round, and about 95 percent after two.</p>
     </div>
-    <aside class="history"><div class="yr">1996</div><div><div class="lab">From the history of physics</div><p>Lov Grover, a physicist at Bell Labs, published the search method of this section in 1996. For a list with no order to it, no ordinary computer can do better than checking items one at a time, so the speedup of Grover's method can be proven.</p></div></aside>
+    <aside class="history"><div class="yr">1996</div><div><div class="lab">From the history of physics</div><p>Lov Grover, a physicist at Bell Labs, published the search method of this section in 1996. For a list with no order to it, no ordinary computer can do better than checking items one at a time, so the speedup of Grover’s method can be proven.</p></div></aside>
     <div class="quiz" data-q="q4"></div>
     <p class="takeaway">A sign flip and a flip about the average move the probability onto the prize box.</p>
   </div></div>
@@ -323,12 +323,12 @@
       <p><b>The hard part is keeping the scores.</b> Every score in this chapter lives in the hidden direction of an arrow, and hidden directions get scrambled by every stray field that reaches the qubit. Real quantum computers today keep their scores for a fraction of a second, which is why they hold only a few hundred to a few thousand qubits and make mistakes. In chapter 3 we turn the same fragility around and make a qubit a superb sensor.</p>
     </div>
     <div class="home">
-      <div class="hh"><b>Try this at home</b> &nbsp;hear two waves cancel</div>
+      <div class="hh"><b>Try this at home</b>  hear two waves cancel</div>
       <div class="hb">
         <div><h5>You need</h5><ul><li>Two phones, or a phone and a laptop</li><li>A tone generator app or website playing a steady note, about 400 Hz</li><li>A quiet room</li></ul></div>
         <div>
           <h5>Steps</h5>
-          <ol><li>Play the same steady tone on both devices at the same volume. Put them about a meter apart on a table.</li><li>Walk slowly along a line between them, keeping one ear at table height.</li><li>You will hear the tone get loud, then quiet, then loud again every 40 centimeters or so. The quiet spots are where the two waves arrive out of step and cancel.</li><li>Turn off one device. The quiet spots vanish. That is the "block one road" experiment from section 2.3.</li></ol>
+          <ol><li>Play the same steady tone on both devices at the same volume. Put them about a meter apart on a table.</li><li>Walk slowly along a line between them, keeping one ear at table height.</li><li>You will hear the tone get loud, then quiet, then loud again every 40 centimeters or so. The quiet spots are where the two waves arrive out of step and cancel.</li><li>Turn off one device. The quiet spots vanish. That is the “block one road” experiment from section 2.3.</li></ol>
         </div>
         <div class="why"><b>Why this one.</b> It is the fork in the road, done with sound. Two sources, one listener, and a delay set by the difference in distance. The quiet spots are the detector-1 outcomes.</div>
       </div>
@@ -348,7 +348,7 @@
     <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
     <dl class="glossary" id="glossary">
       <dt>interference</dt><dd>Adding amplitudes, or waves, that can have different signs or phases, so that they can reinforce or cancel. <a href="#d-interference">section 2.1</a></dd>
-      <dt>phase (of a qubit's arrow)</dt><dd>The direction a qubit's arrow points around the vertical axis, an angle from 0° to 360°. A 0-or-1 measurement cannot see it, and it says where in its cycle the qubit's wave is. <a href="#d-phase-arrow">section 2.2</a></dd>
+      <dt>phase (of a qubit’s arrow)</dt><dd>The direction a qubit’s arrow points around the vertical axis, an angle from 0° to 360°. A 0-or-1 measurement cannot see it, and it says where in its cycle the qubit’s wave is. <a href="#d-phase-arrow">section 2.2</a></dd>
       <dt>score</dt><dd>The number a quantum computer gives each possible pattern. Score × score is the probability, and a score can be negative. Physicists call it the amplitude. <a href="#d-score">section 2.4</a></dd>
     </dl>
   </div></div>
@@ -371,6 +371,7 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="hs2"></script>
+<script src="assets/quantum-text.js" data-symbols="N"></script>
 <script>
 (function(){
 "use strict";
@@ -417,14 +418,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -478,7 +471,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -572,7 +565,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -585,7 +578,7 @@ function Sphere(cv,opt){
     if(S.second){arrow([0,0,0],S.second.r,S.second.c||C("phase"),b,2.6);
       if(S.second.label){tag(S.second.r.map(v=>v*1.18),S.second.label,S.second.c||C("phase"),b);}}
     if(S.mainLabel){tag(rv.map(v=>v*1.18),S.mainLabel,rv[2]>=0?C("zero"):C("one"),b);}
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -627,7 +620,7 @@ function frame(g,cv,m){
   return {l:m.l,r:cv._w-m.r,t:m.t,b:cv._h-m.b,w:cv._w-m.l-m.r,h:cv._h-m.t-m.b};
 }
 function axisText(g,txt,x,y,align,base,col,size){
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -669,7 +662,7 @@ function drawDial(g,cv,o){
   }
   /* labels */
   if(o.labels){
-    mono(g,11,500);g.textAlign="center";g.textBaseline="middle";
+    labelFont(g,11,500);g.textAlign="center";g.textBaseline="middle";
     const L=o.labels, r=d.R*1.22;
     if(L.t){g.fillStyle=L.tc||C("zero");const p=dialPt(d,0,r);g.fillText(L.t,p.x,p.y);}
     if(L.b){g.fillStyle=L.bc||C("one");const p=dialPt(d,180,r);g.fillText(L.b,p.x,p.y);}
@@ -684,11 +677,11 @@ function drawDial(g,cv,o){
     g.strokeStyle=col;g.lineWidth=p.w||2.6;g.lineCap="round";
     g.beginPath();g.moveTo(d.cx,d.cy);g.lineTo(tip.x,tip.y);g.stroke();g.lineCap="butt";
     g.fillStyle=col;g.beginPath();g.arc(tip.x,tip.y,4.2,0,7);g.fill();
-    if(p.label){mono(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
+    if(p.label){labelFont(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
       const q=dialPt(d,p.a,d.R*1.13);g.fillText(p.label,q.x,q.y);}
   });
   g.fillStyle=C("ink");g.beginPath();g.arc(d.cx,d.cy,3.2,0,7);g.fill();
-  if(o.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
+  if(o.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
 }
 function dialClick(cv,fn){
   const d=()=>dialGeom(cv);
@@ -809,7 +802,7 @@ function quizEngine(QUIZ,KEY){
     const done=QUIZ.filter(Q=>st(Q.id).done).length, first=QUIZ.filter(Q=>st(Q.id).done&&st(Q.id).first).length;
     el.className="verdict "+(done===QUIZ.length?"good":"");
     el.innerHTML="<b>Your quick checks.</b> "+done+" of "+QUIZ.length+" answered correctly"+(done?", "+first+" on the first try":"")+"."+
-      (done<QUIZ.length?" The unanswered ones are back in sections "+QUIZ.filter(Q=>!st(Q.id).done).map(Q=>Q.sec).join(", ")+".":" Every section's question is done.")+
+      (done<QUIZ.length?" The unanswered ones are back in sections "+QUIZ.filter(Q=>!st(Q.id).done).map(Q=>Q.sec).join(", ")+".":" Every section’s question is done.")+
       ' <button class="btn ghost" id="quizReset" style="margin-left:8px">Reset</button>';
     const r=document.getElementById("quizReset");
     if(r)r.onclick=()=>{state={};save();QUIZ.forEach(Q=>{const m=document.querySelector('.quiz[data-q="'+Q.id+'"]');if(m)render(Q,m);});tally();};
@@ -851,7 +844,7 @@ function drawWaves(g,cv,phDeg,o){
   const cv=document.getElementById("heroWave"),g=setup(cv),cap=document.getElementById("heroCap");
   let t=0;
   function draw(){const ph=(180-180*Math.cos(t*0.35));const s=drawWaves(g,cv,Math.round(ph),{top:18});
-    cap.textContent=s>1.7?"in step: the waves add":s<0.3?"out of step: the waves cancel":"two waves, adding and cancelling";}
+    cap.textContent=s>1.7?"In step: the waves add":s<0.3?"Out of step: the waves cancel":"Two waves, adding and cancelling";}
   if(REDUCED){t=4;draw();return;}
   (function loop(){t+=1/60;draw();requestAnimationFrame(loop);})();
 })();
@@ -862,7 +855,7 @@ function drawWaves(g,cv,phDeg,o){
   const pp=document.getElementById("wvPresets");
   [["in step",0],["quarter",90],["half, cancel",180],["three quarters",270]].forEach(p=>{const b=document.createElement("button");b.className="btn gate";b.textContent=p[0];b.onclick=()=>{sl.value=p[1];upd();};pp.appendChild(b);});
   function upd(){const ph=+sl.value,s=drawWaves(g,cv,ph,{});document.getElementById("wvPhV").textContent=ph+"°";
-    document.getElementById("wvPct").innerHTML=s.toFixed(2)+"<small>"+(s<0.05?"the sum is a flat line":s>1.95?"twice as tall: fully in step":"height of the sum, where 2 is the most")+"</small>";}
+    document.getElementById("wvPct").innerHTML=s.toFixed(2)+"<small>"+(s<0.05?"The sum is a flat line":s>1.95?"Twice as tall: fully in step":"Height of the sum, where 2 is the most")+"</small>";}
   sl.oninput=upd;redraws.push(upd);upd();
 })();
 
@@ -893,24 +886,24 @@ function drawWaves(g,cv,phDeg,o){
     line(g,x0,(yU+yL)/2,xF,(yU+yL)/2,C("rule-strong"),2);
     axisText(g,"qubit in",x0,(yU+yL)/2-14,"left","middle",C("muted"),9.5);
     function tipbox(x,label){g.fillStyle=C("surface");g.strokeStyle=C("ink-2");g.lineWidth=1.3;rr(g,x-16,yU-14,32,(yL-yU)+28,4);g.fill();g.stroke();
-      mono(g,9.5,600);g.fillStyle=C("ink");g.textAlign="center";g.textBaseline="middle";g.save();g.translate(x,(yU+yL)/2);g.rotate(-Math.PI/2);g.fillText(label,0,0);g.restore();}
+      labelFont(g,9.5,600);g.fillStyle=C("ink");g.textAlign="center";g.textBaseline="middle";g.save();g.translate(x,(yU+yL)/2);g.rotate(-Math.PI/2);g.fillText(label,0,0);g.restore();}
     tipbox(xF,"tip sideways");tipbox(xJ,"tip sideways");
     [yU,yL].forEach(y=>{line(g,xF+16,(yU+yL)/2,xF+40,y,C("rule-strong"),2);line(g,xF+40,y,xJ-40,y,C("rule-strong"),2);line(g,xJ-40,y,xJ-16,(yU+yL)/2,C("rule-strong"),2);});
     axisText(g,"upper road",310,yU-24,"center","middle",C("faint"),9);axisText(g,"lower road",310,yL+18,"center","middle",C("faint"),9);
     g.fillStyle=C("bench");g.strokeStyle=C("phase");g.lineWidth=1.5;rr(g,270,yU-13,80,26,3);g.fill();g.stroke();
-    mono(g,10.5,500);g.fillStyle=C("phase");g.textAlign="center";g.textBaseline="middle";g.fillText("delay "+ph+"°",310,yU);
+    labelFont(g,10.5,500);g.fillStyle=C("phase");g.textAlign="center";g.textBaseline="middle";g.fillText("delay "+ph+"°",310,yU);
     const P=p0(ph);
     [[yU,P,"detector 0",C("zero")],[yL,1-P,"detector 1",C("one")]].forEach(d=>{
       line(g,xJ+16,(yU+yL)/2,xD-4,d[0],C("rule-strong"),2);
       g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;rr(g,xD,d[0]-11,120,22,3);g.fill();g.stroke();
       g.fillStyle=hex(d[3],0.85);rr(g,xD+1,d[0]-10,118*d[1],20,2);g.fill();
-      mono(g,10,500);g.fillStyle=d[3];g.textAlign="left";g.textBaseline="middle";g.fillText(d[2]+"  "+Math.round(100*d[1])+"%",xD,d[0]-22);});
+      labelFont(g,10,500);g.fillStyle=d[3];g.textAlign="left";g.textBaseline="middle";g.fillText(d[2]+"  "+Math.round(100*d[1])+"%",xD,d[0]-22);});
     /* waves from each road, and their sum */
-    const wy=190;axisText(g,"WAVE FROM THE UPPER ROAD (SHIFTED) + WAVE FROM THE LOWER ROAD = WHAT REACHES DETECTOR 0",40,158,"left","middle",C("faint"),8.4);
+    const wy=190;axisText(g,"Wave from the upper road (shifted) + wave from the lower road = what reaches detector 0",40,158,"left","middle",C("faint"),8.4);
     function w(f,x0,x1,col,wd,dsh){if(dsh)g.setLineDash(dsh);g.strokeStyle=col;g.lineWidth=wd;g.beginPath();for(let i=0;i<=120;i++){const x=x0+(x1-x0)*i/120,y=wy-22*f(2*2*Math.PI*i/120);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.setLineDash([]);}
     w(u=>Math.sin(u+ph*D2R),40,230,C("phase"),1.8);w(u=>Math.sin(u),270,460,C("zero"),1.8);
     w(u=>(Math.sin(u+ph*D2R)+Math.sin(u))/2,500,W-20,C("zero"),2.4);w(u=>Math.sin(u+ph*D2R)/2,500,W-20,C("phase"),1,[2,3]);w(u=>Math.sin(u)/2,500,W-20,C("zero"),1,[2,3]);
-    mono(g,12,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";g.fillText("+",250,wy);g.fillText("=",480,wy);
+    labelFont(g,12,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";g.fillText("+",250,wy);g.fillText("=",480,wy);
   }
   function fringe(ph){
     const A=frame(gf,fr,{l:40,r:14,t:20,b:30});
@@ -920,11 +913,11 @@ function drawWaves(g,cv,phDeg,o){
     curve(d=>p0(d),C("zero"));curve(d=>1-p0(d),C("one"));
     const xm=A.l+A.w*ph/360;gf.setLineDash([3,3]);line(gf,xm,A.t,xm,A.b,C("rule-strong"),1);gf.setLineDash([]);
     [[p0(ph),C("zero")],[1-p0(ph),C("one")]].forEach(d=>{gf.fillStyle=C("bench");gf.beginPath();gf.arc(xm,A.b-A.h*d[0],5.2,0,7);gf.fill();gf.fillStyle=d[1];gf.beginPath();gf.arc(xm,A.b-A.h*d[0],3.6,0,7);gf.fill();});
-    axisText(gf,"PROBABILITY OF EACH DETECTOR VS DELAY",A.l,A.t-10,"left","middle",C("faint"),8.6);
+    axisText(gf,"Probability of each detector vs delay",A.l,A.t-10,"left","middle",C("faint"),8.6);
     axisText(gf,"detector 0",A.l+A.w*340/360,A.b-A.h*p0(340)+13,"center","middle",C("zero"),9);axisText(gf,"detector 1",A.l+A.w*0.5,A.b-A.h*(1-p0(180))+13,"center","middle",C("one"),9);
   }
   function upd(){const ph=+sl.value;document.getElementById("mzPhV").textContent=ph+"°";schematic(ph);fringe(ph);
-    document.getElementById("mzread").innerHTML='<span class="k">probability of detector 0</span>(1 + cos '+ph+'°) / 2 = <span class="z">'+Math.round(100*p0(ph))+'%</span>'+(last!==null?'<br><span class="k">'+last.label+'</span>'+last.text:'');}
+    document.getElementById("mzread").innerHTML='<span class="k">Probability of detector 0</span>(1 + cos '+ph+'°) / 2 = <span class="z">'+Math.round(100*p0(ph))+'%</span>'+(last!==null?'<br><span class="k">'+last.label+'</span>'+last.text:'');}
   document.getElementById("mzLook").onclick=()=>{const d=Math.random()<p0(+sl.value)?0:1;last={label:"one qubit sent",text:"detector <span class='"+(d?"o":"z")+"'>"+d+"</span> fired"};upd();};
   document.getElementById("mzMany").onclick=()=>{let z=0;for(let i=0;i<200;i++)if(Math.random()<p0(+sl.value))z++;last={label:"200 qubits sent",text:"detector 0 fired <span class='z'>"+z+"</span> times, detector 1 fired <span class='o'>"+(200-z)+"</span> times"};upd();};
   document.getElementById("mzSweep").onclick=function(){const btn=this;if(sweep){cancelAnimationFrame(sweep);sweep=null;btn.classList.remove("on");return;}btn.classList.add("on");(function step(){sl.value=(+sl.value+2)%361;last=null;upd();sweep=requestAnimationFrame(step);})();};
@@ -948,10 +941,10 @@ function drawWaves(g,cv,phDeg,o){
       axisText(g,lbl[i],x+w/2,A.b+12,"center","middle",C("ink-2"),10);
       axisText(g,"score "+(v>=0?"+":"")+v.toFixed(2),x+w/2,v>=0?zero-h-9:zero+h+9,"center","middle",C("muted"),9);
       axisText(g,Math.round(100*v*v)+"%",x+w/2,A.t+6,"center","middle",v*v>0.001?C("ink"):C("faint"),9.5);});
-    axisText(g,"SCORES ABOVE OR BELOW ZERO · PROBABILITY = SCORE × SCORE",A.l,A.t-14,"left","middle",C("faint"),8.6);
+    axisText(g,"Scores above or below zero · probability = score × score",A.l,A.t-14,"left","middle",C("faint"),8.6);
     sl.forEach((s,i)=>document.getElementById("sc"+i+"V").textContent=(a[i]>=0?"+":"")+a[i].toFixed(2));
-    document.getElementById("scread").innerHTML='<span class="k">the probabilities add up to</span>'+Math.round(100*a.reduce((s,v)=>s+v*v,0))+'%'+
-      (lastLook!==null?'<br><span class="k">you looked and read</span><span class="z">'+lbl[lastLook]+'</span>':'');
+    document.getElementById("scread").innerHTML='<span class="k">The probabilities add up to</span>'+Math.round(100*a.reduce((s,v)=>s+v*v,0))+'%'+
+      (lastLook!==null?'<br><span class="k">You looked and read</span><span class="z">'+lbl[lastLook]+'</span>':'');
   }
   sl.forEach(s=>s.oninput=()=>{lastLook=null;draw();});
   document.getElementById("scLook").onclick=()=>{const a=scores();let u=Math.random(),c=0;for(let i=0;i<4;i++){c+=a[i]*a[i];if(u<=c){lastLook=i;break;}}if(lastLook===null)lastLook=3;draw();};
@@ -978,10 +971,10 @@ function drawWaves(g,cv,phDeg,o){
       axisText(g,lbl[i]+(isM?" ★":""),x+w/2,A.b+12,"center","middle",isM?C("one"):C("muted"),9.8);
       axisText(g,v.toFixed(2),x+w/2,v>=0?zero-h-9:zero+h+9,"center","middle",C("ink-2"),9);
       if(step===3)axisText(g,Math.round(v*v*100)+"%",x+w/2,A.t+6,"center","middle",isM?C("one"):C("faint"),9.5);});
-    axisText(g,"STEP "+(step+1)+" OF 4 · "+names[step].toUpperCase(),A.l,A.t-12,"left","middle",C("faint"),8.6);
+    axisText(g,"Step "+(step+1)+" of 4 · "+names[step],A.l,A.t-12,"left","middle",C("faint"),8.6);
     const v=document.getElementById("grverdict");v.className="verdict "+(step===3?"good":"");
     v.innerHTML=["<b>Start.</b> Four boxes, four equal scores of 0.5. Every box has a 25% probability.",
-      "<b>Ask the machine once.</b> It flips the sign of the prize box. Every probability is still 25%, since (−0.5)² = 0.25. If you looked now you would learn nothing.",
+      "<b>Ask the machine once.</b> It flips the sign of the prize box. Every probability is still 25%, since (−0.5)² = 0.25. If you looked now you would learn nothing.",
       "<b>Flip about the average.</b> The average was 0.25. The three scores at 0.5 land at 0. The one at −0.5 lands at +1.",
       "<b>Look.</b> The prize box comes up with 100% probability. One question to the machine, and the answer is certain. Opening boxes one at a time takes 2.25 tries on average."][step];
   }
@@ -999,18 +992,18 @@ quizEngine([
    hint:v=>v===50?"50% is the answer for a 90 degree delay, where cos is zero. At 60 degrees cos is 0.5."
           :v===60?"The delay is 60 degrees, but the probability comes from cos(60°), which is 0.5."
           :v===25?"That is the probability of detector 1. The question asks for detector 0."
-          :"Use (1 + cos(delay)) / 2. cos(60°) = 0.5.",
-   sol:"(1 + cos 60°) / 2 = (1 + 0.5) / 2 = <b>75%</b>. Check it on the bench by setting the delay to 60 and read detector 0."},
+          :"Use (1 + cos(delay)) / 2. cos(60°) = 0.5.",
+   sol:"(1 + cos 60°) / 2 = (1 + 0.5) / 2 = <b>75%</b>. Check it on the bench by setting the delay to 60 and read detector 0."},
   {id:"q3",sec:"2.4",type:"mc",q:"A pattern has a score of −0.6. What is the probability of reading that pattern?",
-   opts:[["−60%. A negative probability","There is no such thing as a negative probability. The probability is the score squared, and squares are never negative."],["36%",null],["60%","Close. The probability is the score squared, not the score itself. 0.6 × 0.6 = 0.36."],["0%. Negative scores never come up","A negative score is just as likely as a positive one of the same size. The sign only matters when scores meet and cancel."]],
-   ans:1,sol:"<b>36%.</b> Probability = score × score = (−0.6) × (−0.6) = 0.36. The minus sign disappears when you square. It matters only when this score is added to another score, where a −0.6 can wipe out a +0.6."},
+   opts:[["−60%. A negative probability","There is no such thing as a negative probability. The probability is the score squared, and squares are never negative."],["36%",null],["60%","Close. The probability is the score squared, not the score itself. 0.6 × 0.6 = 0.36."],["0%. Negative scores never come up","A negative score is just as likely as a positive one of the same size. The sign only matters when scores meet and cancel."]],
+   ans:1,sol:"<b>36%.</b> Probability = score × score = (−0.6) × (−0.6) = 0.36. The minus sign disappears when you square. It matters only when this score is added to another score, where a −0.6 can wipe out a +0.6."},
   {id:"q4",sec:"2.5",type:"num",unit:"tries",q:"Four boxes, one prize. Using the score trick, how many questions to the machine does it take to find the prize for certain?",
    ok:v=>v===1,
    hint:v=>v===4?"That is checking every box. The score trick does better than that."
           :v===2?"Two tries is roughly the classical average. The bench needed fewer."
           :v>=3?"Fewer. Step through the bench and count how many times the machine was asked."
           :"Count the steps on the bench where the machine flips a sign.",
-   sol:"<b>One.</b> The machine flips the prize box's sign once. The flip about the average then moves all of the probability onto that box. Opening boxes one at a time takes 2.25 tries on average, since you might open one, two, or three wrong boxes first."}
+   sol:"<b>One.</b> The machine flips the prize box’s sign once. The flip about the average then moves all of the probability onto that box. Opening boxes one at a time takes 2.25 tries on average, since you might open one, two, or three wrong boxes first."}
 ],"hs2-quiz-v1");
 
 tocBuild();

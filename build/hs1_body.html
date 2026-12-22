@@ -25,7 +25,7 @@
   <div class="herofig">
     <div class="cvwrap">
       <canvas id="heroSphere" width="330" height="330" aria-label="An arrow on a sphere, slowly turning"></canvas>
-      <div class="herohint">this is a qubit · drag to look around</div>
+      <div class="herohint">This is a qubit · drag to look around</div>
     </div>
   </div>
 </header>
@@ -146,15 +146,15 @@
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="arSphere" width="270" height="270" aria-label="The qubit arrow on a sphere"></canvas>
-            <div class="cvcap">drag to look around</div>
+            <div class="cvcap">Drag to look around</div>
           </div>
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="arRuler" width="110" height="270" aria-label="A ruler from minus one to plus one showing the height of the arrow tip"></canvas>
-            <div class="cvcap">height of the tip</div>
+            <div class="cvcap">Height of the tip</div>
           </div>
           <div class="grow stack" style="flex:1 1 240px">
             <div class="ctrl"><label for="arTh">Tilt from straight up <span class="v" id="arThV"></span></label><input type="range" id="arTh" min="0" max="180" value="50" step="1"></div>
-            <div class="bigpct" id="arPct">75%<small>probability of reading 0</small></div>
+            <div class="bigpct" id="arPct">75%<small>Probability of reading 0</small></div>
             <div class="pbar" id="arbars"></div>
             <div class="btnrow" id="arPresets"></div>
           </div>
@@ -199,7 +199,7 @@
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="lkSphere" width="270" height="270" aria-label="The qubit arrow, which snaps to a pole when looked at"></canvas>
-            <div class="cvcap" id="lkCap">prepared, not yet looked at</div>
+            <div class="cvcap" id="lkCap">Prepared, not yet looked at</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
             <div class="ctrl"><label for="lkTh">Tilt to prepare <span class="v" id="lkThV"></span></label><input type="range" id="lkTh" min="0" max="180" value="70" step="1"></div>
@@ -251,7 +251,7 @@
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="gtSphere" width="290" height="290" aria-label="The qubit arrow being rotated by gates"></canvas>
-            <div class="cvcap">the dashed line is the axis of the turn</div>
+            <div class="cvcap">The dashed line is the axis of the turn</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
             <div class="stepper">
@@ -261,7 +261,7 @@
             </div>
             <div class="btnrow"><button class="btn ghost" id="gtUndo">Undo</button><button class="btn ghost" id="gtReset">Back to 0</button><button class="btn" id="gtLook">Look</button></div>
             <div class="circ" id="gtCirc"></div>
-            <div class="bigpct" id="gtPct">100%<small>probability of reading 0</small></div>
+            <div class="bigpct" id="gtPct">100%<small>Probability of reading 0</small></div>
           </div>
         </div>
       </div>
@@ -303,13 +303,13 @@
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="hdSphere" width="290" height="290" aria-label="Two arrows with the same height but different hidden direction"></canvas>
-            <div class="cvcap" id="hdCap">both arrows flat, before the tip · drag to look around</div>
+            <div class="cvcap" id="hdCap">Both arrows flat, before the tip · drag to look around</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
             <div class="ctrl"><label for="hdPh">Hidden direction of the second arrow <span class="v" id="hdPhV"></span></label><input type="range" id="hdPh" min="0" max="360" value="180" step="1"></div>
             <div class="row" style="gap:18px">
-              <div class="bigpct" id="hdA">50%<small>arrow A reads 0</small></div>
-              <div class="bigpct" id="hdB">50%<small>arrow B reads 0</small></div>
+              <div class="bigpct" id="hdA">50%<small>Arrow A reads 0</small></div>
+              <div class="bigpct" id="hdB">50%<small>Arrow B reads 0</small></div>
             </div>
             <button class="btn big" id="hdTip">Tip both sideways, then look</button>
             <button class="btn ghost" id="hdLook" hidden>Look at both</button>

@@ -10,7 +10,7 @@
 <title>How Many Bits Fit in a Qubit?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
 <link rel="stylesheet" href="assets/quantum-firstyear.css">
@@ -31,7 +31,7 @@
   <div class="topin">
     <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
     <div class="qnav-panel" id="qnav-panel" hidden></div>
-    <div class="brand"><b>How Many Bits Fit in a Qubit?</b> &nbsp;/&nbsp; chapter 6 of 14</div>
+    <div class="brand"><b>How Many Bits Fit in a Qubit?</b>  /  chapter 6 of 14</div>
     <nav class="tocbar" id="toc" aria-label="Sections"></nav>
   </div>
 </div>
@@ -58,9 +58,9 @@
     <div class="goals">
       <h4>What you need to know</h4>
       <ol>
-        <li><b>Binary.</b> You know that <span class="inl">n</span> bits can hold <span class="inl">2<sup>n</sup></span> patterns, and you have seen a truth table.</li>
+        <li><b>Binary.</b> You know that <span class="inl"><var>n</var></span> bits can hold <span class="inl">2<sup><var>n</var></sup></span> patterns, and you have seen a truth table.</li>
         <li><b>A measurement returns one bit.</b> Whatever a qubit is doing, when you look at it you get a 0 or a 1. Nothing in between.</li>
-        <li><b>One rule for the probabilities.</b> A qubit pointing at angle <span class="inl">&theta;</span> on its dial gives 0 with probability <span class="inl">cos<sup>2</sup>(&theta;/2)</span>. We derived it in section 4.8.</li>
+        <li><b>One rule for the probabilities.</b> A qubit pointing at angle <span class="inl"><var>θ</var></span> on its dial gives 0 with probability <span class="inl">cos<sup>2</sup>(<var>θ</var>/2)</span>. We derived it in section 4.8.</li>
       </ol>
     </div>
   </div>
@@ -83,11 +83,11 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">n switches hold 2<sup>n</sup> patterns, and that is n bits. Not more, not less.</p>
+      <p class="msg"><var>n</var> switches hold 2<sup><var>n</var></sup> patterns, and that is <var>n</var> bits. Not more, not less.</p>
       <p>Flip the switches. The <dfn id="d-register">register</dfn> below, the row of switches read together, shows the pattern and the number it stands for. A gate is a rule for turning one pattern into another. <span class="inl">NOT</span> flips a switch. <span class="inl">XOR</span> compares two.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A four-switch register</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  A four-switch register</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="toggles" id="reg"></div>
@@ -100,7 +100,7 @@
       </div>
       <div class="bfoot"><b>Keep this number in mind.</b> Four switches, four bits. When we get to four qubits, the description will need thirty numbers and the readout will still be four bits. The gap between those two counts is the subject of this chapter.</div>
     </div>
-    <p class="takeaway">A register of n bits holds one of 2<sup>n</sup> patterns, which is n bits of information.</p>
+    <p class="takeaway">A register of <var>n</var> bits holds one of 2<sup><var>n</var></sup> patterns, which is <var>n</var> bits of information.</p>
   </div></div>
 </section>
 
@@ -109,44 +109,44 @@
   <div class="shead">
     <div class="snum">6.2</div>
     <div>
-      <h2>A dial with k positions</h2>
-      <p class="sdek">Why stop at two? A symbol that can sit in any one of k positions carries log<sub>2</sub>k bits. Communications engineers do this every day.</p>
+      <h2>A dial with <var>k</var> positions</h2>
+      <p class="sdek">Why stop at two? A symbol that can sit in any one of <var>k</var> positions carries log<sub>2</sub><var>k</var> bits. Communications engineers do this every day.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">More positions, more bits. The count grows as the logarithm of the number of positions.</p>
-      <p>A switch is a two-position dial. Give the dial four positions and it holds two bits. Sixteen positions, four bits. This is exactly what a <dfn id="d-qam">16-QAM</dfn> symbol does on a Wi-Fi link. Slide k and watch the ticks and the bit count.</p>
+      <p>A switch is a two-position dial. Give the dial four positions and it holds two bits. Sixteen positions, four bits. This is exactly what a <dfn id="d-qam">16-QAM</dfn> symbol does on a Wi-Fi link. Slide <var>k</var> and watch the ticks and the bit count.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The k-position dial</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  The <var>k</var>-position dial</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="kDial" width="260" height="260" aria-label="A dial with k tick marks and a pointer snapped to one of them"></canvas>
-            <div class="cvcap">click the dial to move the pointer</div>
+            <div class="cvcap">Click the dial to move the pointer</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
-            <div class="ctrl"><label for="kSl">Positions k <span class="v" id="kV"></span></label><input type="range" id="kSl" min="0" max="9" value="2" step="1"></div>
+            <div class="ctrl"><label for="kSl">Positions <var>k</var> <span class="v" id="kV"></span></label><input type="range" id="kSl" min="0" max="9" value="2" step="1"></div>
             <div class="bigread" id="kread"></div>
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>The rule.</b> Bits per symbol = log<sub>2</sub>(positions). Doubling the positions adds exactly one bit. Going from 2 to 1024 positions adds only nine.</div>
+      <div class="bfoot"><b>The rule.</b> Bits per symbol = log<sub>2</sub>(positions). Doubling the positions adds exactly one bit. Going from 2 to 1024 positions adds only nine.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 6.1</b> Twice the bits</div>
       <div class="wq"><p>A Wi-Fi link switches from 16-QAM to 256-QAM. How many bits does each symbol carry before and after? How many times more positions did it take to double the bits?</p></div>
       <ol class="steps">
-        <li>16-QAM has 16 positions, and log<sub>2</sub>16 = <b>4</b> bits, since 2<sup>4</sup> = 16.</li>
-        <li>256-QAM has 256 positions, and log<sub>2</sub>256 = <b>8</b> bits, since 2<sup>8</sup> = 256.</li>
-        <li>Twice the bits took 256/16 = <b>16 times</b> the positions. Doubling the bits squares the number of positions, and the positions must sit closer together, which section 6.3 shows is limited by noise.</li>
+        <li>16-QAM has 16 positions, and log<sub>2</sub>16 = <b>4</b> bits, since 2<sup>4</sup> = 16.</li>
+        <li>256-QAM has 256 positions, and log<sub>2</sub>256 = <b>8</b> bits, since 2<sup>8</sup> = 256.</li>
+        <li>Twice the bits took 256/16 = <b>16 times</b> the positions. Doubling the bits squares the number of positions, and the positions must sit closer together, which section 6.3 shows is limited by noise.</li>
       </ol>
       <p class="wa">4 bits and 8 bits. Doubling the bits took 16 times the positions.</p>
     </div>
     <div class="quiz" data-q="q1"></div>
-    <div class="home"><div class="hh"><b>Try this with friends</b> &nbsp;twenty questions with numbers</div><div class="hb"><div><h5>You need</h5><ul><li>A friend</li><li>Paper and a pen</li></ul></div><div><h5>Steps</h5><ol><li>Your friend picks a whole number from 1 to 1000 and writes it down.</li><li>Find it with yes-or-no questions only. Each time, ask whether the number is above the middle of the range that is left. Is it above 500? Then, is it above 750? And so on.</li><li>Count the questions. Play five rounds, then try a number from 1 to a million.</li></ol></div><div class="why"><b>What you should find.</b> You never need more than 10 questions for 1000, since each answer halves the range and 2<sup>10</sup> = 1024. A million needs 20, since 2<sup>20</sup> is just over a million. Each answer is one bit, and the bits needed grow as log<sub>2</sub> of the number of possibilities, the rule of this section. A qubit is like a friend who answers only one question, as the analogy in section 6.5 says.</div></div></div>
-    <p class="takeaway">A dial with k positions holds log<sub>2</sub>k bits, so each extra bit doubles the positions.</p>
+    <div class="home"><div class="hh"><b>Try this with friends</b>  twenty questions with numbers</div><div class="hb"><div><h5>You need</h5><ul><li>A friend</li><li>Paper and a pen</li></ul></div><div><h5>Steps</h5><ol><li>Your friend picks a whole number from 1 to 1000 and writes it down.</li><li>Find it with yes-or-no questions only. Each time, ask whether the number is above the middle of the range that is left. Is it above 500? Then, is it above 750? And so on.</li><li>Count the questions. Play five rounds, then try a number from 1 to a million.</li></ol></div><div class="why"><b>What you should find.</b> You never need more than 10 questions for 1000, since each answer halves the range and 2<sup>10</sup> = 1024. A million needs 20, since 2<sup>20</sup> is just over a million. Each answer is one bit, and the bits needed grow as log<sub>2</sub> of the number of possibilities, the rule of this section. A qubit is like a friend who answers only one question, as the analogy in section 6.5 says.</div></div></div>
+    <p class="takeaway">A dial with <var>k</var> positions holds log<sub>2</sub><var>k</var> bits, so each extra bit doubles the positions.</p>
   </div></div>
 </section>
 
@@ -155,25 +155,25 @@
   <div class="shead">
     <div class="snum">6.3</div>
     <div>
-      <h2>Let k go to infinity. The analog dial.</h2>
+      <h2>Let <var>k</var> go to infinity. The analog dial.</h2>
       <p class="sdek">A pointer that can rest anywhere on the circle has infinitely many positions. It does not hold infinitely many bits, and the reason is one every engineer already knows.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">A dial holds only as many bits as you can read back. Noise sets that number, not the dial.</p>
-      <p>Every real pointer wobbles. If the reader cannot tell positions apart that are closer than some angle <span class="inl">&delta;</span>, then the dial has only <span class="inl">360&deg;/&delta;</span> usable positions, and holds <span class="inl">log<sub>2</sub>(360&deg;/&delta;)</span> bits. Turn up the noise and watch the bit count fall. This is Shannon's capacity idea in its simplest form.</p>
+      <p>Every real pointer wobbles. If the reader cannot tell positions apart that are closer than some angle <span class="inl"><var>δ</var></span>, then the dial has only <span class="inl">360&deg;/<var>δ</var></span> usable positions, and holds <span class="inl">log<sub>2</sub>(360&deg;/<var>δ</var>)</span> bits. Turn up the noise and watch the bit count fall. This is Shannon’s capacity idea in its simplest form.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The analog dial with noise</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  The analog dial with noise</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="aDial" width="260" height="260" aria-label="An analog dial whose pointer is blurred by noise, with the usable positions marked"></canvas>
-            <div class="cvcap">click the dial to move the pointer</div>
+            <div class="cvcap">Click the dial to move the pointer</div>
           </div>
           <div class="grow stack" style="flex:1 1 260px">
-            <div class="ctrl"><label for="nzSl">Reader noise &delta; <span class="v" id="nzV"></span></label><input type="range" id="nzSl" min="3" max="90" value="20" step="1"></div>
+            <div class="ctrl"><label for="nzSl">Reader noise <var>δ</var> <span class="v" id="nzV"></span></label><input type="range" id="nzSl" min="3" max="90" value="20" step="1"></div>
             <div class="bigread" id="aread"></div>
           </div>
         </div>
@@ -182,16 +182,16 @@
     </div>
     <div class="worked">
       <div class="wh"><b>Example 6.2</b> How quiet for ten bits?</div>
-      <div class="wq"><p>A reader can tell apart pointer angles 1° apart. How many bits does the dial hold? How small must δ be for the dial to hold 10 bits?</p></div>
+      <div class="wq"><p>A reader can tell apart pointer angles 1° apart. How many bits does the dial hold? How small must <var>δ</var> be for the dial to hold 10 bits?</p></div>
       <ol class="steps">
-        <li>Usable positions = 360°/1° = 360, and log<sub>2</sub>360 = <b>8.49</b>. The dial holds 8 whole bits, which use 256 of the 360 positions.</li>
+        <li>Usable positions = 360°/1° = 360, and log<sub>2</sub>360 = <b>8.49</b>. The dial holds 8 whole bits, which use 256 of the 360 positions.</li>
         <li>Ten bits need 2<sup>10</sup> = 1024 positions.</li>
-        <li>So 360°/δ = 1024, which gives δ = 360°/1024 = <b>0.35°</b>. Each extra bit halves the noise the reader can allow.</li>
+        <li>So 360°/<var>δ</var> = 1024, which gives <var>δ</var> = 360°/1024 = <b>0.35°</b>. Each extra bit halves the noise the reader can allow.</li>
       </ol>
-      <p class="wa">8 bits at δ = 1°. Ten bits need δ of about 0.35°.</p>
+      <p class="wa">8 bits at <var>δ</var> = 1°. Ten bits need <var>δ</var> of about 0.35°.</p>
     </div>
     <div class="quiz" data-q="q2"></div>
-    <p class="takeaway">Noise limits a real dial to 360°/δ usable positions, so what a dial holds is what can be read back.</p>
+    <p class="takeaway">Noise limits a real dial to 360°/<var>δ</var> usable positions, so what a dial holds is what can be read back.</p>
   </div></div>
 </section>
 
@@ -207,21 +207,21 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">The pointer can be anywhere. The reading is always a single 0 or 1.</p>
-      <p>Twelve o'clock is <span class="inl">|0&#10217;</span>. Six o'clock is <span class="inl">|1&#10217;</span>. Everything in between is a <dfn id="d-superposition">superposition</dfn>, and the label means nothing more than "the pointer is there". When you measure, you do not get the angle. You get one bit, with the probabilities set by the angle.</p>
-      <div class="eq">P(0) = cos<sup>2</sup>(&theta;/2)<span class="c">&nbsp;&nbsp;&nbsp;</span>P(1) = sin<sup>2</sup>(&theta;/2)<span class="eqn">(6.1)</span></div>
+      <p>Twelve o’clock is <span class="inl">|0⟩</span>. Six o’clock is <span class="inl">|1⟩</span>. Everything in between is a <dfn id="d-superposition">superposition</dfn>, and the label means nothing more than “the pointer is there”. When you measure, you do not get the angle. You get one bit, with the probabilities set by the angle.</p>
+      <div class="eq"><var>P</var>(0) = cos<sup>2</sup>(<var>θ</var>/2)<span class="c">   </span><var>P</var>(1) = sin<sup>2</sup>(<var>θ</var>/2)<span class="eqn">(6.1)</span></div>
       <p>Start discrete. Snap the dial to 2, 4, or 8 positions and measure. Then let it go anywhere. Notice what does not change.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;One qubit, one measurement at a time</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  One qubit, one measurement at a time</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="qDial" width="270" height="270" aria-label="The quantum dial with the qubit pointer"></canvas>
-            <div class="cvcap">click the dial to move the pointer</div>
+            <div class="cvcap">Click the dial to move the pointer</div>
           </div>
           <div class="grow stack" style="flex:1 1 280px">
             <div class="btnrow" id="qsnap"></div>
-            <div class="ctrl"><label for="qSl">Pointer angle &theta; <span class="v" id="qV"></span></label><input type="range" id="qSl" min="0" max="359" value="60" step="1"></div>
+            <div class="ctrl"><label for="qSl">Pointer angle <var>θ</var> <span class="v" id="qV"></span></label><input type="range" id="qSl" min="0" max="359" value="60" step="1"></div>
             <div class="row" style="align-items:center;gap:14px">
               <button class="btn" id="qOnce">Measure once</button>
               <div class="outcome" id="qOut">&middot;</div>
@@ -236,18 +236,18 @@
     </div>
     <div class="worked">
       <div class="wh"><b>Example 6.3</b> Two formulas, one answer</div>
-      <div class="wq"><p>The pointer is at θ = 60°. Find P(0) from Eq. (6.1), and check it against Eq. (1.1) from chapter 1.</p></div>
+      <div class="wq"><p>The pointer is at <var>θ</var> = 60°. Find <var>P</var>(0) from Eq. (6.1), and check it against Eq. (1.1) from chapter 1.</p></div>
       <ol class="steps">
-        <li>Eq. (6.1) gives P(0) = cos<sup>2</sup>(30°) = (0.866)<sup>2</sup> = <b>0.75</b>.</li>
-        <li>Eq. (1.1) uses the height, cos 60° = 0.5, and gives (1 + 0.5)/2 = <b>0.75</b>.</li>
-        <li>They agree at every angle, since the half-angle identity says cos<sup>2</sup>(θ/2) = (1 + cos θ)/2.</li>
-        <li>At θ = 120° both give 0.25, and P(1) = sin<sup>2</sup>(60°) = 0.75.</li>
+        <li>Eq. (6.1) gives <var>P</var>(0) = cos<sup>2</sup>(30°) = (0.866)<sup>2</sup> = <b>0.75</b>.</li>
+        <li>Eq. (1.1) uses the height, cos 60° = 0.5, and gives (1 + 0.5)/2 = <b>0.75</b>.</li>
+        <li>They agree at every angle, since the half-angle identity says cos<sup>2</sup>(<var>θ</var>/2) = (1 + cos <var>θ</var>)/2.</li>
+        <li>At <var>θ</var> = 120° both give 0.25, and <var>P</var>(1) = sin<sup>2</sup>(60°) = 0.75.</li>
       </ol>
-      <p class="wa">P(0) = 0.75 either way.</p>
+      <p class="wa"><var>P</var>(0) = 0.75 either way.</p>
     </div>
     <aside class="real"><div class="pic drawn"><svg viewBox="0 0 340 134" role="img" aria-label="A sender and a receiver linked by single photons, each with its own polarization, and an eavesdropper trying to listen"><line x1="58" y1="80" x2="284" y2="80" style="stroke:var(--rule-strong);stroke-width:3"/><circle cx="92" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="83.0" y1="80.0" x2="101.0" y2="80.0" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="126" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="119.6" y1="86.4" x2="132.4" y2="73.6" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="160" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="160.0" y1="89.0" x2="160.0" y2="71.0" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="194" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="200.4" y1="86.4" x2="187.6" y2="73.6" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="228" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="219.0" y1="80.0" x2="237.0" y2="80.0" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="262" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="262.0" y1="89.0" x2="262.0" y2="71.0" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="36" cy="80" r="22" style="fill:var(--zero-soft);stroke:var(--zero)"/><text x="36" y="85" text-anchor="middle">A</text><circle cx="306" cy="80" r="22" style="fill:var(--zero-soft);stroke:var(--zero)"/><text x="306" y="85" text-anchor="middle">B</text><path d="M150,26 Q176,8 202,26 Q176,44 150,26 Z" style="fill:var(--surface);stroke:var(--one);stroke-width:1.6"/><circle cx="176" cy="26" r="6" style="fill:var(--one)"/><line x1="176" y1="40" x2="176" y2="64" style="stroke:var(--one);stroke-width:1.6;stroke-dasharray:3 3"/><text x="36" y="124" text-anchor="middle">sender</text><text x="306" y="124" text-anchor="middle">receiver</text><text x="214" y="30">listener?</text></svg></div><div class="txt"><div class="lab">In the real world</div><h4>Keys that reveal an eavesdropper</h4><p>Quantum key distribution uses this reading rule to make secret keys. A sender puts random bits into the polarization of single photons, choosing at random between two kinds of setting. An eavesdropper who reads a photon must guess the setting, and a wrong guess changes the photon. When sender and receiver later compare a sample of their bits in public, the errors show that someone listened.</p><p>Charles Bennett and Gilles Brassard proposed the scheme in 1984. Systems built on it are sold today and run over ordinary optical fiber.</p></div></aside>
     <div class="quiz" data-q="q3"></div>
-    <p class="takeaway">A qubit's pointer can sit at any angle, but each measurement returns a single 0 or 1, with P(0) = cos<sup>2</sup>(θ/2).</p>
+    <p class="takeaway">A qubit’s pointer can sit at any angle, but each measurement returns a single 0 or 1, with <var>P</var>(0) = cos<sup>2</sup>(<var>θ</var>/2).</p>
   </div></div>
 </section>
 
@@ -257,17 +257,17 @@
     <div class="snum">6.5</div>
     <div>
       <h2>The guessing game</h2>
-      <p class="sdek">Now ask the storage question properly. Alice sets the dial to one of k positions. Bob measures once and guesses. How often is he right, and how many bits did he get?</p>
+      <p class="sdek">Now ask the storage question properly. Alice sets the dial to one of <var>k</var> positions. Bob measures once and guesses. How often is he right, and how many bits did he get?</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">With a classical dial Bob is always right. With a quantum dial his best probability of being right is 2/k, and he never gets more than one bit.</p>
-      <p>Play the game. For each round the figure picks a position at random, prepares the qubit, measures it, and lets Bob make his best guess from the one bit he saw. The chart on the right tracks how his success rate and his information fall as k grows.</p>
+      <p class="msg">With a classical dial Bob is always right. With a quantum dial his best probability of being right is 2/<var>k</var>, and he never gets more than one bit.</p>
+      <p>Play the game. For each round the figure picks a position at random, prepares the qubit, measures it, and lets Bob make his best guess from the one bit he saw. The chart on the right tracks how his success rate and his information fall as <var>k</var> grows.</p>
     </div>
     <aside class="analogy"><div class="lab">An analogy</div><p><b>Twenty questions, with only one question.</b> A friend writes down a number between 0 and 360 with endless precision. You may ask one yes-or-no question, and then the paper is burned. However precise the number was, one question gets you one bit. A qubit stores its angle with endless precision, and a measurement is that one question.</p><p class="breaks"><b>Where it breaks.</b> Your friend answers truthfully and for certain. A qubit answers at random, with probabilities set by the angle, so even your one bit is only a hint about the angle. You do get to choose the question, by turning the qubit before you measure it.</p></aside>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Alice sets, Bob measures once</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Alice sets, Bob measures once</div>
       <div class="bbody">
         <div class="row">
           <div class="grow stack" style="flex:1 1 250px">
@@ -286,33 +286,33 @@
     </div>
 
     <div class="prose">
-      <p>You might object that Bob measured the lazy way, always asking "0 or 1?". He can rotate his detector. Below, two positions only. Turn the detector and find the best angle. You will discover a limit that has a name.</p>
+      <p>You might object that Bob measured the lazy way, always asking “0 or 1?”. He can rotate his detector. Below, two positions only. Turn the detector and find the best angle. You will discover a limit that has a name.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Two positions, a rotatable detector</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Two positions, a rotatable detector</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="hDial" width="260" height="260" aria-label="Two candidate pointer positions and a rotatable detector axis"></canvas>
-            <div class="cvcap">two candidates and the detector axis</div>
+            <div class="cvcap">Two candidates and the detector axis</div>
           </div>
           <div class="grow stack" style="flex:1 1 280px">
             <div class="ctrl"><label for="hSep">Separation of the two positions <span class="v" id="hSepV"></span></label><input type="range" id="hSep" min="10" max="180" value="90" step="1"></div>
-            <div class="ctrl"><label for="hMu">Detector angle &mu; <span class="v" id="hMuV"></span></label><input type="range" id="hMu" min="-180" max="180" value="0" step="1"></div>
+            <div class="ctrl"><label for="hMu">Detector angle <var>μ</var> <span class="v" id="hMuV"></span></label><input type="range" id="hMu" min="-180" max="180" value="0" step="1"></div>
             <div class="bigread" id="hread"></div>
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>The <dfn id="d-helstrom">Helstrom limit</dfn>.</b> The best a detector can do on two positions separated by &Delta; on the dial is <span class="inl">&frac12;(1 + sin(&Delta;/2))</span>. Only at 180&deg; apart, the two poles, does it reach certainty. Those are the two positions a plain bit uses, which is no accident.</div>
+      <div class="bfoot"><b>The <dfn id="d-helstrom">Helstrom limit</dfn>.</b> The best a detector can do on two positions separated by Δ on the dial is <span class="inl">&frac12;(1 + sin(Δ/2))</span>. Only at 180&deg; apart, the two poles, does it reach certainty. Those are the two positions a plain bit uses, which is no accident.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 6.4</b> Turning the detector</div>
-      <div class="wq"><p>Alice uses two positions, 12 o'clock (|0⟩) and 3 o'clock (θ = 90°), each half the time. Bob measures 0 or 1 and guesses 12 o'clock on a 0 and 3 o'clock on a 1. How often is he right? How often with the best detector?</p></div>
+      <div class="wq"><p>Alice uses two positions, 12 o’clock (|0⟩) and 3 o’clock (<var>θ</var> = 90°), each half the time. Bob measures 0 or 1 and guesses 12 o’clock on a 0 and 3 o’clock on a 1. How often is he right? How often with the best detector?</p></div>
       <ol class="steps">
-        <li>At 12 o'clock he always reads 0, so he is always right.</li>
-        <li>At 3 o'clock he reads 0 or 1 with probability ½ each, so he is right half the time.</li>
-        <li>Averaged over the two positions he is right ½ × 1 + ½ × ½ = <b>0.75</b> of the time.</li>
-        <li>The positions are Δ = 90° apart on the dial, which is where the bench above starts, and with the detector at 0° it shows the same 75 percent. The Helstrom limit is ½(1 + sin 45°) = ½(1 + 0.707) = <b>0.854</b>, and turning the detector on the bench reaches it.</li>
+        <li>At 12 o’clock he always reads 0, so he is always right.</li>
+        <li>At 3 o’clock he reads 0 or 1 with probability ½ each, so he is right half the time.</li>
+        <li>Averaged over the two positions he is right ½ × 1 + ½ × ½ = <b>0.75</b> of the time.</li>
+        <li>The positions are Δ = 90° apart on the dial, which is where the bench above starts, and with the detector at 0° it shows the same 75 percent. The Helstrom limit is ½(1 + sin 45°) = ½(1 + 0.707) = <b>0.854</b>, and turning the detector on the bench reaches it.</li>
       </ol>
       <p class="wa">75 percent with the 0-or-1 detector, and 85 percent with the best one.</p>
     </div>
@@ -332,20 +332,20 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">Measure N identical copies and the angle comes back, with an error of 1/&radic;N radians, which is 57.3&deg;/&radic;N.</p>
-      <p>We have hidden a pointer angle in the figure below. Choose how many copies to measure. The figure counts the zeros, works out <span class="inl">cos<sup>2</sup>(&theta;/2)</span>, and reports an estimate with an error bar. Four times the copies, half the error. The continuum is there, and you pay for it in copies.</p>
+      <p class="msg">Measure <var>N</var> identical copies and the angle comes back, with an error of 1/√<var>N</var> radians, which is 57.3&deg;/√<var>N</var>.</p>
+      <p>We have hidden a pointer angle in the figure below. Choose how many copies to measure. The figure counts the zeros, works out <span class="inl">cos<sup>2</sup>(<var>θ</var>/2)</span>, and reports an estimate with an error bar. Four times the copies, half the error. The continuum is there, and you pay for it in copies.</p>
     </div>
-    <aside class="history"><div class="yr">1973</div><div><div class="lab">From the history of physics</div><p>In 1973 the mathematician Alexander Holevo proved the limit this section describes. However n qubits are prepared, a reader who receives them can get at most n bits of information out of them, unless sender and reader already share entangled pairs, the trick of section 6.9. The rest of the description stays inside, where gates can use it and no measurement can read it out.</p></div></aside>
+    <aside class="history"><div class="yr">1973</div><div><div class="lab">From the history of physics</div><p>In 1973 the mathematician Alexander Holevo proved the limit this section describes. However <var>n</var> qubits are prepared, a reader who receives them can get at most <var>n</var> bits of information out of them, unless sender and reader already share entangled pairs, the trick of section 6.9. The rest of the description stays inside, where gates can use it and no measurement can read it out.</p></div></aside>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Recovering the angle from many copies</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Recovering the angle from many copies</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="eDial" width="260" height="260" aria-label="The hidden pointer, the estimate, and its error wedge"></canvas>
-            <div class="cvcap">hidden pointer, estimate, and error wedge</div>
+            <div class="cvcap">Hidden pointer, estimate, and error wedge</div>
           </div>
           <div class="grow stack" style="flex:1 1 280px">
-            <div class="ctrl"><label for="eN">Copies measured N <span class="v" id="eNV"></span></label><input type="range" id="eN" min="2" max="14" value="5" step="1"></div>
+            <div class="ctrl"><label for="eN">Copies measured <var>N</var> <span class="v" id="eNV"></span></label><input type="range" id="eN" min="2" max="14" value="5" step="1"></div>
             <div class="btnrow"><button class="btn" id="eRun">Measure them all</button><button class="btn ghost" id="eNew">New hidden angle</button></div>
             <div class="bigread" id="eread"></div>
           </div>
@@ -360,14 +360,14 @@
       <div class="wh"><b>Example 6.5</b> A second, then a minute</div>
       <div class="wq"><p>A sensor measures 10,000 copies every second. What is the error on the angle after one second? After one minute?</p></div>
       <ol class="steps">
-        <li>The error is 57.3°/√N. After one second N = 10,000 and √N = 100, so the error is <b>0.57°</b>.</li>
-        <li>After a minute N = 600,000 and √N ≈ 775, so the error is 57.3°/775 ≈ <b>0.074°</b>.</li>
-        <li>Sixty times the time bought only √60 ≈ 7.7 times the precision.</li>
+        <li>The error is 57.3°/√<var>N</var>. After one second <var>N</var> = 10,000 and √<var>N</var> = 100, so the error is <b>0.57°</b>.</li>
+        <li>After a minute <var>N</var> = 600,000 and √<var>N</var> ≈ 775, so the error is 57.3°/775 ≈ <b>0.074°</b>.</li>
+        <li>Sixty times the time bought only √60 ≈ 7.7 times the precision.</li>
       </ol>
       <p class="wa">About 0.57° after a second, and 0.074° after a minute.</p>
     </div>
     <div class="quiz" data-q="q5"></div>
-    <p class="takeaway">Many copies recover the angle, with an error that shrinks as 1/√N.</p>
+    <p class="takeaway">Many copies recover the angle, with an error that shrinks as 1/√<var>N</var>.</p>
   </div></div>
 </section>
 
@@ -386,16 +386,16 @@
       <p>The second angle is called the <dfn id="d-phase-arrow">phase</dfn>. It moves the pointer around the vertical axis and changes nothing about the probabilities of 0 and 1. It is invisible to the measurement we have been using. It is not useless. It is what quantum computers compute with, and chapter 13, <em>Bits, Qubits, and Phase</em>, is about exactly that.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;From the dial to the sphere</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  From the dial to the sphere</div>
       <div class="bbody">
         <div class="row" style="align-items:center">
           <div class="cvwrap" style="flex:0 0 auto">
             <canvas id="sph" width="290" height="290" aria-label="The Bloch sphere, the full continuum of one qubit"></canvas>
-            <div class="cvcap">drag to rotate</div>
+            <div class="cvcap">Drag to rotate</div>
           </div>
           <div class="grow stack" style="flex:1 1 280px">
-            <div class="ctrl"><label for="sTh">First angle &theta; <span class="v" id="sThV"></span></label><input type="range" id="sTh" min="0" max="180" value="60" step="1"></div>
-            <div class="ctrl"><label for="sPh">Second angle &phi;, the phase <span class="v" id="sPhV"></span></label><input type="range" id="sPh" min="0" max="360" value="40" step="1"></div>
+            <div class="ctrl"><label for="sTh">First angle <var>θ</var> <span class="v" id="sThV"></span></label><input type="range" id="sTh" min="0" max="180" value="60" step="1"></div>
+            <div class="ctrl"><label for="sPh">Second angle <var>φ</var>, the phase <span class="v" id="sPhV"></span></label><input type="range" id="sPh" min="0" max="360" value="40" step="1"></div>
             <div class="pbar" id="sbars"></div>
             <div class="bigread" id="sread"></div>
           </div>
@@ -412,43 +412,43 @@
   <div class="shead">
     <div class="snum">6.8</div>
     <div>
-      <h2>Many qubits, many numbers, still n bits</h2>
+      <h2>Many qubits, many numbers, still <var>n</var> bits</h2>
       <p class="sdek">This is the count from section one, finished. Compare how many numbers it takes to write a register down against how many bits you can read out of it.</p>
     </div>
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">n qubits need 2<sup>n</sup> amplitudes to describe and give back n bits when read.</p>
-      <p>If every qubit kept to its own dial, n qubits would need 2n numbers, which is a lot but not alarming. Real qubits can be correlated in ways no separate dials can capture. The word for that is <dfn id="d-entanglement">entanglement</dfn>. A general state of n qubits has <span class="inl">2<sup>n</sup></span> complex amplitudes, which is <span class="inl">2<sup>n+1</sup></span> real numbers. Two of them are fixed, one by the total probability of 1 and one by the global phase, which changes nothing (section 4.7). That leaves <span class="inl">2<sup>n+1</sup> &minus; 2</span>, which is thirty for four qubits and over a hundred thousand for sixteen. The readout stays at n bits the whole way.</p>
+      <p class="msg"><var>n</var> qubits need 2<sup><var>n</var></sup> amplitudes to describe and give back <var>n</var> bits when read.</p>
+      <p>If every qubit kept to its own dial, <var>n</var> qubits would need 2<var>n</var> numbers, which is a lot but not alarming. Real qubits can be correlated in ways no separate dials can capture. The word for that is <dfn id="d-entanglement">entanglement</dfn>. A general state of <var>n</var> qubits has <span class="inl">2<sup><var>n</var></sup></span> complex amplitudes, which is <span class="inl">2<sup><var>n</var>+1</sup></span> real numbers. Two of them are fixed, one by the total probability of 1 and one by the global phase, which changes nothing (section 4.7). That leaves <span class="inl">2<sup><var>n</var>+1</sup> − 2</span>, which is thirty for four qubits and over a hundred thousand for sixteen. The readout stays at <var>n</var> bits the whole way.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Numbers to describe versus bits to read</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Numbers to describe versus bits to read</div>
       <div class="bbody">
         <div class="row">
           <div class="cvwrap grow" style="flex:1 1 380px">
             <canvas id="rChart" width="470" height="280" aria-label="Numbers needed to describe a register versus its size, for switches, independent qubits, and entangled qubits, against the bits you can read"></canvas>
           </div>
           <div class="grow stack" style="flex:1 1 240px">
-            <div class="ctrl"><label for="rN">Register size n <span class="v" id="rNV"></span></label><input type="range" id="rN" min="1" max="30" value="4" step="1"></div>
+            <div class="ctrl"><label for="rN">Register size <var>n</var> <span class="v" id="rNV"></span></label><input type="range" id="rN" min="1" max="30" value="4" step="1"></div>
             <div class="bigread" id="rread"></div>
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>What the amplitudes are for.</b> Those amplitudes are not answers waiting to be read. They are an internal ledger. A quantum computer is a machine that pushes the ledger around so that, when the n bits finally come out, they are the n bits you wanted. We see how in chapter 13.</div>
+      <div class="bfoot"><b>What the amplitudes are for.</b> Those amplitudes are not answers waiting to be read. They are an internal ledger. A quantum computer is a machine that pushes the ledger around so that, when the <var>n</var> bits finally come out, they are the <var>n</var> bits you wanted. We see how in chapter 13.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 6.6</b> Three qubits</div>
       <div class="wq"><p>How many real numbers describe a general state of three qubits? How many would three separate dials need? How many bits does reading them give?</p></div>
       <ol class="steps">
         <li>Three qubits have 2<sup>3</sup> = 8 patterns, from 000 to 111, so the state has <b>8</b> complex amplitudes.</li>
-        <li>Each complex amplitude is two real numbers, which makes 16. The total probability of 1 and the global phase fix one each, which leaves 2<sup>4</sup> − 2 = <b>14</b>.</li>
-        <li>Three separate dials need two angles each, θ and φ, so 2 × 3 = <b>6</b>. The other 8 numbers describe correlations that separate dials cannot hold.</li>
+        <li>Each complex amplitude is two real numbers, which makes 16. The total probability of 1 and the global phase fix one each, which leaves 2<sup>4</sup> − 2 = <b>14</b>.</li>
+        <li>Three separate dials need two angles each, <var>θ</var> and <var>φ</var>, so 2 × 3 = <b>6</b>. The other 8 numbers describe correlations that separate dials cannot hold.</li>
         <li>Reading the register gives <b>3</b> bits.</li>
       </ol>
       <p class="wa">14 real numbers, against 6 for separate dials, and 3 bits when read.</p>
     </div>
     <div class="quiz" data-q="q6"></div>
-    <p class="takeaway">n qubits need 2<sup>n+1</sup> − 2 real numbers to describe, yet reading them gives only n bits.</p>
+    <p class="takeaway"><var>n</var> qubits need 2<sup><var>n</var>+1</sup> − 2 real numbers to describe, yet reading them gives only <var>n</var> bits.</p>
   </div></div>
 </section>
 
@@ -464,14 +464,14 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Sending one qubit delivers two bits, if Alice and Bob already share one entangled pair.</p>
-      <p>An entangled pair is two qubits in the state (|00⟩ + |11⟩)/&radic;2. Measured one at a time, each gives a fair coin flip, yet the two results always agree. Section 13.6 shows how to make one. Alice and Bob each hold half of such a pair. Alice wants to send two bits. She applies one of four operations to her half, chosen by the two bits, and sends that one qubit to Bob. Bob measures the pair together and reads both bits, every time. No probabilities anywhere in this table.</p>
+      <p>An entangled pair is two qubits in the state (|00⟩ + |11⟩)/√2. Measured one at a time, each gives a fair coin flip, yet the two results always agree. Section 13.6 shows how to make one. Alice and Bob each hold half of such a pair. Alice wants to send two bits. She applies one of four operations to her half, chosen by the two bits, and sends that one qubit to Bob. Bob measures the pair together and reads both bits, every time. No probabilities anywhere in this table.</p>
     </div>
     <div class="bench">
-      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Superdense coding as a lookup table</div>
+      <div class="blab"><span class="dot"></span><b>Try it</b>  Superdense coding as a lookup table</div>
       <div class="bbody">
         <div class="row" style="align-items:flex-start">
           <div class="grow stack" style="flex:1 1 240px">
-            <h4>Alice's two bits</h4>
+            <h4>Alice’s two bits</h4>
             <div class="btnrow" id="sdbits"></div>
             <div class="circ" id="sdcirc"></div>
             <div class="bigread" id="sdread"></div>
@@ -499,7 +499,7 @@
   <div class="body"><div></div><div class="col">
     <div class="answer">
       <div class="line"><div class="q">To write it down</div><div class="v">Infinitely many<small>Two real numbers, a continuum. The dial can point anywhere on the sphere.</small></div></div>
-      <div class="line"><div class="q">To read it out</div><div class="v">One<small>A single measurement returns a single bit, and no measurement scheme gets more. Holevo's bound.</small></div></div>
+      <div class="line"><div class="q">To read it out</div><div class="v">One<small>A single measurement returns a single bit, and no measurement scheme gets more. Holevo’s bound.</small></div></div>
       <div class="line"><div class="q">To send, with shared entanglement</div><div class="v">Two<small>Superdense coding. The extra bit was paid for by a qubit sent earlier.</small></div></div>
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
@@ -511,8 +511,8 @@
     <p class="prose" style="color:var(--muted);font-size:1rem">Worked solutions are in the <a href="Instructor_Guide.html#ch6">instructor guide</a>. A ★ marks a problem that takes more steps.</p>
     <ol class="problems">
       <li id="p6-1"><div class="ph"><b>Problem 6.1</b><a href="#s1">section 6.1</a></div><p>A dial has 100 positions that a reader can tell apart. How many whole bits does it hold, and how many positions go unused?</p></li>
-      <li id="p6-2"><div class="ph"><b>Problem 6.2</b><a href="#s2">section 6.2</a></div><p>A reader's noise is δ = 2°. Can one dial store a four-letter code from a 26-letter alphabet? If not, how many dials are needed?</p></li>
-      <li id="p6-3"><div class="ph"><b>Problem 6.3</b> <span class="star" title="takes more steps">★</span><a href="#s3">section 6.3</a></div><p>Alice sends either |0⟩ or the state at θ = 30°, each half the time. Bob measures 0 or 1 and guesses 30° only on a 1. How often is he right? What does the Helstrom limit allow?</p></li>
+      <li id="p6-2"><div class="ph"><b>Problem 6.2</b><a href="#s2">section 6.2</a></div><p>A reader’s noise is <var>δ</var> = 2°. Can one dial store a four-letter code from a 26-letter alphabet? If not, how many dials are needed?</p></li>
+      <li id="p6-3"><div class="ph"><b>Problem 6.3</b> <span class="star" title="takes more steps">★</span><a href="#s3">section 6.3</a></div><p>Alice sends either |0⟩ or the state at <var>θ</var> = 30°, each half the time. Bob measures 0 or 1 and guesses 30° only on a 1. How often is he right? What does the Helstrom limit allow?</p></li>
       <li id="p6-4"><div class="ph"><b>Problem 6.4</b><a href="#s4">section 6.4</a></div><p>How many copies are needed to find the angle to 0.1°? At 10,000 copies per second, how long does that take?</p></li>
       <li id="p6-5"><div class="ph"><b>Problem 6.5</b><a href="#s5">section 6.5</a></div><p>How many qubits does it take before a general state needs more than a billion real numbers to describe?</p></li>
       <li id="p6-6"><div class="ph"><b>Problem 6.6</b><a href="#s6">section 6.6</a></div><p>Without a shared entangled pair, how many qubits must Alice send to deliver 2 bits? With shared pairs, how many pairs and how many sent qubits does it take to deliver 1000 bits?</p></li>
@@ -522,9 +522,9 @@
     <dl class="glossary" id="glossary">
       <dt>entanglement</dt><dd>A link between qubits that no description of each qubit on its own can capture. Measured separately, entangled qubits give correlated results. <a href="#d-entanglement">section 6.8</a></dd>
       <dt>Helstrom limit</dt><dd>The best probability of telling two known qubit states apart with one measurement. For two states Δ apart on the dial it is ½(1 + sin(Δ/2)). <a href="#d-helstrom">section 6.5</a></dd>
-      <dt>Holevo bound</dt><dd>No measurement can get more than one bit of information out of one qubit, or more than n bits out of n qubits. <a href="#d-holevo">section 6.5</a></dd>
-      <dt>phase (of a qubit's arrow)</dt><dd>The direction a qubit's arrow points around the vertical axis, an angle from 0° to 360°. A 0-or-1 measurement cannot see it, and it says where in its cycle the qubit's wave is. <a href="#d-phase-arrow">section 6.7</a></dd>
-      <dt>QAM</dt><dd>Quadrature amplitude modulation. Each radio symbol takes one of k combinations of amplitude and phase, so it carries log<sub>2</sub>k bits. 16-QAM carries 4. <a href="#d-qam">section 6.2</a></dd>
+      <dt>Holevo bound</dt><dd>No measurement can get more than one bit of information out of one qubit, or more than <var>n</var> bits out of <var>n</var> qubits. <a href="#d-holevo">section 6.5</a></dd>
+      <dt>phase (of a qubit’s arrow)</dt><dd>The direction a qubit’s arrow points around the vertical axis, an angle from 0° to 360°. A 0-or-1 measurement cannot see it, and it says where in its cycle the qubit’s wave is. <a href="#d-phase-arrow">section 6.7</a></dd>
+      <dt>QAM</dt><dd>Quadrature amplitude modulation. Each radio symbol takes one of <var>k</var> combinations of amplitude and phase, so it carries log<sub>2</sub><var>k</var> bits. 16-QAM carries 4. <a href="#d-qam">section 6.2</a></dd>
       <dt>register</dt><dd>A row of bits, or of qubits, used together. <a href="#d-register">section 6.1</a></dd>
       <dt>superposition</dt><dd>A state with both amplitudes different from zero. It is one definite state, between |0⟩ and |1⟩. <a href="#d-superposition">section 6.4</a></dd>
     </dl>
@@ -535,7 +535,7 @@
 
 <footer>
   MatSciEd Quantum · chapter 6 of 14 · part 2, The qubit in detail.<br>
-  All figures are computed live in the browser. The 2/k guessing limit, the one-bit ceiling, the Helstrom formula, and the superdense coding table were each verified against a direct calculation.
+  All figures are computed live in the browser. The 2/<var>k</var> guessing limit, the one-bit ceiling, the Helstrom formula, and the superdense coding table were each verified against a direct calculation.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under the <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>. <a href="https://github.com/MatSciEd/Quantum/issues/new?template=erratum.md">Report an error</a>.</p>
     <nav aria-label="Affiliations and source">
@@ -548,6 +548,7 @@
 </footer>
 </div>
 <script src="assets/quantum-nav.js" data-page="howmany"></script>
+<script src="assets/quantum-text.js" data-symbols="NP"></script>
 <script>
 (function(){
 "use strict";
@@ -583,14 +584,6 @@ function setup(cv){
 }
 function clear(g,cv,bg){g.save();g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.restore();
   if(bg){g.fillStyle=bg;g.fillRect(0,0,cv._w,cv._h);} }
-function mono(g,size,weight){g.font=(weight||400)+" "+(size*1.2)+"px 'IBM Plex Mono', ui-monospace, monospace";}
-/* keep canvas text inside its canvas: a label that would run past an edge is nudged back in */
-;(function(){const P=CanvasRenderingContext2D.prototype,f=P.fillText;if(P._edgeSafe)return;P._edgeSafe=true;
-  P.fillText=function(t,x,y,w){const m=this.getTransform();
-    if(m.a>0&&m.b===0&&m.c===0){const tw=this.measureText(t).width,a=this.textAlign,
-      l=a==="center"?x-tw/2:(a==="right"||a==="end")?x-tw:x,lo=(2-m.e)/m.a,hi=(this.canvas.width-2-m.e)/m.a;
-      if(l+tw>hi)x-=Math.min(l+tw-hi,Math.max(0,l-lo));else if(l<lo)x+=lo-l;}
-    return f.call(this,t,x,y,w);};})();
 function dash(g,arr){g.setLineDash(arr||[]);}
 function line(g,x1,y1,x2,y2,col,w){g.strokeStyle=col;g.lineWidth=w||1;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();}
 function rr(g,x,y,w,h,r){g.beginPath();
@@ -644,7 +637,7 @@ function Sphere(cv,opt){
     g.closePath();g.fill();
   }
   function tag(p,txt,col,b,off){
-    const q=P(p,b);mono(g,S.small?9:10.5,500);g.fillStyle=col;
+    const q=P(p,b);labelFont(g,S.small?9:10.5,500);g.fillStyle=col;
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,q.x+(off?off[0]:0),q.y+(off?off[1]:0));
   }
@@ -734,7 +727,7 @@ function Sphere(cv,opt){
       g.fillStyle=C("muted");g.beginPath();g.arc(o.x,o.y,4,0,7);g.fill();
       g.strokeStyle=hex(C("muted"),0.5);dash(g,[2,3]);g.lineWidth=1;
       g.beginPath();g.arc(cxp,cyp,R*0.985,0,7);g.stroke();dash(g);
-      mono(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
+      labelFont(g,S.small?9:9.5,500);g.fillStyle=C("muted");g.textAlign="center";g.textBaseline="middle";
       g.fillText("no direction",cxp,cyp+19);
     }else{
       const col=rv[2]>=0?C("zero"):C("one");
@@ -744,7 +737,7 @@ function Sphere(cv,opt){
         const e=P(r,b);g.beginPath();g.moveTo(q.x,q.y);g.lineTo(e.x,e.y);g.stroke();dash(g);
       }
     }
-    if(S.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
+    if(S.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(S.cap,8,7);}
   };
 
   /* drag */
@@ -776,8 +769,8 @@ function hex(c,a){
 /* ================= probability bars ================= */
 function bars(el,p0,p1){
   el.innerHTML=
-   '<div class="pb"><span class="lbl">P(0)</span><span class="track"><span class="fill" style="width:'+(p0*100).toFixed(1)+'%;background:'+C("zero")+'"></span></span><span class="val">'+(p0*100).toFixed(1)+'%</span></div>'+
-   '<div class="pb"><span class="lbl">P(1)</span><span class="track"><span class="fill" style="width:'+(p1*100).toFixed(1)+'%;background:'+C("one")+'"></span></span><span class="val">'+(p1*100).toFixed(1)+'%</span></div>';
+   '<div class="pb"><span class="lbl"><var>P</var>(0)</span><span class="track"><span class="fill" style="width:'+(p0*100).toFixed(1)+'%;background:'+C("zero")+'"></span></span><span class="val">'+(p0*100).toFixed(1)+'%</span></div>'+
+   '<div class="pb"><span class="lbl"><var>P</var>(1)</span><span class="track"><span class="fill" style="width:'+(p1*100).toFixed(1)+'%;background:'+C("one")+'"></span></span><span class="val">'+(p1*100).toFixed(1)+'%</span></div>';
 }
 
 /* ================= chart frame helper ================= */
@@ -792,14 +785,14 @@ function supText(g,s,x,y,col,size,align,base,weight){
   for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
   if(cur)runs.push([cur,up]);
   size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
-  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let w=0;runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
   let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
-  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+  runs.forEach(r=>{labelFont(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
 }
 const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
 function axisText(g,txt,x,y,align,base,col,size){
   if(SUPRE.test(txt))return supText(g,txt,x,y,col,size,align,base);
-  mono(g,size||9.5,400);g.fillStyle=col||C("muted");
+  labelFont(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
 
@@ -842,7 +835,7 @@ function drawDial(g,cv,o){
   }
   /* labels */
   if(o.labels){
-    mono(g,11,500);g.textAlign="center";g.textBaseline="middle";
+    labelFont(g,11,500);g.textAlign="center";g.textBaseline="middle";
     const L=o.labels, r=d.R*1.22;
     if(L.t){g.fillStyle=L.tc||C("zero");const p=dialPt(d,0,r);g.fillText(L.t,p.x,p.y);}
     if(L.b){g.fillStyle=L.bc||C("one");const p=dialPt(d,180,r);g.fillText(L.b,p.x,p.y);}
@@ -857,11 +850,11 @@ function drawDial(g,cv,o){
     g.strokeStyle=col;g.lineWidth=p.w||2.6;g.lineCap="round";
     g.beginPath();g.moveTo(d.cx,d.cy);g.lineTo(tip.x,tip.y);g.stroke();g.lineCap="butt";
     g.fillStyle=col;g.beginPath();g.arc(tip.x,tip.y,4.2,0,7);g.fill();
-    if(p.label){mono(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
+    if(p.label){labelFont(g,10,500);g.fillStyle=col;g.textAlign="center";g.textBaseline="middle";
       const q=dialPt(d,p.a,d.R*1.13);g.fillText(p.label,q.x,q.y);}
   });
   g.fillStyle=C("ink");g.beginPath();g.arc(d.cx,d.cy,3.2,0,7);g.fill();
-  if(o.cap){mono(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
+  if(o.cap){labelFont(g,9.5,500);g.fillStyle=C("faint");g.textAlign="left";g.textBaseline="top";g.fillText(o.cap,8,7);}
 }
 function dialClick(cv,fn){
   const d=()=>dialGeom(cv);
@@ -920,11 +913,11 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     });
     const v=bits.reduce((s,b)=>s*2+b,0);
     document.getElementById("regread").innerHTML=
-      '<span class="k">pattern</span>'+bits.join("")+'<br><span class="k">as a number</span>'+v+
-      '<br><span class="k">capacity</span>4 switches → 2<sup>4</sup> = 16 patterns → <span class="z">4 bits</span>';
+      '<span class="k">Pattern</span>'+bits.join("")+'<br><span class="k">As a number</span>'+v+
+      '<br><span class="k">Capacity</span>4 switches → 2<sup>4</sup> = 16 patterns → <span class="z">4 bits</span>';
     const a=bits[0],b=bits[1];
     document.getElementById("gatetbl").innerHTML=
-      "<tr><th>a</th><th>b</th><th>NOT a</th><th>a XOR b</th></tr>"+
+      "<tr><th>a</th><th><var>b</var></th><th>NOT <var>a</var></th><th><var>a</var> XOR <var>b</var></th></tr>"+
       [[0,0],[0,1],[1,0],[1,1]].map(r=>{
         const on=r[0]===a&&r[1]===b;
         return "<tr>"+[r[0],r[1],1-r[0],r[0]^r[1]].map((x,j)=>'<td class="'+(on?"hi":"")+(j>=2?" out":"")+'">'+x+"</td>").join("")+"</tr>";
@@ -945,10 +938,10 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     drawDial(g,cv,{ticks:k,pointer:a,pointerColor:C("zero")});
     document.getElementById("kV").textContent=k;
     document.getElementById("kread").innerHTML=
-      '<span class="k">positions</span>'+k+
-      '<br><span class="k">bits per symbol</span>log<sub>2</sub> '+k+' = <span class="z">'+Math.log2(k).toFixed(2)+'</span>'+
-      '<br><span class="k">pointer at</span>position '+Math.round(a/step)%k+' of '+k+
-      (names[k]?'<br><span class="k">in a comms course</span>'+names[k]:'');
+      '<span class="k">Positions</span>'+k+
+      '<br><span class="k">Bits per symbol</span>log<sub>2</sub> '+k+' = <span class="z">'+Math.log2(k).toFixed(2)+'</span>'+
+      '<br><span class="k">Pointer at</span>position '+Math.round(a/step)%k+' of '+k+
+      (names[k]?'<br><span class="k">In a comms course</span>'+names[k]:'');
   }
   sl.oninput=upd;dialClick(cv,a=>{ptr=a;upd();});
   redraws.push(upd);upd();
@@ -965,9 +958,9 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     drawDial(g,cv,{ticks:0,pointer:ptr,pointerColor:C("one"),fuzz:dz,cells:dz});
     document.getElementById("nzV").textContent=dz+"°";
     document.getElementById("aread").innerHTML=
-      '<span class="k">positions the reader can tell apart</span>360° / '+dz+'° ≈ '+n+
-      '<br><span class="k">bits the dial really holds</span>log<sub>2</sub>(360/'+dz+') = <span class="o">'+bits.toFixed(2)+'</span>'+
-      '<br><span class="k">usable as whole bits</span>'+Math.floor(bits)+' bits, '+(1<<Math.floor(bits))+' positions';
+      '<span class="k">Positions the reader can tell apart</span>360° / '+dz+'° ≈ '+n+
+      '<br><span class="k">Bits the dial really holds</span>log<sub>2</sub>(360/'+dz+') = <span class="o">'+bits.toFixed(2)+'</span>'+
+      '<br><span class="k">Usable as whole bits</span>'+Math.floor(bits)+' bits, '+(1<<Math.floor(bits))+' positions';
   }
   sl.oninput=upd;dialClick(cv,a=>{ptr=a;upd();});
   redraws.push(upd);upd();
@@ -998,9 +991,9 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     paintDial();
     bars(document.getElementById("qbars"),p0,1-p0);
     document.getElementById("qread").innerHTML=
-      '<span class="k">reading rule</span>P(0) = cos<sup>2</sup>('+th+'°/2) = <span class="z">'+p0.toFixed(3)+'</span>'+
-      (lastShots?'<br><span class="k">last 200 readings</span>0 × <span class="z">'+lastShots[0]+'</span>&nbsp;&nbsp;1 × <span class="o">'+lastShots[1]+'</span>':'')+
-      '<br><span class="k">bits per reading</span>1, every time';
+      '<span class="k">Reading rule</span><var>P</var>(0) = cos<sup>2</sup>('+th+'°/2) = <span class="z">'+p0.toFixed(3)+'</span>'+
+      (lastShots?'<br><span class="k">Last 200 readings</span>0 × <span class="z">'+lastShots[0]+'</span>  1 × <span class="o">'+lastShots[1]+'</span>':'')+
+      '<br><span class="k">Bits per reading</span>1, every time';
   }
   sl.oninput=()=>{lastShots=null;snap();upd();};
   dialClick(cv,a=>{sl.value=Math.round(a);lastShots=null;snap();upd();});
@@ -1051,10 +1044,10 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
   function upd(){
     const s=stats(k);
     document.getElementById("gread").innerHTML=
-      '<span class="k">classical dial, '+k+' positions</span>Bob right 100% · gets log<sub>2</sub>'+k+' = '+Math.log2(k).toFixed(2)+' bits'+
-      '<br><span class="k">quantum dial, '+k+' positions</span>Bob right <span class="o">'+(100*s.succ).toFixed(1)+'%</span> at best (2/k = '+(200/k).toFixed(1)+'%)'+
-      (played[k]!==undefined?'<br><span class="k">your 1000 rounds</span><span class="o">'+(100*played[k]).toFixed(1)+'%</span> right':'')+
-      '<br><span class="k">bits Bob actually gets</span><span class="p">'+s.I.toFixed(3)+'</span> per measurement, ceiling 1';
+      '<span class="k">Classical dial, '+k+' positions</span>Bob right 100% · gets log<sub>2</sub>'+k+' = '+Math.log2(k).toFixed(2)+' bits'+
+      '<br><span class="k">Quantum dial, '+k+' positions</span>Bob right <span class="o">'+(100*s.succ).toFixed(1)+'%</span> at best (2/<var>k</var> = '+(200/k).toFixed(1)+'%)'+
+      (played[k]!==undefined?'<br><span class="k">Your 1000 rounds</span><span class="o">'+(100*played[k]).toFixed(1)+'%</span> right':'')+
+      '<br><span class="k">Bits Bob actually gets</span><span class="p">'+s.I.toFixed(3)+'</span> per measurement, ceiling 1';
     chart();
   }
   function chart(){
@@ -1072,7 +1065,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
       if(played[kk]!==undefined){g.fillStyle=C("bench");g.beginPath();g.arc(X(kk),Yt(played[kk]),6,0,7);g.fill();
         g.strokeStyle=C("one");g.lineWidth=1.5;g.beginPath();g.arc(X(kk),Yt(played[kk]),5,0,7);g.stroke();}
     });
-    axisText(g,"BOB IS RIGHT",A.l,A.t-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Bob is right",A.l,A.t-11,"left","middle",C("faint"),8.6);
     axisText(g,"classical dial",A.r-4,Yt(1)+10,"right","middle",C("zero"),9);
     axisText(g,"quantum dial, 2/k",A.r-4,Yt(2/32)-10,"right","middle",C("one"),9);
     /* bottom: bits */
@@ -1084,7 +1077,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     g.strokeStyle=C("one");g.lineWidth=2;g.beginPath();
     KG.forEach((kk,i)=>{const x=X(kk),y=Yb(stats(kk).I);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();
     KG.forEach(kk=>{g.fillStyle=C("one");g.beginPath();g.arc(X(kk),Yb(stats(kk).I),3,0,7);g.fill();});
-    axisText(g,"BITS PER MEASUREMENT",A.l,b0-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Bits per measurement",A.l,b0-11,"left","middle",C("faint"),8.6);
     axisText(g,"classical, log₂k",X(11),Yb(Math.log2(11))-11,"center","middle",C("zero"),9);
     axisText(g,"one-bit ceiling (Holevo)",A.r-4,Yb(1)-9,"right","middle",C("phase"),9);
     axisText(g,"quantum",A.r-4,Yb(stats(32).I)-10,"right","middle",C("one"),9);
@@ -1112,14 +1105,14 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
         const p1=dialPt(d,m,d.R*1.08),p2=dialPt(d,m+180,d.R*1.08);
         dash(gg,[6,4]);line(gg,p1.x,p1.y,p2.x,p2.y,C("phase"),1.8);dash(gg);
         gg.fillStyle=C("phase");gg.beginPath();gg.arc(p1.x,p1.y,5,0,7);gg.fill();
-        mono(gg,9.5,500);gg.fillStyle=C("phase");gg.textAlign="center";gg.textBaseline="middle";
+        labelFont(gg,9.5,500);gg.fillStyle=C("phase");gg.textAlign="center";gg.textBaseline="middle";
         const q=dialPt(d,m,d.R*1.24);gg.fillText("detector",q.x,q.y);
       }});
     const close=Math.abs(P-best)<0.004;
     document.getElementById("hread").innerHTML=
       '<span class="k">Bob is right</span><span class="'+(close?"z":"o")+'">'+(100*P).toFixed(1)+'%</span> of the time at this detector angle'+
-      '<br><span class="k">best possible, Helstrom</span>½(1 + sin('+D+'°/2)) = '+(100*best).toFixed(1)+'%'+
-      '<br><span class="k">'+(close?'found it':'keep turning')+'</span>'+(close?'this is the best any detector can do':'the optimum is a specific angle. It is not halfway between A and B.');
+      '<br><span class="k">Best possible, Helstrom</span>½(1 + sin('+D+'°/2)) = '+(100*best).toFixed(1)+'%'+
+      '<br><span class="k">'+(close?'Found it':'Keep turning')+'</span>'+(close?'this is the best any detector can do':'the optimum is a specific angle. It is not halfway between A and B.');
   }
   sep.oninput=mu.oninput=upd;redraws.push(upd);upd();
 })();
@@ -1150,11 +1143,11 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
         gg.fillStyle=hex(C("zero"),0.18);gg.fill();
       }:null});
     document.getElementById("eread").innerHTML=est?
-      '<span class="k">readings</span>'+est.z+' zeros in '+est.N+
-      '<br><span class="k">estimate</span><span class="z">'+est.th.toFixed(1)+'°</span> ± '+est.sig.toFixed(1)+'°'+
-      '<br><span class="k">true angle</span>'+hidden+'° (off by '+est.err.toFixed(1)+'°)'+
-      '<br><span class="k">error rule</span>57.3° / √N = '+est.sig.toFixed(1)+'°'
-      :'<span class="k">status</span>angle hidden. Measure '+N+' copies to estimate it.';
+      '<span class="k">Readings</span>'+est.z+' zeros in '+est.N+
+      '<br><span class="k">Estimate</span><span class="z">'+est.th.toFixed(1)+'°</span> ± '+est.sig.toFixed(1)+'°'+
+      '<br><span class="k">True angle</span>'+hidden+'° (off by '+est.err.toFixed(1)+'°)'+
+      '<br><span class="k">Error rule</span>57.3° / √<var>N</var> = '+est.sig.toFixed(1)+'°'
+      :'<span class="k">Status</span>angle hidden. Measure '+N+' copies to estimate it.';
     chart();
   }
   function chart(){
@@ -1165,7 +1158,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     gc.strokeStyle=C("zero");gc.lineWidth=1.6;gc.beginPath();
     for(let l=2;l<=14;l+=0.5){const N=Math.pow(2,l),x=X(N),y=Y(R2D/Math.sqrt(N));l===2?gc.moveTo(x,y):gc.lineTo(x,y);}gc.stroke();
     runs.forEach(r=>{gc.fillStyle=hex(C("one"),0.85);gc.beginPath();gc.arc(X(r.N),Y(r.err),3.5,0,7);gc.fill();});
-    axisText(gc,"ERROR OF THE ESTIMATE",A.l,A.t-9,"left","middle",C("faint"),8.6);
+    axisText(gc,"Error of the estimate",A.l,A.t-9,"left","middle",C("faint"),8.6);
     axisText(gc,"57.3°/√N",X(4096),Y(R2D/64)-12,"center","middle",C("zero"),9);
     axisText(gc,"copies measured, N",A.r,A.b+27,"right","middle",C("faint"),9);
     line(gc,A.l,A.b,A.r,A.b,C("rule-strong"),1);
@@ -1187,9 +1180,9 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     document.getElementById("sThV").textContent=th.value+"°";document.getElementById("sPhV").textContent=ph.value+"°";
     bars(document.getElementById("sbars"),p0,1-p0);
     document.getElementById("sread").innerHTML=
-      '<span class="k">numbers needed to write the state down</span>2, namely θ = '+th.value+'° and φ = '+ph.value+'°'+
-      '<br><span class="k">bits a reading returns</span>1'+
-      '<br><span class="k">what the phase changes</span><span class="p">nothing you can see here</span>';
+      '<span class="k">Numbers needed to write the state down</span>2, namely <var>θ</var> = '+th.value+'° and <var>φ</var> = '+ph.value+'°'+
+      '<br><span class="k">Bits a reading returns</span>1'+
+      '<br><span class="k">What the phase changes</span><span class="p">nothing you can see here</span>';
   }
   th.oninput=ph.oninput=upd;redraws.push(upd);upd();
 })();
@@ -1217,7 +1210,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     [[Math.pow(2,n+1)-2,C("phase")],[2*n,C("one")],[n,C("zero")]].forEach(d=>{
       g.fillStyle=C("bench");g.beginPath();g.arc(X(n),Y(d[0]),5.4,0,7);g.fill();
       g.fillStyle=d[1];g.beginPath();g.arc(X(n),Y(d[0]),3.6,0,7);g.fill();});
-    axisText(g,"NUMBERS TO WRITE THE REGISTER DOWN",A.l,A.t-11,"left","middle",C("faint"),8.6);
+    axisText(g,"Numbers to write the register down",A.l,A.t-11,"left","middle",C("faint"),8.6);
     axisText(g,"entangled qubits, 2ⁿ⁺¹−2",X(12),Y(Math.pow(2,13))-13,"center","middle",C("phase"),9);
     axisText(g,"independent qubits, 2n",X(21),Y(42)-12,"center","middle",C("one"),9);
     axisText(g,"switches, n  =  bits you can read, n",X(21),Y(21)+13,"center","middle",C("zero"),9);
@@ -1227,7 +1220,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
       '<span class="k">'+n+' switches</span>'+n+' bits to describe, '+n+' to read'+
       '<br><span class="k">'+n+' independent qubits</span>'+(2*n)+' real numbers'+
       '<br><span class="k">'+n+' entangled qubits</span><span class="p">'+fmtBig(Math.pow(2,n+1)-2)+'</span> real numbers'+
-      '<br><span class="k">bits you can read out</span><span class="z">'+n+'</span>, always';
+      '<br><span class="k">Bits you can read out</span><span class="z">'+n+'</span>, always';
   }
   function sup(e){const m={"2":"²","4":"⁴","6":"⁶","8":"⁸","10":"¹⁰"};return m[String(e)]||"";}
   sl.oninput=upd;redraws.push(upd);upd();
@@ -1251,12 +1244,12 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
       '<span class="ket">shared pair</span><span class="wire"></span><span class="op ph">Alice: '+r[1]+'</span><span class="wire"></span>'+
       '<span class="op">send 1 qubit</span><span class="wire"></span><span class="mtr">Bob: measure the pair</span>';
     document.getElementById("sdtbl").innerHTML=
-      "<tr><th>Alice wants to send</th><th>she applies to her qubit</th><th>Bob reads</th></tr>"+
+      "<tr><th>Alice wants to send</th><th>She applies to her qubit</th><th>Bob reads</th></tr>"+
       rows.map((x,i)=>"<tr>"+[x[0],x[1],x[2]].map((c,j)=>'<td class="'+(i===cur?"on":"")+(j===2?" out":"")+'">'+c+"</td>").join("")+"</tr>").join("");
     document.getElementById("sdread").innerHTML=
-      '<span class="k">qubits that traveled after Alice chose</span>1'+
-      '<br><span class="k">bits delivered</span><span class="z">2</span>, with certainty'+
-      '<br><span class="k">qubits Bob holds at the end</span>2, so the one-bit-per-qubit rule survives';
+      '<span class="k">Qubits that traveled after Alice chose</span>1'+
+      '<br><span class="k">Bits delivered</span><span class="z">2</span>, with certainty'+
+      '<br><span class="k">Qubits Bob holds at the end</span>2, so the one-bit-per-qubit rule survives';
   }
   redraws.push(upd);upd();
 })();
@@ -1379,7 +1372,7 @@ function quizEngine(QUIZ,KEY){
     const done=QUIZ.filter(Q=>st(Q.id).done).length, first=QUIZ.filter(Q=>st(Q.id).done&&st(Q.id).first).length;
     el.className="verdict "+(done===QUIZ.length?"good":"");
     el.innerHTML="<b>Your quick checks.</b> "+done+" of "+QUIZ.length+" answered correctly"+(done?", "+first+" on the first try":"")+"."+
-      (done<QUIZ.length?" The unanswered ones are back in sections "+QUIZ.filter(Q=>!st(Q.id).done).map(Q=>Q.sec).join(", ")+".":" Every section's question is done.")+
+      (done<QUIZ.length?" The unanswered ones are back in sections "+QUIZ.filter(Q=>!st(Q.id).done).map(Q=>Q.sec).join(", ")+".":" Every section’s question is done.")+
       ' <button class="btn ghost" id="quizReset" style="margin-left:8px">Reset</button>';
     const r=document.getElementById("quizReset");
     if(r)r.onclick=()=>{state={};save();QUIZ.forEach(Q=>{const m=document.querySelector('.quiz[data-q="'+Q.id+'"]');if(m)render(Q,m);});tally();};
@@ -1394,24 +1387,24 @@ quizEngine([
      ok:v=>v===128,
      hint:v=>v===7?"That is the number of bits. The question asks for positions."
             :v===14?"Bits do not add up to positions. Each extra bit doubles the positions."
-            :"Bits = log₂(positions), so positions = 2 to the power of the bits.",
+            :"Bits = log₂(positions), so positions = 2 to the power of the bits.",
      sol:"2<sup>7</sup> = 128. And 129 positions would still hold only 7 bits, since the extra position cannot be used without confusing it with a neighbor once noise is present. That is the next section."},
     {id:"q2",sec:"6.3",type:"num",unit:"bits",
      q:"The reader noise is 5 degrees. How many bits does the dial hold?",
      ok:v=>v>=6&&v<=6.2,
      hint:v=>v===72?"72 is the number of positions the reader can tell apart. Take log₂ of it."
             :v===5?"That is the noise. Start from 360° / 5°."
-            :"Usable positions = 360° / δ. Then bits = log₂ of that.",
-     sol:"360 / 5 = 72 usable positions, and log<sub>2</sub> 72 = 6.17 bits. Rounding down to whole bits gives 6 bits, which is 64 positions. The other 8 positions go unused."},
+            :"Usable positions = 360° / <var>δ</var>. Then bits = log₂ of that.",
+     sol:"360 / 5 = 72 usable positions, and log<sub>2</sub> 72 = 6.17 bits. Rounding down to whole bits gives 6 bits, which is 64 positions. The other 8 positions go unused."},
     {id:"q3",sec:"6.4",type:"mc",
-     q:"The pointer is at 90 degrees, three o'clock. What do you get when you measure?",
+     q:"The pointer is at 90 degrees, three o’clock. What do you get when you measure?",
      opts:[
        ["90 degrees","No measurement ever returns the angle. As item 2 in the box at the top of this chapter says, a reading is a 0 or a 1."],
        ["0.5","0.5 is the probability of reading a 0. It is not something the measurement hands you. You get a 0 or a 1."],
        ["A 0 or a 1, each with probability ½",null],
-       ["Always 0, since the pointer is closer to |0⟩ than to |1⟩","At 90 degrees the pointer is exactly halfway between the poles. cos²(45°) = 0.5."]],
+       ["Always 0, since the pointer is closer to |0⟩ than to |1⟩","At 90 degrees the pointer is exactly halfway between the poles. cos²(45°) = 0.5."]],
      ans:2,
-     sol:"A 0 or a 1, each with probability cos<sup>2</sup>(45°) = 0.5. A fair coin. You do not get \"90 degrees\", and no single measurement ever will."},
+     sol:"A 0 or a 1, each with probability cos<sup>2</sup>(45°) = 0.5. A fair coin. You do not get “90 degrees”, and no single measurement ever will."},
     {id:"q4",sec:"6.5",type:"mc",
      q:"Alice uses 4 positions on the quantum dial. Classically that is 2 bits. What does Bob get from one measurement?",
      opts:[
@@ -1420,15 +1413,15 @@ quizEngine([
        ["Nothing. A single measurement is a pure guess","Not nothing. The two pole positions are told apart perfectly. It is the two equator positions that look like coin flips."],
        ["4 bits, one for each position","Bits grow as log₂ of the positions, and even that only holds for a classical dial."]],
      ans:1,
-     sol:"At most 1 bit, and with the best detector he guesses the position correctly half the time, which is 2/k with k = 4. The four positions are two opposite pairs, the two poles and two points on the equator. A detector can tell one opposite pair apart with certainty, but the other pair then gives coin flips."},
+     sol:"At most 1 bit, and with the best detector he guesses the position correctly half the time, which is 2/<var>k</var> with <var>k</var> = 4. The four positions are two opposite pairs, the two poles and two points on the equator. A detector can tell one opposite pair apart with certainty, but the other pair then gives coin flips."},
     {id:"q5",sec:"6.6",type:"num",unit:"copies",
      q:"You want the angle to about one degree. Roughly how many copies do you need?",
      ok:v=>v>=2500&&v<=4500,
      near:v=>v>=1000&&v<=10000,
-     hint:v=>v===57||v===57.3?"57.3° is the error for a single copy. Set 57.3°/√N equal to 1° and solve for N."
+     hint:v=>v===57||v===57.3?"57.3° is the error for a single copy. Set 57.3°/√<var>N</var> equal to 1° and solve for <var>N</var>."
             :v<100?"Far too few. The error shrinks only as the square root of the number of copies."
-            :"The error is 57.3° / √N. Set that equal to 1° and solve for N.",
-     sol:"The error is 57.3° / √N. For one degree, √N = 57.3, so N ≈ 3300. A quantum sensor is a device that prepares and measures that many copies every second."},
+            :"The error is 57.3° / √<var>N</var>. Set that equal to 1° and solve for <var>N</var>.",
+     sol:"The error is 57.3° / √<var>N</var>. For one degree, √<var>N</var> = 57.3, so <var>N</var> ≈ 3300. A quantum sensor is a device that prepares and measures that many copies every second."},
     {id:"q6",sec:"6.8",type:"mc",
      q:"50 qubits. How many numbers does it take to describe the register, and how many bits can you read out?",
      opts:[
