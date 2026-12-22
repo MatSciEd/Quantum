@@ -302,266 +302,6 @@
   </div></div>
 </section>
 
-<section id="ch6" data-title="Ch. 6">
-  <div class="shead">
-    <div class="snum">6</div>
-    <div>
-      <h2>Chapter 6 · How Many Bits Fit in a Qubit?</h2>
-      <p class="sdek">Part 2 · The qubit in detail. <a href="How_Many_Bits_Fit_in_a_Qubit.html">Read chapter 6</a></p>
-    </div>
-  </div>
-  <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 6 counts information. It compares switches, dials and noisy dials with the quantum dial, whose readout is always one bit, and arrives at the Holevo bound. Copies bring the angle back with a 1/√N error, the phase adds a second angle, and registers need 2<sup>n+1</sup> − 2 real numbers. Superdense coding closes the chapter.</p></div>
-    <h3 class="gh">Aims</h3>
-    <ol class="gaims">
-        <li>Count the bits that a switch, a dial and a noisy analog dial can hold.</li>
-        <li>Explain why one measurement of a qubit returns at most one bit.</li>
-        <li>Estimate how many copies are needed to recover the angle of a qubit.</li>
-        <li>Explain how a shared entangled pair lets one qubit carry two bits.</li>
-    </ol>
-    <h3 class="gh">Section notes</h3>
-    <dl class="gnotes">
-      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s3">Section 6.3</a></dt><dd>The sentence "what a thing stores is what you can read back from it" prepares the Holevo bound of section 6.5. Problems 6.1 and 6.2 practice the counting.</dd>
-      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s5">Section 6.5</a></dt><dd>The rotatable detector on the second bench reaches the Helstrom limit. Students can find the best angle by hand before reading the formula in the box under the figure. Example 6.4 and problem 6.3 work through two cases.</dd>
-      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s8">Section 6.8</a></dt><dd>This is the place to stress that the description grows as 2<sup>n</sup> while the readout stays at n bits. Problem 6.5 asks when the count passes a billion.</dd>
-      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s9">Section 6.9</a></dt><dd>Superdense coding respects the Holevo bound, since Bob ends up holding two qubits. Asking when the second qubit traveled is a good discussion question.</dd>
-    </dl>
-    <h3 class="gh" id="sol6">Solutions to the problems</h3>
-    <div class="worked" id="p6-1">
-      <div class="wh"><b>Problem 6.1</b> · section 6.1</div>
-      <div class="wq"><p>A dial has 100 positions that a reader can tell apart. How many whole bits does it hold, and how many positions go unused?</p></div>
-      <ol class="steps">
-        <li>log<sub>2</sub>100 = 6.64, so the dial holds 6 whole bits.</li>
-        <li>Six bits use 2<sup>6</sup> = 64 positions, so 36 go unused.</li>
-      </ol>
-      <p class="wa">6 bits, with 36 positions unused.</p>
-    </div>
-    <div class="worked" id="p6-2">
-      <div class="wh"><b>Problem 6.2</b> · section 6.2</div>
-      <div class="wq"><p>A reader's noise is δ = 2°. Can one dial store a four-letter code from a 26-letter alphabet? If not, how many dials are needed?</p></div>
-      <ol class="steps">
-        <li>There are 26<sup>4</sup> = 456,976 codes, which need log<sub>2</sub>456,976 = 18.8 bits.</li>
-        <li>The dial has 360°/2° = 180 usable positions, which hold 7 whole bits.</li>
-        <li>One dial is not enough. Three dials hold 21 bits, which is enough.</li>
-      </ol>
-      <p class="wa">No. Three dials are needed.</p>
-    </div>
-    <div class="worked" id="p6-3">
-      <div class="wh"><b>Problem 6.3</b> ★ · section 6.3</div>
-      <div class="wq"><p>Alice sends either |0⟩ or the state at θ = 30°, each half the time. Bob measures 0 or 1 and guesses 30° only on a 1. How often is he right? What does the Helstrom limit allow?</p></div>
-      <ol class="steps">
-        <li>For |0⟩ Bob always reads 0 and is always right.</li>
-        <li>For θ = 30° he reads 1 with probability sin<sup>2</sup>(15°) = 0.067, so he is right only 6.7 percent of the time.</li>
-        <li>On average he is right ½ × 1 + ½ × 0.067 = 0.533 of the time.</li>
-        <li>The Helstrom limit is ½(1 + sin 15°) = 0.629. Close states are hard to tell apart even with the best detector.</li>
-      </ol>
-      <p class="wa">53 percent with the 0-or-1 detector, and at most 63 percent with any detector.</p>
-    </div>
-    <div class="worked" id="p6-4">
-      <div class="wh"><b>Problem 6.4</b> · section 6.4</div>
-      <div class="wq"><p>How many copies are needed to find the angle to 0.1°? At 10,000 copies per second, how long does that take?</p></div>
-      <ol class="steps">
-        <li>The error is 57.3°/√N = 0.1°, so √N = 573 and N ≈ 330,000.</li>
-        <li>At 10,000 copies per second that takes about 33 seconds.</li>
-      </ol>
-      <p class="wa">About 330,000 copies, which takes about 33 seconds.</p>
-    </div>
-    <div class="worked" id="p6-5">
-      <div class="wh"><b>Problem 6.5</b> · section 6.5</div>
-      <div class="wq"><p>How many qubits does it take before a general state needs more than a billion real numbers to describe?</p></div>
-      <ol class="steps">
-        <li>n qubits need 2<sup>n+1</sup> − 2 real numbers.</li>
-        <li>2<sup>30</sup> = 1,073,741,824 is just over a billion, so n + 1 = 30 is the first that works.</li>
-        <li>So n = 29 qubits.</li>
-      </ol>
-      <p class="wa">29 qubits.</p>
-    </div>
-    <div class="worked" id="p6-6">
-      <div class="wh"><b>Problem 6.6</b> · section 6.6</div>
-      <div class="wq"><p>Without a shared entangled pair, how many qubits must Alice send to deliver 2 bits? With shared pairs, how many pairs and how many sent qubits does it take to deliver 1000 bits?</p></div>
-      <ol class="steps">
-        <li>Without a pair, each qubit carries at most 1 bit, so 2 bits take 2 qubits.</li>
-        <li>With a pair, one sent qubit delivers 2 bits, as in section 6.9.</li>
-        <li>1000 bits need 500 sent qubits and 500 pairs shared in advance.</li>
-      </ol>
-      <p class="wa">2 qubits without a pair. 500 pairs and 500 sent qubits for 1000 bits.</p>
-    </div>
-  </div></div>
-</section>
-
-<section id="ch13" data-title="Ch. 13">
-  <div class="shead">
-    <div class="snum">13</div>
-    <div>
-      <h2>Chapter 13 · Bits, Qubits, and Phase</h2>
-      <p class="sdek">Part 4 · Quantum technology. <a href="Bits_Qubits_and_Phase.html">Read chapter 13</a></p>
-    </div>
-  </div>
-  <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 13 retells the qubit for engineering readers. It starts from reversible logic, writes a qubit as a pair of phasors, treats gates as rotations, and then covers entanglement, Grover's search and quantum sensing up to the Heisenberg limit. It is denser than the earlier chapters.</p></div>
-    <h3 class="gh">Aims</h3>
-    <ol class="gaims">
-        <li>Explain why most classical gates lose information and quantum gates cannot.</li>
-        <li>Write a qubit as two complex amplitudes and place it on the Bloch sphere.</li>
-        <li>Treat gates as rotations, and an interferometer as the circuit H, phase, H.</li>
-        <li>Explain entanglement, Grover's search and the best waiting time of a quantum sensor.</li>
-    </ol>
-    <h3 class="gh">Section notes</h3>
-    <dl class="gnotes">
-      <dt><a href="Bits_Qubits_and_Phase.html#s1">Section 13.1</a></dt><dd>Landauer's principle and reversibility give the reason every quantum gate can be run backwards, which section 13.5 uses.</dd>
-      <dt><a href="Bits_Qubits_and_Phase.html#s2">Section 13.2</a></dt><dd>The Jones vector links the qubit to the polarization of chapter 4 for readers who know optics.</dd>
-      <dt><a href="Bits_Qubits_and_Phase.html#s6">Section 13.6</a></dt><dd>The shrunken Bloch arrow of an entangled qubit is the bridge to chapter 14, where noise does the same to a single qubit.</dd>
-      <dt><a href="Bits_Qubits_and_Phase.html#s8">Section 13.8</a></dt><dd>The best wait τ = T<sub>2</sub>*/2 follows from maximizing √τ e<sup>−τ/T₂*</sup>, a short calculus exercise for strong students.</dd>
-    </dl>
-    <h3 class="gh" id="sol13">Solutions to the problems</h3>
-    <div class="worked" id="p13-1">
-      <div class="wh"><b>Problem 13.1</b> · section 13.1</div>
-      <div class="wq"><p>A three-input majority gate outputs 1 when at least two inputs are 1. With uniform random inputs, how many bits does it erase?</p></div>
-      <ol class="steps">
-        <li>Four of the eight inputs give 1 and four give 0, so the output is a fair coin and carries 1 bit.</li>
-        <li>The inputs carried 3 bits, so the gate erases 3 − 1 = 2 bits.</li>
-      </ol>
-      <p class="wa">2 bits.</p>
-    </div>
-    <div class="worked" id="p13-2">
-      <div class="wh"><b>Problem 13.2</b> · section 13.2</div>
-      <div class="wq"><p>Find θ, φ and the Bloch vector for (|0⟩ − |1⟩)/√2 and for (√3|0⟩ + e<sup>i·45°</sup>|1⟩)/2.</p></div>
-      <ol class="steps">
-        <li>For the first, cos(θ/2) = sin(θ/2) = 1/√2, so θ = 90°, and −1 = e<sup>i·180°</sup>, so φ = 180°. The vector is (−1, 0, 0).</li>
-        <li>For the second, cos(θ/2) = √3/2, so θ = 60°, and φ = 45°.</li>
-        <li>Its vector is (sin 60° cos 45°, sin 60° sin 45°, cos 60°) = (0.61, 0.61, 0.50).</li>
-      </ol>
-      <p class="wa">(−1, 0, 0), and (0.61, 0.61, 0.50).</p>
-    </div>
-    <div class="worked" id="p13-3">
-      <div class="wh"><b>Problem 13.3</b> · section 13.3</div>
-      <div class="wq"><p>S is a quarter turn and T an eighth of a turn about the z axis. How many S gates in a row act like Z? How many T gates?</p></div>
-      <ol class="steps">
-        <li>Z is a half turn about the z axis.</li>
-        <li>Two quarter turns make a half turn, so S S = Z. Four eighth turns make a half turn, so four T gates act like Z.</li>
-        <li>Equal up to a global phase, which changes nothing measurable.</li>
-      </ol>
-      <p class="wa">Two S gates, or four T gates.</p>
-    </div>
-    <div class="worked" id="p13-4">
-      <div class="wh"><b>Problem 13.4</b> · section 13.4</div>
-      <div class="wq"><p>In the circuit H · R<sub>z</sub>(φ) · H, at which phase does P(1) change fastest with φ? Why do sensors work there?</p></div>
-      <ol class="steps">
-        <li>By Eq. (13.3), P(1) = (1 − cos φ)/2, so dP(1)/dφ = (sin φ)/2.</li>
-        <li>This is largest at φ = 90°, where P(1) = 0.5.</li>
-        <li>A small change in φ there gives the largest change in the counts, so a sensor biased at 90° reads small fields best.</li>
-      </ol>
-      <p class="wa">At φ = 90°, halfway up the fringe.</p>
-    </div>
-    <div class="worked" id="p13-5">
-      <div class="wh"><b>Problem 13.5</b> · section 13.5</div>
-      <div class="wq"><p>Start with |01⟩, apply H to the first qubit, then CNOT with the first qubit as control. Write the final state. What do measurements of the two qubits show?</p></div>
-      <ol class="steps">
-        <li>H on the first qubit gives (|01⟩ + |11⟩)/√2.</li>
-        <li>CNOT flips the second bit where the first is 1, so |11⟩ becomes |10⟩. The state is (|01⟩ + |10⟩)/√2.</li>
-        <li>Each qubit alone gives 0 or 1 at random, but the two results are always opposite.</li>
-      </ol>
-      <p class="wa">(|01⟩ + |10⟩)/√2. The two bits always disagree.</p>
-    </div>
-    <div class="worked" id="p13-6">
-      <div class="wh"><b>Problem 13.6</b> ★ · section 13.6</div>
-      <div class="wq"><p>Grover's search runs on N = 1024 items with one marked. How many rounds should it run, and what is the probability of success? How many tries does opening boxes one at a time take on average?</p></div>
-      <ol class="steps">
-        <li>⌊(π/4)√1024⌋ = ⌊25.1⌋ = 25 rounds.</li>
-        <li>sin α = 1/32 gives α = 1.79°, and after 25 rounds the angle is 51α = 91.3°. P = sin<sup>2</sup>(91.3°) = 0.9995.</li>
-        <li>Classically, on average (1 + 2 + … + 1023 + 1023)/1024 ≈ 512 tries.</li>
-      </ol>
-      <p class="wa">25 rounds with P ≈ 0.9995, against about 512 tries.</p>
-    </div>
-  </div></div>
-</section>
-
-<section id="ch14" data-title="Ch. 14">
-  <div class="shead">
-    <div class="snum">14</div>
-    <div>
-      <h2>Chapter 14 · Why a Qubit Forgets</h2>
-      <p class="sdek">Part 4 · Quantum technology. <a href="Why_a_Qubit_Forgets.html">Read chapter 14</a></p>
-    </div>
-  </div>
-  <div class="body"><div></div><div class="col">
-    <div class="prose"><p>Chapter 14 explains decoherence with one model, a qubit whose rate is pushed around by its neighbors. Slow noise and fast noise give different decays, T<sub>1</sub> and T<sub>φ</sub> combine into T<sub>2</sub>, an echo undoes slow noise, and sweet spots reduce the damage. Three platforms close the book.</p></div>
-    <h3 class="gh">Aims</h3>
-    <ol class="gaims">
-        <li>Explain why the field at a qubit wanders, and how that blurs its phase.</li>
-        <li>Tell fast noise from slow noise, and say why fast noise does less harm.</li>
-        <li>Tell T<sub>1</sub> from T<sub>2</sub>, and use 1/T<sub>2</sub> = 1/(2T<sub>1</sub>) + 1/T<sub>φ</sub>.</li>
-        <li>Explain how an echo and a sweet spot protect a qubit.</li>
-    </ol>
-    <h3 class="gh">Section notes</h3>
-    <dl class="gnotes">
-      <dt><a href="Why_a_Qubit_Forgets.html#s3">Section 14.3</a></dt><dd>One slow neighbor gives revivals, many neighbors give a smooth decay. The fan of pointers on the bench is the picture to keep.</dd>
-      <dt><a href="Why_a_Qubit_Forgets.html#s5">Section 14.5</a></dt><dd>Motional narrowing, 1/T<sub>2</sub> = σ<sup>2</sup>τ<sub>c</sub>, is the surprising result that faster noise does less harm. Problem 14.3 puts numbers on both regimes.</dd>
-      <dt><a href="Why_a_Qubit_Forgets.html#s7">Section 14.7</a></dt><dd>Problem 14.5 extends the echo to two flips, the first step toward the multi-pulse sequences used in practice.</dd>
-      <dt><a href="Why_a_Qubit_Forgets.html#s9">Section 14.9</a></dt><dd>The comparison of three platforms suits a short student presentation, one platform per group.</dd>
-    </dl>
-    <h3 class="gh" id="sol14">Solutions to the problems</h3>
-    <div class="worked" id="p14-1">
-      <div class="wh"><b>Problem 14.1</b> · section 14.1</div>
-      <div class="wq"><p>A qubit ticks at 5 GHz. How steady must its rate be, as a fraction, to keep the phase error under 10° for 100 µs?</p></div>
-      <ol class="steps">
-        <li>10° is 1/36 of a turn. Gaining 1/36 of a turn in 100 µs means a rate error of (1/36)/(100 × 10<sup>−6</sup> s) ≈ 280 Hz.</li>
-        <li>As a fraction of 5 GHz that is 280/(5 × 10<sup>9</sup>) ≈ 6 × 10<sup>−8</sup>.</li>
-      </ol>
-      <p class="wa">About 6 parts in 10<sup>8</sup>.</p>
-    </div>
-    <div class="worked" id="p14-2">
-      <div class="wh"><b>Problem 14.2</b> · section 14.2</div>
-      <div class="wq"><p>One slow neighbor makes the average arrow reach zero first at 2.0 µs. How large is the rate shift it causes? When does the average come back to full length?</p></div>
-      <ol class="steps">
-        <li>The two branches are half a turn apart at 2.0 µs, so they separate at 0.5 turn/2.0 µs = 250 kHz.</li>
-        <li>The shift is ±125 kHz.</li>
-        <li>They are a full turn apart at 4.0 µs, when the average is back to full length.</li>
-      </ol>
-      <p class="wa">±125 kHz, with full length again at 4.0 µs.</p>
-    </div>
-    <div class="worked" id="p14-3">
-      <div class="wh"><b>Problem 14.3</b> · section 14.3</div>
-      <div class="wq"><p>A qubit's rate wobbles with σ = 10<sup>6</sup> s<sup>−1</sup>. If the wobble is slow, when has the arrow shrunk to 1 percent? If it is fast, with τ<sub>c</sub> = 1 ns, what is T<sub>2</sub>?</p></div>
-      <ol class="steps">
-        <li>Slow noise gives e<sup>−(σt)<sup>2</sup>/2</sup> = 0.01, so (σt)<sup>2</sup> = 2 ln 100 = 9.2 and σt = 3.0. That is t = 3.0 µs.</li>
-        <li>Fast noise needs στ<sub>c</sub> ≪ 1, and here it is 10<sup>−3</sup>. Eq. (14.1) gives 1/T<sub>2</sub> = σ<sup>2</sup>τ<sub>c</sub> = 10<sup>12</sup> × 10<sup>−9</sup> = 1000 s<sup>−1</sup>.</li>
-        <li>So T<sub>2</sub> = 1 ms.</li>
-      </ol>
-      <p class="wa">About 3 µs for slow noise, and T<sub>2</sub> = 1 ms for fast noise.</p>
-    </div>
-    <div class="worked" id="p14-4">
-      <div class="wh"><b>Problem 14.4</b> · section 14.4</div>
-      <div class="wq"><p>A qubit has T<sub>1</sub> = 80 µs. What is the longest possible T<sub>2</sub>? What is T<sub>2</sub> if T<sub>φ</sub> = 80 µs?</p></div>
-      <ol class="steps">
-        <li>T<sub>2</sub> can be at most 2T<sub>1</sub> = 160 µs.</li>
-        <li>Eq. (14.2) gives 1/T<sub>2</sub> = 1/160 + 1/80 = 3/160 per µs, so T<sub>2</sub> = 53 µs.</li>
-      </ol>
-      <p class="wa">At most 160 µs, and 53 µs with T<sub>φ</sub> = 80 µs.</p>
-    </div>
-    <div class="worked" id="p14-5">
-      <div class="wh"><b>Problem 14.5</b> · section 14.5</div>
-      <div class="wq"><p>Instead of one flip at half time, flip the qubit twice, at T/4 and at 3T/4. Show that a steady rate error still cancels by the end.</p></div>
-      <ol class="steps">
-        <li>Let the steady error add δ of phase per unit time. By T/4 the pointer is δT/4 ahead. The flip makes it δT/4 behind.</li>
-        <li>From T/4 to 3T/4 it gains δT/2 and ends δT/4 ahead. The second flip makes it δT/4 behind.</li>
-        <li>In the last quarter it gains δT/4 and ends at zero. More flips cancel a steady error just as well, and they also cancel noise that changes more slowly than the flips.</li>
-      </ol>
-      <p class="wa">The phase ends at zero.</p>
-    </div>
-    <div class="worked" id="p14-6">
-      <div class="wh"><b>Problem 14.6</b> · section 14.6</div>
-      <div class="wq"><p>Away from its sweet spot an electron spin qubit's rate changes by 28 MHz per mT of field. Suppose that at its sweet spot the rate changes by 1 MHz × (δB in mT)<sup>2</sup>. How large is the rate wobble from a 1 µT field wobble in each case?</p></div>
-      <ol class="steps">
-        <li>1 µT is 10<sup>−3</sup> mT.</li>
-        <li>Away from the sweet spot the wobble is 28 MHz × 10<sup>−3</sup> = 28 kHz.</li>
-        <li>At the sweet spot it is 1 MHz × (10<sup>−3</sup>)<sup>2</sup> = 1 Hz, about 28,000 times smaller.</li>
-      </ol>
-      <p class="wa">28 kHz against 1 Hz.</p>
-    </div>
-  </div></div>
-</section>
-
 <section id="ch4" data-title="Ch. 4">
   <div class="shead">
     <div class="snum">4</div>
@@ -724,6 +464,93 @@
         <li>Expect 900 at D0 and 100 at D1, with a spread of √(1000 × 0.9 × 0.1) ≈ 9.5 on each.</li>
       </ol>
       <p class="wa">φ ≈ 37°, and about 900 ± 9.5 at D0 and 100 ± 9.5 at D1.</p>
+    </div>
+  </div></div>
+</section>
+
+<section id="ch6" data-title="Ch. 6">
+  <div class="shead">
+    <div class="snum">6</div>
+    <div>
+      <h2>Chapter 6 · How Many Bits Fit in a Qubit?</h2>
+      <p class="sdek">Part 2 · The qubit in detail. <a href="How_Many_Bits_Fit_in_a_Qubit.html">Read chapter 6</a></p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose"><p>Chapter 6 counts information. It compares switches, dials and noisy dials with the quantum dial, whose readout is always one bit, and arrives at the Holevo bound. Copies bring the angle back with a 1/√N error, the phase adds a second angle, and registers need 2<sup>n+1</sup> − 2 real numbers. Superdense coding closes the chapter.</p></div>
+    <h3 class="gh">Aims</h3>
+    <ol class="gaims">
+        <li>Count the bits that a switch, a dial and a noisy analog dial can hold.</li>
+        <li>Explain why one measurement of a qubit returns at most one bit.</li>
+        <li>Estimate how many copies are needed to recover the angle of a qubit.</li>
+        <li>Explain how a shared entangled pair lets one qubit carry two bits.</li>
+    </ol>
+    <h3 class="gh">Section notes</h3>
+    <dl class="gnotes">
+      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s3">Section 6.3</a></dt><dd>The sentence "what a thing stores is what you can read back from it" prepares the Holevo bound of section 6.5. Problems 6.1 and 6.2 practice the counting.</dd>
+      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s5">Section 6.5</a></dt><dd>The rotatable detector on the second bench reaches the Helstrom limit. Students can find the best angle by hand before reading the formula in the box under the figure. Example 6.4 and problem 6.3 work through two cases.</dd>
+      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s8">Section 6.8</a></dt><dd>This is the place to stress that the description grows as 2<sup>n</sup> while the readout stays at n bits. Problem 6.5 asks when the count passes a billion.</dd>
+      <dt><a href="How_Many_Bits_Fit_in_a_Qubit.html#s9">Section 6.9</a></dt><dd>Superdense coding respects the Holevo bound, since Bob ends up holding two qubits. Asking when the second qubit traveled is a good discussion question.</dd>
+    </dl>
+    <h3 class="gh" id="sol6">Solutions to the problems</h3>
+    <div class="worked" id="p6-1">
+      <div class="wh"><b>Problem 6.1</b> · section 6.1</div>
+      <div class="wq"><p>A dial has 100 positions that a reader can tell apart. How many whole bits does it hold, and how many positions go unused?</p></div>
+      <ol class="steps">
+        <li>log<sub>2</sub>100 = 6.64, so the dial holds 6 whole bits.</li>
+        <li>Six bits use 2<sup>6</sup> = 64 positions, so 36 go unused.</li>
+      </ol>
+      <p class="wa">6 bits, with 36 positions unused.</p>
+    </div>
+    <div class="worked" id="p6-2">
+      <div class="wh"><b>Problem 6.2</b> · section 6.2</div>
+      <div class="wq"><p>A reader's noise is δ = 2°. Can one dial store a four-letter code from a 26-letter alphabet? If not, how many dials are needed?</p></div>
+      <ol class="steps">
+        <li>There are 26<sup>4</sup> = 456,976 codes, which need log<sub>2</sub>456,976 = 18.8 bits.</li>
+        <li>The dial has 360°/2° = 180 usable positions, which hold 7 whole bits.</li>
+        <li>One dial is not enough. Three dials hold 21 bits, which is enough.</li>
+      </ol>
+      <p class="wa">No. Three dials are needed.</p>
+    </div>
+    <div class="worked" id="p6-3">
+      <div class="wh"><b>Problem 6.3</b> ★ · section 6.3</div>
+      <div class="wq"><p>Alice sends either |0⟩ or the state at θ = 30°, each half the time. Bob measures 0 or 1 and guesses 30° only on a 1. How often is he right? What does the Helstrom limit allow?</p></div>
+      <ol class="steps">
+        <li>For |0⟩ Bob always reads 0 and is always right.</li>
+        <li>For θ = 30° he reads 1 with probability sin<sup>2</sup>(15°) = 0.067, so he is right only 6.7 percent of the time.</li>
+        <li>On average he is right ½ × 1 + ½ × 0.067 = 0.533 of the time.</li>
+        <li>The Helstrom limit is ½(1 + sin 15°) = 0.629. Close states are hard to tell apart even with the best detector.</li>
+      </ol>
+      <p class="wa">53 percent with the 0-or-1 detector, and at most 63 percent with any detector.</p>
+    </div>
+    <div class="worked" id="p6-4">
+      <div class="wh"><b>Problem 6.4</b> · section 6.4</div>
+      <div class="wq"><p>How many copies are needed to find the angle to 0.1°? At 10,000 copies per second, how long does that take?</p></div>
+      <ol class="steps">
+        <li>The error is 57.3°/√N = 0.1°, so √N = 573 and N ≈ 330,000.</li>
+        <li>At 10,000 copies per second that takes about 33 seconds.</li>
+      </ol>
+      <p class="wa">About 330,000 copies, which takes about 33 seconds.</p>
+    </div>
+    <div class="worked" id="p6-5">
+      <div class="wh"><b>Problem 6.5</b> · section 6.5</div>
+      <div class="wq"><p>How many qubits does it take before a general state needs more than a billion real numbers to describe?</p></div>
+      <ol class="steps">
+        <li>n qubits need 2<sup>n+1</sup> − 2 real numbers.</li>
+        <li>2<sup>30</sup> = 1,073,741,824 is just over a billion, so n + 1 = 30 is the first that works.</li>
+        <li>So n = 29 qubits.</li>
+      </ol>
+      <p class="wa">29 qubits.</p>
+    </div>
+    <div class="worked" id="p6-6">
+      <div class="wh"><b>Problem 6.6</b> · section 6.6</div>
+      <div class="wq"><p>Without a shared entangled pair, how many qubits must Alice send to deliver 2 bits? With shared pairs, how many pairs and how many sent qubits does it take to deliver 1000 bits?</p></div>
+      <ol class="steps">
+        <li>Without a pair, each qubit carries at most 1 bit, so 2 bits take 2 qubits.</li>
+        <li>With a pair, one sent qubit delivers 2 bits, as in section 6.9.</li>
+        <li>1000 bits need 500 sent qubits and 500 pairs shared in advance.</li>
+      </ol>
+      <p class="wa">2 qubits without a pair. 500 pairs and 500 sent qubits for 1000 bits.</p>
     </div>
   </div></div>
 </section>
@@ -1187,6 +1014,179 @@
         <li>Two electrons with opposite spins fit in each orbital, so 32 electrons.</li>
       </ol>
       <p class="wa">16 orbitals holding 32 electrons.</p>
+    </div>
+  </div></div>
+</section>
+
+<section id="ch13" data-title="Ch. 13">
+  <div class="shead">
+    <div class="snum">13</div>
+    <div>
+      <h2>Chapter 13 · Bits, Qubits, and Phase</h2>
+      <p class="sdek">Part 4 · Quantum technology. <a href="Bits_Qubits_and_Phase.html">Read chapter 13</a></p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose"><p>Chapter 13 retells the qubit for engineering readers. It starts from reversible logic, writes a qubit as a pair of phasors, treats gates as rotations, and then covers entanglement, Grover's search and quantum sensing up to the Heisenberg limit. It is denser than the earlier chapters.</p></div>
+    <h3 class="gh">Aims</h3>
+    <ol class="gaims">
+        <li>Explain why most classical gates lose information and quantum gates cannot.</li>
+        <li>Write a qubit as two complex amplitudes and place it on the Bloch sphere.</li>
+        <li>Treat gates as rotations, and an interferometer as the circuit H, phase, H.</li>
+        <li>Explain entanglement, Grover's search and the best waiting time of a quantum sensor.</li>
+    </ol>
+    <h3 class="gh">Section notes</h3>
+    <dl class="gnotes">
+      <dt><a href="Bits_Qubits_and_Phase.html#s1">Section 13.1</a></dt><dd>Landauer's principle and reversibility give the reason every quantum gate can be run backwards, which section 13.5 uses.</dd>
+      <dt><a href="Bits_Qubits_and_Phase.html#s2">Section 13.2</a></dt><dd>The Jones vector links the qubit to the polarization of chapter 4 for readers who know optics.</dd>
+      <dt><a href="Bits_Qubits_and_Phase.html#s6">Section 13.6</a></dt><dd>The shrunken Bloch arrow of an entangled qubit is the bridge to chapter 14, where noise does the same to a single qubit.</dd>
+      <dt><a href="Bits_Qubits_and_Phase.html#s8">Section 13.8</a></dt><dd>The best wait τ = T<sub>2</sub>*/2 follows from maximizing √τ e<sup>−τ/T₂*</sup>, a short calculus exercise for strong students.</dd>
+    </dl>
+    <h3 class="gh" id="sol13">Solutions to the problems</h3>
+    <div class="worked" id="p13-1">
+      <div class="wh"><b>Problem 13.1</b> · section 13.1</div>
+      <div class="wq"><p>A three-input majority gate outputs 1 when at least two inputs are 1. With uniform random inputs, how many bits does it erase?</p></div>
+      <ol class="steps">
+        <li>Four of the eight inputs give 1 and four give 0, so the output is a fair coin and carries 1 bit.</li>
+        <li>The inputs carried 3 bits, so the gate erases 3 − 1 = 2 bits.</li>
+      </ol>
+      <p class="wa">2 bits.</p>
+    </div>
+    <div class="worked" id="p13-2">
+      <div class="wh"><b>Problem 13.2</b> · section 13.2</div>
+      <div class="wq"><p>Find θ, φ and the Bloch vector for (|0⟩ − |1⟩)/√2 and for (√3|0⟩ + e<sup>i·45°</sup>|1⟩)/2.</p></div>
+      <ol class="steps">
+        <li>For the first, cos(θ/2) = sin(θ/2) = 1/√2, so θ = 90°, and −1 = e<sup>i·180°</sup>, so φ = 180°. The vector is (−1, 0, 0).</li>
+        <li>For the second, cos(θ/2) = √3/2, so θ = 60°, and φ = 45°.</li>
+        <li>Its vector is (sin 60° cos 45°, sin 60° sin 45°, cos 60°) = (0.61, 0.61, 0.50).</li>
+      </ol>
+      <p class="wa">(−1, 0, 0), and (0.61, 0.61, 0.50).</p>
+    </div>
+    <div class="worked" id="p13-3">
+      <div class="wh"><b>Problem 13.3</b> · section 13.3</div>
+      <div class="wq"><p>S is a quarter turn and T an eighth of a turn about the z axis. How many S gates in a row act like Z? How many T gates?</p></div>
+      <ol class="steps">
+        <li>Z is a half turn about the z axis.</li>
+        <li>Two quarter turns make a half turn, so S S = Z. Four eighth turns make a half turn, so four T gates act like Z.</li>
+        <li>Equal up to a global phase, which changes nothing measurable.</li>
+      </ol>
+      <p class="wa">Two S gates, or four T gates.</p>
+    </div>
+    <div class="worked" id="p13-4">
+      <div class="wh"><b>Problem 13.4</b> · section 13.4</div>
+      <div class="wq"><p>In the circuit H · R<sub>z</sub>(φ) · H, at which phase does P(1) change fastest with φ? Why do sensors work there?</p></div>
+      <ol class="steps">
+        <li>By Eq. (13.3), P(1) = (1 − cos φ)/2, so dP(1)/dφ = (sin φ)/2.</li>
+        <li>This is largest at φ = 90°, where P(1) = 0.5.</li>
+        <li>A small change in φ there gives the largest change in the counts, so a sensor biased at 90° reads small fields best.</li>
+      </ol>
+      <p class="wa">At φ = 90°, halfway up the fringe.</p>
+    </div>
+    <div class="worked" id="p13-5">
+      <div class="wh"><b>Problem 13.5</b> · section 13.5</div>
+      <div class="wq"><p>Start with |01⟩, apply H to the first qubit, then CNOT with the first qubit as control. Write the final state. What do measurements of the two qubits show?</p></div>
+      <ol class="steps">
+        <li>H on the first qubit gives (|01⟩ + |11⟩)/√2.</li>
+        <li>CNOT flips the second bit where the first is 1, so |11⟩ becomes |10⟩. The state is (|01⟩ + |10⟩)/√2.</li>
+        <li>Each qubit alone gives 0 or 1 at random, but the two results are always opposite.</li>
+      </ol>
+      <p class="wa">(|01⟩ + |10⟩)/√2. The two bits always disagree.</p>
+    </div>
+    <div class="worked" id="p13-6">
+      <div class="wh"><b>Problem 13.6</b> ★ · section 13.6</div>
+      <div class="wq"><p>Grover's search runs on N = 1024 items with one marked. How many rounds should it run, and what is the probability of success? How many tries does opening boxes one at a time take on average?</p></div>
+      <ol class="steps">
+        <li>⌊(π/4)√1024⌋ = ⌊25.1⌋ = 25 rounds.</li>
+        <li>sin α = 1/32 gives α = 1.79°, and after 25 rounds the angle is 51α = 91.3°. P = sin<sup>2</sup>(91.3°) = 0.9995.</li>
+        <li>Classically, on average (1 + 2 + … + 1023 + 1023)/1024 ≈ 512 tries.</li>
+      </ol>
+      <p class="wa">25 rounds with P ≈ 0.9995, against about 512 tries.</p>
+    </div>
+  </div></div>
+</section>
+
+<section id="ch14" data-title="Ch. 14">
+  <div class="shead">
+    <div class="snum">14</div>
+    <div>
+      <h2>Chapter 14 · Why a Qubit Forgets</h2>
+      <p class="sdek">Part 4 · Quantum technology. <a href="Why_a_Qubit_Forgets.html">Read chapter 14</a></p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose"><p>Chapter 14 explains decoherence with one model, a qubit whose rate is pushed around by its neighbors. Slow noise and fast noise give different decays, T<sub>1</sub> and T<sub>φ</sub> combine into T<sub>2</sub>, an echo undoes slow noise, and sweet spots reduce the damage. Three platforms close the book.</p></div>
+    <h3 class="gh">Aims</h3>
+    <ol class="gaims">
+        <li>Explain why the field at a qubit wanders, and how that blurs its phase.</li>
+        <li>Tell fast noise from slow noise, and say why fast noise does less harm.</li>
+        <li>Tell T<sub>1</sub> from T<sub>2</sub>, and use 1/T<sub>2</sub> = 1/(2T<sub>1</sub>) + 1/T<sub>φ</sub>.</li>
+        <li>Explain how an echo and a sweet spot protect a qubit.</li>
+    </ol>
+    <h3 class="gh">Section notes</h3>
+    <dl class="gnotes">
+      <dt><a href="Why_a_Qubit_Forgets.html#s3">Section 14.3</a></dt><dd>One slow neighbor gives revivals, many neighbors give a smooth decay. The fan of pointers on the bench is the picture to keep.</dd>
+      <dt><a href="Why_a_Qubit_Forgets.html#s5">Section 14.5</a></dt><dd>Motional narrowing, 1/T<sub>2</sub> = σ<sup>2</sup>τ<sub>c</sub>, is the surprising result that faster noise does less harm. Problem 14.3 puts numbers on both regimes.</dd>
+      <dt><a href="Why_a_Qubit_Forgets.html#s7">Section 14.7</a></dt><dd>Problem 14.5 extends the echo to two flips, the first step toward the multi-pulse sequences used in practice.</dd>
+      <dt><a href="Why_a_Qubit_Forgets.html#s9">Section 14.9</a></dt><dd>The comparison of three platforms suits a short student presentation, one platform per group.</dd>
+    </dl>
+    <h3 class="gh" id="sol14">Solutions to the problems</h3>
+    <div class="worked" id="p14-1">
+      <div class="wh"><b>Problem 14.1</b> · section 14.1</div>
+      <div class="wq"><p>A qubit ticks at 5 GHz. How steady must its rate be, as a fraction, to keep the phase error under 10° for 100 µs?</p></div>
+      <ol class="steps">
+        <li>10° is 1/36 of a turn. Gaining 1/36 of a turn in 100 µs means a rate error of (1/36)/(100 × 10<sup>−6</sup> s) ≈ 280 Hz.</li>
+        <li>As a fraction of 5 GHz that is 280/(5 × 10<sup>9</sup>) ≈ 6 × 10<sup>−8</sup>.</li>
+      </ol>
+      <p class="wa">About 6 parts in 10<sup>8</sup>.</p>
+    </div>
+    <div class="worked" id="p14-2">
+      <div class="wh"><b>Problem 14.2</b> · section 14.2</div>
+      <div class="wq"><p>One slow neighbor makes the average arrow reach zero first at 2.0 µs. How large is the rate shift it causes? When does the average come back to full length?</p></div>
+      <ol class="steps">
+        <li>The two branches are half a turn apart at 2.0 µs, so they separate at 0.5 turn/2.0 µs = 250 kHz.</li>
+        <li>The shift is ±125 kHz.</li>
+        <li>They are a full turn apart at 4.0 µs, when the average is back to full length.</li>
+      </ol>
+      <p class="wa">±125 kHz, with full length again at 4.0 µs.</p>
+    </div>
+    <div class="worked" id="p14-3">
+      <div class="wh"><b>Problem 14.3</b> · section 14.3</div>
+      <div class="wq"><p>A qubit's rate wobbles with σ = 10<sup>6</sup> s<sup>−1</sup>. If the wobble is slow, when has the arrow shrunk to 1 percent? If it is fast, with τ<sub>c</sub> = 1 ns, what is T<sub>2</sub>?</p></div>
+      <ol class="steps">
+        <li>Slow noise gives e<sup>−(σt)<sup>2</sup>/2</sup> = 0.01, so (σt)<sup>2</sup> = 2 ln 100 = 9.2 and σt = 3.0. That is t = 3.0 µs.</li>
+        <li>Fast noise needs στ<sub>c</sub> ≪ 1, and here it is 10<sup>−3</sup>. Eq. (14.1) gives 1/T<sub>2</sub> = σ<sup>2</sup>τ<sub>c</sub> = 10<sup>12</sup> × 10<sup>−9</sup> = 1000 s<sup>−1</sup>.</li>
+        <li>So T<sub>2</sub> = 1 ms.</li>
+      </ol>
+      <p class="wa">About 3 µs for slow noise, and T<sub>2</sub> = 1 ms for fast noise.</p>
+    </div>
+    <div class="worked" id="p14-4">
+      <div class="wh"><b>Problem 14.4</b> · section 14.4</div>
+      <div class="wq"><p>A qubit has T<sub>1</sub> = 80 µs. What is the longest possible T<sub>2</sub>? What is T<sub>2</sub> if T<sub>φ</sub> = 80 µs?</p></div>
+      <ol class="steps">
+        <li>T<sub>2</sub> can be at most 2T<sub>1</sub> = 160 µs.</li>
+        <li>Eq. (14.2) gives 1/T<sub>2</sub> = 1/160 + 1/80 = 3/160 per µs, so T<sub>2</sub> = 53 µs.</li>
+      </ol>
+      <p class="wa">At most 160 µs, and 53 µs with T<sub>φ</sub> = 80 µs.</p>
+    </div>
+    <div class="worked" id="p14-5">
+      <div class="wh"><b>Problem 14.5</b> · section 14.5</div>
+      <div class="wq"><p>Instead of one flip at half time, flip the qubit twice, at T/4 and at 3T/4. Show that a steady rate error still cancels by the end.</p></div>
+      <ol class="steps">
+        <li>Let the steady error add δ of phase per unit time. By T/4 the pointer is δT/4 ahead. The flip makes it δT/4 behind.</li>
+        <li>From T/4 to 3T/4 it gains δT/2 and ends δT/4 ahead. The second flip makes it δT/4 behind.</li>
+        <li>In the last quarter it gains δT/4 and ends at zero. More flips cancel a steady error just as well, and they also cancel noise that changes more slowly than the flips.</li>
+      </ol>
+      <p class="wa">The phase ends at zero.</p>
+    </div>
+    <div class="worked" id="p14-6">
+      <div class="wh"><b>Problem 14.6</b> · section 14.6</div>
+      <div class="wq"><p>Away from its sweet spot an electron spin qubit's rate changes by 28 MHz per mT of field. Suppose that at its sweet spot the rate changes by 1 MHz × (δB in mT)<sup>2</sup>. How large is the rate wobble from a 1 µT field wobble in each case?</p></div>
+      <ol class="steps">
+        <li>1 µT is 10<sup>−3</sup> mT.</li>
+        <li>Away from the sweet spot the wobble is 28 MHz × 10<sup>−3</sup> = 28 kHz.</li>
+        <li>At the sweet spot it is 1 MHz × (10<sup>−3</sup>)<sup>2</sup> = 1 Hz, about 28,000 times smaller.</li>
+      </ol>
+      <p class="wa">28 kHz against 1 Hz.</p>
     </div>
   </div></div>
 </section>

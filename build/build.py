@@ -301,6 +301,7 @@ PAGES = {
 
 NUM = {"hs1": 1, "hs2": 2, "hs3": 3, "fy1": 4, "fy2": 5, "howmany": 6, "qf1": 7, "qf2": 8, "qf3": 9, "qf4": 10,
        "qf5": 11, "qf6": 12, "bits": 13, "forgets": 14}
+PAGES = {k: PAGES[k] for k in sorted(PAGES, key=NUM.get)}   # chapter order, for the guide and the opening questions
 PARTNAME = {1: "A first look", 2: "The qubit in detail", 3: "Quantum foundations", 4: "Quantum technology"}
 PARTOF = {n: (1 if n <= 3 else 2 if n <= 6 else 3 if n <= 12 else 4) for n in range(1, 15)}
 PART = {n: f"part {PARTOF[n]}, {PARTNAME[PARTOF[n]]}" for n in range(1, 15)}
