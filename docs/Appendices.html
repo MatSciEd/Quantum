@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Appendices of MatSciEd Quantum: symbols and physical constants, a math toolkit, and further reading.">
+<style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Appendices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="assets/quantum.css">
+<link rel="stylesheet" href="assets/quantum-student.css">
+<link rel="stylesheet" href="assets/quantum-firstyear.css">
+<div class="ufbar">
+  <div class="ufbar-in">
+    <a class="college" href="https://www.eng.ufl.edu/">
+      <img class="logo-light" src="assets/hwcoe-logo.png" width="298" height="72" alt="UF Herbert Wertheim College of Engineering, University of Florida">
+      <img class="logo-dark" src="assets/hwcoe-logo-white.png" width="298" height="72" alt="UF Herbert Wertheim College of Engineering, University of Florida">
+    </a>
+    <a class="qtp" href="https://qtp.ufl.edu/">
+      <img src="assets/qtp-logo.svg" width="47" height="72" alt="">
+      <span>Quantum Theory<br>Project</span>
+    </a>
+  </div>
+</div>
+
+<div class="top">
+  <div class="topin">
+    <button class="qnav-btn" type="button" aria-expanded="false" aria-controls="qnav-panel" aria-label="All chapters"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg><span>Chapters</span></button>
+    <div class="qnav-panel" id="qnav-panel" hidden></div>
+    <div class="brand"><b>Appendices</b> &nbsp;/&nbsp; back of the book</div>
+    <nav class="tocbar" id="toc" aria-label="Sections"></nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <div class="series"><b>Back of the book</b></div>
+    <div class="kicker">MatSciEd Quantum</div>
+    <h1>Appendices</h1>
+    <p class="stand">Symbols and constants, a math toolkit with every rule the book uses, and further reading.</p>
+  </div>
+</header>
+<section id="appA" data-title="A Symbols">
+  <div class="shead">
+    <div class="snum">A</div>
+    <div>
+      <h2>Symbols and constants</h2>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose"><p>Symbols in the order the book introduces them, with the chapters that use them. Some letters stand for more than one thing, and the table says where each meaning applies.</p></div>
+    <div class="tblscroll"><table class="tbl app"><thead><tr><th>Symbol</th><th>Meaning</th><th>Chapters</th></tr></thead><tbody>
+<tr><td>|0⟩, |1⟩</td><td>the basis states, read 0 and read 1 for certain</td><td>4</td></tr>
+<tr><td>|ψ⟩</td><td>the state of a qubit</td><td>4</td></tr>
+<tr><td>a, b</td><td>the amplitudes of |0⟩ and |1⟩. In chapter 11, a is also a barrier's width</td><td>4, 11</td></tr>
+<tr><td>P(0), P(1)</td><td>the probabilities of reading 0 and 1</td><td>4, 6, 13</td></tr>
+<tr><td>θ</td><td>the polar angle on the Bloch sphere, called the tilt in chapter 1. In chapters 7 and 9 it is a diffraction angle</td><td>4, 6, 7, 9, 13</td></tr>
+<tr><td>φ</td><td>the phase of a qubit, its angle around the vertical axis, called the hidden direction in chapter 1. Also a phase difference between two waves</td><td>4, 5, 13</td></tr>
+<tr><td>α</td><td>the angle between a polarizer's axis and the field. In chapter 13 it is the angle of one Grover step</td><td>4, 13</td></tr>
+<tr><td>I, I<sub>0</sub></td><td>the intensity of light after and before a polarizer. In chapter 11, I is the tunneling current</td><td>4, 11</td></tr>
+<tr><td>E</td><td>the size of the electric field in chapter 4. From chapter 7 on, an energy</td><td>4, 7</td></tr>
+<tr><td>X, Z, H, S, T</td><td>the bit flip, the phase flip, the Hadamard gate, and quarter and eighth turns about the z axis</td><td>5, 13</td></tr>
+<tr><td>n</td><td>a number of bits or qubits. In chapters 10 to 12 a quantum number</td><td>1, 6, 10, 12</td></tr>
+<tr><td>k</td><td>the number of positions on a dial in chapter 6. From chapter 8 on, the wave number. In ke<sup>2</sup>, Coulomb's constant</td><td>6, 8, 12</td></tr>
+<tr><td>d</td><td>the spacing of slits or of rows of atoms in chapter 7, and the gap under an STM tip in chapter 11</td><td>7, 11</td></tr>
+<tr><td>N</td><td>a number of trials, copies or probes</td><td>4, 6, 13</td></tr>
+<tr><td>δ</td><td>the smallest angle a reader can tell apart on a dial</td><td>6</td></tr>
+<tr><td>λ, f, c</td><td>wavelength, frequency, and the speed of light</td><td>5, 7</td></tr>
+<tr><td>h, ħ</td><td>Planck's constant and h/2π</td><td>7, 8</td></tr>
+<tr><td>p</td><td>momentum</td><td>7</td></tr>
+<tr><td>W</td><td>the work function of a metal</td><td>7</td></tr>
+<tr><td>KE</td><td>kinetic energy</td><td>7</td></tr>
+<tr><td>ψ(x)</td><td>the wave function</td><td>8</td></tr>
+<tr><td>⟨x⟩</td><td>the average of many position measurements</td><td>8</td></tr>
+<tr><td>Δx, Δp</td><td>the spreads of position and momentum</td><td>8, 9</td></tr>
+<tr><td>A(k)</td><td>the amount of each wave number in a packet</td><td>9</td></tr>
+<tr><td>V(x), V<sub>0</sub></td><td>potential energy, and the height of a wall or barrier. In chapter 7, V is an accelerating voltage</td><td>7, 10, 11</td></tr>
+<tr><td>E<sub>n</sub></td><td>the energy of level n</td><td>10, 12</td></tr>
+<tr><td>L</td><td>the length of a box. In chapter 7, the distance to a screen</td><td>7, 10</td></tr>
+<tr><td>κ</td><td>the decay constant of ψ inside a wall or barrier</td><td>11</td></tr>
+<tr><td>T</td><td>the probability of tunneling through a barrier</td><td>11</td></tr>
+<tr><td>k<sub>s</sub>, μ</td><td>a spring constant and a reduced mass</td><td>11</td></tr>
+<tr><td>a<sub>0</sub></td><td>the Bohr radius</td><td>12</td></tr>
+<tr><td>n, l, m<sub>l</sub></td><td>the quantum numbers of hydrogen</td><td>12</td></tr>
+<tr><td>γ</td><td>the rate at which a field turns a qubit's phase, per unit field</td><td>13</td></tr>
+<tr><td>B, τ</td><td>a magnetic field and a waiting time</td><td>13, 14</td></tr>
+<tr><td>T<sub>1</sub>, T<sub>2</sub>, T<sub>2</sub>*, T<sub>φ</sub></td><td>the relaxation time, the phase-loss times with and without an echo, and the pure dephasing time</td><td>13, 14</td></tr>
+<tr><td>σ, τ<sub>c</sub></td><td>the width of a qubit's rate wobble and the memory time of the noise</td><td>14</td></tr>
+</tbody></table></div>
+    <h3 class="gh">Physical constants</h3>
+    <div class="prose"><p>Values from CODATA 2018, rounded to four figures. Since 2019 the values of c, h, e and k<sub>B</sub> are exact by definition of the SI units.</p></div>
+    <div class="tblscroll"><table class="tbl app"><thead><tr><th>Constant</th><th>Symbol</th><th>Value</th><th>Note</th></tr></thead><tbody>
+<tr><td>speed of light</td><td>c</td><td>2.998 × 10<sup>8</sup> m/s</td><td>exact, 299,792,458 m/s</td></tr>
+<tr><td>Planck's constant</td><td>h</td><td>6.626 × 10<sup>−34</sup> J·s = 4.136 × 10<sup>−15</sup> eV·s</td><td>exact in SI</td></tr>
+<tr><td>reduced Planck's constant</td><td>ħ = h/2π</td><td>1.055 × 10<sup>−34</sup> J·s = 6.582 × 10<sup>−16</sup> eV·s</td><td></td></tr>
+<tr><td>elementary charge</td><td>e</td><td>1.602 × 10<sup>−19</sup> C</td><td>exact in SI</td></tr>
+<tr><td>electron volt</td><td>eV</td><td>1.602 × 10<sup>−19</sup> J</td><td></td></tr>
+<tr><td>Boltzmann's constant</td><td>k<sub>B</sub></td><td>1.381 × 10<sup>−23</sup> J/K</td><td>exact in SI</td></tr>
+<tr><td>electron mass</td><td>m<sub>e</sub></td><td>9.109 × 10<sup>−31</sup> kg</td><td></td></tr>
+<tr><td>proton mass</td><td>m<sub>p</sub></td><td>1.673 × 10<sup>−27</sup> kg</td><td></td></tr>
+<tr><td>neutron mass</td><td>m<sub>n</sub></td><td>1.675 × 10<sup>−27</sup> kg</td><td></td></tr>
+<tr><td>atomic mass unit</td><td>u</td><td>1.661 × 10<sup>−27</sup> kg</td><td></td></tr>
+</tbody></table></div>
+    <h3 class="gh">Handy combinations</h3>
+    <div class="tblscroll"><table class="tbl app"><thead><tr><th>Quantity</th><th>Value</th><th>Use</th><th>Chapters</th></tr></thead><tbody>
+<tr><td>hc</td><td>1240 eV·nm</td><td>photon energy in eV is 1240 divided by the wavelength in nm</td><td>7, 10, 12</td></tr>
+<tr><td>k<sub>B</sub>T at 300 K</td><td>0.0259 eV</td><td>thermal energy at room temperature</td><td>13</td></tr>
+<tr><td>ke<sup>2</sup></td><td>1.440 eV·nm</td><td>Coulomb energy of two elementary charges 1 nm apart</td><td>12</td></tr>
+<tr><td>ħ<sup>2</sup>/m<sub>e</sub></td><td>0.0762 eV·nm<sup>2</sup></td><td>sets the kinetic energy of a confined electron</td><td>12</td></tr>
+<tr><td>electron wavelength</td><td>1.226 nm/√V</td><td>after acceleration from rest through V volts</td><td>7</td></tr>
+<tr><td>electron in a 1 nm box</td><td>E<sub>1</sub> = 0.376 eV</td><td>scales as n<sup>2</sup>/L<sup>2</sup></td><td>10</td></tr>
+<tr><td>electron decay constant</td><td>κ = 5.12 nm<sup>−1</sup> × √(V<sub>0</sub> − E in eV)</td><td>inside a wall or barrier</td><td>11</td></tr>
+<tr><td>Bohr radius</td><td>a<sub>0</sub> = 0.0529 nm</td><td>size of hydrogen's ground state</td><td>12</td></tr>
+<tr><td>hydrogen energies</td><td>E<sub>n</sub> = −13.6 eV/n<sup>2</sup></td><td>Rydberg constant R = 1.097 × 10<sup>7</sup> m<sup>−1</sup></td><td>12</td></tr>
+<tr><td>electron spin</td><td>γ/2π = 28.0 GHz/T</td><td>turns per second per tesla</td><td>3, 13, 14</td></tr>
+<tr><td>proton spin</td><td>γ/2π = 42.58 MHz/T</td><td>turns per second per tesla, used in MRI</td><td>3</td></tr>
+</tbody></table></div>
+  </div></div>
+</section>
+<section id="appB" data-title="B Math">
+  <div class="shead">
+    <div class="snum">B</div>
+    <div>
+      <h2>Math toolkit</h2>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose"><p>Every rule of mathematics the book uses, in one place, with the chapters where it appears. Each chapter also explains its tools where it first needs them, in a refresher box.</p></div>
+    <h3 class="gh" id="b1">Powers, scientific notation and logarithms <span class="used">chapters 1, 4, 6, 13</span></h3>
+    <div class="prose">
+<p>Each bit you add doubles the number of patterns, so n bits give 2<sup>n</sup>. It helps to remember that 2<sup>10</sup> = 1024, about a thousand, so 2<sup>20</sup> is about a million and 2<sup>30</sup> about a billion.</p>
+<p>Very large and very small numbers are written in scientific notation, 6.626 × 10<sup>−34</sup>. Multiplying adds the powers of ten, and dividing subtracts them.</p>
+<p>The logarithm undoes a power. log<sub>2</sub>x asks how many times 2 must be multiplied to give x, so log<sub>2</sub>1024 = 10. A calculator gives it as log<sub>2</sub>x = ln x / ln 2.</p>
+<div class="eq">2<sup>a</sup> × 2<sup>b</sup> = 2<sup>a+b</sup><br>log<sub>2</sub>(2<sup>n</sup>) = n<br>log<sub>2</sub>(xy) = log<sub>2</sub>x + log<sub>2</sub>y</div>
+    </div>
+    <h3 class="gh" id="b2">Trigonometry <span class="used">chapters 1, 3, 4, 5, 6, 7, 9, 13</span></h3>
+    <div class="prose">
+<p>In a right triangle with an angle θ, cos θ is the adjacent side divided by the hypotenuse and sin θ the opposite side divided by the hypotenuse. On a circle of radius 1, the point at angle θ has coordinates (cos θ, sin θ).</p>
+<table class="tbl"><thead><tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th><th>180°</th></tr></thead>
+<tbody><tr><td>cos θ</td><td>1</td><td>0.866</td><td>0.707</td><td>0.5</td><td>0</td><td>−1</td></tr>
+<tr><td>sin θ</td><td>0</td><td>0.5</td><td>0.707</td><td>0.866</td><td>1</td><td>0</td></tr></tbody></table>
+<div class="eq">cos<sup>2</sup>θ + sin<sup>2</sup>θ = 1<br>cos<sup>2</sup>(θ/2) = (1 + cos θ)/2<br>sin<sup>2</sup>(θ/2) = (1 − cos θ)/2</div>
+<p>The two half-angle rules are why chapter 1's height rule, (1 + cos θ)/2, and the cos<sup>2</sup>(θ/2) of Eq. (6.1) give the same probability. Angles can also be measured in radians, with 180° = π rad, so 1 rad = 57.3°. For small angles in radians, sin θ ≈ θ.</p>
+    </div>
+    <h3 class="gh" id="b3">Vectors and components <span class="used">chapters 4, 5, 13</span></h3>
+    <div class="prose">
+<p>A vector has a size and a direction and is drawn as an arrow. Its component along a direction is its length times the cosine of the angle between the arrow and that direction. A vector of length E at an angle α from the x axis has components E cos α along x and E sin α along y, and their squares add to E<sup>2</sup>.</p>
+<p>The dot product combines two vectors into a number, where β is the angle between them. It is zero for perpendicular vectors, which is why the part of the field across a polarizer's axis contributes nothing along it.</p>
+<div class="eq">u · v = |u| |v| cos β<br>u · v = u<sub>x</sub>v<sub>x</sub> + u<sub>y</sub>v<sub>y</sub> + u<sub>z</sub>v<sub>z</sub></div>
+    </div>
+    <h3 class="gh" id="b4">Complex numbers <span class="used">chapters 4, 5, 8, 10, 13</span></h3>
+    <div class="prose">
+<p>A complex number z = x + iy has a real part x and an imaginary part y, with i<sup>2</sup> = −1. It is drawn as an arrow in a plane. Its length is the magnitude |z| = √(x<sup>2</sup> + y<sup>2</sup>), and its angle from the positive real axis is the phase φ.</p>
+<div class="eq">e<sup>iφ</sup> = cos φ + i sin φ<br>z = |z| e<sup>iφ</sup><br>z* = x − iy<br>z*z = |z|<sup>2</sup></div>
+<p>Euler's formula, the first rule above, is derived in section 8.4. Multiplying two complex numbers multiplies their magnitudes and adds their phases, so multiplying by e<sup>iφ</sup> turns an arrow by φ without changing its length. That is what a phase gate does to an amplitude.</p>
+    </div>
+    <h3 class="gh" id="b5">Probability and statistics <span class="used">chapters 1, 3, 4, 6, 8, 13, 14</span></h3>
+    <div class="prose">
+<p>The probability of an outcome is the fraction of trials that give it when the number of trials is very large. In N trials an outcome of probability p is expected about Np times, with a spread of √(Np(1 − p)). The measured fraction therefore has an error of about √(p(1 − p)/N), which is never more than 1/(2√N).</p>
+<div class="eq">expected count = Np<br>spread = √(Np(1 − p))<br>⟨x⟩ = Σ x P(x)<br>Δx = √(⟨x<sup>2</sup>⟩ − ⟨x⟩<sup>2</sup>)</div>
+<p>Four times the trials halve the error. This square-root rule appears in chapters 3, 4, 6 and 13.</p>
+    </div>
+    <h3 class="gh" id="b6">Exponentials and the bell curve <span class="used">chapters 9, 11, 13, 14</span></h3>
+    <div class="prose">
+<p>The number e = 2.718 is the base of natural growth and decay. A quantity that decays as e<sup>−t/T</sup> falls to 1/e = 0.37 of its start after a time T, and to half after 0.69T, since ln 2 = 0.693. The natural logarithm ln undoes e, so ln(e<sup>x</sup>) = x.</p>
+<div class="eq">e<sup>a</sup> e<sup>b</sup> = e<sup>a+b</sup><br>bell curve ∝ e<sup>−u<sup>2</sup>/(2σ<sup>2</sup>)</sup></div>
+<p>The bell curve has standard deviation σ, and about 68 percent of it lies within one σ of its center. Tunneling probabilities, phase decay and wave packets in chapters 9, 11 and 14 all use these two shapes.</p>
+    </div>
+    <h3 class="gh" id="b7">Derivatives <span class="used">chapters 8, 10, 11</span></h3>
+    <div class="prose">
+<p>The derivative ψ′(x) is the slope of ψ, and the second derivative ψ″(x) is how fast the slope changes, its curvature. The Schrödinger equation reads kinetic energy from the curvature of ψ.</p>
+<div class="eq">d/dx e<sup>ikx</sup> = ik e<sup>ikx</sup><br>d<sup>2</sup>/dx<sup>2</sup> sin(kx) = −k<sup>2</sup> sin(kx)<br>d<sup>2</sup>/dx<sup>2</sup> e<sup>−κx</sup> = κ<sup>2</sup> e<sup>−κx</sup></div>
+<p>The sign of the second derivative compared with ψ itself tells you whether ψ wiggles, where the energy is above the potential, or grows and decays, where it is below.</p>
+    </div>
+    <h3 class="gh" id="b8">Integrals <span class="used">chapters 8, 9, 12</span></h3>
+    <div class="prose">
+<p>An integral adds up a quantity over a range and is the area under its curve. A probability over a region is the integral of |ψ|<sup>2</sup> over that region, and normalization asks for a total of 1.</p>
+<div class="eq">∫ x<sup>n</sup> dx = x<sup>n+1</sup>/(n + 1)<br>∫<sub>0</sub><sup>∞</sup> e<sup>−ax</sup> dx = 1/a<br>∫<sub>0</sub><sup>∞</sup> x<sup>n</sup> e<sup>−x</sup> dx = n!<br>∫<sub>−∞</sub><sup>∞</sup> e<sup>−x<sup>2</sup>/(2σ<sup>2</sup>)</sup> dx = σ√(2π)</div>
+<p>Chapter 8 uses the second result for an electron held by a single point, and chapter 12 uses the third for the ground state of hydrogen. Integrals of sin<sup>2</sup> follow from sin<sup>2</sup>x = (1 − cos 2x)/2.</p>
+    </div>
+  </div></div>
+</section>
+<section id="appC" data-title="C Reading">
+  <div class="shead">
+    <div class="snum">C</div>
+    <div>
+      <h2>Further reading</h2>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose"><p>Books and papers for going further, grouped by part of the book. The original papers are the experiments and results that the chapters describe.</p></div>
+    <h3 class="gh">First reading</h3>
+    <ul class="reading"><li>Chris Bernhardt, <i>Quantum Computing for Everyone</i> (MIT Press, 2019). <span class="why">Qubits, gates and algorithms with no more than high-school math. Goes with part 1.</span></li><li>Daniel F. Styer, <i>The Strange World of Quantum Mechanics</i> (Cambridge University Press, 2000). <span class="why">A short book on what quantum mechanics says, written for readers who are not physicists.</span></li></ul>
+    <h3 class="gh">Qubits and quantum information</h3>
+    <ul class="reading"><li>N. David Mermin, <i>Quantum Computer Science: An Introduction</i> (Cambridge University Press, 2007). <span class="why">A compact course that assumes only linear algebra. Goes with chapters 5 and 13.</span></li><li>Benjamin Schumacher and Michael D. Westmoreland, <i>Quantum Processes, Systems, and Information</i> (Cambridge University Press, 2010). <span class="why">A first course in quantum mechanics that starts from qubits.</span></li><li>Michael A. Nielsen and Isaac L. Chuang, <i>Quantum Computation and Quantum Information</i>, 10th anniversary edition (Cambridge University Press, 2010). <span class="why">The standard graduate reference.</span></li></ul>
+    <h3 class="gh">Quantum mechanics</h3>
+    <ul class="reading"><li>David H. McIntyre, <i>Quantum Mechanics: A Paradigms Approach</i> (Pearson, 2012). <span class="why">An undergraduate text that starts with spin, as this book starts with qubits.</span></li><li>David J. Griffiths and Darrell F. Schroeter, <i>Introduction to Quantum Mechanics</i>, 3rd edition (Cambridge University Press, 2018). <span class="why">The usual next step after part 3, starting from the wave function.</span></li><li>Richard P. Feynman, Robert B. Leighton and Matthew Sands, <i>The Feynman Lectures on Physics</i>, Volume III (Addison-Wesley, 1965). Free online at <a href="https://www.feynmanlectures.caltech.edu/">feynmanlectures.caltech.edu</a>. <span class="why">Feynman's own route into quantum mechanics, through amplitudes and two-state systems.</span></li></ul>
+    <h3 class="gh">Quantum technology</h3>
+    <ul class="reading"><li>Christian L. Degen, Friedemann Reinhard and Paola Cappellaro, "Quantum sensing", <i>Reviews of Modern Physics</i> 89, 035002 (2017). <span class="why">A review of everything in chapter 13's sensing sections, at research level.</span></li><li>Philip Krantz and coauthors, "A quantum engineer's guide to superconducting qubits", <i>Applied Physics Reviews</i> 6, 021318 (2019). <span class="why">How superconducting qubits are built, controlled and protected from noise. Goes with chapter 14.</span></li><li>Charles P. Slichter, <i>Principles of Magnetic Resonance</i>, 3rd edition (Springer, 1990). <span class="why">The classic treatment of spins, relaxation and echoes behind chapters 3 and 14.</span></li></ul>
+    <h3 class="gh">Original papers met in the book</h3>
+    <ul class="reading"><li>C. Davisson and L. H. Germer, "Diffraction of electrons by a crystal of nickel", <i>Physical Review</i> 30, 705 (1927). <span class="why">Chapter 7.</span></li><li>E. L. Hahn, "Spin echoes", <i>Physical Review</i> 80, 580 (1950). <span class="why">Chapter 14.</span></li><li>N. F. Ramsey, "A molecular beam resonance method with separated oscillating fields", <i>Physical Review</i> 78, 695 (1950). <span class="why">Chapters 3 and 13.</span></li><li>R. Landauer, "Irreversibility and heat generation in the computing process", <i>IBM Journal of Research and Development</i> 5, 183 (1961). <span class="why">Chapter 13.</span></li><li>A. S. Holevo, "Bounds for the quantity of information transmitted by a quantum communication channel", <i>Problems of Information Transmission</i> 9, 177 (1973). <span class="why">Chapter 6.</span></li><li>G. Binnig, H. Rohrer, Ch. Gerber and E. Weibel, "Surface studies by scanning tunneling microscopy", <i>Physical Review Letters</i> 49, 57 (1982). <span class="why">Chapter 11.</span></li><li>P. Grangier, G. Roger and A. Aspect, "Experimental evidence for a photon anticorrelation effect on a beam splitter", <i>Europhysics Letters</i> 1, 173 (1986). <span class="why">Chapter 5.</span></li><li>A. Tonomura, J. Endo, T. Matsuda, T. Kawasaki and H. Ezawa, "Demonstration of single-electron buildup of an interference pattern", <i>American Journal of Physics</i> 57, 117 (1989). <span class="why">Chapter 7.</span></li><li>C. H. Bennett and S. J. Wiesner, "Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states", <i>Physical Review Letters</i> 69, 2881 (1992). <span class="why">Chapter 6.</span></li><li>L. K. Grover, "Quantum mechanics helps in searching for a needle in a haystack", <i>Physical Review Letters</i> 79, 325 (1997). <span class="why">Chapters 2 and 13.</span></li></ul>
+  </div></div>
+</section>
+
+<nav class="pager" aria-label="Previous and next module"></nav>
+
+<footer>
+  MatSciEd Quantum · appendices.<br>
+  Constants from CODATA 2018.
+  <div class="credit">
+    <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
+    <nav aria-label="Affiliations and source">
+      <a href="https://www.ufl.edu/">University of Florida</a>
+      <a href="https://www.eng.ufl.edu/">Herbert Wertheim College of Engineering</a>
+      <a href="https://qtp.ufl.edu/">Quantum Theory Project</a>
+      <a href="https://github.com/MatSciEd/Quantum">Source on GitHub</a>
+    </nav>
+  </div>
+</footer>
+</div>
+<script src="assets/quantum-nav.js" data-page="appendices"></script>
+<script src="assets/quantum-core.js"></script>
+<script>
+QC.tocBuild();
+</script>
+
+</body>
+</html>

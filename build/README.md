@@ -1,6 +1,6 @@
 # Build sources for the fourteen chapters
 
-Each of the fourteen chapters is one web page in `docs/`, and so is the instructor guide. Every one of them is generated from the files here. Edit the sources, not the pages in `docs/`.
+Each of the fourteen chapters is one web page in `docs/`, and so are the preface, the glossary and index, the appendices and the instructor guide. Every one of them is generated from the files here. Edit the sources, not the pages in `docs/`.
 
 ## Files
 
@@ -13,6 +13,7 @@ Each of the fourteen chapters is one web page in `docs/`, and so is the instruct
 | `forgets_head.html` | Extra styles for chapter 14. |
 | `story_svg.py`, `gator_grid.py` | The drawings in the real-world cards. |
 | `problems.py` | The end-of-chapter problems with their worked solutions. Each chapter shows the questions, and the instructor guide shows the solutions. |
+| `backmatter.py` | The preface, the symbols and constants, the math toolkit, the further reading, and the rules that merge glossary terms naming one idea. `build.py` turns them into `Preface.html`, `Glossary_and_Index.html` and `Appendices.html`. The glossary and index is built from the chapters' own `<dfn>` tags. |
 | `guide_notes.py` | The chapter summaries and section notes of the instructor guide. The notes for chapters 1 to 3 were once "For teachers" boxes on those chapters. |
 
 The glossary entries and the list of chapters live in `build.py` (`GLOSS` and `PAGES`).

@@ -7,6 +7,7 @@ import json, re, sys, html
 import figs, figs_qf
 from problems import PROBLEMS
 import guide_notes
+import backmatter
 
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -456,6 +457,177 @@ def build(pid):
     open(os.path.join(OUT, P["file"]), "w").write(page)
     print("wrote", os.path.relpath(os.path.join(OUT, P["file"])), len(page))
 
+def write_extra(fname, pid, title, brand, desc, body, foot, note):
+    """Write a page outside the fourteen chapters: the preface, the back matter or the guide."""
+    if MODE != "repo":
+        body = re.sub(r'href="([A-Za-z0-9_]+\.html)(#[^"]*)?"',
+                      lambda m: f'href="https://matscied.github.io/Quantum/{m.group(1)}{m.group(2) or ""}" target="_blank"', body)
+    head = HEAD.format(desc=desc, title=title, num=0, extra="")
+    head = head.replace("&nbsp;/&nbsp; chapter 0 of 14", "&nbsp;/&nbsp; " + brand)
+    if MODE == "repo":
+        navtag = f'<script src="assets/quantum-nav.js" data-page="{pid}"></script>'
+    else:
+        navtag = f'<script src="assets/quantum-nav.js" data-page="{pid}" data-base="https://matscied.github.io/Quantum/" data-target="_blank"></script>'
+    page = head + body + FOOT.format(foot=foot, note=note, navtag=navtag,
+                                     core='<script src="assets/quantum-core.js"></script>\n', js="QC.tocBuild();")
+    open(os.path.join(OUT, fname), "w").write(page)
+    print("wrote", os.path.relpath(os.path.join(OUT, fname)), len(page))
+
+def hero(series, kicker, h1, stand):
+    return (f'<header class="hero">\n  <div>\n    <div class="series"><b>{series}</b></div>\n'
+            f'    <div class="kicker">{kicker}</div>\n    <h1>{h1}</h1>\n    <p class="stand">{stand}</p>\n  </div>\n</header>\n')
+
+def section(sid, short, snum, h2, inner, sdek=""):
+    d = f'\n      <p class="sdek">{sdek}</p>' if sdek else ""
+    return (f'<section id="{sid}" data-title="{short}">\n  <div class="shead">\n    <div class="snum">{snum}</div>\n    <div>\n'
+            f'      <h2>{h2}</h2>{d}\n    </div>\n  </div>\n  <div class="body"><div></div><div class="col">\n{inner}\n  </div></div>\n</section>\n')
+
+def build_preface():
+    B = backmatter
+    out = [hero("Front matter", "MatSciEd Quantum", "Preface",
+                "Who the book is for, how it is organized, and which chapters to read for your purpose.")]
+    for i, (sid, h2, inner) in enumerate(B.PREFACE, 1):
+        short = {"who": "Readers", "routes": "Routes", "anatomy": "Chapters", "notation": "Notation", "back": "Back matter"}[sid]
+        out.append(section(sid, short, f"{i}", h2, f'    <div class="prose">{inner}    </div>'))
+    out.append('<p class="prose" style="margin-top:28px"><a href="HS1_From_a_Bit_to_a_Qubit.html">Start with chapter 1</a>, or with <a href="FY1_The_Qubit_and_Measurement.html">chapter 4</a> if you already know trigonometry.</p>\n')
+    write_extra("Preface.html", "preface", "Preface", "front matter",
+                "Preface to MatSciEd Quantum: who the book is for, its four parts, routes through the fourteen chapters, and its numbering.",
+                "\n".join(out), "MatSciEd Quantum · preface.", "Fourteen interactive chapters in one reading path.")
+
+def gloss_data():
+    """Every defined term in the book, with the sections that define it and those that mention it."""
+    defs, mentions = {}, []
+    for pid, P in PAGES.items():
+        n = NUM[pid]
+        body = open(os.path.join(HERE, P["body"])).read()
+        for sec in re.finditer(r'<section id="s(\d+)"[^>]*>(.*?)</section>', body, re.S):
+            k, inner = sec.group(1), sec.group(2)
+            loc = (n, int(k), P["file"])
+            for m in re.finditer(r'<dfn id="([^"]+)">(.*?)</dfn>', inner, re.S):
+                defs.setdefault(m.group(1), [])
+                if loc not in defs[m.group(1)]:
+                    defs[m.group(1)].append(loc)
+            head = " ".join(strip_tags(x) for x in re.findall(r'<h2>(.*?)</h2>|<p class="(?:msg|takeaway)">(.*?)</p>', inner, re.S) for x in x if x)
+            mentions.append((loc, head.lower()))
+    return defs, mentions
+
+def build_glossary_index():
+    B = backmatter
+    defs, mentions = gloss_data()
+    merged = {i: m for m in B.MERGE for i in m["ids"]}
+    entries = {}          # display term -> dict(d, locs, see_also)
+    def term_of(did):
+        if did in B.RENAME:
+            return B.RENAME[did]
+        t, d = GLOSS[did]
+        if t is None:
+            # the word used at the first definition, made singular as in the chapter glossaries
+            n, k, f = defs[did][0]
+            body = open(os.path.join(HERE, [P["body"] for P in PAGES.values() if P["file"] == f][0])).read()
+            t = strip_tags(re.search(rf'<dfn id="{did}">(.*?)</dfn>', body, re.S).group(1))
+            t = {"photons": "photon", "amplitudes": "amplitude", "components": "component", "gates": "gate",
+                 "fringes": "fringe", "dipoles": "magnetic dipole", "entangled": "entanglement"}.get(t, t)
+        return t
+    for did, locs in defs.items():
+        if did in merged:
+            m = merged[did]
+            e = entries.setdefault(m["term"], dict(d=m["d"], locs=[], also=[]))
+        else:
+            e = entries.setdefault(term_of(did), dict(d=GLOSS[did][1], locs=[], also=[]))
+        for l in locs:
+            if l not in e["locs"]:
+                e["locs"].append(l)
+    for m in B.MERGE:
+        for s_ in m["see"]:
+            entries[s_] = dict(see=m["term"])
+    for s_, t in B.SEE.items():
+        if t not in entries:
+            raise SystemExit("see-target missing: " + t)
+        entries[s_] = dict(see=t)
+    for t, also in B.SEE_ALSO.items():
+        for a in also:
+            if a not in entries or t not in entries:
+                raise SystemExit("see-also target missing: " + a)
+        entries[t]["also"] = also
+    def key(t):
+        return re.sub(r"[^a-z0-9 ]", "", strip_tags(t).lower().replace("ħ", "h")).strip()
+    def anchor(t):
+        return "g-" + re.sub(r"[^a-z0-9]+", "-", key(t)).strip("-")
+    def link(l):
+        n, k, f = l
+        return f'<a href="{f}#s{k}">{n}.{k}</a>'
+    # sections whose title, headline or takeaway use the term, beyond those that define it.
+    # A word that has two senses, such as phase, gets no such list, since the text does not say which
+    # sense it means. Longer terms that contain the word, such as wave function for wave, are skipped.
+    def head(t):
+        return re.sub(r"\s*\(.*\)$", "", strip_tags(t)).lower()
+    heads = [head(t) for t in entries if "see" not in entries[t]]
+    def used(t, locs):
+        w = head(t)
+        if len(w) < 3 or heads.count(w) > 1:
+            return []
+        longer = [h for h in set(heads) if h != w and re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", h)]
+        pat = re.compile(r"(?<![a-z])" + re.escape(w) + r"(?:s|es)?(?![a-z])")
+        out = []
+        for l, txt in mentions:
+            for h in longer:
+                txt = re.sub(r"(?<![a-z])" + re.escape(h) + r"(?:s|es)?(?![a-z])", " ", txt)
+            if l not in locs and pat.search(txt):
+                out.append(l)
+        return out
+    rows, letters = [], []
+    # senses of one word, such as phase (of a complex number) and phase (of a qubit), sort together
+    for t in sorted(entries, key=lambda t: (key(re.sub(r"\s*\(.*\)$", "", t)), key(t))):
+        e, L = entries[t], key(t)[:1].upper()
+        if L not in letters:
+            letters.append(L)
+            rows.append(f'      <dt class="letter" id="letter-{L}">{L}</dt><dd class="letter"></dd>')
+        if "see" in e:
+            rows.append(f'      <dt id="{anchor(t)}">{t}</dt><dd><i>See</i> <a href="#{anchor(e["see"])}">{e["see"]}</a>.</dd>')
+            continue
+        locs = sorted(e["locs"])
+        u = sorted(used(t, locs))
+        where = '<span class="where">Defined in ' + ", ".join(link(l) for l in locs)
+        if u:
+            where += ". Also in " + ", ".join(link(l) for l in u)
+        where += ".</span>"
+        also = (' <span class="where"><i>See also</i> ' + ", ".join(f'<a href="#{anchor(a)}">{a}</a>' for a in e["also"]) + ".</span>") if e["also"] else ""
+        rows.append(f'      <dt id="{anchor(t)}">{t}</dt><dd>{e["d"]} {where}{also}</dd>')
+    jump = " ".join(f'<a href="#letter-{L}">{L}</a>' for L in letters)
+    inner = ('    <div class="prose"><p>Every term defined in the fourteen chapters, in one alphabetical list. A term defined in more than one chapter has one entry, with a link to each place. Where the book uses two names for one idea, the entry sits under one name and the other names point to it. After each definition, <i>Defined in</i> lists the sections that define the term, and <i>Also in</i> the sections whose title, headline or takeaway use it.</p></div>\n'
+             f'    <nav class="azbar" aria-label="Letters">{jump}</nav>\n    <dl class="glossary gx" id="glossary">\n' + "\n".join(rows) + '\n    </dl>')
+    body = hero("Back of the book", "MatSciEd Quantum", "Glossary and index",
+                f"{sum(1 for e in entries.values() if 'see' not in e)} terms from all fourteen chapters, each with the sections that define and use it.") + section("terms", "Terms", "A–Z", "Terms from all fourteen chapters", inner)
+    write_extra("Glossary_and_Index.html", "glossary", "Glossary and Index", "back of the book",
+                "Glossary and index of MatSciEd Quantum: every defined term from the fourteen chapters with the sections that define and use it.",
+                body, "MatSciEd Quantum · glossary and index.", "Built from the chapters' own definitions.")
+
+def build_appendices():
+    B = backmatter
+    sym = "\n".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in B.SYMBOLS)
+    con = "\n".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in B.CONSTANTS)
+    sho = "\n".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in B.SHORTCUTS)
+    a_inner = ('    <div class="prose"><p>Symbols in the order the book introduces them, with the chapters that use them. Some letters stand for more than one thing, and the table says where each meaning applies.</p></div>\n'
+               f'    <div class="tblscroll"><table class="tbl app"><thead><tr><th>Symbol</th><th>Meaning</th><th>Chapters</th></tr></thead><tbody>\n{sym}\n</tbody></table></div>\n'
+               '    <h3 class="gh">Physical constants</h3>\n    <div class="prose"><p>Values from CODATA 2018, rounded to four figures. Since 2019 the values of c, h, e and k<sub>B</sub> are exact by definition of the SI units.</p></div>\n'
+               f'    <div class="tblscroll"><table class="tbl app"><thead><tr><th>Constant</th><th>Symbol</th><th>Value</th><th>Note</th></tr></thead><tbody>\n{con}\n</tbody></table></div>\n'
+               '    <h3 class="gh">Handy combinations</h3>\n'
+               f'    <div class="tblscroll"><table class="tbl app"><thead><tr><th>Quantity</th><th>Value</th><th>Use</th><th>Chapters</th></tr></thead><tbody>\n{sho}\n</tbody></table></div>')
+    b_inner = ['    <div class="prose"><p>Every rule of mathematics the book uses, in one place, with the chapters where it appears. Each chapter also explains its tools where it first needs them, in a refresher box.</p></div>']
+    for sid, h, ch, txt in B.MATH:
+        b_inner.append(f'    <h3 class="gh" id="{sid}">{h} <span class="used">chapters {ch}</span></h3>\n    <div class="prose">{txt}    </div>')
+    c_inner = ['    <div class="prose"><p>Books and papers for going further, grouped by part of the book. The original papers are the experiments and results that the chapters describe.</p></div>']
+    for h, items in B.READING:
+        c_inner.append(f'    <h3 class="gh">{h}</h3>\n    <ul class="reading">' + "".join(f'<li>{a} <span class="why">{b}</span></li>' for a, b in items) + '</ul>')
+    body = (hero("Back of the book", "MatSciEd Quantum", "Appendices",
+                 "Symbols and constants, a math toolkit with every rule the book uses, and further reading.")
+            + section("appA", "A Symbols", "A", "Symbols and constants", a_inner)
+            + section("appB", "B Math", "B", "Math toolkit", "\n".join(b_inner))
+            + section("appC", "C Reading", "C", "Further reading", "\n".join(c_inner)))
+    write_extra("Appendices.html", "appendices", "Appendices", "back of the book",
+                "Appendices of MatSciEd Quantum: symbols and physical constants, a math toolkit, and further reading.",
+                body, "MatSciEd Quantum · appendices.", "Constants from CODATA 2018.")
+
 def build_guide():
     """The instructor guide, one page for the whole book. For each chapter it gathers the aims from the
     chapter's goals box, a summary and section notes from guide_notes.py, and the worked solutions
@@ -498,23 +670,10 @@ def build_guide():
                        f'      <p class="wa">{p["a"]}</p>\n    </div>')
         sec.append('  </div></div>\n</section>\n')
         out.append("\n".join(sec))
-    body = "\n".join(out)
-    if MODE != "repo":
-        body = re.sub(r'href="([A-Za-z0-9_]+\.html)(#[^"]*)?"',
-                      lambda m: f'href="https://matscied.github.io/Quantum/{m.group(1)}{m.group(2) or ""}" target="_blank"', body)
-    title = "Instructor Guide"
-    head = HEAD.format(desc="Instructor guide for the fourteen chapters of MatSciEd Quantum: chapter summaries, section notes and worked solutions to every problem.",
-                       title=title, num=0, extra="")
-    head = head.replace("&nbsp;/&nbsp; chapter 0 of 14", "&nbsp;/&nbsp; for instructors")
-    if MODE == "repo":
-        navtag = '<script src="assets/quantum-nav.js" data-page="guide"></script>'
-    else:
-        navtag = '<script src="assets/quantum-nav.js" data-page="guide" data-base="https://matscied.github.io/Quantum/" data-target="_blank"></script>'
-    page = head + body + FOOT.format(foot="MatSciEd Quantum · instructor guide for all 14 chapters.",
-                                     note="Solutions use the constants and numbers given in the chapters.",
-                                     navtag=navtag, core='<script src="assets/quantum-core.js"></script>\n', js="QC.tocBuild();")
-    open(os.path.join(OUT, GUIDE_FILE), "w").write(page)
-    print("wrote", os.path.relpath(os.path.join(OUT, GUIDE_FILE)), len(page))
+    write_extra(GUIDE_FILE, "guide", "Instructor Guide", "for instructors",
+                "Instructor guide for the fourteen chapters of MatSciEd Quantum: chapter summaries, section notes and worked solutions to every problem.",
+                "\n".join(out), "MatSciEd Quantum · instructor guide for all 14 chapters.",
+                "Solutions use the constants and numbers given in the chapters.")
 
 def check_refs():
     """Every "section N.K", "Example N.m", "Figure N.m" and "Eq. (N.m)" must name a real label,
@@ -536,6 +695,7 @@ def check_refs():
             if p["s"] not in {f"{n}.{k}" for k in re.findall(rf'<div class="snum">{n}\.(\d+)</div>', b)}:
                 raise SystemExit(f"{pid}: problem points at missing section {p['s']}")
     G = guide_notes
+    texts["backmatter"] = " ".join(t for _, _, t in backmatter.PREFACE) + " ".join(t for *_, t in backmatter.MATH)
     texts["guide"] = G.GUIDE_INTRO + " ".join(G.INTRO.values()) + " ".join(t for v in list(G.NOTES.values()) + list(G.HS_NOTES.values()) for _, t in v)
     bad = []
     # numbers are written into the sources, so each chapter's labels must run 1, 2, 3 ... in reading order
@@ -562,3 +722,6 @@ check_refs()
 for pid in PAGES:
     build(pid)
 build_guide()
+build_preface()
+build_glossary_index()
+build_appendices()

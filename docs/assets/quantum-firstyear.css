@@ -123,6 +123,19 @@ figure.fig figcaption b{color:var(--ink-2)}
 .gnotes dt{padding-right:18px;font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.06em}
 .gnotes dd{font-size:1rem;color:var(--ink-2);line-height:1.55}
 @media (max-width:640px){.gnotes{grid-template-columns:1fr}.gnotes dt{border-bottom:0;padding-bottom:0}}
+/* preface, glossary and index, appendices */
+.azbar{display:flex;flex-wrap:wrap;gap:4px 10px;margin:18px 0 6px;font-family:"IBM Plex Mono",monospace;font-size:.9rem}
+.azbar a{color:var(--phase);text-decoration:none;padding:2px 4px}
+.gx dt.letter,.gx dd.letter{padding:22px 0 6px;border-bottom:2px solid var(--ink);font-family:Archivo,sans-serif;font-size:1.3rem;color:var(--ink)}
+.gx dt{scroll-margin-top:70px}
+.where{display:block;margin-top:4px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
+.where a{color:var(--muted)}
+.gh .used{margin-left:8px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;font-weight:400;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.reading{margin:0;padding-left:20px;line-height:1.5}
+.reading li{margin:0 0 10px}
+.reading .why{display:block;color:var(--ink-2);font-size:.95rem}
+.tbl.app td:first-child{white-space:nowrap}
+@media (max-width:640px){.gx{grid-template-columns:1fr}.gx dt{border-bottom:0;padding-bottom:0}.gx dd.letter{display:none}}
 @media (max-width:640px){
   .gtable{min-width:0}
   .gtable thead{display:none}

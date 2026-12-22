@@ -34,7 +34,11 @@
   ];
   var PARTS = { 1: "Part 1 · A first look", 2: "Part 2 · The qubit in detail", 3: "Part 3 · Quantum foundations", 4: "Part 4 · Quantum technology" };
   var HOME = { file: "index.html", title: "Contents" };
-  var GUIDE = { file: "Instructor_Guide.html", title: "Instructor guide" };
+  var PREFACE = { id: "preface", file: "Preface.html", title: "Preface" };
+  var BACK = [{ id: "glossary", file: "Glossary_and_Index.html", title: "Glossary and index" },
+              { id: "appendices", file: "Appendices.html", title: "Appendices" }];
+  var GUIDE = { id: "guide", file: "Instructor_Guide.html", title: "Instructor guide" };
+  var EXTRA = [PREFACE, GUIDE].concat(BACK);
 
   var me = document.currentScript;
   var page = me ? me.getAttribute("data-page") : null;
@@ -63,6 +67,14 @@
     var home = anchor(HOME.file, "qnav-home");
     home.textContent = HOME.title;
     panel.appendChild(home);
+    var extraLink = function (m) {
+      var a;
+      if (m.id === page) { a = el("a"); a.setAttribute("aria-current", "page"); }
+      else { a = anchor(m.file); }
+      a.textContent = m.title;
+      panel.appendChild(a);
+    };
+    extraLink(PREFACE);
     var lastPart = 0;
     MODULES.forEach(function (m, i) {
       if (m.part !== lastPart) { panel.appendChild(el("h5", null, PARTS[m.part])); lastPart = m.part; }
@@ -72,12 +84,10 @@
       a.textContent = (i + 1) + "  " + m.title;
       panel.appendChild(a);
     });
+    panel.appendChild(el("h5", null, "Back of the book"));
+    BACK.forEach(extraLink);
     panel.appendChild(el("h5", null, "For instructors"));
-    var g;
-    if (page === "guide") { g = el("a"); g.setAttribute("aria-current", "page"); }
-    else { g = anchor(GUIDE.file); }
-    g.textContent = GUIDE.title;
-    panel.appendChild(g);
+    extraLink(GUIDE);
 
     var setOpen = function (open) {
       panel.hidden = !open;
@@ -124,7 +134,7 @@
     var prev = at > 0 ? MODULES[at - 1] : null, next = at < MODULES.length - 1 ? MODULES[at + 1] : null;
     pager.appendChild(prev ? card(prev, "Previous · chapter " + at, "prev") : card(HOME, "Back to", "prev"));
     pager.appendChild(next ? card(next, "Next · chapter " + (at + 2), "next") : card(HOME, "Back to", "next"));
-  } else if (pager && page === "guide") {
+  } else if (pager && EXTRA.some(function (m) { return m.id === page; })) {
     pager.appendChild(card(HOME, "Back to", "prev"));
     pager.appendChild(card(MODULES[0], "Start reading · chapter 1", "next"));
   }
