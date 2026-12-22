@@ -391,7 +391,7 @@ FOOT = """
   {foot}<br>
   {note}
   <div class="credit">
-    <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
+    <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under the <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>. <a href="https://github.com/MatSciEd/Quantum/issues/new?template=erratum.md">Report an error</a>.</p>
     <nav aria-label="Affiliations and source">
       <a href="https://www.ufl.edu/">University of Florida</a>
       <a href="https://www.eng.ufl.edu/">Herbert Wertheim College of Engineering</a>

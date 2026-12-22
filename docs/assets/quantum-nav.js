@@ -138,4 +138,9 @@
     pager.appendChild(card(HOME, "Back to", "prev"));
     pager.appendChild(card(MODULES[0], "Start reading · chapter 1", "next"));
   }
+
+  /* ---------- print: open every collapsed box so it reaches the paper ---------- */
+  window.addEventListener("beforeprint", function () {
+    [].forEach.call(document.querySelectorAll("details"), function (d) { d.open = true; });
+  });
 })();

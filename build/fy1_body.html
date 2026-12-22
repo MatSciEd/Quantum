@@ -96,7 +96,7 @@
             <div class="ctrl"><label for="cnP">Probability of heads p <span class="v" id="cnPV"></span></label><input type="range" id="cnP" min="0" max="100" value="70" step="1"></div>
             <div class="btnrow"><button class="btn" id="cn1">Flip 1</button><button class="btn" id="cn10">Flip 10</button><button class="btn" id="cn100">Flip 100</button><button class="btn" id="cn1000">Flip 1000</button><button class="btn ghost" id="cnReset">Start over</button></div>
             <div class="bigread" id="cnRead"></div>
-            <div class="coinrow" id="cnRow" aria-label="The last flips"></div>
+            <div class="coinrow" id="cnRow" role="group" aria-label="The last flips"></div>
           </div>
           <div class="cvwrap grow" style="flex:1 1 360px">
             <canvas id="cnChart" width="460" height="250" aria-label="The fraction of heads so far, plotted against the number of flips, with the true probability as a dashed line"></canvas>

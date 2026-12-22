@@ -7,7 +7,7 @@ body{font-size:1.15625rem;line-height:1.65}
 .prose p,.prose li{text-wrap:pretty}
 .prose ul,.prose ol{padding-left:1.25em}
 .prose li{margin:5px 0}
-.series{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+.series{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .series b{color:var(--zero);font-weight:500}
 .goals{border:1px solid var(--rule);background:var(--surface);border-radius:4px;padding:16px 20px;margin-top:22px}
 .goals h4{margin-bottom:10px}
@@ -187,7 +187,7 @@ figure.fig figcaption b{color:var(--ink-2)}
 .real p b{color:var(--ink)}
 .real .big{font-family:Archivo,sans-serif;font-weight:700;font-size:1.9rem;letter-spacing:-.02em;line-height:1.05;color:var(--zero);margin:4px 0 8px}
 .real .big small{display:block;font-family:"IBM Plex Mono",monospace;font-weight:400;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.real .credit{font-family:"IBM Plex Mono",monospace;font-size:.74rem;line-height:1.45;color:var(--faint);margin-top:10px}
+.real .credit{font-family:"IBM Plex Mono",monospace;font-size:.74rem;line-height:1.45;color:var(--muted);margin-top:10px}
 .drawn text{font-family:"IBM Plex Mono",monospace;font-size:13px;fill:var(--ink-2)}
 .analogy{margin:26px 0;padding:16px 20px 14px;border-radius:6px;background:var(--phase-soft);border:1px solid transparent}
 .analogy .lab{color:var(--phase)}
@@ -205,7 +205,7 @@ figure.fig figcaption b{color:var(--ink-2)}
 .nextup .lab{color:var(--zero)}
 .nextup .q{font-family:Archivo,sans-serif;font-weight:700;font-size:1.42rem;line-height:1.25;letter-spacing:-.01em;color:var(--ink);margin:2px 0 10px;text-wrap:balance}
 .nextup p{margin:0 0 12px;font-size:1.04rem;color:var(--ink-2);max-width:62ch}
-.nextup .go{display:inline-block;padding:8px 16px;border-radius:4px;background:var(--zero);color:#fff;font-family:Archivo,sans-serif;font-weight:600;font-size:1rem;text-decoration:none}
+.nextup .go{display:inline-block;padding:8px 16px;border-radius:4px;background:var(--zero);color:var(--surface);font-family:Archivo,sans-serif;font-weight:600;font-size:1rem;text-decoration:none}
 .nextup .go:hover{filter:brightness(1.08)}
 .nextup .go + .go{margin-left:10px;background:transparent;color:var(--zero);border:1px solid var(--zero)}
 .uses .use svg.ic{display:block;width:40px;height:40px;margin-bottom:8px;color:var(--zero)}

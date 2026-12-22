@@ -498,7 +498,7 @@ function drawRuler(g,cv,h,col){
   function paint(){
     const p=+W.value/100;
     document.getElementById("cnWV").textContent=W.value+"%";
-    document.getElementById("cnRow").innerHTML=last.length?last.map(r=>'<span class="coin '+(r?"o":"z")+'">'+r+'</span>').join(""):'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:.866rem;color:var(--faint)">no flips yet</span>';
+    document.getElementById("cnRow").innerHTML=last.length?last.map(r=>'<span class="coin '+(r?"o":"z")+'">'+r+'</span>').join(""):'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:.866rem;color:var(--muted)">no flips yet</span>';
     const z=last.filter(r=>r===0).length,n=last.length;
     pctBars(document.getElementById("cnbars"),n?z/n:p);
     document.getElementById("cnread").innerHTML=

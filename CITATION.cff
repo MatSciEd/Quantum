@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use or adapt this book, please cite it as below."
+title: "MatSciEd Quantum: Qubits and quantum physics, step by step"
+type: software
+authors:
+  - family-names: Hennig
+    given-names: Richard G.
+    affiliation: University of Florida
+url: "https://matscied.github.io/Quantum/"
+repository-code: "https://github.com/MatSciEd/Quantum"
+license:
+  - CC-BY-4.0
+  - MIT
+keywords:
+  - quantum mechanics
+  - qubits
+  - quantum computing
+  - quantum sensing
+  - open textbook
+  - interactive
+abstract: >-
+  Fourteen interactive chapters in one reading path, from a bit to the qubit,
+  quantum foundations and the hydrogen atom, to quantum computing, sensing and
+  decoherence. Every chapter has live figures, worked examples, check-up
+  questions, end-of-chapter problems and a glossary.
+preferred-citation:
+  type: book
+  title: "MatSciEd Quantum: Qubits and quantum physics, step by step"
+  authors:
+    - family-names: Hennig
+      given-names: Richard G.
+      affiliation: University of Florida
+  year: 2026
+  url: "https://matscied.github.io/Quantum/"
+  publisher:
+    name: University of Florida

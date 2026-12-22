@@ -51,6 +51,15 @@ build/         sources for all 14 chapters (python3 build.py repo writes them in
 notebooks/     Jupyter notebooks
 ```
 
+## Citing and reporting errors
+
+If you use or adapt the book, please cite it. GitHub's "Cite this repository" button reads `CITATION.cff`.
+Found a mistake? [Report it](https://github.com/MatSciEd/Quantum/issues/new?template=erratum.md). Every
+page links to the same form at the bottom.
+
 ## License
 
-MIT. See `LICENSE`.
+The text and figures are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so anyone may
+reuse and adapt them with credit. See `LICENSE-CONTENT.md` for the details and a credit line. The code is
+under the MIT License in `LICENSE`. The photos are public domain, and the university logos are not licensed
+for reuse.

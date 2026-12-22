@@ -6,7 +6,7 @@
   --ground:#F2F4F4; --surface:#FFFFFF; --surface-2:#E8ECED; --bench:#FAFCFC;
   --ink:#101619; --ink-2:#38464B; --muted:#5B6A70; --faint:#8C9BA1;
   --rule:#D5DDDE; --rule-strong:#B6C3C5;
-  --zero:#00819F; --one:#AA6609; --phase:#7448B1;
+  --zero:#00718C; --one:#965A08; --phase:#7448B1;
   --zero-soft:rgba(0,129,159,.13); --one-soft:rgba(170,102,9,.13); --phase-soft:rgba(116,72,177,.13);
   --grid:rgba(16,22,25,.09); --sphere:rgba(16,22,25,.55);
   --shade:rgba(0,129,159,.05);
@@ -18,7 +18,7 @@
     --ground:#0D1214; --surface:#141B1E; --surface-2:#1C2528; --bench:#101A1D;
     --ink:#E4EDEF; --ink-2:#BAC8CC; --muted:#8FA1A7; --faint:#6B7B81;
     --rule:#243033; --rule-strong:#35464B;
-    --zero:#1E9FA5; --one:#B97830; --phase:#906FC6;
+    --zero:#1E9FA5; --one:#C88134; --phase:#A083CE;
     --zero-soft:rgba(30,159,165,.15); --one-soft:rgba(185,120,48,.16); --phase-soft:rgba(144,111,198,.16);
     --grid:rgba(228,237,239,.10); --sphere:rgba(228,237,239,.50);
     --shade:rgba(30,159,165,.05);
@@ -30,7 +30,7 @@
   --ground:#0D1214; --surface:#141B1E; --surface-2:#1C2528; --bench:#101A1D;
   --ink:#E4EDEF; --ink-2:#BAC8CC; --muted:#8FA1A7; --faint:#6B7B81;
   --rule:#243033; --rule-strong:#35464B;
-  --zero:#1E9FA5; --one:#B97830; --phase:#906FC6;
+  --zero:#1E9FA5; --one:#C88134; --phase:#A083CE;
   --zero-soft:rgba(30,159,165,.15); --one-soft:rgba(185,120,48,.16); --phase-soft:rgba(144,111,198,.16);
   --grid:rgba(228,237,239,.10); --sphere:rgba(228,237,239,.50);
   --shade:rgba(30,159,165,.05);
@@ -83,11 +83,11 @@ em{font-style:italic}
 .kicker{font-family:"IBM Plex Mono",monospace;font-size:.837rem;letter-spacing:.19em;text-transform:uppercase;color:var(--zero);margin-bottom:20px}
 .stand{font-size:1.16rem;color:var(--ink-2);margin-top:22px;max-width:46ch}
 .herofig{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
-.herohint{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.herohint{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .claims{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-top:1px solid var(--rule)}
 .claim{flex:1 1 210px;padding:15px 20px 15px 0;border-right:1px solid var(--rule)}
 .claim:last-child{border-right:none}
-.claim .n{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.13em;color:var(--faint);display:block;margin-bottom:5px}
+.claim .n{font-family:"IBM Plex Mono",monospace;font-size:.812rem;letter-spacing:.13em;color:var(--muted);display:block;margin-bottom:5px}
 .claim .t{font-size:1rem;line-height:1.42;color:var(--ink-2)}
 
 /* ---------- sections ---------- */
@@ -139,7 +139,7 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;bac
 }
 .btn:hover{background:var(--surface-2);border-color:var(--ink-2)}
 .btn:active{transform:translateY(1px)}
-.btn.on{background:var(--zero);border-color:var(--zero);color:#fff}
+.btn.on{background:var(--zero);border-color:var(--zero);color:var(--surface)}
 .btn.gate{font-family:"IBM Plex Mono",monospace;font-weight:500;min-width:36px;text-align:center}
 .btn.ghost{background:transparent;border-style:dashed}
 .btn.wide{width:100%}
@@ -148,14 +148,14 @@ input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;bac
 .seg{display:inline-flex;border:1px solid var(--rule-strong);border-radius:3px;overflow:hidden}
 .seg button{font-family:"IBM Plex Mono",monospace;font-size:.849rem;padding:5px 10px;background:var(--surface);color:var(--muted);border:none;border-right:1px solid var(--rule);cursor:pointer}
 .seg button:last-child{border-right:none}
-.seg button.on{background:var(--zero);color:#fff}
+.seg button.on{background:var(--zero);color:var(--surface)}
 .swrap{display:flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:.849rem;color:var(--muted);cursor:pointer;user-select:none}
 input[type=checkbox]{accent-color:var(--zero);width:15px;height:15px;cursor:pointer}
 
 /* ---------- canvas ---------- */
 canvas{display:block;max-width:100%;touch-action:pan-y}
 .cvwrap{display:flex;flex-direction:column;align-items:center;gap:6px}
-.cvcap{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-align:center}
+.cvcap{font-family:"IBM Plex Mono",monospace;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
 
 /* ---------- readouts ---------- */
 .read{font-family:"IBM Plex Mono",monospace;font-size:.894rem;line-height:1.85;font-variant-numeric:tabular-nums}
@@ -176,7 +176,7 @@ canvas{display:block;max-width:100%;touch-action:pan-y}
 .tbl td{padding:5px 9px;border-bottom:1px solid var(--rule);color:var(--ink-2)}
 .tbl tr:last-child td{border-bottom:none}
 .tbl td.hi{background:var(--zero-soft);color:var(--ink)}
-.tbl td.lo{color:var(--faint)}
+.tbl td.lo{color:var(--muted)}
 .tbl .out{color:var(--ink);font-weight:500}
 .tblscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
@@ -233,7 +233,7 @@ details.math > summary:hover{color:var(--ink)}
 .role h5{font-family:Archivo,sans-serif;font-size:1rem;font-weight:600;margin:0 0 5px;color:var(--ink)}
 .role p{font-size:1rem;color:var(--muted);margin:0;line-height:1.5}
 .role .n{font-family:"IBM Plex Mono",monospace;font-size:.787rem;letter-spacing:.12em;color:var(--zero);display:block;margin-bottom:7px}
-footer{border-top:2px solid var(--ink);margin-top:40px;padding:20px 0 60px;font-family:"IBM Plex Mono",monospace;font-size:.837rem;color:var(--faint);line-height:1.8}
+footer{border-top:2px solid var(--ink);margin-top:40px;padding:20px 0 60px;font-family:"IBM Plex Mono",monospace;font-size:.837rem;color:var(--muted);line-height:1.8}
 
 @media (max-width:880px){
   .hero{grid-template-columns:1fr;gap:30px;padding-block:40px 34px}
@@ -322,4 +322,23 @@ canvas{height:auto}
   .qnav-btn{padding:0 7px}
   .pager{grid-template-columns:1fr}
   .pager .next{grid-column:auto}
+}
+/* Print and save as PDF: light colors on white, no menus, no live controls that cannot work on paper,
+   and figures, examples and tables kept whole. quantum-nav.js opens every collapsed box before printing. */
+@media print{
+  html:root:not([data-theme="print"]){
+    --ground:#FFFFFF; --surface:#FFFFFF; --surface-2:#EEF1F2; --bench:#FFFFFF;
+    --ink:#101619; --ink-2:#38464B; --muted:#5B6A70; --faint:#8C9BA1;
+    --rule:#D5DDDE; --rule-strong:#B6C3C5;
+    --zero:#00718C; --one:#965A08; --phase:#7448B1;
+    --zero-soft:rgba(0,129,159,.13); --one-soft:rgba(170,102,9,.13); --phase-soft:rgba(116,72,177,.13);
+    --grid:rgba(16,22,25,.09); --sphere:rgba(16,22,25,.55); --shade:rgba(0,129,159,.05); --shadow:none; --sel:transparent;
+    color-scheme:light;
+  }
+  body{background:#fff}
+  .top,.pager,.qnav-panel,.path,.verdict,#quizTally,.herohint,.btn,.btnrow,.seg,input[type=range]{display:none!important}
+  .worked,.takeaway,figure,.eq,.tbl,.answer,.real,.analogy,.history,.nextup,.refresh,.cvwrap,.problems>li,.gnotes dd{break-inside:avoid}
+  h1,h2,h3,h4,.shead{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+  footer{margin-top:20px}
 }
