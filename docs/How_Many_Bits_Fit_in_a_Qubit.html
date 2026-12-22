@@ -83,7 +83,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">n switches hold 2<sup>n</sup> patterns, and that is n bits. Not more, not less.</p>
-      <p>Flip the switches. The register below shows the pattern and the number it stands for. A gate is a rule for turning one pattern into another. <span class="inl">NOT</span> flips a switch. <span class="inl">XOR</span> compares two.</p>
+      <p>Flip the switches. The <dfn id="d-register">register</dfn> below, the row of switches read together, shows the pattern and the number it stands for. A gate is a rule for turning one pattern into another. <span class="inl">NOT</span> flips a switch. <span class="inl">XOR</span> compares two.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A four-switch register</div>
@@ -99,6 +99,7 @@
       </div>
       <div class="bfoot"><b>Keep this number in mind.</b> Four switches, four bits. When we get to four qubits, the description will need thirty numbers and the readout will still be four bits. The gap between those two counts is the subject of this chapter.</div>
     </div>
+    <p class="takeaway">A register of n bits holds one of 2<sup>n</sup> patterns, which is n bits of information.</p>
   </div></div>
 </section>
 
@@ -114,7 +115,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">More positions, more bits. The count grows as the logarithm of the number of positions.</p>
-      <p>A switch is a two-position dial. Give the dial four positions and it holds two bits. Sixteen positions, four bits. This is exactly what a 16-QAM symbol does on a Wi-Fi link. Slide k and watch the ticks and the bit count.</p>
+      <p>A switch is a two-position dial. Give the dial four positions and it holds two bits. Sixteen positions, four bits. This is exactly what a <dfn id="d-qam">16-QAM</dfn> symbol does on a Wi-Fi link. Slide k and watch the ticks and the bit count.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The k-position dial</div>
@@ -132,7 +133,18 @@
       </div>
       <div class="bfoot"><b>The rule.</b> Bits per symbol = log<sub>2</sub>(positions). Doubling the positions adds exactly one bit. Going from 2 to 1024 positions adds only nine.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 6.1</b> Twice the bits</div>
+      <div class="wq"><p>A Wi-Fi link switches from 16-QAM to 256-QAM. How many bits does each symbol carry before and after? How many times more positions did it take to double the bits?</p></div>
+      <ol class="steps">
+        <li>16-QAM has 16 positions, and log<sub>2</sub>16 = <b>4</b> bits, since 2<sup>4</sup> = 16.</li>
+        <li>256-QAM has 256 positions, and log<sub>2</sub>256 = <b>8</b> bits, since 2<sup>8</sup> = 256.</li>
+        <li>Twice the bits took 256/16 = <b>16 times</b> the positions. Doubling the bits squares the number of positions, and the positions must sit closer together, which section 6.3 shows is limited by noise.</li>
+      </ol>
+      <p class="wa">4 bits and 8 bits. Doubling the bits took 16 times the positions.</p>
+    </div>
     <div class="quiz" data-q="q1"></div>
+    <p class="takeaway">A dial with k positions holds log<sub>2</sub>k bits, so each extra bit doubles the positions.</p>
   </div></div>
 </section>
 
@@ -166,7 +178,18 @@
       </div>
       <div class="bfoot"><b>Hold on to this sentence.</b> What a thing <em>stores</em> is what you can <em>read back</em> from it. We are about to meet a dial where the reading rule is stranger than noise, and the same sentence will still be the answer.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 6.2</b> How quiet for ten bits?</div>
+      <div class="wq"><p>A reader can tell apart pointer angles 1° apart. How many bits does the dial hold? How small must δ be for the dial to hold 10 bits?</p></div>
+      <ol class="steps">
+        <li>Usable positions = 360°/1° = 360, and log<sub>2</sub>360 = <b>8.49</b>. The dial holds 8 whole bits, which use 256 of the 360 positions.</li>
+        <li>Ten bits need 2<sup>10</sup> = 1024 positions.</li>
+        <li>So 360°/δ = 1024, which gives δ = 360°/1024 = <b>0.35°</b>. Each extra bit halves the noise the reader can allow.</li>
+      </ol>
+      <p class="wa">8 bits at δ = 1°. Ten bits need δ of about 0.35°.</p>
+    </div>
     <div class="quiz" data-q="q2"></div>
+    <p class="takeaway">Noise limits a real dial to 360°/δ usable positions, so what a dial holds is what can be read back.</p>
   </div></div>
 </section>
 
@@ -182,7 +205,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">The pointer can be anywhere. The reading is always a single 0 or 1.</p>
-      <p>Twelve o'clock is <span class="inl">|0&#10217;</span>. Six o'clock is <span class="inl">|1&#10217;</span>. Everything in between is a superposition, and the label means nothing more than "the pointer is there". When you measure, you do not get the angle. You get one bit, with the probabilities set by the angle.</p>
+      <p>Twelve o'clock is <span class="inl">|0&#10217;</span>. Six o'clock is <span class="inl">|1&#10217;</span>. Everything in between is a <dfn id="d-superposition">superposition</dfn>, and the label means nothing more than "the pointer is there". When you measure, you do not get the angle. You get one bit, with the probabilities set by the angle.</p>
       <div class="eq">P(0) = cos<sup>2</sup>(&theta;/2)<span class="c">&nbsp;&nbsp;&nbsp;</span>P(1) = sin<sup>2</sup>(&theta;/2)<span class="eqn">(6.1)</span></div>
       <p>Start discrete. Snap the dial to 2, 4, or 8 positions and measure. Then let it go anywhere. Notice what does not change.</p>
     </div>
@@ -209,8 +232,20 @@
       </div>
       <div class="bfoot"><b>What did not change.</b> Two positions or two hundred, every reading was one bit. The angle shows up only in the probabilities, and you only learn the probabilities by measuring many times. That is the crack the whole subject grows out of.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 6.3</b> Two formulas, one answer</div>
+      <div class="wq"><p>The pointer is at θ = 60°. Find P(0) from Eq. (6.1), and check it against Eq. (1.1) from chapter 1.</p></div>
+      <ol class="steps">
+        <li>Eq. (6.1) gives P(0) = cos<sup>2</sup>(30°) = (0.866)<sup>2</sup> = <b>0.75</b>.</li>
+        <li>Eq. (1.1) uses the height, cos 60° = 0.5, and gives (1 + 0.5)/2 = <b>0.75</b>.</li>
+        <li>They agree at every angle, since the half-angle identity says cos<sup>2</sup>(θ/2) = (1 + cos θ)/2.</li>
+        <li>At θ = 120° both give 0.25, and P(1) = sin<sup>2</sup>(60°) = 0.75.</li>
+      </ol>
+      <p class="wa">P(0) = 0.75 either way.</p>
+    </div>
     <aside class="real"><div class="pic drawn"><svg viewBox="0 0 340 134" role="img" aria-label="A sender and a receiver linked by single photons, each with its own polarization, and an eavesdropper trying to listen"><line x1="58" y1="80" x2="284" y2="80" style="stroke:var(--rule-strong);stroke-width:3"/><circle cx="92" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="83.0" y1="80.0" x2="101.0" y2="80.0" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="126" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="119.6" y1="86.4" x2="132.4" y2="73.6" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="160" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="160.0" y1="89.0" x2="160.0" y2="71.0" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="194" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="200.4" y1="86.4" x2="187.6" y2="73.6" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="228" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="219.0" y1="80.0" x2="237.0" y2="80.0" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="262" cy="80" r="12" style="fill:var(--surface);stroke:var(--rule-strong)"/><line x1="262.0" y1="89.0" x2="262.0" y2="71.0" style="stroke:var(--zero);stroke-width:2.4;stroke-linecap:round"/><circle cx="36" cy="80" r="22" style="fill:var(--zero-soft);stroke:var(--zero)"/><text x="36" y="85" text-anchor="middle">A</text><circle cx="306" cy="80" r="22" style="fill:var(--zero-soft);stroke:var(--zero)"/><text x="306" y="85" text-anchor="middle">B</text><path d="M150,26 Q176,8 202,26 Q176,44 150,26 Z" style="fill:var(--surface);stroke:var(--one);stroke-width:1.6"/><circle cx="176" cy="26" r="6" style="fill:var(--one)"/><line x1="176" y1="40" x2="176" y2="64" style="stroke:var(--one);stroke-width:1.6;stroke-dasharray:3 3"/><text x="36" y="124" text-anchor="middle">sender</text><text x="306" y="124" text-anchor="middle">receiver</text><text x="214" y="30">listener?</text></svg></div><div class="txt"><div class="lab">In the real world</div><h4>Keys that reveal an eavesdropper</h4><p>Quantum key distribution uses this reading rule to make secret keys. A sender puts random bits into the polarization of single photons, choosing at random between two kinds of setting. An eavesdropper who reads a photon must guess the setting, and a wrong guess changes the photon. When sender and receiver later compare a sample of their bits in public, the errors show that someone listened.</p><p>Charles Bennett and Gilles Brassard proposed the scheme in 1984. Systems built on it are sold today and run over ordinary optical fiber.</p></div></aside>
     <div class="quiz" data-q="q3"></div>
+    <p class="takeaway">A qubit's pointer can sit at any angle, but each measurement returns a single 0 or 1, with P(0) = cos<sup>2</sup>(θ/2).</p>
   </div></div>
 </section>
 
@@ -245,7 +280,7 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>The ceiling is a theorem.</b> No measurement of any kind, however clever, extracts more than one bit from one qubit. This is the Holevo bound, and the dashed line is where it sits. The quantum dial can be <em>set</em> to infinitely many positions and can be <em>read</em> for at most one bit.</div>
+      <div class="bfoot"><b>The ceiling is a theorem.</b> No measurement of any kind, however clever, extracts more than one bit from one qubit. This is the <dfn id="d-holevo">Holevo bound</dfn>, and the dashed line is where it sits. The quantum dial can be <em>set</em> to infinitely many positions and can be <em>read</em> for at most one bit.</div>
     </div>
 
     <div class="prose">
@@ -266,9 +301,21 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>The Helstrom limit.</b> The best a detector can do on two positions separated by &Delta; on the dial is <span class="inl">&frac12;(1 + sin(&Delta;/2))</span>. Only at 180&deg; apart, the two poles, does it reach certainty. Those are the two positions a plain bit uses, which is no accident.</div>
+      <div class="bfoot"><b>The <dfn id="d-helstrom">Helstrom limit</dfn>.</b> The best a detector can do on two positions separated by &Delta; on the dial is <span class="inl">&frac12;(1 + sin(&Delta;/2))</span>. Only at 180&deg; apart, the two poles, does it reach certainty. Those are the two positions a plain bit uses, which is no accident.</div>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Example 6.4</b> Turning the detector</div>
+      <div class="wq"><p>Alice uses two positions, 12 o'clock (|0⟩) and 3 o'clock (θ = 90°), each half the time. Bob measures 0 or 1 and guesses 12 o'clock on a 0 and 3 o'clock on a 1. How often is he right? How often with the best detector?</p></div>
+      <ol class="steps">
+        <li>At 12 o'clock he always reads 0, so he is always right.</li>
+        <li>At 3 o'clock he reads 0 or 1 with probability ½ each, so he is right half the time.</li>
+        <li>Averaged over the two positions he is right ½ × 1 + ½ × ½ = <b>0.75</b> of the time.</li>
+        <li>The positions are Δ = 90° apart on the dial, which is where the bench above starts, and with the detector at 0° it shows the same 75 percent. The Helstrom limit is ½(1 + sin 45°) = ½(1 + 0.707) = <b>0.854</b>, and turning the detector on the bench reaches it.</li>
+      </ol>
+      <p class="wa">75 percent with the 0-or-1 detector, and 85 percent with the best one.</p>
     </div>
     <div class="quiz" data-q="q4"></div>
+    <p class="takeaway">One measurement of one qubit gives at most one bit, however many positions Alice uses.</p>
   </div></div>
 </section>
 
@@ -307,7 +354,18 @@
       </div>
       <div class="bfoot"><b>Compare with the noisy analog dial.</b> There, noise limited the bits and averaging helped. Here, the reading rule itself limits the bits, and averaging over copies is the only way in. Same square root, different cause. This is also how every quantum sensor works.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 6.5</b> A second, then a minute</div>
+      <div class="wq"><p>A sensor measures 10,000 copies every second. What is the error on the angle after one second? After one minute?</p></div>
+      <ol class="steps">
+        <li>The error is 57.3°/√N. After one second N = 10,000 and √N = 100, so the error is <b>0.57°</b>.</li>
+        <li>After a minute N = 600,000 and √N ≈ 775, so the error is 57.3°/775 ≈ <b>0.074°</b>.</li>
+        <li>Sixty times the time bought only √60 ≈ 7.7 times the precision.</li>
+      </ol>
+      <p class="wa">About 0.57° after a second, and 0.074° after a minute.</p>
+    </div>
     <div class="quiz" data-q="q5"></div>
+    <p class="takeaway">Many copies recover the angle, with an error that shrinks as 1/√N.</p>
   </div></div>
 </section>
 
@@ -323,7 +381,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Two real numbers to write a qubit down. One bit to read it. That gap is the entire story.</p>
-      <p>The second angle is called the phase. It moves the pointer around the vertical axis and changes nothing about the probabilities of 0 and 1. It is invisible to the measurement we have been using. It is not useless. It is what quantum computers compute with, and chapter 13, <em>Bits, Qubits, and Phase</em>, is about exactly that.</p>
+      <p>The second angle is called the <dfn id="d-phase-arrow">phase</dfn>. It moves the pointer around the vertical axis and changes nothing about the probabilities of 0 and 1. It is invisible to the measurement we have been using. It is not useless. It is what quantum computers compute with, and chapter 13, <em>Bits, Qubits, and Phase</em>, is about exactly that.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;From the dial to the sphere</div>
@@ -343,6 +401,7 @@
       </div>
       <div class="bfoot"><b>Turn the phase slider.</b> The pointer moves and the bars do not. That is the cleanest demonstration in this chapter of information that is present, that matters, and that a single measurement cannot see.</div>
     </div>
+    <p class="takeaway">The phase is a second angle that changes no probability of 0 or 1, and it is what quantum computers compute with.</p>
   </div></div>
 </section>
 
@@ -358,7 +417,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">n qubits need 2<sup>n</sup> amplitudes to describe and give back n bits when read.</p>
-      <p>If every qubit kept to its own dial, n qubits would need 2n numbers, which is a lot but not alarming. Real qubits can be correlated in ways no separate dials can capture. The word for that is entanglement. A general state of n qubits has <span class="inl">2<sup>n</sup></span> complex amplitudes, which is <span class="inl">2<sup>n+1</sup></span> real numbers. Two of them are fixed, one by the total probability of 1 and one by the global phase, which changes nothing (section 4.7). That leaves <span class="inl">2<sup>n+1</sup> &minus; 2</span>, which is thirty for four qubits and over a hundred thousand for sixteen. The readout stays at n bits the whole way.</p>
+      <p>If every qubit kept to its own dial, n qubits would need 2n numbers, which is a lot but not alarming. Real qubits can be correlated in ways no separate dials can capture. The word for that is <dfn id="d-entanglement">entanglement</dfn>. A general state of n qubits has <span class="inl">2<sup>n</sup></span> complex amplitudes, which is <span class="inl">2<sup>n+1</sup></span> real numbers. Two of them are fixed, one by the total probability of 1 and one by the global phase, which changes nothing (section 4.7). That leaves <span class="inl">2<sup>n+1</sup> &minus; 2</span>, which is thirty for four qubits and over a hundred thousand for sixteen. The readout stays at n bits the whole way.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Numbers to describe versus bits to read</div>
@@ -375,7 +434,19 @@
       </div>
       <div class="bfoot"><b>What the amplitudes are for.</b> Those amplitudes are not answers waiting to be read. They are an internal ledger. A quantum computer is a machine that pushes the ledger around so that, when the n bits finally come out, they are the n bits you wanted. We see how in chapter 13.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 6.6</b> Three qubits</div>
+      <div class="wq"><p>How many real numbers describe a general state of three qubits? How many would three separate dials need? How many bits does reading them give?</p></div>
+      <ol class="steps">
+        <li>Three qubits have 2<sup>3</sup> = 8 patterns, from 000 to 111, so the state has <b>8</b> complex amplitudes.</li>
+        <li>Each complex amplitude is two real numbers, which makes 16. The total probability of 1 and the global phase fix one each, which leaves 2<sup>4</sup> − 2 = <b>14</b>.</li>
+        <li>Three separate dials need two angles each, θ and φ, so 2 × 3 = <b>6</b>. The other 8 numbers describe correlations that separate dials cannot hold.</li>
+        <li>Reading the register gives <b>3</b> bits.</li>
+      </ol>
+      <p class="wa">14 real numbers, against 6 for separate dials, and 3 bits when read.</p>
+    </div>
     <div class="quiz" data-q="q6"></div>
+    <p class="takeaway">n qubits need 2<sup>n+1</sup> − 2 real numbers to describe, yet reading them gives only n bits.</p>
   </div></div>
 </section>
 
@@ -410,6 +481,7 @@
       </div>
       <div class="bfoot"><b>The accounting.</b> Bob ends up holding two qubits, and two qubits can carry two bits, so the Holevo bound is respected. What is new is <em>when</em> the second qubit traveled. It went before Alice knew what she wanted to say. Entanglement let her spend that qubit later.</div>
     </div>
+    <p class="takeaway">A shared entangled pair lets one sent qubit deliver two bits, since Bob ends up holding two qubits.</p>
   </div></div>
 </section>
 
@@ -433,6 +505,17 @@
       <p>The gap between the first number and the second is not a flaw. It is the resource. Everything a quantum computer or a quantum sensor does is a way of making that hidden continuum act before it collapses to one bit.</p>
     </div>
     <aside class="nextup"><div class="lab">Coming up in chapter 7 · part 3 begins</div><p class="q">Where do amplitudes come from?</p><p>How the hidden continuum acts, through phase and interference, is the subject of chapter 13. Before that, in part 3, we go underneath the qubit. The next chapter, <em>Particles That Act Like Waves</em>, starts with light that arrives in lumps and electrons that make waves.</p><a class="go" href="QF1_Particles_That_Act_Like_Waves.html">Read chapter 7</a></aside>
+    <h3 style="margin-top:34px">Glossary</h3>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
+    <dl class="glossary" id="glossary">
+      <dt>entanglement</dt><dd>A link between qubits that no description of each qubit on its own can capture. Measured separately, entangled qubits give correlated results. <a href="#d-entanglement">section 6.8</a></dd>
+      <dt>Helstrom limit</dt><dd>The best probability of telling two known qubit states apart with one measurement. For two states Δ apart on the dial it is ½(1 + sin(Δ/2)). <a href="#d-helstrom">section 6.5</a></dd>
+      <dt>Holevo bound</dt><dd>No measurement can get more than one bit of information out of one qubit, or more than n bits out of n qubits. <a href="#d-holevo">section 6.5</a></dd>
+      <dt>phase (of a qubit's arrow)</dt><dd>The direction a qubit's arrow points around the vertical axis, an angle from 0° to 360°. A 0-or-1 measurement cannot see it, and it says where in its cycle the qubit's wave is. <a href="#d-phase-arrow">section 6.7</a></dd>
+      <dt>QAM</dt><dd>Quadrature amplitude modulation. Each radio symbol takes one of k combinations of amplitude and phase, so it carries log<sub>2</sub>k bits. 16-QAM carries 4. <a href="#d-qam">section 6.2</a></dd>
+      <dt>register</dt><dd>A row of bits, or of qubits, used together. <a href="#d-register">section 6.1</a></dd>
+      <dt>superposition</dt><dd>A state with both amplitudes different from zero. It is one definite state, between |0⟩ and |1⟩. <a href="#d-superposition">section 6.4</a></dd>
+    </dl>
   </div></div>
 </section>
 

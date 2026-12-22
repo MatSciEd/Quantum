@@ -42,7 +42,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Four switches can be set in 16 ways. Add one switch and the number doubles.</p>
-      <p>Flip the switches below. The row of zeros and ones is called a binary number, and the readout shows what it stands for in ordinary counting. Every letter you type and every pixel in a photo is stored as a pattern like this.</p>
+      <p>Flip the switches below. Each switch is a <dfn id="d-bit">bit</dfn>, short for binary digit, and it is either 0 (off) or 1 (on). The row of zeros and ones is called a <dfn id="d-binary">binary number</dfn>, and the readout shows what it stands for in ordinary counting. Every letter you type and every pixel in a photo is stored as a pattern like this.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Four switches</div>
@@ -58,9 +58,20 @@
       </div>
       <div class="bfoot"><b>Why doubling matters.</b> Ten switches give 1024 patterns. Twenty give about a million. Forty give about a trillion. Bits are cheap, and computers get their power from having enormous numbers of them.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 1.1</b> Enough patterns for the digits</div>
+      <div class="wq"><p>A display needs a different pattern of switches for each of the ten digits 0 to 9. How many switches does it need? How many does it need for every number from 00 to 99?</p></div>
+      <ol class="steps">
+        <li>Each switch doubles the count. One switch gives 2 patterns, two give 4, three give <b>8</b> and four give <b>16</b>.</li>
+        <li>Three switches give only 8 patterns, two short of ten. Four switches give 16, enough for all ten digits with 6 patterns to spare.</li>
+        <li>The numbers 00 to 99 are 100 different numbers. Six switches give 64 patterns, too few. Seven give <b>128</b>, which is enough.</li>
+      </ol>
+      <p class="wa">4 switches for the digits, and 7 for every number up to 99.</p>
+    </div>
     <details class="teacher"><summary>For teachers</summary><div class="tb">This section establishes n bits ↔ 2<sup>n</sup> states, which is the baseline that section 1.6 and chapter 2 contrast against. The binary-to-decimal readout is optional. What matters is the doubling rule, since students will need it when the chapter states that n qubits require 2<sup>n</sup> numbers to describe. There is no probability yet. The switches are deterministic on purpose.</div></details>
     <aside class="real"><div class="pic drawn"><svg viewBox="0 0 320 200" role="img" aria-label="A phone whose screen is a grid of 800 bits. The bits that are on, in orange, draw an alligator on a blue background of bits that are off"><rect x="48" y="32" width="236" height="128" rx="16" style="fill:var(--surface);stroke:var(--ink-2);stroke-width:2"/><rect x="59" y="43" width="206" height="106" rx="3" style="fill:var(--bench);stroke:var(--rule-strong)"/><path d="M62,46h4v4h-4zM67,46h4v4h-4zM72,46h4v4h-4zM77,46h4v4h-4zM82,46h4v4h-4zM87,46h4v4h-4zM92,46h4v4h-4zM97,46h4v4h-4zM102,46h4v4h-4zM107,46h4v4h-4zM112,46h4v4h-4zM117,46h4v4h-4zM122,46h4v4h-4zM127,46h4v4h-4zM132,46h4v4h-4zM137,46h4v4h-4zM142,46h4v4h-4zM147,46h4v4h-4zM152,46h4v4h-4zM157,46h4v4h-4zM162,46h4v4h-4zM167,46h4v4h-4zM172,46h4v4h-4zM177,46h4v4h-4zM182,46h4v4h-4zM187,46h4v4h-4zM192,46h4v4h-4zM197,46h4v4h-4zM202,46h4v4h-4zM207,46h4v4h-4zM212,46h4v4h-4zM217,46h4v4h-4zM222,46h4v4h-4zM227,46h4v4h-4zM232,46h4v4h-4zM237,46h4v4h-4zM242,46h4v4h-4zM247,46h4v4h-4zM252,46h4v4h-4zM257,46h4v4h-4zM62,51h4v4h-4zM67,51h4v4h-4zM72,51h4v4h-4zM77,51h4v4h-4zM82,51h4v4h-4zM87,51h4v4h-4zM92,51h4v4h-4zM97,51h4v4h-4zM102,51h4v4h-4zM107,51h4v4h-4zM112,51h4v4h-4zM117,51h4v4h-4zM122,51h4v4h-4zM127,51h4v4h-4zM132,51h4v4h-4zM137,51h4v4h-4zM142,51h4v4h-4zM147,51h4v4h-4zM152,51h4v4h-4zM157,51h4v4h-4zM162,51h4v4h-4zM167,51h4v4h-4zM172,51h4v4h-4zM177,51h4v4h-4zM182,51h4v4h-4zM187,51h4v4h-4zM192,51h4v4h-4zM197,51h4v4h-4zM202,51h4v4h-4zM207,51h4v4h-4zM212,51h4v4h-4zM217,51h4v4h-4zM222,51h4v4h-4zM227,51h4v4h-4zM232,51h4v4h-4zM237,51h4v4h-4zM242,51h4v4h-4zM247,51h4v4h-4zM252,51h4v4h-4zM257,51h4v4h-4zM62,56h4v4h-4zM67,56h4v4h-4zM72,56h4v4h-4zM77,56h4v4h-4zM82,56h4v4h-4zM87,56h4v4h-4zM92,56h4v4h-4zM97,56h4v4h-4zM102,56h4v4h-4zM107,56h4v4h-4zM112,56h4v4h-4zM117,56h4v4h-4zM122,56h4v4h-4zM127,56h4v4h-4zM132,56h4v4h-4zM137,56h4v4h-4zM142,56h4v4h-4zM147,56h4v4h-4zM152,56h4v4h-4zM157,56h4v4h-4zM162,56h4v4h-4zM167,56h4v4h-4zM172,56h4v4h-4zM177,56h4v4h-4zM182,56h4v4h-4zM187,56h4v4h-4zM192,56h4v4h-4zM197,56h4v4h-4zM202,56h4v4h-4zM207,56h4v4h-4zM212,56h4v4h-4zM217,56h4v4h-4zM222,56h4v4h-4zM227,56h4v4h-4zM232,56h4v4h-4zM237,56h4v4h-4zM242,56h4v4h-4zM247,56h4v4h-4zM252,56h4v4h-4zM257,56h4v4h-4zM62,61h4v4h-4zM67,61h4v4h-4zM72,61h4v4h-4zM77,61h4v4h-4zM82,61h4v4h-4zM87,61h4v4h-4zM92,61h4v4h-4zM97,61h4v4h-4zM102,61h4v4h-4zM107,61h4v4h-4zM112,61h4v4h-4zM117,61h4v4h-4zM122,61h4v4h-4zM127,61h4v4h-4zM132,61h4v4h-4zM137,61h4v4h-4zM142,61h4v4h-4zM147,61h4v4h-4zM152,61h4v4h-4zM157,61h4v4h-4zM162,61h4v4h-4zM167,61h4v4h-4zM172,61h4v4h-4zM177,61h4v4h-4zM182,61h4v4h-4zM187,61h4v4h-4zM192,61h4v4h-4zM197,61h4v4h-4zM202,61h4v4h-4zM207,61h4v4h-4zM212,61h4v4h-4zM217,61h4v4h-4zM222,61h4v4h-4zM227,61h4v4h-4zM232,61h4v4h-4zM237,61h4v4h-4zM242,61h4v4h-4zM247,61h4v4h-4zM252,61h4v4h-4zM257,61h4v4h-4zM62,66h4v4h-4zM67,66h4v4h-4zM72,66h4v4h-4zM77,66h4v4h-4zM82,66h4v4h-4zM87,66h4v4h-4zM92,66h4v4h-4zM97,66h4v4h-4zM102,66h4v4h-4zM107,66h4v4h-4zM112,66h4v4h-4zM117,66h4v4h-4zM122,66h4v4h-4zM127,66h4v4h-4zM132,66h4v4h-4zM137,66h4v4h-4zM142,66h4v4h-4zM147,66h4v4h-4zM152,66h4v4h-4zM157,66h4v4h-4zM162,66h4v4h-4zM167,66h4v4h-4zM172,66h4v4h-4zM177,66h4v4h-4zM182,66h4v4h-4zM187,66h4v4h-4zM192,66h4v4h-4zM197,66h4v4h-4zM202,66h4v4h-4zM207,66h4v4h-4zM212,66h4v4h-4zM217,66h4v4h-4zM222,66h4v4h-4zM227,66h4v4h-4zM232,66h4v4h-4zM237,66h4v4h-4zM242,66h4v4h-4zM247,66h4v4h-4zM252,66h4v4h-4zM257,66h4v4h-4zM62,71h4v4h-4zM67,71h4v4h-4zM72,71h4v4h-4zM77,71h4v4h-4zM82,71h4v4h-4zM87,71h4v4h-4zM92,71h4v4h-4zM97,71h4v4h-4zM102,71h4v4h-4zM107,71h4v4h-4zM112,71h4v4h-4zM117,71h4v4h-4zM122,71h4v4h-4zM127,71h4v4h-4zM132,71h4v4h-4zM137,71h4v4h-4zM142,71h4v4h-4zM147,71h4v4h-4zM152,71h4v4h-4zM157,71h4v4h-4zM162,71h4v4h-4zM167,71h4v4h-4zM172,71h4v4h-4zM177,71h4v4h-4zM182,71h4v4h-4zM187,71h4v4h-4zM192,71h4v4h-4zM217,71h4v4h-4zM222,71h4v4h-4zM227,71h4v4h-4zM232,71h4v4h-4zM237,71h4v4h-4zM242,71h4v4h-4zM247,71h4v4h-4zM252,71h4v4h-4zM257,71h4v4h-4zM62,76h4v4h-4zM67,76h4v4h-4zM72,76h4v4h-4zM77,76h4v4h-4zM82,76h4v4h-4zM87,76h4v4h-4zM92,76h4v4h-4zM97,76h4v4h-4zM102,76h4v4h-4zM107,76h4v4h-4zM112,76h4v4h-4zM117,76h4v4h-4zM122,76h4v4h-4zM127,76h4v4h-4zM132,76h4v4h-4zM137,76h4v4h-4zM142,76h4v4h-4zM147,76h4v4h-4zM152,76h4v4h-4zM157,76h4v4h-4zM162,76h4v4h-4zM167,76h4v4h-4zM172,76h4v4h-4zM177,76h4v4h-4zM182,76h4v4h-4zM187,76h4v4h-4zM202,76h4v4h-4zM222,76h4v4h-4zM227,76h4v4h-4zM232,76h4v4h-4zM237,76h4v4h-4zM242,76h4v4h-4zM247,76h4v4h-4zM252,76h4v4h-4zM257,76h4v4h-4zM62,81h4v4h-4zM67,81h4v4h-4zM72,81h4v4h-4zM77,81h4v4h-4zM82,81h4v4h-4zM87,81h4v4h-4zM92,81h4v4h-4zM97,81h4v4h-4zM107,81h4v4h-4zM117,81h4v4h-4zM127,81h4v4h-4zM137,81h4v4h-4zM147,81h4v4h-4zM157,81h4v4h-4zM167,81h4v4h-4zM177,81h4v4h-4zM232,81h4v4h-4zM237,81h4v4h-4zM242,81h4v4h-4zM247,81h4v4h-4zM252,81h4v4h-4zM257,81h4v4h-4zM62,86h4v4h-4zM67,86h4v4h-4zM72,86h4v4h-4zM77,86h4v4h-4zM82,86h4v4h-4zM87,86h4v4h-4zM242,86h4v4h-4zM247,86h4v4h-4zM252,86h4v4h-4zM257,86h4v4h-4zM62,91h4v4h-4zM67,91h4v4h-4zM72,91h4v4h-4zM257,91h4v4h-4zM62,96h4v4h-4zM212,96h4v4h-4zM217,96h4v4h-4zM227,96h4v4h-4zM232,96h4v4h-4zM242,96h4v4h-4zM247,96h4v4h-4zM252,96h4v4h-4zM62,101h4v4h-4zM67,101h4v4h-4zM72,101h4v4h-4zM242,101h4v4h-4zM247,101h4v4h-4zM252,101h4v4h-4zM257,101h4v4h-4zM62,106h4v4h-4zM67,106h4v4h-4zM72,106h4v4h-4zM77,106h4v4h-4zM82,106h4v4h-4zM87,106h4v4h-4zM92,106h4v4h-4zM97,106h4v4h-4zM217,106h4v4h-4zM222,106h4v4h-4zM227,106h4v4h-4zM232,106h4v4h-4zM237,106h4v4h-4zM242,106h4v4h-4zM247,106h4v4h-4zM252,106h4v4h-4zM257,106h4v4h-4zM62,111h4v4h-4zM67,111h4v4h-4zM72,111h4v4h-4zM77,111h4v4h-4zM82,111h4v4h-4zM87,111h4v4h-4zM92,111h4v4h-4zM97,111h4v4h-4zM102,111h4v4h-4zM107,111h4v4h-4zM112,111h4v4h-4zM132,111h4v4h-4zM137,111h4v4h-4zM142,111h4v4h-4zM147,111h4v4h-4zM152,111h4v4h-4zM157,111h4v4h-4zM162,111h4v4h-4zM167,111h4v4h-4zM172,111h4v4h-4zM192,111h4v4h-4zM197,111h4v4h-4zM202,111h4v4h-4zM207,111h4v4h-4zM212,111h4v4h-4zM217,111h4v4h-4zM222,111h4v4h-4zM227,111h4v4h-4zM232,111h4v4h-4zM237,111h4v4h-4zM242,111h4v4h-4zM247,111h4v4h-4zM252,111h4v4h-4zM257,111h4v4h-4zM62,116h4v4h-4zM67,116h4v4h-4zM72,116h4v4h-4zM77,116h4v4h-4zM82,116h4v4h-4zM87,116h4v4h-4zM92,116h4v4h-4zM97,116h4v4h-4zM102,116h4v4h-4zM107,116h4v4h-4zM112,116h4v4h-4zM132,116h4v4h-4zM137,116h4v4h-4zM142,116h4v4h-4zM147,116h4v4h-4zM152,116h4v4h-4zM157,116h4v4h-4zM162,116h4v4h-4zM167,116h4v4h-4zM172,116h4v4h-4zM192,116h4v4h-4zM197,116h4v4h-4zM202,116h4v4h-4zM207,116h4v4h-4zM212,116h4v4h-4zM217,116h4v4h-4zM222,116h4v4h-4zM227,116h4v4h-4zM232,116h4v4h-4zM237,116h4v4h-4zM242,116h4v4h-4zM247,116h4v4h-4zM252,116h4v4h-4zM257,116h4v4h-4zM62,121h4v4h-4zM67,121h4v4h-4zM72,121h4v4h-4zM77,121h4v4h-4zM82,121h4v4h-4zM87,121h4v4h-4zM92,121h4v4h-4zM97,121h4v4h-4zM102,121h4v4h-4zM107,121h4v4h-4zM137,121h4v4h-4zM142,121h4v4h-4zM147,121h4v4h-4zM152,121h4v4h-4zM157,121h4v4h-4zM162,121h4v4h-4zM167,121h4v4h-4zM197,121h4v4h-4zM202,121h4v4h-4zM207,121h4v4h-4zM212,121h4v4h-4zM217,121h4v4h-4zM222,121h4v4h-4zM227,121h4v4h-4zM232,121h4v4h-4zM237,121h4v4h-4zM242,121h4v4h-4zM247,121h4v4h-4zM252,121h4v4h-4zM257,121h4v4h-4zM62,126h4v4h-4zM67,126h4v4h-4zM72,126h4v4h-4zM77,126h4v4h-4zM82,126h4v4h-4zM87,126h4v4h-4zM92,126h4v4h-4zM97,126h4v4h-4zM102,126h4v4h-4zM107,126h4v4h-4zM112,126h4v4h-4zM117,126h4v4h-4zM122,126h4v4h-4zM127,126h4v4h-4zM132,126h4v4h-4zM137,126h4v4h-4zM142,126h4v4h-4zM147,126h4v4h-4zM152,126h4v4h-4zM157,126h4v4h-4zM162,126h4v4h-4zM167,126h4v4h-4zM172,126h4v4h-4zM177,126h4v4h-4zM182,126h4v4h-4zM187,126h4v4h-4zM192,126h4v4h-4zM197,126h4v4h-4zM202,126h4v4h-4zM207,126h4v4h-4zM212,126h4v4h-4zM217,126h4v4h-4zM222,126h4v4h-4zM227,126h4v4h-4zM232,126h4v4h-4zM237,126h4v4h-4zM242,126h4v4h-4zM247,126h4v4h-4zM252,126h4v4h-4zM257,126h4v4h-4zM62,131h4v4h-4zM67,131h4v4h-4zM72,131h4v4h-4zM77,131h4v4h-4zM82,131h4v4h-4zM87,131h4v4h-4zM92,131h4v4h-4zM97,131h4v4h-4zM102,131h4v4h-4zM107,131h4v4h-4zM112,131h4v4h-4zM117,131h4v4h-4zM122,131h4v4h-4zM127,131h4v4h-4zM132,131h4v4h-4zM137,131h4v4h-4zM142,131h4v4h-4zM147,131h4v4h-4zM152,131h4v4h-4zM157,131h4v4h-4zM162,131h4v4h-4zM167,131h4v4h-4zM172,131h4v4h-4zM177,131h4v4h-4zM182,131h4v4h-4zM187,131h4v4h-4zM192,131h4v4h-4zM197,131h4v4h-4zM202,131h4v4h-4zM207,131h4v4h-4zM212,131h4v4h-4zM217,131h4v4h-4zM222,131h4v4h-4zM227,131h4v4h-4zM232,131h4v4h-4zM237,131h4v4h-4zM242,131h4v4h-4zM247,131h4v4h-4zM252,131h4v4h-4zM257,131h4v4h-4zM62,136h4v4h-4zM67,136h4v4h-4zM72,136h4v4h-4zM77,136h4v4h-4zM82,136h4v4h-4zM87,136h4v4h-4zM92,136h4v4h-4zM97,136h4v4h-4zM102,136h4v4h-4zM107,136h4v4h-4zM112,136h4v4h-4zM117,136h4v4h-4zM122,136h4v4h-4zM127,136h4v4h-4zM132,136h4v4h-4zM137,136h4v4h-4zM142,136h4v4h-4zM147,136h4v4h-4zM152,136h4v4h-4zM157,136h4v4h-4zM162,136h4v4h-4zM167,136h4v4h-4zM172,136h4v4h-4zM177,136h4v4h-4zM182,136h4v4h-4zM187,136h4v4h-4zM192,136h4v4h-4zM197,136h4v4h-4zM202,136h4v4h-4zM207,136h4v4h-4zM212,136h4v4h-4zM217,136h4v4h-4zM222,136h4v4h-4zM227,136h4v4h-4zM232,136h4v4h-4zM237,136h4v4h-4zM242,136h4v4h-4zM247,136h4v4h-4zM252,136h4v4h-4zM257,136h4v4h-4zM62,141h4v4h-4zM67,141h4v4h-4zM72,141h4v4h-4zM77,141h4v4h-4zM82,141h4v4h-4zM87,141h4v4h-4zM92,141h4v4h-4zM97,141h4v4h-4zM102,141h4v4h-4zM107,141h4v4h-4zM112,141h4v4h-4zM117,141h4v4h-4zM122,141h4v4h-4zM127,141h4v4h-4zM132,141h4v4h-4zM137,141h4v4h-4zM142,141h4v4h-4zM147,141h4v4h-4zM152,141h4v4h-4zM157,141h4v4h-4zM162,141h4v4h-4zM167,141h4v4h-4zM172,141h4v4h-4zM177,141h4v4h-4zM182,141h4v4h-4zM187,141h4v4h-4zM192,141h4v4h-4zM197,141h4v4h-4zM202,141h4v4h-4zM207,141h4v4h-4zM212,141h4v4h-4zM217,141h4v4h-4zM222,141h4v4h-4zM227,141h4v4h-4zM232,141h4v4h-4zM237,141h4v4h-4zM242,141h4v4h-4zM247,141h4v4h-4zM252,141h4v4h-4zM257,141h4v4h-4z" style="fill:var(--zero);opacity:.8"/><path d="M197,71h4v4h-4zM202,71h4v4h-4zM207,71h4v4h-4zM212,71h4v4h-4zM192,76h4v4h-4zM197,76h4v4h-4zM207,76h4v4h-4zM212,76h4v4h-4zM217,76h4v4h-4zM102,81h4v4h-4zM112,81h4v4h-4zM122,81h4v4h-4zM132,81h4v4h-4zM142,81h4v4h-4zM152,81h4v4h-4zM162,81h4v4h-4zM172,81h4v4h-4zM182,81h4v4h-4zM187,81h4v4h-4zM192,81h4v4h-4zM197,81h4v4h-4zM202,81h4v4h-4zM207,81h4v4h-4zM212,81h4v4h-4zM217,81h4v4h-4zM222,81h4v4h-4zM227,81h4v4h-4zM92,86h4v4h-4zM97,86h4v4h-4zM102,86h4v4h-4zM107,86h4v4h-4zM112,86h4v4h-4zM117,86h4v4h-4zM122,86h4v4h-4zM127,86h4v4h-4zM132,86h4v4h-4zM137,86h4v4h-4zM142,86h4v4h-4zM147,86h4v4h-4zM152,86h4v4h-4zM157,86h4v4h-4zM162,86h4v4h-4zM167,86h4v4h-4zM172,86h4v4h-4zM177,86h4v4h-4zM182,86h4v4h-4zM187,86h4v4h-4zM192,86h4v4h-4zM197,86h4v4h-4zM202,86h4v4h-4zM207,86h4v4h-4zM212,86h4v4h-4zM217,86h4v4h-4zM222,86h4v4h-4zM227,86h4v4h-4zM232,86h4v4h-4zM237,86h4v4h-4zM77,91h4v4h-4zM82,91h4v4h-4zM87,91h4v4h-4zM92,91h4v4h-4zM97,91h4v4h-4zM102,91h4v4h-4zM107,91h4v4h-4zM112,91h4v4h-4zM117,91h4v4h-4zM122,91h4v4h-4zM127,91h4v4h-4zM132,91h4v4h-4zM137,91h4v4h-4zM142,91h4v4h-4zM147,91h4v4h-4zM152,91h4v4h-4zM157,91h4v4h-4zM162,91h4v4h-4zM167,91h4v4h-4zM172,91h4v4h-4zM177,91h4v4h-4zM182,91h4v4h-4zM187,91h4v4h-4zM192,91h4v4h-4zM197,91h4v4h-4zM202,91h4v4h-4zM207,91h4v4h-4zM212,91h4v4h-4zM217,91h4v4h-4zM222,91h4v4h-4zM227,91h4v4h-4zM232,91h4v4h-4zM237,91h4v4h-4zM242,91h4v4h-4zM247,91h4v4h-4zM252,91h4v4h-4zM67,96h4v4h-4zM72,96h4v4h-4zM77,96h4v4h-4zM82,96h4v4h-4zM87,96h4v4h-4zM92,96h4v4h-4zM97,96h4v4h-4zM102,96h4v4h-4zM107,96h4v4h-4zM112,96h4v4h-4zM117,96h4v4h-4zM122,96h4v4h-4zM127,96h4v4h-4zM132,96h4v4h-4zM137,96h4v4h-4zM142,96h4v4h-4zM147,96h4v4h-4zM152,96h4v4h-4zM157,96h4v4h-4zM162,96h4v4h-4zM167,96h4v4h-4zM172,96h4v4h-4zM177,96h4v4h-4zM182,96h4v4h-4zM187,96h4v4h-4zM192,96h4v4h-4zM197,96h4v4h-4zM202,96h4v4h-4zM207,96h4v4h-4zM222,96h4v4h-4zM237,96h4v4h-4zM257,96h4v4h-4zM77,101h4v4h-4zM82,101h4v4h-4zM87,101h4v4h-4zM92,101h4v4h-4zM97,101h4v4h-4zM102,101h4v4h-4zM107,101h4v4h-4zM112,101h4v4h-4zM117,101h4v4h-4zM122,101h4v4h-4zM127,101h4v4h-4zM132,101h4v4h-4zM137,101h4v4h-4zM142,101h4v4h-4zM147,101h4v4h-4zM152,101h4v4h-4zM157,101h4v4h-4zM162,101h4v4h-4zM167,101h4v4h-4zM172,101h4v4h-4zM177,101h4v4h-4zM182,101h4v4h-4zM187,101h4v4h-4zM192,101h4v4h-4zM197,101h4v4h-4zM202,101h4v4h-4zM207,101h4v4h-4zM212,101h4v4h-4zM217,101h4v4h-4zM222,101h4v4h-4zM227,101h4v4h-4zM232,101h4v4h-4zM237,101h4v4h-4zM102,106h4v4h-4zM107,106h4v4h-4zM112,106h4v4h-4zM117,106h4v4h-4zM122,106h4v4h-4zM127,106h4v4h-4zM132,106h4v4h-4zM137,106h4v4h-4zM142,106h4v4h-4zM147,106h4v4h-4zM152,106h4v4h-4zM157,106h4v4h-4zM162,106h4v4h-4zM167,106h4v4h-4zM172,106h4v4h-4zM177,106h4v4h-4zM182,106h4v4h-4zM187,106h4v4h-4zM192,106h4v4h-4zM197,106h4v4h-4zM202,106h4v4h-4zM207,106h4v4h-4zM212,106h4v4h-4zM117,111h4v4h-4zM122,111h4v4h-4zM127,111h4v4h-4zM177,111h4v4h-4zM182,111h4v4h-4zM187,111h4v4h-4zM117,116h4v4h-4zM122,116h4v4h-4zM127,116h4v4h-4zM177,116h4v4h-4zM182,116h4v4h-4zM187,116h4v4h-4zM112,121h4v4h-4zM117,121h4v4h-4zM122,121h4v4h-4zM127,121h4v4h-4zM132,121h4v4h-4zM172,121h4v4h-4zM177,121h4v4h-4zM182,121h4v4h-4zM187,121h4v4h-4zM192,121h4v4h-4z" style="fill:var(--one)"/><circle cx="275" cy="96" r="4" style="fill:none;stroke:var(--ink-2)"/><rect x="92" y="178" width="11" height="11" rx="1.5" style="fill:var(--zero);opacity:.8"/><text x="109" y="188">0, off</text><rect x="182" y="178" width="11" height="11" rx="1.5" style="fill:var(--one)"/><text x="199" y="188">1, on</text></svg></div><div class="txt"><div class="lab">In the real world</div><h4>The bits in one photo</h4><div class="big">25 million<small>bits in one phone photo</small></div><p>A 12-megapixel photo has 12 million dots of color. Saved on a phone, it takes about 3 megabytes, which is about 25 million bits, each one a tiny switch that is off or on.</p><p>The phone in the drawing shows the idea with only 800 bits, one per square. Off is blue and on is orange, and together they draw an alligator.</p><p>Every bit you add doubles the number of patterns. To describe 300 qubits completely, you would need one number for every pattern of 300 bits. That is 2<sup>300</sup> numbers, about 2 × 10<sup>90</sup>, more than the number of atoms in the observable universe.</p></div></aside>
     <div class="quiz" data-q="q1"></div>
+    <p class="takeaway">Each switch you add doubles the number of patterns, so n switches give 2<sup>n</sup>.</p>
   </div></div>
 </section>
 
@@ -75,7 +86,7 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">One flip tells you almost nothing. A hundred flips tell you the probability of heads, the share of flips that land heads.</p>
+      <p class="msg">One flip tells you almost nothing. A hundred flips tell you the <dfn id="d-probability">probability</dfn> of heads, the share of flips that land heads.</p>
       <p>This coin can be weighted. Slide the weight, flip it once, then flip it a hundred times. Notice that a single flip never tells you the weight. Only the pile of results does. Heads is 0 and tails is 1 from here on.</p>
     </div>
     <div class="bench">
@@ -100,7 +111,18 @@
       </div>
       <div class="bfoot"><b>Two different things.</b> The weight of the coin is a number between 0 and 100 percent. The result of a flip is a 0 or a 1. A qubit is like the weight. Looking at a qubit is like the flip.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 1.2</b> Reading the weight from a pile</div>
+      <div class="wq"><p>A weighted coin lands heads 70 times in 100 flips. What is your best estimate of the probability of heads? About how many heads do you expect in 1000 flips?</p></div>
+      <ol class="steps">
+        <li>The probability is the share of flips that land heads, 70 out of 100, which is <b>0.70</b>, or 70 percent.</li>
+        <li>In 1000 flips, expect about 0.70 × 1000 = <b>700</b> heads.</li>
+        <li>Expect about 700, not exactly 700. Another pile of 1000 flips might give 690 or 712. The bigger the pile, the closer the share gets to the true weight, and section 3.3 shows how fast.</li>
+      </ol>
+      <p class="wa">About 0.70, and about 700 heads in 1000 flips.</p>
+    </div>
     <details class="teacher"><summary>For teachers</summary><div class="tb">A Bernoulli trial with bias p. The point to land is the separation between the parameter (p, continuous, never directly observed) and the outcome (0 or 1). The Bloch vector's height in the next section plays the role of p. The row of a hundred coins also seeds the idea, used in chapter 3, that estimating p to precision ε costs about 1/ε² trials.</div></details>
+    <p class="takeaway">One flip gives a 0 or a 1, and only a large pile of flips shows the probability.</p>
   </div></div>
 </section>
 
@@ -117,7 +139,7 @@
     <div class="prose">
       <p class="msg">The height of the tip, on a ruler from −1 to +1, tells you the probability of reading 0.</p>
       <div class="eq">probability of 0 = (1 + height) / 2<br><span class="c">and, if you know cosine,</span><br>height = cos(tilt from straight up)<span class="eqn">(1.1)</span></div>
-      <p>Tilt the arrow. When it points straight up the height is +1 and the probability of 0 is 100 percent. Straight down, the height is −1 and the probability of 0 is zero. Sideways, the height is 0 and it is a fair coin. The arrow lives on a sphere, and you can drag the sphere to see it from any side.</p>
+      <p>A <dfn id="d-qubit">qubit</dfn> is the quantum version of a bit, and we draw it as an arrow that can point in any direction. Tilt the arrow. When it points straight up the height is +1 and the probability of 0 is 100 percent. Straight down, the height is −1 and the probability of 0 is zero. Sideways, the height is 0 and it is a fair coin. The arrow lives on a sphere, and you can drag the sphere to see it from any side.</p>
       <div class="note"><b>Why is 0 at the top?</b> It is a choice of drawing. In most quantum computers 0 is the qubit's resting state, the one with the lowest energy, and the usual picture puts it at the top. We do too. If you know digital electronics, where 0 is the low voltage and 1 is the high one, this feels backwards for about a day. Then it stops.</div>
     </div>
     <div class="bench">
@@ -142,9 +164,21 @@
       </div>
       <div class="bfoot"><b>Not a picture of a spinning thing.</b> The arrow is a way of drawing the probabilities. A real qubit might be a single electron, an atom, or a tiny loop of wire colder than deep space. In every case the same arrow describes it.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 1.3</b> From tilt to probability</div>
+      <div class="wq"><p>An arrow is tilted 120° from straight up. What is the probability of reading 0? What tilt gives a 90 percent probability of reading 0?</p></div>
+      <ol class="steps">
+        <li>The height is cos 120° = <b>−0.5</b>, so the tip sits below the equator.</li>
+        <li>Eq. (1.1) gives a probability of 0 of (1 + (−0.5))/2 = 0.5/2 = <b>0.25</b>, or 25 percent.</li>
+        <li>For 90 percent, (1 + height)/2 = 0.9, so 1 + height = 1.8 and the height is <b>0.8</b>.</li>
+        <li>The tilt whose cosine is 0.8 is about <b>37°</b>. On a calculator, cos<sup>−1</sup>(0.8) = 36.9°.</li>
+      </ol>
+      <p class="wa">25 percent at 120°. A tilt of about 37° gives 90 percent.</p>
+    </div>
     <details class="teacher"><summary>For teachers</summary><div class="tb">This is the Bloch sphere with the phase suppressed until section 1.6. The height rule P(0) = (1 + cos θ)/2 is exactly cos²(θ/2) by the half-angle identity, and is chosen since it needs no half angle and can be read off a ruler. The state is |ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩ with real amplitudes. The word "sphere" rather than "circle" is deliberate, so that the second angle has somewhere to go later. The pole convention is the one used in quantum computing. |0⟩ is the +1 eigenstate of Z and sits at the north pole, and for superconducting and trapped-ion qubits it is the ground state. Texts on magnetic resonance and on the optical Bloch equations often put the ground state at the south pole instead. Students coming from digital logic expect 1 to be "high," and the note above heads that off.</div></details>
     <aside class="history"><div class="yr">1995</div><div><div class="lab">From the history of physics</div><p>The word <b>qubit</b> was coined in jest by the physicist Benjamin Schumacher, during a conversation with his colleague William Wootters. It first appeared in print in April 1995, in Schumacher's paper <em>Quantum coding</em>.</p></div></aside>
     <div class="quiz" data-q="q2"></div>
+    <p class="takeaway">The height of a qubit's arrow sets the probability of reading 0, which is (1 + height)/2.</p>
   </div></div>
 </section>
 
@@ -160,7 +194,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">You never see the tilt. You see a 0 or a 1, and afterwards the arrow points that way.</p>
-      <p>Set a tilt, then press Look. The arrow snaps to one of the poles, with the probabilities from the height rule. Press Look again and you get the same answer every time, since the arrow is now at a pole. To get a tilted arrow back you have to prepare it again. That is what Reset does.</p>
+      <p>Set a tilt, then press Look. The arrow snaps to one of the poles, with the probabilities from the height rule. Press Look again and you get the same answer every time, since the arrow is now at a pole. To get a tilted arrow back you have to prepare it again. That is what Reset does. Physicists call a look a <dfn id="d-measurement">measurement</dfn>.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Prepare, look, look again</div>
@@ -184,8 +218,19 @@
       </div>
       <div class="bfoot"><b>The rule in one line.</b> Before you look, a qubit can be anywhere on the sphere. The moment you look, it becomes an ordinary bit. Everything clever a quantum computer does happens before anyone looks.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 1.4</b> Looking twice</div>
+      <div class="wq"><p>You prepare 400 qubits, each with the arrow tilted 120° as in Example 1.3. You look at each one, then look at it again. About how many read 0 the first time? What do those qubits read the second time?</p></div>
+      <ol class="steps">
+        <li>Each qubit reads 0 with probability 0.25, so about 0.25 × 400 = <b>100</b> read 0 and about 300 read 1.</li>
+        <li>After a look the arrow points at the answer. The 100 qubits that read 0 now point straight up, at height +1.</li>
+        <li>At height +1 the probability of 0 is (1 + 1)/2 = 1. All <b>100</b> read 0 again, and the other 300 read 1 again.</li>
+      </ol>
+      <p class="wa">About 100 read 0, and every one of them reads 0 again.</p>
+    </div>
     <details class="teacher"><summary>For teachers</summary><div class="tb">The projective measurement postulate, presented as a game mechanic rather than a mystery. Two things students commonly get wrong are addressed by the two buttons. A repeated measurement gives the same result (the state has collapsed onto an eigenstate), and the statistics of many prepare-and-measure cycles recover the height rule. Avoid the phrase "the qubit is 0 and 1 at the same time." The arrow picture makes it unnecessary.</div></details>
     <div class="quiz" data-q="q3"></div>
+    <p class="takeaway">A look gives a 0 or a 1 and leaves the arrow pointing at that answer, so a second look repeats it.</p>
   </div></div>
 </section>
 
@@ -201,7 +246,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Every operation a quantum computer can do to one qubit is a rotation of the sphere.</p>
-      <p>Press the buttons and watch. Each one is a turn around some axis, and the dashed line shows the axis while the turn happens.</p>
+      <p>Press the buttons and watch. Each one is a turn around some axis, and the dashed line shows the axis while the turn happens. Physicists call each of these turns a <dfn id="d-gate">gate</dfn>.</p>
       <p><b>Flip</b> is a half turn around a sideways axis. It turns the arrow upside down, which is the quantum version of NOT. <b>Quarter turn</b> is a quarter turn around the vertical axis. It changes where the arrow points around the sphere but not how high it is, so the probabilities do not change. <b>Tip sideways</b> is the odd one. It is a half turn around a <em>tilted</em> axis, the one that sits halfway between straight up and "toward you". A half turn around that axis swaps up with toward-you. So an arrow that points up ends up pointing toward you, flat on the equator, and a certain 0 becomes a fair coin. Do a turn, then look, and the probabilities follow the new height.</p>
     </div>
     <div class="bench">
@@ -226,7 +271,18 @@
       </div>
       <div class="bfoot"><b>A puzzle to try.</b> Start at 0. Tip sideways, then tip sideways again. The arrow comes back to 0, since two half turns around the same axis make a full turn. Now start at 0 again and do tip sideways, quarter turn, quarter turn, tip sideways. Look. You get 1 every time. The two quarter turns in the middle never changed the probabilities, and yet the answer changed from 0 to 1. Something a look cannot see happened in between. The next section shows what.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 1.5</b> Two turns, then a look</div>
+      <div class="wq"><p>Start at 0, with the arrow straight up. Press Flip, then Tip sideways, then look. What is the probability of reading 0?</p></div>
+      <ol class="steps">
+        <li>Flip is a half turn around a sideways axis, so the arrow goes from straight up to <b>straight down</b>.</li>
+        <li>Tip sideways swaps up with toward-you. A turn keeps opposite directions opposite, so it also swaps down with away-from-you. The arrow now points <b>away from you</b>.</li>
+        <li>Away from you lies on the equator, at height 0. The probability of 0 is (1 + 0)/2 = <b>0.5</b>.</li>
+      </ol>
+      <p class="wa">50 percent, a fair coin.</p>
+    </div>
     <details class="teacher"><summary>For teachers</summary><div class="tb">Flip is the Pauli X gate (a π rotation about x). Tip sideways is the Hadamard (a π rotation about the axis halfway between x and z, which carries a pole to the equator). Quarter turn is the S gate (a π/2 rotation about z). Two S gates make a Z, and H·Z·H = X, which is the puzzle in the footer. All single-qubit gates are rotations since they must preserve the length of the state vector. The circuit strip records the sequence in the usual left-to-right notation.</div></details>
+    <p class="takeaway">Every operation on one qubit is a turn of the sphere, and a look afterwards follows the new height.</p>
   </div></div>
 </section>
 
@@ -241,7 +297,7 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">The arrow can point toward you or away from you, and the probabilities do not change. This hidden direction is where quantum computing lives.</p>
+      <p class="msg">The arrow can point toward you or away from you, and the probabilities do not change. This <dfn id="d-hidden">hidden direction</dfn> is where quantum computing lives.</p>
       <p>The slider below sets the hidden direction of a second arrow. Both arrows lie flat on the equator, so both have height 0 and both read 0 half the time. Looking cannot tell them apart, no matter how many times you look. Are they really different, or is the hidden direction just a story?</p>
       <p>Here is the experiment that settles it. Apply the same "tip sideways" from section 1.5 to both arrows, then look. Remember what that turn is, a half turn around the tilted axis halfway between up and toward-you, and it swaps those two directions. So the arrow that points toward you ends up straight up, a certain 0. The arrow that points away from you ends up straight down, a certain 1. Same height before, opposite heights after. The hidden direction was real, and one turn made it visible.</p>
     </div>
@@ -270,6 +326,7 @@
     </div>
     <details class="teacher"><summary>For teachers</summary><div class="tb">The azimuthal angle φ, the relative phase between the two amplitudes. |+⟩ and |−⟩ are indistinguishable under a Z-basis measurement and become |0⟩ and |1⟩ after a Hadamard. This is the entire mechanism behind interference in chapter 2, so it is worth slowing down here. Students should leave with the picture that a measurement reads latitude only, and that longitude is accessed by rotating first.</div></details>
     <div class="quiz" data-q="q4"></div>
+    <p class="takeaway">Two arrows with the same height can point in different hidden directions, and the right turn makes the difference visible.</p>
   </div></div>
 </section>
 
@@ -307,5 +364,10 @@
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
     <aside class="nextup"><div class="lab">Coming up in chapter 2</div><p class="q">Can a computer find the right answer by making the wrong ones cancel?</p><p>In the next chapter, <em>Finding an Answer with Waves</em>, we take the hidden direction and turn it into a search that finds one box out of four in a single try.</p><a class="go" href="HS2_Finding_an_Answer_with_Waves.html">Read chapter 2</a></aside>
+    <h3 style="margin-top:34px">Glossary</h3>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
+    <dl class="glossary" id="glossary">
+      {{GLOSSARY}}
+    </dl>
   </div></div>
 </section>

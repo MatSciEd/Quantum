@@ -30,7 +30,7 @@ All fourteen chapters form one numbered path in four parts. The order lives in t
 
 ## Numbering
 
-Numbers run through each chapter, as in most physics textbooks. Sections of chapter 8 are 8.1, 8.2 and so on, and so are its examples (Example 8.5), figures (Figure 8.3) and the display equations of the main text, (8.9). Equations inside examples, refresher boxes and teacher notes are not numbered. A cross-reference names the label, "section 4.3" or "Example 10.3". Before writing any page, `build.py` checks that every "section", "Example", "Figure" and "Eq." reference names a real label, and it stops if one does not.
+Numbers run through each chapter, as in most physics textbooks. Sections of chapter 8 are 8.1, 8.2 and so on, and so are its examples (Example 8.5), figures (Figure 8.3) and the display equations of the main text, (8.9). Equations inside examples, refresher boxes and teacher notes are not numbered. A cross-reference names the label, "section 4.3" or "Example 10.3". Before writing any page, `build.py` checks that every "section", "Example", "Figure" and "Eq." reference names a real label and that each chapter's examples, figures and equations are numbered 1, 2, 3 and so on in reading order. It stops if either check fails. The numbers are typed into the sources, so a new example, figure or equation takes the next number, and any later labels in that chapter, with the references to them, are renumbered by hand.
 
 ## Voice
 

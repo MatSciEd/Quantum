@@ -86,6 +86,7 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
+      <p class="msg">AND and OR throw information away. NOT and CNOT can be run backwards, and every quantum gate is of that reversible kind.</p>
       <p>A bit is a switch. A classical gate is a lookup table on switches. Nothing here is mysterious, but one property of these tables is easy to miss since it is so familiar.</p>
       <p><strong>Most classical gates destroy information.</strong> An <span class="inl">AND</span> gate takes two bits in and returns one bit out. If the output is 0 you cannot say which of three inputs produced it. The gate is a one way street. Run the table below and watch the count of inputs that collapse onto each output.</p>
     </div>
@@ -104,13 +105,24 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Landauer's principle.</b> Erasing one bit of information must dump at least <span class="inl">k<sub>B</sub>T ln2</span> of heat, where k<sub>B</sub> is Boltzmann's constant and T the temperature. That is about 2.9 zJ or 18 meV at 300 K. Today's chips burn roughly a million times that per operation, so this is not yet an engineering constraint. It is a clue. It says that irreversibility is a physical act, not a bookkeeping convenience.</div>
+      <div class="bfoot"><b><dfn id="d-landauer">Landauer's principle</dfn>.</b> Erasing one bit of information must dump at least <span class="inl">k<sub>B</sub>T ln2</span> of heat, where k<sub>B</sub> is Boltzmann's constant and T the temperature. That is about 2.9 zJ or 18 meV at 300 K. Today's chips burn roughly a million times that per operation, so this is not yet an engineering constraint. It is a clue. It says that irreversibility is a physical act, not a bookkeeping convenience.</div>
     </div>
 
     <div class="prose">
-      <p>Hold onto the reversible entries in that list. <span class="inl">NOT</span> and <span class="inl">CNOT</span>, the controlled NOT of section 13.5, which flips a second bit when the first is 1, lose nothing. You can run them backwards and recover the input exactly. Every quantum gate has that property, and not by choice. It is forced by the physics.</p>
+      <p>Hold onto the <dfn id="d-reversible">reversible</dfn> entries in that list. <span class="inl">NOT</span> and <dfn id="d-cnot"><span class="inl">CNOT</span></dfn>, the controlled NOT of section 13.5, which flips a second bit when the first is 1, lose nothing. You can run them backwards and recover the input exactly. Every quantum gate has that property, and not by choice. It is forced by the physics.</p>
+    </div>
+    <div class="worked">
+      <div class="wh"><b>Example 13.1</b> The Landauer bill</div>
+      <div class="wq"><p>Suppose a chip erases 10<sup>17</sup> bits every second, each in an irreversible gate. What is the least heat per second that Landauer's principle allows at 300 K?</p></div>
+      <ol class="steps">
+        <li>Per bit, k<sub>B</sub>T ln 2 = (1.381 × 10<sup>−23</sup> J/K)(300 K)(0.693) = <b>2.87 × 10<sup>−21</sup> J</b>.</li>
+        <li>Per second, 10<sup>17</sup> × 2.87 × 10<sup>−21</sup> J = <b>2.9 × 10<sup>−4</sup> W</b>, about 0.3 milliwatts.</li>
+        <li>That is far below what a working processor dissipates, which is why the box above calls the principle a clue and not yet a constraint. A reversible gate erases nothing, so it has no such minimum.</li>
+      </ol>
+      <p class="wa">About 0.3 milliwatts.</p>
     </div>
     <div class="quiz" data-q="q1"></div>
+    <p class="takeaway">Most classical gates erase information, while NOT, CNOT and every quantum gate can be run backwards.</p>
   </div></div>
 </section>
 
@@ -125,12 +137,13 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
+      <p class="msg">A qubit is a pair of complex amplitudes with total probability 1, and the two numbers left free place it on a sphere.</p>
       <p>Take a plane wave traveling toward you. Its electric field has two orthogonal components, horizontal and vertical. Each carries an amplitude and a phase, so each is a complex number. Stack them and you get two complex numbers describing one wave.</p>
       <p>That is a qubit. Rename the horizontal component a and call it the amplitude on <span class="inl">|0&#10217;</span>. Rename the vertical component b and call it the amplitude on <span class="inl">|1&#10217;</span>. These are the a and b of chapter 4, where the horizontal and vertical polarizations of a photon were |0⟩ and |1⟩.</p>
 
       <div class="eq">|&psi;&#10217; = a|0&#10217; + b|1&#10217;<br><span class="c">with</span>&nbsp; |a|<sup>2</sup> + |b|<sup>2</sup> = 1<span class="eqn">(13.1)</span></div>
 
-      <p>Two complex numbers is four real numbers. Two constraints remove two of them. Normalization fixes the total power to one. Global phase is unobservable, exactly as the choice of time origin for a phasor is unobservable. Four minus two is two, and two real parameters is the surface of a sphere.</p>
+      <p>Two complex numbers is four real numbers. Two constraints remove two of them. Normalization fixes the total power to one. <dfn id="d-globalphase">Global phase</dfn> is unobservable, exactly as the choice of time origin for a phasor is unobservable. Four minus two is two, and two real parameters is the surface of a sphere.</p>
 
       <div class="eq">|&psi;&#10217; = cos(&theta;/2)&nbsp;|0&#10217;<br>&nbsp;&nbsp;+ e<sup>i&phi;</sup>&nbsp;sin(&theta;/2)&nbsp;|1&#10217;<span class="eqn">(13.2)</span></div>
 
@@ -173,8 +186,20 @@
         <p>A pure state has <span class="inl">|r| = 1</span> and sits on the surface. Anything inside the ball is a mixture, a qubit prepared in different states on different runs. Averaged over the runs, its arrow is shorter than 1. Noise does this to a qubit, as we see in chapter 14, and section 13.6 shows that entanglement does it too.</p>
       </div>
     </details>
+    <div class="worked">
+      <div class="wh"><b>Example 13.2</b> From amplitudes to the sphere</div>
+      <div class="wq"><p>A qubit has a = 0.6 and b = 0.8i. Check that it is normalized, then find θ, φ and its point on the sphere.</p></div>
+      <ol class="steps">
+        <li>|a|<sup>2</sup> + |b|<sup>2</sup> = 0.36 + 0.64 = <b>1</b>, so Eq. (13.1) holds.</li>
+        <li>a is real and positive, so it matches cos(θ/2) in Eq. (13.2). cos(θ/2) = 0.6 gives θ/2 = 53.1° and θ = <b>106.3°</b>.</li>
+        <li>Then sin(θ/2) = 0.8, so b = 0.8i means e<sup>iφ</sup> = i and φ = <b>90°</b>.</li>
+        <li>The point is (sin θ cos φ, sin θ sin φ, cos θ) = <b>(0, 0.96, −0.28)</b>. Its height cos θ = |a|<sup>2</sup> − |b|<sup>2</sup> = −0.28 puts it a little below the equator, and P(0) = 0.36.</li>
+      </ol>
+      <p class="wa">θ = 106.3°, φ = 90°, and the point (0, 0.96, −0.28).</p>
+    </div>
     <aside class="real"><div class="pic"><img src="assets/img/ion-trap-qubits.jpg" alt="Five false-color camera images of glowing magnesium ions in a trap, holding 1, 2, 3, 6 and 12 ions" loading="lazy"></div><div class="txt"><div class="lab">In the real world</div><h4>Qubits you can see</h4><p>These are magnesium ions, atoms with one electron removed, held in a line by electric fields just above a flat chip trap at NIST in Boulder, Colorado. A laser makes each ion glow, so a camera can see it. From left, the trap holds 1, 2, 3, 6 and 12 ions, and the 12 push each other into a zigzag. Two energy levels of each ion serve as |0⟩ and |1⟩, and laser or microwave pulses turn its arrow.</p><p class="credit">Image: Signe Seidelin and John Chiaverini, NIST. Public domain.</p></div></aside>
     <div class="quiz" data-q="q2"></div>
+    <p class="takeaway">A qubit is a normalized pair of complex amplitudes, which leaves two angles, θ for the probabilities and φ for the phase.</p>
   </div></div>
 </section>
 
@@ -189,9 +214,10 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
+      <p class="msg">A gate must keep the total probability at 1, so every gate on one qubit is a rotation of the Bloch sphere.</p>
       <p>A gate has to preserve total probability, so it has to preserve the length of the state vector. A length preserving linear map on a sphere is a rotation. That is the whole classification.</p>
       <p><span class="inl">X</span> is a half turn about the x axis, which swaps the poles, so it is the quantum <span class="inl">NOT</span>. <span class="inl">Z</span> is a half turn about the vertical axis. It leaves both poles alone and leaves every measurement probability untouched, which makes it look like it does nothing. It flips the sign of b. Section 13.4 shows how much that matters.</p>
-      <p><span class="inl">H</span>, the Hadamard, is a half turn about the tilted axis halfway between x and z. It carries a pole to the equator. It is the gate that creates superposition, and it does for the two states what a beam splitter does for two light paths.</p>
+      <p><span class="inl">H</span>, the <dfn id="d-hadamard">Hadamard</dfn>, is a half turn about the tilted axis halfway between x and z. It carries a pole to the equator. It is the gate that creates superposition, and it does for the two states what a beam splitter does for two light paths.</p>
       <p>Build a sequence below. The dashed line shows the rotation axis of the gate as it runs.</p>
     </div>
 
@@ -235,7 +261,19 @@
         <div id="gmatrix" style="margin-top:10px"></div>
       </div>
     </details>
+    <div class="worked">
+      <div class="wh"><b>Example 13.3</b> Where H sends the axes</div>
+      <div class="wq"><p>H is a half turn about the axis n = (x + z)/√2. Where does it send the x, y and z axes? Check one of them with amplitudes.</p></div>
+      <ol class="steps">
+        <li>A half turn about a unit axis n sends a vector v to 2(v·n)n − v. The part of v along n stays, and the part across n is reversed.</li>
+        <li>For x, x·n = 1/√2, so x goes to 2(1/√2)(x + z)/√2 − x = (x + z) − x = <b>z</b>. In the same way z goes to <b>x</b>.</li>
+        <li>For y, y·n = 0, so y goes to <b>−y</b>.</li>
+        <li>Check with amplitudes. The +y point is (|0⟩ + i|1⟩)/√2. H gives a′ = (1 + i)/2 and b′ = (1 − i)/2. Since 1 − i = (1 + i)(−i), the result is ((1 + i)/√2)(|0⟩ − i|1⟩)/√2, the −y point times a global phase.</li>
+      </ol>
+      <p class="wa">x and z swap, and y turns into −y.</p>
+    </div>
     <div class="quiz" data-q="q3"></div>
+    <p class="takeaway">Every one-qubit gate is a rotation of the Bloch sphere, set by an axis and an angle.</p>
   </div></div>
 </section>
 
@@ -250,6 +288,7 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
+      <p class="msg">H, a phase shift and H again form a Mach–Zehnder interferometer, and P(1) = sin<sup>2</sup>(φ/2) reads out the phase.</p>
       <p>Split a signal into two arms with a beam splitter, which fiber optics calls a 3 dB coupler. Delay one arm. Recombine with a second beam splitter. Which detector lights up depends entirely on the relative phase between the arms. In section 5.6 we sent single photons through the same device.</p>
       <p><strong>Now replace the two arms with the two states of one qubit.</strong> The first <span class="inl">H</span> is the input beam splitter. The phase shifter is <span class="inl">R<sub>z</sub>(&phi;)</span>. The second <span class="inl">H</span> is the output beam splitter. The detector is the measurement.</p>
       <div class="eq">P(1) = sin<sup>2</sup>(&phi;/2) = (1 &minus; cos&phi;) / 2<span class="eqn">(13.3)</span></div>
@@ -282,7 +321,18 @@
       </div>
       <div class="bfoot"><b>Read the sphere while you drag.</b> After the first <span class="inl">H</span> the arrow sits on the equator and the outcome is a coin flip. The phase shifter walks it around the equator, and the probabilities never budge. The second <span class="inl">H</span> tips the equator back onto the vertical axis, and only then does the phase become something a detector can see.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 13.4</b> Reading the arm phase from counts</div>
+      <div class="wq"><p>You run the circuit H · R<sub>z</sub>(φ) · H 1000 times and get 146 ones. What is the arm phase?</p></div>
+      <ol class="steps">
+        <li>The fraction of ones estimates P(1) = 146/1000 = 0.146.</li>
+        <li>Eq. (13.3) gives sin<sup>2</sup>(φ/2) = 0.146, so sin(φ/2) = 0.382 and φ/2 = 22.5°.</li>
+        <li>So φ = <b>45°</b>, or −45°. P(1) depends only on cos φ, so one fringe cannot tell the sign. Adding a known extra phase of 90° to the arm would.</li>
+      </ol>
+      <p class="wa">|φ| ≈ 45°.</p>
+    </div>
     <div class="quiz" data-q="q4"></div>
+    <p class="takeaway">Interfering two paths turns a phase that no measurement can see into an outcome probability, and that one step drives both quantum computing and quantum sensing.</p>
   </div></div>
 </section>
 
@@ -297,8 +347,9 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
+      <p class="msg">Every quantum gate can be undone, so AND is computed onto a spare wire, and the Toffoli gate gives NAND and with it all of classical logic.</p>
       <p>A rotation can always be undone by rotating back. So every quantum gate is invertible, and an invertible map needs as many outputs as inputs. A two in, one out <span class="inl">AND</span> gate cannot be a rotation of anything.</p>
-      <p>The fix is old and it is classical. Keep the inputs and write the answer onto a spare wire. <span class="inl">CNOT</span> does this for <span class="inl">XOR</span>. The Toffoli gate, a doubly controlled <span class="inl">NOT</span>, does it for <span class="inl">AND</span>.</p>
+      <p>The fix is old and it is classical. Keep the inputs and write the answer onto a spare wire. <span class="inl">CNOT</span> does this for <span class="inl">XOR</span>. The <dfn id="d-toffoli">Toffoli gate</dfn>, a doubly controlled <span class="inl">NOT</span>, does it for <span class="inl">AND</span>.</p>
       <p>Since <span class="inl">NAND</span> is universal for classical logic and Toffoli gives you <span class="inl">NAND</span> for free, <strong>any classical circuit can be run on a quantum computer.</strong> Flip the inputs below and watch the third wire.</p>
     </div>
 
@@ -320,7 +371,19 @@
       </div>
       <div class="bfoot"><b>The catch is bookkeeping.</b> Those extra wires do not vanish. They hold intermediate results, and any leftover that is correlated with the computation will ruin the interference you were trying to build. Uncomputing them, by running the circuit backwards after copying the answer out, is a standard and unavoidable part of quantum algorithm design.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 13.5</b> A reversible half adder</div>
+      <div class="wq"><p>Add two bits a and b reversibly. Start a third wire at c = 0, apply a Toffoli gate onto c, then a CNOT from a onto b. What comes out for a = 1 and b = 1?</p></div>
+      <ol class="steps">
+        <li>The Toffoli gate sets c to c ⊕ (a AND b) = 0 ⊕ 1 = <b>1</b>. This is the carry.</li>
+        <li>The CNOT sets b to a ⊕ b = 1 ⊕ 1 = <b>0</b>. This is the sum bit.</li>
+        <li>Out come a = 1, sum = 0 and carry = 1. Read as the binary number carry, sum, that is 10, which is two, and 1 + 1 = 2.</li>
+        <li>Nothing was erased. From a and the sum you get b back as a ⊕ sum, so the circuit runs backwards.</li>
+      </ol>
+      <p class="wa">Sum 0 and carry 1, which is 1 + 1 = 2 in binary.</p>
+    </div>
     <div class="quiz" data-q="q5"></div>
+    <p class="takeaway">Reversible gates such as CNOT and Toffoli keep their inputs, and with them a quantum computer can run any classical circuit.</p>
   </div></div>
 </section>
 
@@ -335,9 +398,10 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
+      <p class="msg">n qubits carry 2<sup>n</sup> amplitudes and give n bits when read, and an entangled qubit has no arrow of its own.</p>
       <p>Two bits have four possible values. Two qubits carry four complex amplitudes, one for each of those values. Ten qubits carry 1024 amplitudes. Fifty qubits carry more than a quadrillion, which is why simulating them on a classical machine is hopeless.</p>
       <p>The trap is to imagine those amplitudes as a warehouse of parallel answers. They are not. <strong>Measuring n qubits returns exactly n bits.</strong> The amplitudes are not an output. They are an internal ledger, and the only way to profit is to arrange for the unwanted entries to cancel.</p>
-      <p>Now the strange part. Run <span class="inl">H</span> on the first qubit and then <span class="inl">CNOT</span> onto the second. The pair is in a perfectly definite state. But look at either qubit on its own and the Bloch arrow has shrunk to nothing.</p>
+      <p>Now the strange part. Run <span class="inl">H</span> on the first qubit and then <span class="inl">CNOT</span> onto the second. The pair is in a perfectly definite state. But look at either qubit on its own and the Bloch arrow has shrunk to nothing. A pair in this condition is called <dfn id="d-entanglement">entangled</dfn>.</p>
     </div>
 
     <aside class="analogy"><div class="lab">An analogy</div><p><b>A pair of gloves.</b> Put one glove of a pair into each of two boxes and send them to opposite ends of the world. Open one box, find a left glove, and you know at once that the other holds a right glove. Entangled qubits look like this when both are measured the same way. Their results are always linked, however far apart the qubits are.</p><p class="breaks"><b>Where it breaks.</b> The gloves were left and right all along, before anyone looked. In 1964 John Bell showed that no plan fixed in advance can reproduce what entangled qubits do when they are measured along different, tilted directions. Experiments since then, by John Clauser, Alain Aspect and Anton Zeilinger among others, side with quantum mechanics, and the three shared the 2022 Nobel Prize in Physics.</p></aside>
@@ -374,7 +438,19 @@
       </div>
       <div class="bfoot"><b>The information moved.</b> It did not vanish. It left the individual qubits and went into the correlation between them. A full length arrow on each sphere means the two qubits are independent. A zero length arrow on both, with a pure state overall, is maximum entanglement. This is also exactly what noise looks like to one qubit, which is the key to section 13.8.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 13.6</b> Memory for a simulation</div>
+      <div class="wq"><p>A computer stores each complex amplitude as two 8-byte numbers. How much memory does the full state of 30 qubits take? Of 50 qubits?</p></div>
+      <ol class="steps">
+        <li>Each amplitude takes 16 bytes.</li>
+        <li>30 qubits have 2<sup>30</sup> ≈ 1.07 × 10<sup>9</sup> amplitudes, so the state takes 1.07 × 10<sup>9</sup> × 16 bytes ≈ <b>17 gigabytes</b>. A large laptop can hold that.</li>
+        <li>50 qubits have 2<sup>50</sup> ≈ 1.13 × 10<sup>15</sup> amplitudes, so the state takes about 1.8 × 10<sup>16</sup> bytes, <b>18 petabytes</b>.</li>
+        <li>Each added qubit doubles the memory. Twenty more qubits multiply it by 2<sup>20</sup>, about a million.</li>
+      </ol>
+      <p class="wa">About 17 gigabytes for 30 qubits and 18 petabytes for 50.</p>
+    </div>
     <div class="quiz" data-q="q6"></div>
+    <p class="takeaway">n qubits carry 2<sup>n</sup> amplitudes but give only n bits when read, and entanglement can shrink each qubit's own arrow to nothing.</p>
   </div></div>
 </section>
 
@@ -389,8 +465,9 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
+      <p class="msg">Grover's search flips the sign of the marked amplitude and reflects all of them about their mean, so the wrong answers cancel.</p>
       <p>Four boxes. One has a prize. Classically you open boxes until you find it, which takes 2.25 tries on average. Quantum mechanically you need one query, and the answer is certain rather than probable.</p>
-      <p>The trick has two moves. The oracle flips the <em>sign</em> of the marked amplitude, which no probability could ever do since probabilities cannot be negative. Then the diffusion step reflects every amplitude about their mean. The marked entry was below the mean, so it is thrown far above it. The other three land on zero.</p>
+      <p>The trick has two moves. The <dfn id="d-oracle">oracle</dfn> flips the <em>sign</em> of the marked amplitude, which no probability could ever do since probabilities cannot be negative. Then the <dfn id="d-diffusion">diffusion step</dfn> reflects every amplitude about their mean. The marked entry was below the mean, so it is thrown far above it. The other three land on zero.</p>
       <p>Step through it. Watch the bars go below the axis. Negative amplitudes, and the way they cancel, are what quantum algorithms use. Section 2.5 told the same story with scores.</p>
     </div>
 
@@ -417,7 +494,19 @@
       <div class="bfoot"><b>How it scales.</b> Grover finds one item among N in about <span class="inl">(&pi;/4)&radic;N</span> queries instead of N/2. That is a quadratic speedup, not an exponential one. Shor's factoring algorithm is exponential, and it uses the same idea with a different interference pattern, built from the discrete Fourier transform you already know.</div>
     </div>
     <aside class="history"><div class="yr">1994</div><div><div class="lab">From the history of physics</div><p>In 1994 Peter Shor, then at Bell Labs, found a quantum algorithm that factors large numbers far faster than any known method for an ordinary computer. Much of the encryption that protects the internet relies on factoring being hard. A large, reliable quantum computer would break it, so governments and companies have begun to switch to new encryption methods that resist quantum attack.</p></div></aside>
+    <div class="worked">
+      <div class="wh"><b>Example 13.7</b> Overshooting the prize</div>
+      <div class="wq"><p>Grover's search on N = 16 items with one marked. Each round turns the state by 2α toward the marked item, where sin α = 1/√N. What is the probability of success after 1, 2, 3 and 4 rounds?</p></div>
+      <ol class="steps">
+        <li>sin α = 1/4 gives α = 14.5°.</li>
+        <li>After k rounds the state sits at the angle (2k + 1)α from the unmarked direction, so P = sin<sup>2</sup>((2k + 1)α).</li>
+        <li>k = 1 gives sin<sup>2</sup>(43.4°) = 0.47. k = 2 gives sin<sup>2</sup>(72.4°) = 0.91. k = 3 gives sin<sup>2</sup>(101.3°) = <b>0.96</b>. k = 4 gives sin<sup>2</sup>(130.3°) = 0.58.</li>
+        <li>The best is 3 rounds, which matches ⌊(π/4)√16⌋ = ⌊3.14⌋ = 3. A fourth round turns past the target. Opening the boxes one at a time takes 8.4 tries on average.</li>
+      </ol>
+      <p class="wa">96 percent after 3 rounds, the best number.</p>
+    </div>
     <div class="quiz" data-q="q7"></div>
+    <p class="takeaway">Grover's search makes the wrong answers cancel and finds one of N items in about (π/4)√N queries.</p>
   </div></div>
 </section>
 
@@ -432,10 +521,11 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
+      <p class="msg">A field turns the phase at the rate γB, a Ramsey sequence reads out the phase, and the best wait is half the coherence time.</p>
       <p>Put a qubit on the equator with an <span class="inl">H</span>. Now leave it alone for a time &tau;. If the qubit has a magnetic moment and sits in a field B, it precesses about the vertical axis at the Larmor rate and accumulates a phase of size &gamma;B&tau;. The sign of the phase depends on conventions and does not change P, which depends only on cos &phi;.</p>
       <div class="eq">|&phi;| = &gamma; B &tau;<br><span class="c">a second H turns that phase<br>into an outcome</span><br>P(1) = &frac12;&nbsp;(1 &minus; e<sup>&minus;&tau;/T&#8322;*</sup> cos &phi;)<span class="eqn">(13.4)</span></div>
-      <p>This is a Ramsey sequence, the stopwatch experiment of chapter 3. It is the backbone of atomic clocks, of magnetometers made from nitrogen-vacancy defects in diamond, and of molecular spin qubits. <strong>The qubit works like a lock-in amplifier whose reference oscillator is the qubit itself.</strong></p>
-      <p>Two things fight each other. Longer &tau; accumulates more phase per unit of field, so sensitivity improves. But the environment scrambles the phase, and the fringe contrast decays as <span class="inl">exp(&minus;&tau;/T&#8322;*)</span>. T&#8322;* is the coherence time without an echo (section 14.7). The optimum is not at the coherence time. It sits at exactly half of it.</p>
+      <p>This is a <dfn id="d-ramsey">Ramsey sequence</dfn>, the stopwatch experiment of chapter 3. It is the backbone of atomic clocks, of magnetometers made from nitrogen-vacancy defects in diamond, and of molecular spin qubits. <strong>The qubit works like a lock-in amplifier whose reference oscillator is the qubit itself.</strong></p>
+      <p>Two things fight each other. Longer &tau; accumulates more phase per unit of field, so sensitivity improves. But the environment scrambles the phase, and the fringe contrast decays as <span class="inl">exp(&minus;&tau;/T&#8322;*)</span>. T&#8322;* is the <dfn id="d-coherence">coherence time</dfn> without an echo (section 14.7). The optimum is not at the coherence time. It sits at exactly half of it.</p>
     </div>
 
     <div class="bench">
@@ -469,7 +559,19 @@
       </div>
       <div class="bfoot"><b>The design rule that falls out.</b> Minimum detectable field goes as <span class="inl">1/(&gamma;&radic;&tau;&nbsp;e<sup>&minus;&tau;/T&#8322;*</sup>)</span>. Differentiate and the best interrogation time is <span class="inl">&tau; = T&#8322;*/2</span>. A Gaussian decay gives the same optimum. So every hour spent doubling T&#8322;* buys a factor of <span class="inl">&radic;2</span> in sensitivity. That is why coherence time is the number that materials people chase.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 13.8</b> From field to outcome</div>
+      <div class="wq"><p>An electron spin with γ/2π = 28 GHz/T sits in a field B = 5 µT. It waits τ = 1 µs, and its T₂* is 2 µs. What is P(1)?</p></div>
+      <ol class="steps">
+        <li>The phase is |φ| = γBτ = 2π × 28 × 10<sup>9</sup> × 5 × 10<sup>−6</sup> × 10<sup>−6</sup> = 2π × 0.14 = <b>0.88 rad</b>, about 50°.</li>
+        <li>cos φ = cos 50.4° = 0.64, and the fringe contrast is e<sup>−τ/T₂*</sup> = e<sup>−0.5</sup> = 0.61.</li>
+        <li>Eq. (13.4) gives P(1) = ½(1 − 0.61 × 0.64) = <b>0.31</b>.</li>
+        <li>With no decay it would be ½(1 − 0.64) = 0.18. Decay pulls every outcome toward ½, which is why a sensor cannot wait forever.</li>
+      </ol>
+      <p class="wa">P(1) ≈ 0.31.</p>
+    </div>
     <div class="quiz" data-q="q8"></div>
+    <p class="takeaway">A longer wait gathers more phase but loses contrast, and the two balance at a wait of T₂*/2.</p>
   </div></div>
 </section>
 
@@ -484,8 +586,9 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p>Every measurement of a qubit is one coin flip. Repeat with N independent qubits and the phase uncertainty falls as <span class="inl">1/&radic;N</span>. Engineers know this as shot noise. In this field it is called the standard quantum limit, and it is not a law of nature. It is the law for uncorrelated probes.</p>
-      <p>Entangle the N qubits into a GHZ state, (|00&hellip;0&#10217; + |11&hellip;1&#10217;)/&radic;2, named after Greenberger, Horne and Zeilinger, and the accumulated phase is <span class="inl">N&phi;</span> instead of &phi;. The fringe gets N times finer, and the uncertainty falls as <span class="inl">1/N</span>. That is the Heisenberg limit, and the gain over shot noise is <span class="inl">&radic;N</span>.</p>
+      <p class="msg">N independent qubits measure a phase to 1/√N. N entangled qubits can reach 1/N if noise allows.</p>
+      <p>Every measurement of a qubit is one coin flip. Repeat with N independent qubits and the phase uncertainty falls as <span class="inl">1/&radic;N</span>. Engineers know this as shot noise. In this field it is called the <dfn id="d-sql">standard quantum limit</dfn>, and it is not a law of nature. It is the law for uncorrelated probes.</p>
+      <p>Entangle the N qubits into a <dfn id="d-ghz">GHZ state</dfn>, (|00&hellip;0&#10217; + |11&hellip;1&#10217;)/&radic;2, named after Greenberger, Horne and Zeilinger, and the accumulated phase is <span class="inl">N&phi;</span> instead of &phi;. The fringe gets N times finer, and the uncertainty falls as <span class="inl">1/N</span>. That is the <dfn id="d-heislimit">Heisenberg limit</dfn>, and the gain over shot noise is <span class="inl">&radic;N</span>.</p>
       <p><strong>The catch.</strong> A GHZ state also decoheres about N times faster. With realistic noise much of the advantage is eaten, and in practice entangled sensing wins only in narrow regimes. Toggle the noise below and watch the crossover appear.</p>
     </div>
 
@@ -509,7 +612,18 @@
       </div>
       <div class="bfoot"><b>Why an engineer should care.</b> These two curves set the specification sheet for every quantum sensor. They tell you how much averaging time buys how much resolution, and whether entanglement is worth its considerable cost in control hardware. Most deployed quantum sensors today run at the standard quantum limit and win by having an enormous <span class="inl">&gamma;</span>, not by entangling anything.</div>
     </div>
+    <div class="worked">
+      <div class="wh"><b>Example 13.9</b> Entangled against independent</div>
+      <div class="wq"><p>Ten qubits are in a GHZ state, with no noise. How many independent qubits give the same phase resolution?</p></div>
+      <ol class="steps">
+        <li>The GHZ state reaches the Heisenberg limit, 1/N = <b>1/10</b>.</li>
+        <li>Independent probes reach 1/√M. Setting 1/√M = 1/10 gives √M = 10 and M = <b>100</b>.</li>
+        <li>Ten entangled qubits do the work of a hundred independent ones. The catch above still applies, since the GHZ state also loses its phase about ten times faster.</li>
+      </ol>
+      <p class="wa">100 independent qubits.</p>
+    </div>
     <div class="quiz" data-q="q9"></div>
+    <p class="takeaway">Independent qubits measure a phase to 1/√N, and entangled ones can reach 1/N if they keep their phase long enough.</p>
   </div></div>
 </section>
 
@@ -540,6 +654,24 @@
       <div class="note"><b>A note on what was left out.</b> Measurement in the collapse sense, decoherence as entanglement with the environment, the full tensor product formalism, and the Fourier structure behind Shor's algorithm. We give decoherence its own chapter, the next one. None of these topics changes the four ideas above.</div>
     </div>
     <aside class="nextup"><div class="lab">Coming up in chapter 14</div><p class="q">Why does a qubit forget, and what can we do about it?</p><p>In the next chapter we follow a qubit's phase as the charges and magnets around it push it around, and we meet the tricks that undo the damage.</p><a class="go" href="Why_a_Qubit_Forgets.html">Read chapter 14</a></aside>
+    <h3 style="margin-top:34px">Glossary</h3>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
+    <dl class="glossary" id="glossary">
+      <dt>CNOT (controlled NOT)</dt><dd>A two-qubit gate that flips the second bit when the first is 1 and leaves it alone otherwise. <a href="#d-cnot">section 13.1</a></dd>
+      <dt>coherence time</dt><dd>How long a qubit keeps its phase before noise from its surroundings scrambles it. <a href="#d-coherence">section 13.8</a></dd>
+      <dt>diffusion step</dt><dd>The step of Grover's search that reflects every amplitude about the mean of all of them. <a href="#d-diffusion">section 13.7</a></dd>
+      <dt>entanglement</dt><dd>A link between qubits that no description of each qubit on its own can capture. Measured separately, entangled qubits give correlated results. <a href="#d-entanglement">section 13.6</a></dd>
+      <dt>GHZ state</dt><dd>The entangled state (|00…0⟩ + |11…1⟩)/√2 of N qubits, named after Greenberger, Horne and Zeilinger. <a href="#d-ghz">section 13.9</a></dd>
+      <dt>global phase</dt><dd>A phase factor that multiplies the whole state. It changes no probability and has no physical meaning. <a href="#d-globalphase">section 13.2</a></dd>
+      <dt>Hadamard gate (H)</dt><dd>The gate a′ = (a + b)/√2, b′ = (a − b)/√2. It takes |0⟩ to |+⟩ and |1⟩ to |−⟩. <a href="#d-hadamard">section 13.3</a></dd>
+      <dt>Heisenberg limit</dt><dd>The 1/N precision that N entangled probes can reach in the absence of noise. <a href="#d-heislimit">section 13.9</a></dd>
+      <dt>Landauer's principle</dt><dd>Erasing one bit of information releases at least k<sub>B</sub>T ln 2 of heat. <a href="#d-landauer">section 13.1</a></dd>
+      <dt>oracle</dt><dd>The step of a search that marks the right answer without revealing it, here by flipping the sign of its amplitude. <a href="#d-oracle">section 13.7</a></dd>
+      <dt>Ramsey sequence</dt><dd>A way to measure a phase. Put the qubit on the equator, let it turn for a time, turn it back and measure. <a href="#d-ramsey">section 13.8</a></dd>
+      <dt>reversible</dt><dd>Able to be run backwards, so that the input can be recovered exactly from the output. <a href="#d-reversible">section 13.1</a></dd>
+      <dt>standard quantum limit</dt><dd>The 1/√N precision of N independent probes, set by the randomness of each measurement. Engineers call it shot noise. <a href="#d-sql">section 13.9</a></dd>
+      <dt>Toffoli gate</dt><dd>A three-qubit gate that flips the third bit when the first two are both 1. With the third bit set to 1 it computes NAND. <a href="#d-toffoli">section 13.5</a></dd>
+    </dl>
   </div></div>
 </section>
 

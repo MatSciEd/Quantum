@@ -50,13 +50,13 @@ GLOSS = {
  "d-complex": ("complex number", "A number x + iy, where i² = −1. It is drawn as an arrow in a plane."),
  "d-magnitude": (None, "The length of a complex number's arrow, |z| = √(x² + y²)."),
  "d-phase": ("phase", "The angle of a complex number's arrow, measured from the positive real axis."),
- "d-globalphase": (None, "A phase factor that multiplies the whole state. It changes no probability and has no physical meaning."),
+ "d-globalphase": ("global phase", "A phase factor that multiplies the whole state. It changes no probability and has no physical meaning."),
  "d-relphase": (None, "The angle between the arrows of the two amplitudes. It changes the results of some measurements."),
  "d-polarangle": ("polar angle θ", "The angle on the Bloch sphere measured down from the north pole."),
  "d-azimuth": ("azimuthal angle φ", "The angle on the Bloch sphere measured around the vertical axis."),
  "d-bloch": ("Bloch sphere", "A sphere on which every qubit state is one point, set by the angles θ and φ."),
  # page 2
- "d-gate": ("gate", "A deliberate change to the state of a qubit. It changes the amplitudes and keeps the total probability at 1."),
+ "d-gate": ("gate", "A deliberate change to the state of a qubit. It turns the qubit's arrow on the sphere and keeps the total probability at 1."),
  "d-waveplate": (None, "A thin crystal plate that delays the part of the field across its axis relative to the part along it. It absorbs nothing."),
  "d-plateaxis": (None, "The direction in a wave plate along which the field passes unchanged."),
  "d-hwp": (None, "A wave plate that delays the part across its axis by half a cycle. It mirrors the polarization across its axis."),
@@ -165,6 +165,38 @@ GLOSS = {
  "d-node": (None, "A place where the wave function is zero."),
  "d-spin": (None, "A built-in property of the electron with exactly two states."),
  "d-pauli": ("Pauli exclusion principle", "No two electrons can be in the same state, so an orbital holds at most two electrons, with opposite spins."),
+ # chapters 1 to 3, 6, 13 and 14
+ "d-binary": ("binary number", "A row of 0s and 1s read as a number in which each place is worth twice the one to its right. 101 means 4 + 0 + 1 = 5."),
+ "d-hidden": ("hidden direction", "The direction a qubit's arrow points around the vertical axis. A look cannot see it, and physicists call it the phase."),
+ "d-phase-arrow": ("phase (of a qubit's arrow)", "The direction a qubit's arrow points around the vertical axis, an angle from 0° to 360°. A 0-or-1 measurement cannot see it, and it says where in its cycle the qubit's wave is."),
+ "d-score": ("score", "The number a quantum computer gives each possible pattern. Score × score is the probability, and a score can be negative. Physicists call it the amplitude."),
+ "d-precession": ("precession", "The steady circling of a tilted spinning axis around a fixed direction. A qubit's arrow precesses around the direction of the field."),
+ "d-ramsey": ("Ramsey sequence", "A way to measure a phase. Put the qubit on the equator, let it turn for a time, turn it back and measure."),
+ "d-coherence": ("coherence time", "How long a qubit keeps its phase before noise from its surroundings scrambles it."),
+ "d-qam": ("QAM", "Quadrature amplitude modulation. Each radio symbol takes one of k combinations of amplitude and phase, so it carries log<sub>2</sub>k bits. 16-QAM carries 4."),
+ "d-holevo": ("Holevo bound", "No measurement can get more than one bit of information out of one qubit, or more than n bits out of n qubits."),
+ "d-helstrom": ("Helstrom limit", "The best probability of telling two known qubit states apart with one measurement. For two states Δ apart on the dial it is ½(1 + sin(Δ/2))."),
+ "d-entanglement": ("entanglement", "A link between qubits that no description of each qubit on its own can capture. Measured separately, entangled qubits give correlated results."),
+ "d-cnot": ("CNOT (controlled NOT)", "A two-qubit gate that flips the second bit when the first is 1 and leaves it alone otherwise."),
+ "d-reversible": ("reversible", "Able to be run backwards, so that the input can be recovered exactly from the output."),
+ "d-landauer": ("Landauer's principle", "Erasing one bit of information releases at least k<sub>B</sub>T ln 2 of heat."),
+ "d-toffoli": ("Toffoli gate", "A three-qubit gate that flips the third bit when the first two are both 1. With the third bit set to 1 it computes NAND."),
+ "d-oracle": ("oracle", "The step of a search that marks the right answer without revealing it, here by flipping the sign of its amplitude."),
+ "d-diffusion": ("diffusion step", "The step of Grover's search that reflects every amplitude about the mean of all of them."),
+ "d-sql": ("standard quantum limit", "The 1/√N precision of N independent probes, set by the randomness of each measurement. Engineers call it shot noise."),
+ "d-heislimit": ("Heisenberg limit", "The 1/N precision that N entangled probes can reach in the absence of noise."),
+ "d-ghz": ("GHZ state", "The entangled state (|00…0⟩ + |11…1⟩)/√2 of N qubits, named after Greenberger, Horne and Zeilinger."),
+ "d-dipole": ("magnetic dipole", "A tiny magnet, such as a nuclear spin or an unpaired electron seen from a distance. Its field falls off as 1/r³."),
+ "d-phaseerror": ("phase error", "How far a qubit's pointer has drifted from where a perfect reference clock would put it."),
+ "d-narrowing": ("motional narrowing", "The weakening of noise that changes much faster than the qubit's pointer can respond, so that the qubit feels only its average."),
+ "d-sigma": ("noise width σ", "The size of the random wobble in a qubit's rate, the width of its bell curve."),
+ "d-tauc": ("memory time τ<sub>c</sub>", "How long the noise keeps its value before it changes, also called the correlation time."),
+ "d-tphi": ("pure dephasing time T<sub>φ</sub>", "The time over which noise along the axis scrambles the phase, without flipping the qubit."),
+ "d-t1": ("T<sub>1</sub>", "The time for a qubit to relax to its ground state by flips, also called the energy relaxation time."),
+ "d-t2": ("T<sub>2</sub>", "The time over which a qubit loses its phase from all causes, with 1/T<sub>2</sub> = 1/(2T<sub>1</sub>) + 1/T<sub>φ</sub>. It is measured with an echo."),
+ "d-t2star": ("T<sub>2</sub>*", "The time over which a qubit loses its phase without an echo, so slow noise is included. It is shorter than T<sub>2</sub>."),
+ "d-echo": ("echo", "A flip at the middle of a wait that mirrors every pointer across the dial, so that a steady field error undoes itself in the second half."),
+ "d-sweetspot": ("sweet spot", "An operating point where the qubit's rate does not change, to first order, when the field wobbles. Also called a clock transition."),
 }
 
 PAGES = {
@@ -418,6 +450,14 @@ def check_refs():
         labels["Figure"] |= set(re.findall(r'<figcaption><b>Figure (\d+\.\d+) ·', b))
         labels["Eq."] |= set(re.findall(r'<span class="eqn">\((\d+\.\d+)\)</span>', b))
     bad = []
+    # numbers are written into the sources, so each chapter's labels must run 1, 2, 3 ... in reading order
+    for pid, P in PAGES.items():
+        n, b = NUM[pid], texts[pid]
+        for kind, pat in [("Example", r'<b>Example (\d+\.\d+)</b>'), ("Figure", r'<figcaption><b>Figure (\d+\.\d+) ·'),
+                          ("Eq.", r'<span class="eqn">\((\d+\.\d+)\)</span>')]:
+            got = re.findall(pat, b)
+            if got != [f"{n}.{i}" for i in range(1, len(got) + 1)]:
+                bad.append(f"{pid}: {kind} labels out of order {got}")
     for pid, t in texts.items():
         t = re.sub(r"<[^>]+>", " ", t)
         for kind, pat in [("section", r"\b[Ss]ections? (\d+\.\d+)"), ("Example", r"\bExamples? (\d+\.\d+)"),
