@@ -5,6 +5,8 @@ Usage: python3 build.py [repo|artifact] [map-json]
 """
 import json, re, sys, html
 import figs, figs_qf
+from problems import PROBLEMS
+import guide_notes
 
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -325,6 +327,20 @@ def glossary(body, cnum):
     out.sort(key=lambda r: r[0].replace("|", ""))
     return "\n      ".join(f'<dt>{t}</dt><dd>{d} <a href="#{i}">section {n}</a></dd>' for _, t, d, i, n in out)
 
+GUIDE_FILE = "Instructor_Guide.html"
+
+def problems_block(pid):
+    """The problems at the end of a chapter. Solutions are in the instructor guide."""
+    n = NUM[pid]
+    items = []
+    for m, p in enumerate(PROBLEMS[pid], 1):
+        k = p["s"].split(".")[1]
+        star = ' <span class="star" title="takes more steps">★</span>' if p["star"] else ""
+        items.append(f'      <li id="p{n}-{m}"><div class="ph"><b>Problem {n}.{m}</b>{star}<a href="#s{k}">section {p["s"]}</a></div><p>{p["q"]}</p></li>')
+    return (f'    <h3 style="margin-top:34px" id="problems">Problems</h3>\n'
+            f'    <p class="prose" style="color:var(--muted);font-size:1rem">Worked solutions are in the <a href="{GUIDE_FILE}#ch{n}">instructor guide</a>. A ★ marks a problem that takes more steps.</p>\n'
+            f'    <ol class="problems">\n' + "\n".join(items) + '\n    </ol>\n')
+
 HEAD = """<!doctype html>
 <html lang="en">
 <head>
@@ -402,6 +418,11 @@ def build(pid):
         body = body.replace("{{" + k + "}}", f())
     if "{{GLOSSARY}}" in body:
         body = body.replace("{{GLOSSARY}}", glossary(body, NUM[pid]))
+    if pid in PROBLEMS:
+        gl = '    <h3 style="margin-top:34px">Glossary</h3>'
+        if body.count(gl) != 1:
+            raise SystemExit("no single glossary heading in " + pid)
+        body = body.replace(gl, problems_block(pid) + gl)
     left = re.findall(r"\{\{[A-Z_]+\}\}", body)
     if left:
         raise SystemExit("unfilled " + str(left))
@@ -435,10 +456,70 @@ def build(pid):
     open(os.path.join(OUT, P["file"]), "w").write(page)
     print("wrote", os.path.relpath(os.path.join(OUT, P["file"])), len(page))
 
+def build_guide():
+    """The instructor guide, one page for the whole book. For each chapter it gathers the aims from the
+    chapter's goals box, a summary and section notes from guide_notes.py, and the worked solutions
+    from problems.py."""
+    G = guide_notes
+    out = ['<header class="hero">\n  <div>\n    <div class="series"><b>For instructors</b> · all 14 chapters</div>\n'
+           '    <div class="kicker">MatSciEd Quantum</div>\n    <h1>Instructor guide</h1>\n'
+           '    <p class="stand">Chapter summaries, notes on individual sections, and worked solutions to every end-of-chapter problem.</p>\n'
+           '  </div>\n</header>\n',
+           '<section id="about" data-title="About">\n  <div class="shead">\n    <div class="snum">·</div>\n    <div>\n'
+           '      <h2>How to use this guide</h2>\n    </div>\n  </div>\n  <div class="body"><div></div><div class="col">\n'
+           '    <div class="prose">\n' + G.GUIDE_INTRO + '\n    </div>\n  </div></div>\n</section>\n']
+    for pid, P in PAGES.items():
+        n = NUM[pid]
+        body = open(os.path.join(HERE, P["body"])).read()
+        goals = re.search(r'<div class="goals">\s*<h4>[^<]*</h4>\s*<ol>(.*?)</ol>', body, re.S)
+        notes = G.HS_NOTES.get(pid, []) + G.NOTES.get(pid, [])
+        notes.sort(key=lambda t: int(t[0].split(".")[1]))
+        f = P["file"]
+        sec = [f'<section id="ch{n}" data-title="Ch. {n}">',
+               f'  <div class="shead">\n    <div class="snum">{n}</div>\n    <div>',
+               f'      <h2>Chapter {n} · {P["title"]}</h2>',
+               f'      <p class="sdek">{SERIES[n]}. <a href="{f}">Read chapter {n}</a></p>',
+               '    </div>\n  </div>\n  <div class="body"><div></div><div class="col">',
+               f'    <div class="prose"><p>{G.INTRO.get(pid, "")}</p></div>']
+        if goals:
+            sec.append('    <h3 class="gh">Aims</h3>\n    <ol class="gaims">' + goals.group(1).rstrip() + '\n    </ol>')
+        if notes:
+            sec.append('    <h3 class="gh">Section notes</h3>\n    <dl class="gnotes">')
+            for s_, t in notes:
+                k = s_.split(".")[1]
+                sec.append(f'      <dt><a href="{f}#s{k}">Section {s_}</a></dt><dd>{t}</dd>')
+            sec.append('    </dl>')
+        sec.append(f'    <h3 class="gh" id="sol{n}">Solutions to the problems</h3>')
+        for m, p in enumerate(PROBLEMS.get(pid, []), 1):
+            star = " ★" if p["star"] else ""
+            li = "\n".join(f"        <li>{x}</li>" for x in p["sol"])
+            sec.append(f'    <div class="worked" id="p{n}-{m}">\n      <div class="wh"><b>Problem {n}.{m}</b>{star} · section {p["s"]}</div>\n'
+                       f'      <div class="wq"><p>{p["q"]}</p></div>\n      <ol class="steps">\n{li}\n      </ol>\n'
+                       f'      <p class="wa">{p["a"]}</p>\n    </div>')
+        sec.append('  </div></div>\n</section>\n')
+        out.append("\n".join(sec))
+    body = "\n".join(out)
+    if MODE != "repo":
+        body = re.sub(r'href="([A-Za-z0-9_]+\.html)(#[^"]*)?"',
+                      lambda m: f'href="https://matscied.github.io/Quantum/{m.group(1)}{m.group(2) or ""}" target="_blank"', body)
+    title = "Instructor Guide"
+    head = HEAD.format(desc="Instructor guide for the fourteen chapters of MatSciEd Quantum: chapter summaries, section notes and worked solutions to every problem.",
+                       title=title, num=0, extra="")
+    head = head.replace("&nbsp;/&nbsp; chapter 0 of 14", "&nbsp;/&nbsp; for instructors")
+    if MODE == "repo":
+        navtag = '<script src="assets/quantum-nav.js" data-page="guide"></script>'
+    else:
+        navtag = '<script src="assets/quantum-nav.js" data-page="guide" data-base="https://matscied.github.io/Quantum/" data-target="_blank"></script>'
+    page = head + body + FOOT.format(foot="MatSciEd Quantum · instructor guide for all 14 chapters.",
+                                     note="Solutions use the constants and numbers given in the chapters.",
+                                     navtag=navtag, core='<script src="assets/quantum-core.js"></script>\n', js="QC.tocBuild();")
+    open(os.path.join(OUT, GUIDE_FILE), "w").write(page)
+    print("wrote", os.path.relpath(os.path.join(OUT, GUIDE_FILE)), len(page))
+
 def check_refs():
     """Every "section N.K", "Example N.m", "Figure N.m" and "Eq. (N.m)" must name a real label,
     and no reference in the old chapter-relative form may remain."""
-    labels = {"section": set(), "Example": set(), "Figure": set(), "Eq.": set()}
+    labels = {"section": set(), "Example": set(), "Figure": set(), "Eq.": set(), "Problem": set()}
     texts = {}
     for pid, P in PAGES.items():
         n = NUM[pid]
@@ -449,6 +530,13 @@ def check_refs():
         labels["Example"] |= set(re.findall(r'<b>Example (\d+\.\d+)</b>', b))
         labels["Figure"] |= set(re.findall(r'<figcaption><b>Figure (\d+\.\d+) ·', b))
         labels["Eq."] |= set(re.findall(r'<span class="eqn">\((\d+\.\d+)\)</span>', b))
+        labels["Problem"] |= {f"{n}.{m}" for m in range(1, len(PROBLEMS.get(pid, [])) + 1)}
+        for p in PROBLEMS.get(pid, []):
+            texts[pid] += "\n" + p["q"] + " " + " ".join(p["sol"]) + " " + p["a"]
+            if p["s"] not in {f"{n}.{k}" for k in re.findall(rf'<div class="snum">{n}\.(\d+)</div>', b)}:
+                raise SystemExit(f"{pid}: problem points at missing section {p['s']}")
+    G = guide_notes
+    texts["guide"] = G.GUIDE_INTRO + " ".join(G.INTRO.values()) + " ".join(t for v in list(G.NOTES.values()) + list(G.HS_NOTES.values()) for _, t in v)
     bad = []
     # numbers are written into the sources, so each chapter's labels must run 1, 2, 3 ... in reading order
     for pid, P in PAGES.items():
@@ -461,7 +549,8 @@ def check_refs():
     for pid, t in texts.items():
         t = re.sub(r"<[^>]+>", " ", t)
         for kind, pat in [("section", r"\b[Ss]ections? (\d+\.\d+)"), ("Example", r"\bExamples? (\d+\.\d+)"),
-                          ("Figure", r"\bFigures? (\d+\.\d+)"), ("Eq.", r"\bEqs?\. \((\d+\.\d+)\)")]:
+                          ("Figure", r"\bFigures? (\d+\.\d+)"), ("Eq.", r"\bEqs?\. \((\d+\.\d+)\)"),
+                          ("Problem", r"\b[Pp]roblems? (\d+\.\d+)")]:
             bad += [f"{pid}: {kind} {x}" for x in re.findall(pat, t) if x not in labels[kind]]
         for pat in [r"\b[Ss]ection 0\d\b", r"\b[Ww]orked example \d", r"\b[Cc]hapter \d+, section"]:
             bad += [f"{pid}: old form '{x}'" for x in re.findall(pat, t)]
@@ -472,3 +561,4 @@ def check_refs():
 check_refs()
 for pid in PAGES:
     build(pid)
+build_guide()

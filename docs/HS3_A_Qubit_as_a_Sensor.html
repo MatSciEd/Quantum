@@ -113,7 +113,6 @@
       </ol>
       <p class="wa">About 140 million turns per second, one turn every 7 nanoseconds.</p>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">Larmor precession. The Bloch vector rotates about the field axis at ω = γB, with γ/2π ≈ 28 GHz/T for a free electron and about 42.6 MHz/T for a proton. The dial is the equatorial plane of the Bloch sphere, so its angle is the phase φ from chapter 1. Precession, not alignment, is the point students most often miss, since a compass needle is the only field-following object they have handled.</div></details>
     <div class="quiz" data-q="q1"></div>
     <p class="takeaway">A field turns a sideways arrow like a clock hand, at a rate proportional to the field.</p>
   </div></div>
@@ -169,7 +168,6 @@
       </ol>
       <p class="wa">About 6 millionths of a tesla.</p>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">This is the Ramsey sequence, a π/2 pulse, free evolution for τ, a second π/2 pulse, and a measurement. P(0) = cos²(γBτ/2) = (1 + cos γBτ)/2. It is the H · R<sub>z</sub>(φ) · H circuit of chapter 2, with a phase of size γBτ set by the environment. Its sign depends on conventions and does not change P. The cesium fountain clocks that define the second run exactly this sequence and adjust their oscillator until the fringe sits at its steepest point. Field units on the bench are relative. The footer of section 3.1 gives the real scale.</div></details>
     <aside class="history"><div class="yr">1967</div><div><div class="lab">From the history of physics</div><p>Since 1967 the second has been defined by atoms. One second is the time of 9,192,631,770 turns of the hidden direction of a cesium-133 atom, and clocks count those turns with the start, wait, read sequence of this section. Norman Ramsey invented the sequence in 1949 and shared the 1989 Nobel Prize in Physics for it.</p></div></aside>
     <div class="quiz" data-q="q2"></div>
     <p class="takeaway">Tip sideways, wait, tip back and look, and the probability of 0 tells you how far the hand turned.</p>
@@ -217,7 +215,6 @@
       </ol>
       <p class="wa">2500 looks for 1 percent, and 250,000 for 0.1 percent.</p>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">Binomial statistics. The standard error of an estimated probability is √(p(1−p)/N), at most 1/(2√N). Propagated through the fringe at its steepest point, the phase uncertainty is 1/√N radians, which is the standard quantum limit. The bench biases the hidden field so the operating point sits on a steep part of the fringe. A real sensor does this deliberately. Entangled sensors can beat 1/√N, but that is beyond this chapter.</div></details>
     <div class="quiz" data-q="q3"></div>
     <p class="takeaway">The error in a measured probability shrinks as one over the square root of the number of looks.</p>
   </div></div>
@@ -252,7 +249,6 @@
       </div>
       <div class="bfoot"><b>The materials problem.</b> Making the hand remember longer is a question of what surrounds the qubit. Fewer nearby atoms with their own little magnets, purer crystals, and colder temperatures all help. A large part of quantum research is exactly this, chemistry and materials science in the service of a longer memory.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">Dephasing. Without an echo the decay time of the fringes is called T<sub>2</sub>*. If the fringe contrast decays as e<sup>−τ/T₂*</sup>, the best interrogation time for sensitivity is τ = T<sub>2</sub>*/2, and the same holds for a Gaussian decay e<sup>−(τ/T₂*)²</sup>. Chapter 14, <em>Why a Qubit Forgets</em>, develops this fully, including why fast-moving surroundings are less harmful than slow ones and how a spin echo undoes slow noise.</div></details>
     <div class="quiz" data-q="q4"></div>
     <p class="takeaway">Noise from nearby atoms makes the swings fade after the coherence time, so there is a best waiting time.</p>
   </div></div>
@@ -294,6 +290,15 @@
       <p>That is the end of part 1. A bit is a switch. A qubit is an arrow with a hidden direction. Turn the direction on purpose and you can make wrong answers cancel, which is computing. Let the world turn it and read how far it went, which is sensing.</p>
     </div>
     <aside class="nextup"><div class="lab">Coming up in chapter 4 · part 2 begins</div><p class="q">How do you write a qubit down with numbers?</p><p>In the next chapter, <em>The Qubit and Measurement</em>, we start part 2 and describe the same arrow with numbers, using single particles of light as our qubits.</p><a class="go" href="FY1_The_Qubit_and_Measurement.html">Read chapter 4</a></aside>
+    <h3 style="margin-top:34px" id="problems">Problems</h3>
+    <p class="prose" style="color:var(--muted);font-size:1rem">Worked solutions are in the <a href="Instructor_Guide.html#ch3">instructor guide</a>. A ★ marks a problem that takes more steps.</p>
+    <ol class="problems">
+      <li id="p3-1"><div class="ph"><b>Problem 3.1</b><a href="#s1">section 3.1</a></div><p>A proton's hand goes round about 42.6 million times per second per tesla. How fast does it turn in a 3-tesla hospital MRI magnet? How much faster does an electron turn in the same magnet?</p></li>
+      <li id="p3-2"><div class="ph"><b>Problem 3.2</b><a href="#s2">section 3.2</a></div><p>In the stopwatch experiment the hand turns 250,000 times per second. What is the probability of reading 0 after waits of 1, 2 and 4 millionths of a second? After what wait does the probability first return to 100 percent?</p></li>
+      <li id="p3-3"><div class="ph"><b>Problem 3.3</b><a href="#s3">section 3.3</a></div><p>A sensor measures a probability of 0.62 from 400 looks. How large is the error on that probability? How many looks would halve the error?</p></li>
+      <li id="p3-4"><div class="ph"><b>Problem 3.4</b><a href="#s4">section 3.4</a></div><p>A qubit's coherence time is 10 millionths of a second. A designer proposes waiting a full thousandth of a second in every run, since the hand then turns 100 times further. What goes wrong?</p></li>
+      <li id="p3-5"><div class="ph"><b>Problem 3.5</b><a href="#s5">section 3.5</a></div><p>The second is defined as 9,192,631,770 turns of the hidden direction of a cesium atom (section 3.2). A clock miscounts by one turn every second. How far off is it after a year?</p></li>
+    </ol>
     <h3 style="margin-top:34px">Glossary</h3>
     <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
     <dl class="glossary" id="glossary">

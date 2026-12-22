@@ -1,17 +1,19 @@
 # Build sources for the fourteen chapters
 
-Each of the fourteen chapters is one web page in `docs/`, and every one of them is generated from the files here. Edit the sources, not the pages in `docs/`.
+Each of the fourteen chapters is one web page in `docs/`, and so is the instructor guide. Every one of them is generated from the files here. Edit the sources, not the pages in `docs/`.
 
 ## Files
 
 | File | What it holds |
 |---|---|
-| `build.py` | Assembles each chapter: the shared head and branding strip, the chapter body, the SVG figures, the glossary, the footer and the chapter script. |
+| `build.py` | Assembles each chapter: the shared head and branding strip, the chapter body, the SVG figures, the glossary, the problems, the footer and the chapter script. It also writes the instructor guide, `docs/Instructor_Guide.html`. |
 | `figs.py`, `figs_qf.py` | The static SVG figures, drawn in Python. Colours come from CSS classes, so they follow light and dark mode. |
 | `<id>_body.html` | The text of each chapter, with `{{FIG_…}}` and `{{GLOSSARY}}` placeholders where it has them. The ids are hs1, hs2, hs3, fy1, fy2, howmany, qf1 to qf6, bits and forgets, in reading order. |
 | `<id>.js` | The interactive benches and the check-up questions of each chapter. Chapters 4, 5 and 7 to 12 use the shared helpers in `docs/assets/quantum-core.js`, and the other six carry their own. |
 | `forgets_head.html` | Extra styles for chapter 14. |
 | `story_svg.py`, `gator_grid.py` | The drawings in the real-world cards. |
+| `problems.py` | The end-of-chapter problems with their worked solutions. Each chapter shows the questions, and the instructor guide shows the solutions. |
+| `guide_notes.py` | The chapter summaries and section notes of the instructor guide. The notes for chapters 1 to 3 were once "For teachers" boxes on those chapters. |
 
 The glossary entries and the list of chapters live in `build.py` (`GLOSS` and `PAGES`).
 
@@ -30,7 +32,7 @@ All fourteen chapters form one numbered path in four parts. The order lives in t
 
 ## Numbering
 
-Numbers run through each chapter, as in most physics textbooks. Sections of chapter 8 are 8.1, 8.2 and so on, and so are its examples (Example 8.5), figures (Figure 8.3) and the display equations of the main text, (8.9). Equations inside examples, refresher boxes and teacher notes are not numbered. A cross-reference names the label, "section 4.3" or "Example 10.3". Before writing any page, `build.py` checks that every "section", "Example", "Figure" and "Eq." reference names a real label and that each chapter's examples, figures and equations are numbered 1, 2, 3 and so on in reading order. It stops if either check fails. The numbers are typed into the sources, so a new example, figure or equation takes the next number, and any later labels in that chapter, with the references to them, are renumbered by hand.
+Numbers run through each chapter, as in most physics textbooks. Sections of chapter 8 are 8.1, 8.2 and so on, and so are its examples (Example 8.5), figures (Figure 8.3) and the display equations of the main text, (8.9). Problems are numbered the same way, Problem 8.2, in the order they are listed in `problems.py`. Equations inside examples, refresher boxes and notes are not numbered. A cross-reference names the label, "section 4.3" or "Example 10.3". Before writing any page, `build.py` checks that every "section", "Example", "Figure", "Eq." and "Problem" reference names a real label and that each chapter's examples, figures and equations are numbered 1, 2, 3 and so on in reading order. It stops if either check fails. The numbers are typed into the sources, so a new example, figure or equation takes the next number, and any later labels in that chapter, with the references to them, are renumbered by hand.
 
 ## Voice
 
@@ -43,4 +45,5 @@ Besides the worked examples and check-ups, each chapter carries four kinds of bo
 1. Write `<id>_body.html` and `<id>.js`, and any figures in `figs_qf.py`.
 2. Add the chapter to `PAGES` and `NUM`, and its terms to `GLOSS`, in `build.py`.
 3. Add it to `MODULES` in `docs/assets/quantum-nav.js` and add a card to `docs/index.html`.
-4. A new chapter shifts the numbers of the chapters after it, and with them every section, example, figure and equation label and every reference to them. Change them together, then run `build.py`, whose reference check finds any that were missed.
+4. Add its problems to `problems.py` and its summary and section notes to `guide_notes.py`. The instructor guide picks them up.
+5. A new chapter shifts the numbers of the chapters after it, and with them every section, example, figure and equation label and every reference to them. Change them together, then run `build.py`, whose reference check finds any that were missed.

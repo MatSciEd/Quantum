@@ -34,6 +34,7 @@
   ];
   var PARTS = { 1: "Part 1 · A first look", 2: "Part 2 · The qubit in detail", 3: "Part 3 · Quantum foundations", 4: "Part 4 · Quantum technology" };
   var HOME = { file: "index.html", title: "Contents" };
+  var GUIDE = { file: "Instructor_Guide.html", title: "Instructor guide" };
 
   var me = document.currentScript;
   var page = me ? me.getAttribute("data-page") : null;
@@ -71,6 +72,12 @@
       a.textContent = (i + 1) + "  " + m.title;
       panel.appendChild(a);
     });
+    panel.appendChild(el("h5", null, "For instructors"));
+    var g;
+    if (page === "guide") { g = el("a"); g.setAttribute("aria-current", "page"); }
+    else { g = anchor(GUIDE.file); }
+    g.textContent = GUIDE.title;
+    panel.appendChild(g);
 
     var setOpen = function (open) {
       panel.hidden = !open;
@@ -107,15 +114,18 @@
   /* ---------- previous / next at the end of each chapter ---------- */
   var pager = document.querySelector(".pager");
   var at = indexOf(page);
+  var card = function (m, label, cls) {
+    var a = anchor(m.file, cls);
+    a.appendChild(el("span", "lab", label));
+    a.appendChild(el("span", "t", m.title));
+    return a;
+  };
   if (pager && at >= 0) {
-    var card = function (m, label, cls) {
-      var a = anchor(m.file, cls);
-      a.appendChild(el("span", "lab", label));
-      a.appendChild(el("span", "t", m.title));
-      return a;
-    };
     var prev = at > 0 ? MODULES[at - 1] : null, next = at < MODULES.length - 1 ? MODULES[at + 1] : null;
     pager.appendChild(prev ? card(prev, "Previous · chapter " + at, "prev") : card(HOME, "Back to", "prev"));
     pager.appendChild(next ? card(next, "Next · chapter " + (at + 2), "next") : card(HOME, "Back to", "next"));
+  } else if (pager && page === "guide") {
+    pager.appendChild(card(HOME, "Back to", "prev"));
+    pager.appendChild(card(MODULES[0], "Start reading · chapter 1", "next"));
   }
 })();
