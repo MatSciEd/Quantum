@@ -251,7 +251,7 @@
     </div>
     <div class="refresh">
       <span class="lab">Refresher · Euler's formula, now with Calculus 2</span>
-      <p>In chapters 4 and 5 we used e<sup>iθ</sup> as a name for the arrow of length 1 at angle θ. With power series we can now show why. The series e<sup>u</sup> = 1 + u + u²/2! + u³/3! + … holds for any number u. Put u = iθ and use i² = −1, i³ = −i, i⁴ = 1. The real terms are 1 − θ²/2! + θ⁴/4! − …, the series for cos θ. The imaginary terms are θ − θ³/3! + …, the series for sin θ.</p>
+      <p>In chapters 4 and 5 we used e<sup>iθ</sup> as a name for the arrow of length 1 at angle θ. With power series we can now show why. The series e<sup>u</sup> = 1 + u + u²/2! + u³/3! + … holds for any number u. Put u = iθ and use i² = −1, i³ = −i, i<sup>4</sup> = 1. The real terms are 1 − θ²/2! + θ<sup>4</sup>/4! − …, the series for cos θ. The imaginary terms are θ − θ³/3! + …, the series for sin θ.</p>
       <div class="eq">e<sup>iθ</sup> = cos θ + i sin θ</div>
     </div>
     <div class="prose">
@@ -387,7 +387,7 @@
       <dt>collapse</dt><dd>The change of a state into the outcome just measured. <a href="#d-collapse">section 8.6</a></dd>
       <dt>complex conjugate</dt><dd>The complex number with i replaced by −i, written z*. Then z*z = |z|². <a href="#d-conjugate">section 8.4</a></dd>
       <dt>expectation value</dt><dd>The average of many measurements of a quantity on the same state, such as ⟨x⟩ = ∫ x |ψ|² dx. <a href="#d-expectation">section 8.3</a></dd>
-      <dt>h-bar ħ</dt><dd>Planck's constant divided by 2π, ħ = 1.055 × 10⁻³⁴ J·s. <a href="#d-hbar">section 8.4</a></dd>
+      <dt>h-bar ħ</dt><dd>Planck's constant divided by 2π, ħ = 1.055 × 10<sup>−34</sup> J·s. <a href="#d-hbar">section 8.4</a></dd>
       <dt>normalization</dt><dd>Choosing the constant in ψ so that the total probability, ∫ |ψ|² dx, is 1. <a href="#d-normalization">section 8.2</a></dd>
       <dt>plane wave</dt><dd>The wave function A e<sup>ikx</sup>, with definite momentum ħk and the same density everywhere. <a href="#d-planewave">section 8.4</a></dd>
       <dt>probability density</dt><dd>Probability per unit length. |ψ(x)|² dx is the probability of finding the particle between x and x + dx. <a href="#d-density">section 8.1</a></dd>
@@ -558,7 +558,7 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
   }
   function upd(){
     const kt=+K.value,k=kt*2*Math.PI,hb=1.0546e-34;
-    $("pwKV").innerHTML='<span class="nocap">'+(k).toFixed(2)+' nm⁻¹</span>';
+    $("pwKV").innerHTML='<span class="nocap">'+(k).toFixed(2)+' nm<sup>−1</sup></span>';
     $("pwRead").innerHTML=kt===0?'<span class="k"><span class="nocap">k = 0</span></span>no turning, no momentum, λ is infinite':
       '<span class="k">wavelength <span class="nocap">λ = 2π/|k|</span></span><span class="z">'+(1/Math.abs(kt)).toFixed(3)+' nm</span>'+
       '<br><span class="k">momentum <span class="nocap">p = ħk</span></span>'+sci(hb*Math.abs(k)*1e9)+' kg·m/s'+
@@ -591,8 +591,8 @@ function shapeButtons(el,cur,cb){return NAMES.map(n=>{const b=document.createEle
   }
   function upd(){
     const k1=+K1.value*2*Math.PI,k2=+K2.value*2*Math.PI,dk=Math.abs(k1-k2);
-    $("twK1V").innerHTML='<span class="nocap">'+k1.toFixed(1)+' nm⁻¹</span>';$("twK2V").innerHTML='<span class="nocap">'+k2.toFixed(1)+' nm⁻¹</span>';$("twPV").textContent=P.value+"°";
-    $("twRead").innerHTML='<span class="k">difference <span class="nocap">|k₁ − k₂|</span></span>'+dk.toFixed(2)+' nm⁻¹'+
+    $("twK1V").innerHTML='<span class="nocap">'+k1.toFixed(1)+' nm<sup>−1</sup></span>';$("twK2V").innerHTML='<span class="nocap">'+k2.toFixed(1)+' nm<sup>−1</sup></span>';$("twPV").textContent=P.value+"°";
+    $("twRead").innerHTML='<span class="k">difference <span class="nocap">|k₁ − k₂|</span></span>'+dk.toFixed(2)+' nm<sup>−1</sup>'+
       '<br><span class="k">stripe spacing <span class="nocap">2π/|k₁ − k₂|</span></span><span class="p">'+(dk<1e-9?'none, the density is flat':(2*Math.PI/dk).toFixed(2)+' nm')+'</span>';
     draw();
   }
@@ -628,10 +628,10 @@ quizEngine([
          ["The particle moves back and forth through L/2","Nothing here says how the particle moves. ⟨x⟩ is only an average over many measurements."]],
    ans:1,
    sol:"Half the measurements land near L/4 and half near 3L/4. Their average is L/2, a place where almost none of them land. An expectation value is an average, not a likely value."},
-  {id:"q6",sec:"8.4",type:"num",unit:"nm⁻¹",q:"An electron has a de Broglie wavelength of 0.50 nm. What is its wave number k, in nm⁻¹?",
+  {id:"q6",sec:"8.4",type:"num",unit:"nm<sup>−1</sup>",q:"An electron has a de Broglie wavelength of 0.50 nm. What is its wave number k, in nm<sup>−1</sup>?",
    ok:v=>near(v,12.57,0.07),
    hint:v=>near(v,2,0.01)?"1/λ = 2 counts turns per nm. k counts radians, so multiply by 2π.":"Use k = 2π/λ.",
-   sol:"k = 2π/0.50 nm = 12.6 nm⁻¹."},
+   sol:"k = 2π/0.50 nm = 12.6 nm<sup>−1</sup>."},
   {id:"q7",sec:"8.4",type:"mc",q:"A particle has the wave function ψ = A e^(ikx) over a long region. Where is it most likely to be found?",
    opts:[["At the crests of the wave","The real part has crests, but the density |ψ|² = A² has none."],
          ["Equally likely anywhere in the region",null],
@@ -639,10 +639,10 @@ quizEngine([
          ["It moves, so it cannot be found","It can be found. Each measurement gives one place, equally likely anywhere."]],
    ans:1,
    sol:"|A e^(ikx)|² = A², the same at every x. A plane wave has a definite momentum ħk and no preferred position. That trade-off is the subject of chapter 9."},
-  {id:"q8",sec:"8.5",type:"num",unit:"nm",q:"Two plane waves with k₁ = 10 nm⁻¹ and k₂ = 12 nm⁻¹ are added. How far apart are the bright stripes of the density, in nm?",
+  {id:"q8",sec:"8.5",type:"num",unit:"nm",q:"Two plane waves with k₁ = 10 nm<sup>−1</sup> and k₂ = 12 nm<sup>−1</sup> are added. How far apart are the bright stripes of the density, in nm?",
    ok:v=>near(v,3.14,0.03),
    hint:v=>near(v,0.5,0.01)?"That is 1/|k₁ − k₂|. Multiply by 2π.":near(v,0.57,0.02)||near(v,0.29,0.02)?"Use the difference of the wave numbers, not their sum.":"Use period = 2π/|k₁ − k₂|.",
-   sol:"|k₁ − k₂| = 2 nm⁻¹, so the period is 2π/2 = 3.14 nm."},
+   sol:"|k₁ − k₂| = 2 nm<sup>−1</sup>, so the period is 2π/2 = 3.14 nm."},
   {id:"q9",sec:"8.5",type:"mc",q:"You change only the relative phase between the two plane waves. What happens to the stripes in the density?",
    opts:[["They slide sideways, keeping the same spacing",null],
          ["They get closer together","The spacing is 2π/|k₁ − k₂|, which does not involve the phase."],

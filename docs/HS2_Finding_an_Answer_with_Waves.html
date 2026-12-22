@@ -720,7 +720,7 @@ function quizEngine(QUIZ,KEY){
     }else{
       const row=document.createElement("div");row.className="num";
       const inp=document.createElement("input");inp.type="text";inp.inputMode="decimal";inp.placeholder="your answer";inp.id=Q.id+"in";inp.setAttribute("aria-label","answer for "+Q.id);
-      const unit=document.createElement("span");unit.className="u";unit.textContent=Q.unit;
+      const unit=document.createElement("span");unit.className="u";unit.innerHTML=Q.unit;
       const chk=document.createElement("button");chk.className="btn";chk.textContent="Check";
       function submit(){
         if(S.done)return;

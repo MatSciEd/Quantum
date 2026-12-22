@@ -10,7 +10,19 @@ function animWhenVisible(el,step){
   if(!("IntersectionObserver" in window)){vis=true;raf=requestAnimationFrame(loop);return;}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+/* canvas text with superscripts: characters such as ⁻¹⁵ are drawn as small raised digits,
+   since the fonts carry some superscript digits and not others */
+function supText(g,s,x,y,col,size,align,base,weight){
+  const S="⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ",N="0123456789−+n",runs=[];let cur="",up=false;
+  for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
+  if(cur)runs.push([cur,up]);
+  size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
+  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
+  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+}
+const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
+function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)));}}
 const fmt=v=>{if(v>=0.01)return v.toPrecision(2);const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return m.toFixed(1)+" × 10<sup>−"+(-e)+"</sup>";};
 const SUP={"0":"⁰","2":"²","4":"⁴","6":"⁶","8":"⁸"};
@@ -215,7 +227,7 @@ function barrier(k,kap,a){
   const MEAS={"H³⁵Cl":2886,"D³⁵Cl":2091};
   const mu=(a,b)=>a*b/(a+b),MU0=mu(AT.H,BT["³⁵Cl"]),NU0=2886;
   let A="H",B="³⁵Cl";
-  function mk(box,list,get,set){Object.keys(list).forEach(k=>{const b=document.createElement("button");b.className="btn gate";b.textContent=k;b.onclick=()=>{set(k);upd();};$(box).appendChild(b);});}
+  function mk(box,list,get,set){Object.keys(list).forEach(k=>{const b=document.createElement("button");b.className="btn gate";b.dataset.k=k;b.innerHTML=k.replace(/³⁵/,"<sup>35</sup>").replace(/³⁷/,"<sup>37</sup>");b.onclick=()=>{set(k);upd();};$(box).appendChild(b);});}
   mk("isA",AT,()=>A,k=>{A=k;});mk("isB",BT,()=>B,k=>{B=k;});
   const nu=()=>NU0*Math.sqrt(MU0/mu(AT[A],BT[B]));
   function spring(x0,x1,y,col){const n=14,amp=8;g.strokeStyle=col;g.lineWidth=1.8;g.beginPath();g.moveTo(x0,y);for(let i=1;i<n;i++){g.lineTo(x0+(x1-x0)*i/n,y+(i%2?-amp:amp));}g.lineTo(x1,y);g.stroke();}
@@ -232,8 +244,8 @@ function barrier(k,kap,a){
     txt(g,"center of mass stays put",cx,H-12,C("faint"),8.5);
   }
   function upd(){
-    [...$("isA").children].forEach(b=>b.classList.toggle("on",b.textContent===A));
-    [...$("isB").children].forEach(b=>b.classList.toggle("on",b.textContent===B));
+    [...$("isA").children].forEach(b=>b.classList.toggle("on",b.dataset.k===A));
+    [...$("isB").children].forEach(b=>b.classList.toggle("on",b.dataset.k===B));
     const m=mu(AT[A],BT[B]),v=nu(),name=A+B,ms=MEAS[name];
     $("isRead").innerHTML='<span class="k">reduced mass <span class="nocap">μ</span></span>'+m.toFixed(3)+' u'+
       '<br><span class="k">spring model, line at</span><span class="p">'+Math.round(v)+' cm<sup>−1</sup></span>, λ = '+(1e4/v).toFixed(2)+' μm'+
@@ -250,8 +262,8 @@ const near=(v,x,tol)=>Math.abs(v-x)<=tol;
 quizEngine([
   {id:"q1",sec:"11.1",type:"num",unit:"nm",q:"An electron in a well has an energy 4.0 eV below the top of the walls. What is its penetration depth 1/κ, in nm?",
    ok:v=>v>=0.094&&v<=0.101,
-   hint:v=>near(v,0.049,0.003)?"κ grows as √(V₀ − E), not as V₀ − E. Four times the energy gap gives twice κ.":near(v,0.39,0.01)?"A larger energy gap gives a larger κ and so a shorter depth, not a longer one.":near(v,0.195,0.005)?"0.195 nm is for an electron 1 eV below the top.":"κ = 5.12 nm⁻¹ × √4.0 = 10.2 nm⁻¹. Then take 1/κ.",
-   sol:"κ = 5.12 nm⁻¹ × √4.0 = 10.2 nm⁻¹, so 1/κ = 0.098 nm, half the depth for a 1 eV gap."},
+   hint:v=>near(v,0.049,0.003)?"κ grows as √(V₀ − E), not as V₀ − E. Four times the energy gap gives twice κ.":near(v,0.39,0.01)?"A larger energy gap gives a larger κ and so a shorter depth, not a longer one.":near(v,0.195,0.005)?"0.195 nm is for an electron 1 eV below the top.":"κ = 5.12 nm<sup>−1</sup> × √4.0 = 10.2 nm<sup>−1</sup>. Then take 1/κ.",
+   sol:"κ = 5.12 nm<sup>−1</sup> × √4.0 = 10.2 nm<sup>−1</sup>, so 1/κ = 0.098 nm, half the depth for a 1 eV gap."},
   {id:"q2",sec:"11.1",type:"mc",q:"A finite well and a box with infinite walls have the same width. How does the ground state energy of the finite well compare?",
    opts:[["It is higher, since the walls push harder","A lower wall pushes less, not more."],
          ["It is lower, since ψ leaks into the walls and bends less",null],

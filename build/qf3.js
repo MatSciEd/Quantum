@@ -9,7 +9,19 @@ function animWhenVisible(el,step){
   if(!("IntersectionObserver" in window)){vis=true;raf=requestAnimationFrame(loop);return;}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+/* canvas text with superscripts: characters such as ⁻¹⁵ are drawn as small raised digits,
+   since the fonts carry some superscript digits and not others */
+function supText(g,s,x,y,col,size,align,base,weight){
+  const S="⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ",N="0123456789−+n",runs=[];let cur="",up=false;
+  for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
+  if(cur)runs.push([cur,up]);
+  size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
+  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
+  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+}
+const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
+function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 function sci(v){const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);return m.toFixed(2)+" × 10<sup>"+(e<0?"−":"")+Math.abs(e)+"</sup>";}
 function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;i?g.lineTo(X(x),Y(f(x))):g.moveTo(X(x),Y(f(x)));}}
 
@@ -62,9 +74,9 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
   }
   function upd(){
     const n=+N.value,s=+S.value,dk=n>1?5*s/(n-1):0;
-    $("bpNV").textContent=n;$("bpSV").innerHTML='<span class="nocap">'+s.toFixed(1)+' nm⁻¹</span>';
+    $("bpNV").textContent=n;$("bpSV").innerHTML='<span class="nocap">'+s.toFixed(1)+' nm<sup>−1</sup></span>';
     $("bpRead").innerHTML=n===1?'<span class="k">one wave</span>a plane wave, the same density everywhere':
-      '<span class="k">spacing of the wave numbers</span><span class="nocap">δk</span> = '+dk.toFixed(3)+' nm⁻¹'+
+      '<span class="k">spacing of the wave numbers</span><span class="nocap">δk</span> = '+dk.toFixed(3)+' nm<sup>−1</sup>'+
       '<br><span class="k">packets repeat every <span class="nocap">2π/δk</span></span><span class="z">'+(2*Math.PI/dk).toFixed(1)+' nm</span>'+(2*Math.PI/dk>30?' (off the edge)':'')+
       '<br><span class="k">width of each packet, about 1/(2 × spread)</span>'+(1/(2*s)).toFixed(2)+' nm';
     draw();
@@ -95,7 +107,7 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
     const [dx,dk]=widths(),dp=HB*dk*1e9;
     $("unXV").innerHTML='<span class="nocap">'+dx.toFixed(2)+' nm</span>';
     $("unRead").innerHTML='<span class="k">width in position, <span class="nocap">Δx</span></span>'+dx.toFixed(3)+' nm'+
-      '<br><span class="k">width in wave number, <span class="nocap">Δk</span></span>'+dk.toFixed(2)+' nm⁻¹'+
+      '<br><span class="k">width in wave number, <span class="nocap">Δk</span></span>'+dk.toFixed(2)+' nm<sup>−1</sup>'+
       '<br><span class="k">product <span class="nocap">Δx Δk</span></span><span class="p">'+(dx*dk).toFixed(3)+'</span>'+(shape==="Gaussian"?' (the smallest possible)':' (more than ½)')+
       '<br><span class="k">for an electron, speed spread <span class="nocap">ħΔk/m</span></span>'+sci(dp/ME)+' m/s';
     draw();
@@ -144,18 +156,18 @@ quizEngine([
          ["It cannot be complex","Wave functions can be complex. That is not the issue."]],
    ans:1,
    sol:"|e^(ikx)|² = 1 at every x. To make the density large in one region and small elsewhere you need many waves that reinforce there and cancel elsewhere, which is a wave packet."},
-  {id:"q2",sec:"9.2",type:"num",unit:"nm",q:"Waves with wave numbers spaced δk = 0.50 nm⁻¹ apart are added. How far apart are the repeated packets, in nm?",
+  {id:"q2",sec:"9.2",type:"num",unit:"nm",q:"Waves with wave numbers spaced δk = 0.50 nm<sup>−1</sup> apart are added. How far apart are the repeated packets, in nm?",
    ok:v=>near(v,12.57,0.1),
    hint:v=>near(v,2,0.01)?"2 nm is 1/δk. The repeat distance is 2π/δk.":"The waves are back in step when δk · x = 2π.",
    sol:"x = 2π/δk = 2π/0.50 = 12.6 nm."},
-  {id:"q3",sec:"9.3",type:"num",unit:"nm",q:"An electron's wave numbers follow a Gaussian with Δk = 2.0 nm⁻¹. What is the width Δx of its packet, in nm?",
+  {id:"q3",sec:"9.3",type:"num",unit:"nm",q:"An electron's wave numbers follow a Gaussian with Δk = 2.0 nm<sup>−1</sup>. What is the width Δx of its packet, in nm?",
    ok:v=>near(v,0.25,0.005),
    hint:v=>near(v,0.5,0.005)?"0.5 nm is 1/Δk. For Gaussians Δx = 1/(2Δk).":near(v,4,0.05)?"The widths go opposite ways. A wider Δk means a narrower packet.":"Use Δx = 1/(2Δk).",
-   sol:"Δx = 1/(2 × 2.0 nm⁻¹) = 0.25 nm."},
+   sol:"Δx = 1/(2 × 2.0 nm<sup>−1</sup>) = 0.25 nm."},
   {id:"q4",sec:"9.4",type:"num",unit:"km/s",q:"An electron is confined to Δx = 1.0 nm. What is the smallest possible spread in its speed, in km/s?",
    ok:v=>v>=57&&v<=59,
-   hint:v=>near(v,115.8,2)?"You used ħ/Δx. The bound is ħ/(2Δx).":near(v,57900,600)?"That is in m/s. Convert to km/s.":"Δv = ħ/(2 m Δx), with m = 9.11 × 10⁻³¹ kg.",
-   sol:"Δp ≥ ħ/(2Δx) = 1.055 × 10⁻³⁴/(2 × 10⁻⁹) = 5.3 × 10⁻²⁶ kg·m/s. Δv = Δp/m = 5.8 × 10⁴ m/s = 58 km/s. Ten times wider than in Example 9.3, so ten times slower."},
+   hint:v=>near(v,115.8,2)?"You used ħ/Δx. The bound is ħ/(2Δx).":near(v,57900,600)?"That is in m/s. Convert to km/s.":"Δv = ħ/(2 m Δx), with m = 9.11 × 10<sup>−31</sup> kg.",
+   sol:"Δp ≥ ħ/(2Δx) = 1.055 × 10<sup>−34</sup>/(2 × 10<sup>−9</sup>) = 5.3 × 10<sup>−26</sup> kg·m/s. Δv = Δp/m = 5.8 × 10<sup>4</sup> m/s = 58 km/s. Ten times wider than in Example 9.3, so ten times slower."},
   {id:"q5",sec:"9.4",type:"mc",q:"What is the origin of the uncertainty principle?",
    opts:[["Measuring instruments always disturb what they measure","Disturbance by measurement is real, but the principle holds for the wave function itself, before anything is measured."],
          ["A narrow wave function must be built from many wave numbers, so it has a wide spread of momentum",null],
@@ -173,11 +185,11 @@ quizEngine([
   {id:"q7",sec:"9.5",type:"num",unit:"mm",q:"Light of wavelength 500 nm passes a slit 0.050 mm wide. How far from the center is the first dark band on a screen 1.0 m away, in mm?",
    ok:v=>near(v,10,0.15),
    hint:v=>near(v,0.01,0.0002)?"That is the answer in meters, or the angle in radians. Multiply the angle by the distance and convert to mm.":"Use sin θ ≈ θ = λ/a, then distance = L θ.",
-   sol:"θ = λ/a = 5.0 × 10⁻⁷/5.0 × 10⁻⁵ = 0.010 rad. On the screen, 1.0 m × 0.010 = 0.010 m = 10 mm."},
+   sol:"θ = λ/a = 5.0 × 10<sup>−7</sup>/5.0 × 10<sup>−5</sup> = 0.010 rad. On the screen, 1.0 m × 0.010 = 0.010 m = 10 mm."},
   {id:"q8",sec:"9.6",type:"num",unit:"fs",q:"An electron packet starts with Δx₀ = 1.0 nm. What is its spreading time τ, in femtoseconds?",
    ok:v=>v>=16.5&&v<=18,
    hint:v=>near(v,0.173,0.01)?"0.17 fs is τ for 0.1 nm. τ grows as Δx₀², so ten times wider means a hundred times longer.":near(v,1.73,0.05)?"τ grows as the square of Δx₀.":"Use τ = 2mΔx₀²/ħ.",
-   sol:"τ = 2 × 9.11 × 10⁻³¹ × (10⁻⁹)²/(1.055 × 10⁻³⁴) = 1.73 × 10⁻¹⁴ s = 17 fs, a hundred times longer than for a 0.1 nm packet."},
+   sol:"τ = 2 × 9.11 × 10<sup>−31</sup> × (10<sup>−9</sup>)²/(1.055 × 10<sup>−34</sup>) = 1.73 × 10<sup>−14</sup> s = 17 fs, a hundred times longer than for a 0.1 nm packet."},
   {id:"q9",sec:"9.6",type:"mc",q:"Two free electron packets start with widths 0.2 nm and 2 nm. Which one spreads faster?",
    opts:[["The 0.2 nm packet",null],
          ["The 2 nm packet","A wider packet has a smaller momentum spread, so a smaller speed spread."],

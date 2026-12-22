@@ -70,6 +70,7 @@ figure.fig figcaption b{color:var(--ink-2)}
 .fig .fill-one{fill:var(--one);stroke:none}
 .fig .fill-phase{fill:var(--phase);stroke:none}
 .fig .fill-ink{fill:var(--ink-2);stroke:none}
+.fig .fill-bench{fill:var(--surface)}
 .fig .fill-soft{fill:var(--zero-soft);stroke:none}
 .fig .fill-surface{fill:var(--surface);stroke:var(--rule-strong)}
 .fig text.t-zero{fill:var(--zero)}

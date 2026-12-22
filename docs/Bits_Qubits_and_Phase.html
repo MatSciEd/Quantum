@@ -838,7 +838,20 @@ function frame(g,cv,m){
   clear(g,cv,C("bench"));
   return {l:m.l,r:cv._w-m.r,t:m.t,b:cv._h-m.b,w:cv._w-m.l-m.r,h:cv._h-m.t-m.b};
 }
+/* canvas text with superscripts: characters such as ⁻¹⁵ are drawn as small raised digits,
+   since the fonts carry some superscript digits and not others */
+function supText(g,s,x,y,col,size,align,base,weight){
+  const S="⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ",N="0123456789−+n",runs=[];let cur="",up=false;
+  for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
+  if(cur)runs.push([cur,up]);
+  size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
+  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
+  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+}
+const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
 function axisText(g,txt,x,y,align,base,col,size){
+  if(SUPRE.test(txt))return supText(g,txt,x,y,col,size,align,base);
   mono(g,size||9.5,400);g.fillStyle=col||C("muted");
   g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(txt,x,y);
 }
@@ -1678,7 +1691,7 @@ function quizEngine(QUIZ,KEY){
     }else{
       const row=document.createElement("div");row.className="num";
       const inp=document.createElement("input");inp.type="text";inp.inputMode="decimal";inp.placeholder="your answer";inp.id=Q.id+"in";inp.setAttribute("aria-label","answer for "+Q.id);
-      const unit=document.createElement("span");unit.className="u";unit.textContent=Q.unit;
+      const unit=document.createElement("span");unit.className="u";unit.innerHTML=Q.unit;
       const chk=document.createElement("button");chk.className="btn";chk.textContent="Check";
       function submit(){
         if(S.done)return;
@@ -1778,7 +1791,7 @@ quizEngine([
   {id:"q8",sec:"13.8",type:"num",unit:"ns",
    q:"A spin qubit has T₂* = 300 ns. What interrogation time τ gives the best field sensitivity?",
    ok:v=>v>=140&&v<=160,
-   hint:v=>Math.abs(v-300)<=10?"Waiting the full T₂* leaves only e⁻¹ = 37% of the contrast. The optimum is earlier."
+   hint:v=>Math.abs(v-300)<=10?"Waiting the full T₂* leaves only e<sup>−1</sup> = 37% of the contrast. The optimum is earlier."
           :v>300?"Longer than T₂* the fringe has almost vanished. More phase is useless without contrast."
           :"Minimum detectable field ∝ 1/(√τ · e^(−τ/T₂*)). Differentiate, or read the minimum off the bench.",
    sol:"The sensitivity figure of merit is √τ · e<sup>−τ/T₂*</sup>, and its maximum sits at τ = T₂*/2, so <b>150 ns</b>. The same optimum holds for a Gaussian decay. Doubling T₂* moves the optimum to 300 ns and buys a factor of √2 in sensitivity."},

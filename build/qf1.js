@@ -13,7 +13,19 @@ function animWhenVisible(el,step){
   if(!("IntersectionObserver" in window)){vis=true;raf=requestAnimationFrame(loop);return;}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=0;raf=requestAnimationFrame(loop);}})).observe(el);
 }
-function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
+/* canvas text with superscripts: characters such as ⁻¹⁵ are drawn as small raised digits,
+   since the fonts carry some superscript digits and not others */
+function supText(g,s,x,y,col,size,align,base,weight){
+  const S="⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ",N="0123456789−+n",runs=[];let cur="",up=false;
+  for(const ch of s){const k=S.indexOf(ch),u=k>=0;if(u!==up&&cur){runs.push([cur,up]);cur="";}up=u;cur+=u?N[k]:ch;}
+  if(cur)runs.push([cur,up]);
+  size=size||9.5;g.fillStyle=col||C("muted");g.textBaseline=base||"middle";g.textAlign="left";
+  let w=0;runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);r.push(g.measureText(r[0]).width);w+=r[2];});
+  let x0=(align==="right"||align==="end")?x-w:(align==="left"||align==="start")?x:x-w/2;
+  runs.forEach(r=>{mono(g,r[1]?size*0.72:size,weight||400);g.fillText(r[0],x0,r[1]?y-size*0.42:y);x0+=r[2];});
+}
+const SUPRE=/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿ]/;
+function txt(g,s,x,y,col,size,align,base,weight){if(SUPRE.test(s))return supText(g,s,x,y,col,size,align,base,weight);mono(g,size||9.5,weight||400);g.fillStyle=col||C("muted");g.textAlign=align||"center";g.textBaseline=base||"middle";g.fillText(s,x,y);}
 /* scientific notation as HTML, e.g. 3.3 × 10<sup>15</sup> */
 function sci(v,d){if(v===0)return "0";const e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e);
   if(e>=-2&&e<=3)return String(+v.toPrecision(d||3));return m.toFixed((d||3)-1)+" × 10<sup>"+(e<0?"−":"")+Math.abs(e)+"</sup>";}
@@ -139,7 +151,7 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
   function upd(){
     btn.forEach((b,i)=>b.classList.toggle("on",i===pi));
     const m=PARTS[pi][1],v=speed(),p=m*v,lam=6.62607e-34/p,ke=0.5*m*v*v/1.602177e-19;
-    $("dbVV").innerHTML='<span class="nocap">'+(v<1e4?String(+v.toPrecision(2)):sciPlain(v,2))+' m/s</span>';
+    $("dbVV").innerHTML='<span class="nocap">'+(v<1e4?String(+v.toPrecision(2)):sci(v,2))+' m/s</span>';
     $("dbRead").innerHTML='<span class="k">momentum <span class="nocap">p = mv</span></span>'+sci(p,3)+' kg·m/s'+
       '<br><span class="k">wavelength <span class="nocap">λ = h/p</span></span><span class="o">'+(lam>1e-12&&lam<1e-6?(lam*1e9).toPrecision(3)+' nm':sci(lam,3)+' m')+'</span>'+
       (pi===0?'<br><span class="k">same as an electron pulled through</span>'+sci(ke,3)+' V':'')+
@@ -237,10 +249,10 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 /* ================= check-ups ================= */
 const near=(v,x,tol)=>Math.abs(v-x)<=tol;
 quizEngine([
-  {id:"q1",sec:"7.1",type:"num",unit:"nm",q:"A light wave has a frequency of 5.0 × 10¹⁴ Hz. What is its wavelength, in nanometers?",
+  {id:"q1",sec:"7.1",type:"num",unit:"nm",q:"A light wave has a frequency of 5.0 × 10<sup>14</sup> Hz. What is its wavelength, in nanometers?",
    ok:v=>near(v,600,3),
-   hint:v=>near(v,6e-7,1e-8)?"That is the right answer in meters. Convert to nanometers, where 1 nm = 10⁻⁹ m.":"Use λ = c/f with c = 3.00 × 10⁸ m/s, then convert meters to nanometers.",
-   sol:"λ = (3.00 × 10⁸)/(5.0 × 10¹⁴) = 6.0 × 10⁻⁷ m = 600 nm. That is orange light."},
+   hint:v=>near(v,6e-7,1e-8)?"That is the right answer in meters. Convert to nanometers, where 1 nm = 10<sup>−9</sup> m.":"Use λ = c/f with c = 3.00 × 10<sup>8</sup> m/s, then convert meters to nanometers.",
+   sol:"λ = (3.00 × 10<sup>8</sup>)/(5.0 × 10<sup>14</sup>) = 6.0 × 10<sup>−7</sup> m = 600 nm. That is orange light."},
   {id:"q2",sec:"7.2",type:"num",unit:"eV",q:"What is the energy of one photon of wavelength 620 nm, in electron volts?",
    ok:v=>near(v,2.00,0.02),
    hint:v=>near(v,0.5,0.01)?"You divided the wavelength by 1240. It goes the other way, E = 1240/λ.":"Use E (in eV) = 1240/λ (in nm).",
@@ -256,21 +268,21 @@ quizEngine([
    ok:v=>near(v,1.9,0.06),
    hint:v=>near(v,6.2,0.05)?"6.2 eV is the photon energy. Subtract the work function.":near(v,4.3,0.05)?"4.3 eV is the work function. The stopping voltage equals the electron's leftover energy.":"Find E = 1240/200, subtract W, and the result in eV equals the stopping voltage in volts.",
    sol:"E = 1240/200 = 6.20 eV. KE_max = 6.20 − 4.3 = 1.90 eV, so 1.9 V stops the fastest electron."},
-  {id:"q5",sec:"7.3",type:"num",unit:"× 10¹⁵ per second",q:"A green laser puts out 5.0 mW at 532 nm. How many photons leave it each second, in units of 10¹⁵?",
+  {id:"q5",sec:"7.3",type:"num",unit:"× 10<sup>15</sup> per second",q:"A green laser puts out 5.0 mW at 532 nm. How many photons leave it each second, in units of 10<sup>15</sup>?",
    ok:v=>v>=13&&v<=13.8,
-   hint:v=>near(v,1.34,0.05)?"Right digits, wrong power of ten. The question asks in units of 10¹⁵.":near(v,2.33,0.05)?"2.33 eV is the energy of one photon. Convert it to joules and divide the power by it.":"Photon energy 1240/532 eV, times 1.602 × 10⁻¹⁹ J per eV. Then divide 5.0 × 10⁻³ J/s by it.",
-   sol:"One photon: 1240/532 = 2.33 eV = 3.73 × 10⁻¹⁹ J. Photons per second: (5.0 × 10⁻³)/(3.73 × 10⁻¹⁹) = 1.34 × 10¹⁶, which is 13.4 × 10¹⁵."},
+   hint:v=>near(v,1.34,0.05)?"Right digits, wrong power of ten. The question asks in units of 10<sup>15</sup>.":near(v,2.33,0.05)?"2.33 eV is the energy of one photon. Convert it to joules and divide the power by it.":"Photon energy 1240/532 eV, times 1.602 × 10<sup>−19</sup> J per eV. Then divide 5.0 × 10<sup>−3</sup> J/s by it.",
+   sol:"One photon: 1240/532 = 2.33 eV = 3.73 × 10<sup>−19</sup> J. Photons per second: (5.0 × 10<sup>−3</sup>)/(3.73 × 10<sup>−19</sup>) = 1.34 × 10<sup>16</sup>, which is 13.4 × 10<sup>15</sup>."},
   {id:"q6",sec:"7.4",type:"num",unit:"nm",q:"An electron is accelerated from rest through 150 V. What is its de Broglie wavelength, in nanometers?",
    ok:v=>near(v,0.100,0.002),
    hint:v=>near(v,0.0082,0.0005)?"You divided by 150 instead of by √150.":"Use λ = 1.226 nm/√V.",
    sol:"λ = 1.226/√150 = 1.226/12.25 = 0.100 nm."},
   {id:"q7",sec:"7.4",type:"mc",q:"Why does nobody see a baseball diffract when it passes through a doorway?",
    opts:[["Baseballs are particles, so they have no wavelength","Everything with momentum has a de Broglie wavelength, including a baseball."],
-         ["Its wavelength is about 10⁻³⁴ m, far too small for any opening to matter",null],
+         ["Its wavelength is about 10<sup>−34</sup> m, far too small for any opening to matter",null],
          ["Air molecules wash out the wave","Even in a vacuum the effect would be far too small to see."],
          ["Diffraction only happens to charged particles","Neutrons and whole molecules diffract too, and they have no net charge."]],
    ans:1,
-   sol:"λ = h/(mv) ≈ 10⁻³⁴ m for a thrown baseball. Diffraction is visible only when an opening or obstacle is not much bigger than the wavelength. A doorway is 10³⁴ times too big."},
+   sol:"λ = h/(mv) ≈ 10<sup>−34</sup> m for a thrown baseball. Diffraction is visible only when an opening or obstacle is not much bigger than the wavelength. A doorway is 10<sup>34</sup> times too big."},
   {id:"q8",sec:"7.5",type:"num",unit:"°",q:"Electrons accelerated through 150 V (λ = 0.100 nm) hit a row of nickel atoms 0.215 nm apart. At what angle is the first bright direction?",
    ok:v=>v>=27&&v<=28.5,
    hint:v=>near(v,0.465,0.01)?"0.465 is sin θ. Take the inverse sine to get the angle.":near(v,62.3,1)?"That is 90° minus the answer. θ is measured from the incoming beam, with sin θ = λ/d.":"Use sin θ = λ/d for n = 1.",
@@ -278,7 +290,7 @@ quizEngine([
   {id:"q9",sec:"7.6",type:"num",unit:"mm",q:"Light of wavelength 500 nm passes two slits 0.20 mm apart. How far apart are the bright fringes on a screen 2.0 m away, in millimeters?",
    ok:v=>near(v,5.0,0.05),
    hint:v=>near(v,0.005,0.0002)?"That is the answer in meters. Convert to millimeters.":"Use Δy = λL/d, with every length in meters.",
-   sol:"Δy = (5.00 × 10⁻⁷ × 2.0)/(2.0 × 10⁻⁴) = 5.0 × 10⁻³ m = 5.0 mm."},
+   sol:"Δy = (5.00 × 10<sup>−7</sup> × 2.0)/(2.0 × 10<sup>−4</sup>) = 5.0 × 10<sup>−3</sup> m = 5.0 mm."},
   {id:"q10",sec:"7.6",type:"mc",q:"You add detectors that record which slit each electron passes through. What happens to the pattern on the screen?",
    opts:[["The fringes stay, but each electron is recorded twice","Each electron is recorded at one slit only. It never splits."],
          ["The fringes disappear, leaving one smooth hump",null],

@@ -108,6 +108,33 @@ def fig_malus(alpha=35):
     return svg(600, 268, "".join(b), "The incoming field E, the polarizer axis at angle alpha, and the part of the field along the axis, E cos alpha")
 
 
+def fig_axis():
+    """Three views along the beam: a filter whose axis lies along, across, and at 45 degrees to the field."""
+    b = []
+    def double(cx, cy, length, ang, cls, w=3):
+        dx, dy = length / 2 * cos(radians(ang)), -length / 2 * sin(radians(ang))
+        return arrow(cx, cy, cx + dx, cy + dy, cls, w) + arrow(cx, cy, cx - dx, cy - dy, cls, w)
+    scenes = [(110, 90, "axis along the field", "all of it passes"),
+              (320, 0, "axis across the field", "nothing passes"),
+              (530, 45, "axis at 45°", "0.71 of the field passes")]
+    for x0, ang, top, bottom in scenes:
+        y0 = 88
+        b.append(double(x0 - 72, y0, 64, 90, "ink"))
+        b.append(f'<circle class="fill-bench rule" cx="{x0}" cy="{y0}" r="46" stroke-width="1.5"/>')
+        b.append(double(x0, y0, 80, ang, "phase", 2.4))
+        out = 64 * abs(cos(radians(90 - ang)))
+        if out > 1:
+            b.append(double(x0 + 72, y0, out, ang, "zero"))
+        else:
+            b.append(f'<circle class="fill-zero" cx="{x0 + 72}" cy="{y0}" r="3"/>')
+        b.append(text(x0, 170, top, "t-phase small"))
+        b.append(text(x0, 194, bottom, "small"))
+    b.append(text(38, 26, "field in", "small"))
+    b.append(text(110, 26, "filter", "small"))
+    b.append(text(182, 26, "field out", "small"))
+    return svg(640, 210, "".join(b), "Three filters seen along the beam. The field swings up and down. A filter whose axis is vertical passes all of it, a filter whose axis is horizontal passes none, and a filter whose axis is at 45 degrees passes the part along its axis")
+
+
 def fig_unit_circle():
     b = []
     cx, cy, R = 220, 210, 160

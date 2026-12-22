@@ -132,11 +132,15 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="prose">
-      <p class="msg">Light carries an electric field that points across the beam. A polarizer passes only the part of that field that lies along its axis.</p>
+      <p class="msg">Light carries an electric field that points across the beam. A polarizer is a filter with a direction built into it, called its axis. It passes only the part of the field that lies along the axis.</p>
       <p>Light is a <dfn id="d-wave">wave</dfn>, a pattern that repeats in space and time while it travels. What waves in light is the <dfn id="d-field">electric field</dfn>. You can picture the electric field as an arrow at each point in space. Its direction and length tell you how strongly, and which way, a charged particle there would be pushed. In a light beam this arrow swings back and forth many trillions of times per second, always across the direction the beam travels.</p>
       <p>The direction along which the field swings is called the <dfn id="d-polarization">polarization</dfn>. Light whose field swings left and right is horizontally polarized. Light whose field swings up and down is vertically polarized. Any angle in between is possible.</p>
-      <p>A <dfn id="d-polarizer">polarizer</dfn> is a filter with a special direction, its <dfn id="d-axis">transmission axis</dfn>. Polarized sunglasses contain one. The filter lets through only the part of the field that lies along its axis and absorbs the rest. To say what "the part along the axis" means, we need vectors.</p>
+      <p>A <dfn id="d-polarizer">polarizer</dfn> is a filter with a special direction, its <dfn id="d-axis">transmission axis</dfn>, or axis for short. Polarized sunglasses contain one. The axis is fixed in the filter, so turning the filter turns the axis. The filter lets through only the part of the field that lies along its axis and absorbs the rest. Figure 4.2 shows three cases. To say exactly what "the part along the axis" means, we need vectors.</p>
     </div>
+    <figure class="fig">
+      {{FIG_AXIS}}
+      <figcaption><b>Figure 4.2 · A polarizer has an axis.</b> Each picture looks along the beam, and the field arrives swinging up and down. The purple arrow marks the filter's axis. Left, the axis lies along the field and all of it passes. Middle, the axis lies across the field and nothing passes. Right, the axis is at 45° to the field. The part along the axis, 0.71 of the field, passes, and that carries half the intensity.</figcaption>
+    </figure>
     <div class="refresh">
       <span class="lab">Refresher · vectors and components</span>
       <p>A <dfn id="d-vector">vector</dfn> is a quantity that has both a size and a direction, such as a velocity or a force. We draw it as an arrow. Its length is the size.</p>
@@ -151,7 +155,7 @@
     </div>
     <figure class="fig">
       {{FIG_MALUS}}
-      <figcaption><b>Figure 4.2 · What a polarizer keeps.</b> The incoming field E is horizontal. The polarizer axis makes an angle α with it. The dashed line drops straight from the tip of E onto the axis. The thick arrow along the axis, of length E cos α, is the part that gets through. Squaring gives the intensity, I<sub>0</sub> cos<sup>2</sup>α.</figcaption>
+      <figcaption><b>Figure 4.3 · What a polarizer keeps.</b> The incoming field E is horizontal. The polarizer axis makes an angle α with it. The dashed line drops straight from the tip of E onto the axis. The thick arrow along the axis, of length E cos α, is the part that gets through. Squaring gives the intensity, I<sub>0</sub> cos<sup>2</sup>α.</figcaption>
     </figure>
     <aside class="analogy"><div class="lab">An analogy</div><p><b>A rope through a picket fence.</b> Shake a rope that passes through a gap in a picket fence. Up-and-down waves slip through the vertical gap. Side-to-side waves hit the pickets and stop. A polarizer sorts light in a similar way, by the direction in which its electric field shakes.</p><p class="breaks"><b>Where it breaks.</b> The picture gets one real polarizer backwards. A grid of fine metal wires absorbs the light whose field shakes along the wires, since that field drives electrons along them, and it passes the light that shakes across them. And no fence explains what a single photon does. It passes whole or not at all, as section 4.4 shows.</p></aside>
     <div class="bench">
@@ -282,7 +286,7 @@
     </div>
     <figure class="fig">
       {{FIG_UNIT_CIRCLE}}
-      <figcaption><b>Figure 4.3 · A state as an arrow.</b> The state |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ is an arrow of length 1. Its horizontal component is the amplitude a = 0.6 and its vertical component is b = 0.8. Measuring gives 0 with probability 0.6<sup>2</sup> = 0.36 and 1 with probability 0.8<sup>2</sup> = 0.64.</figcaption>
+      <figcaption><b>Figure 4.4 · A state as an arrow.</b> The state |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ is an arrow of length 1. Its horizontal component is the amplitude a = 0.6 and its vertical component is b = 0.8. Measuring gives 0 with probability 0.6<sup>2</sup> = 0.36 and 1 with probability 0.8<sup>2</sup> = 0.64.</figcaption>
     </figure>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Prepare, measure, measure again</div>
@@ -350,7 +354,7 @@
     </div>
     <figure class="fig">
       {{FIG_THREE}}
-      <figcaption><b>Figure 4.4 · The three-polarizer surprise.</b> A horizontal photon meets two filters at 0° and 90°. Nothing reaches the detector. Now slide a third filter at 45° between them. One photon in four gets through. Adding a filter let more light pass.</figcaption>
+      <figcaption><b>Figure 4.5 · The three-polarizer surprise.</b> A horizontal photon meets two filters at 0° and 90°. Nothing reaches the detector. Now slide a third filter at 45° between them. One photon in four gets through. Adding a filter let more light pass.</figcaption>
     </figure>
     <div class="prose">
       <p>How can adding a filter let light through? Follow one photon. It leaves the first filter horizontal. At the 45° filter it passes with probability cos<sup>2</sup>45° = ½, and if it passes it is now polarized at 45°. It has completely forgotten that it used to be horizontal. At the last filter, 45° away from its new direction, it passes with probability ½ again. Altogether ½ × ½ = ¼. The middle measurement changed the state, and that is what let it through.</p>
@@ -409,7 +413,7 @@
     </div>
     <figure class="fig">
       {{FIG_PLUS_MINUS}}
-      <figcaption><b>Figure 4.5 · Same probabilities, different states.</b> Both arrows have the same horizontal component, 0.71, so a horizontal polarizer passes each half the time. Measured along the dashed 45° direction, |+⟩ lies on the axis and always passes. |−⟩ is perpendicular to it and never passes.</figcaption>
+      <figcaption><b>Figure 4.6 · Same probabilities, different states.</b> Both arrows have the same horizontal component, 0.71, so a horizontal polarizer passes each half the time. Measured along the dashed 45° direction, |+⟩ lies on the axis and always passes. |−⟩ is perpendicular to it and never passes.</figcaption>
     </figure>
     <div class="prose">
       <p>Plus and minus are only two choices. Light can also be circularly polarized, with the field arrow turning in a circle instead of swinging along a line. That happens when the vertical swing runs a quarter of a cycle behind the horizontal one. A quarter-cycle delay cannot be written with a plus or minus sign. It needs complex numbers.</p>
@@ -426,7 +430,7 @@
     </div>
     <figure class="fig">
       {{FIG_COMPLEX}}
-      <figcaption><b>Figure 4.6 · A complex number is an arrow.</b> z = 3 + 4i sits at the point (3, 4). Its magnitude is |z| = √(9 + 16) = 5, and its phase is the angle φ = 53.1°.</figcaption>
+      <figcaption><b>Figure 4.7 · A complex number is an arrow.</b> z = 3 + 4i sits at the point (3, 4). Its magnitude is |z| = √(9 + 16) = 5, and its phase is the angle φ = 53.1°.</figcaption>
     </figure>
     <div class="prose">
       <p>Now the full rule for a qubit. The amplitudes a and b may be complex numbers. The probabilities use their magnitudes.</p>
@@ -517,7 +521,7 @@
     </div>
     <figure class="fig">
       {{FIG_DOUBLING}}
-      <figcaption><b>Figure 4.7 · Angles double on the sphere.</b> Left, four polarization directions. Horizontal (H) and vertical (V) are 90° apart, and the two diagonals (D at 45°, A at 135°) lie between them. Right, the same four states on a vertical slice of the Bloch sphere. Every angle has doubled, so H and V are now opposite poles and D and A are opposite points on the equator.</figcaption>
+      <figcaption><b>Figure 4.8 · Angles double on the sphere.</b> Left, four polarization directions. Horizontal (H) and vertical (V) are 90° apart, and the two diagonals (D at 45°, A at 135°) lie between them. Right, the same four states on a vertical slice of the Bloch sphere. Every angle has doubled, so H and V are now opposite poles and D and A are opposite points on the equator.</figcaption>
     </figure>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Any qubit on the sphere</div>
