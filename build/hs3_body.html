@@ -1,0 +1,222 @@
+<header class="hero">
+  <div>
+    <div class="series"><b>Part 1 · A first look</b> · chapter 3 of 14</div>
+    <div class="kicker">The same arrow, used the other way round</div>
+    <h1>A qubit as a sensor</h1>
+    <p class="stand">A qubit's hidden direction turns at a rate set by the field around it. In the previous chapter that turning was a nuisance, since it scrambles the scores of a search. In this chapter it is the whole point. Start the arrow, let the world turn it, read how far it went, and you have measured the field. The same idea runs the atomic clocks behind GPS, and lets diamond sensors pick up the magnetic field of a beating heart.</p>
+    <div class="goals">
+      <h4>By the end of this chapter you can</h4>
+      <ol>
+        <li>Explain how a field turns a qubit's arrow like a clock hand.</li>
+        <li>Use the stopwatch experiment to turn a measured probability into a field.</li>
+        <li>Say how many repeats a given precision needs.</li>
+        <li>Explain why there is a best waiting time, and name sensors already in use.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What you need to know</h4>
+      <ol>
+        <li><b>The arrow and its hidden direction.</b> From chapter 1. Looking reads the height. Tipping sideways turns the hidden direction into height.</li>
+        <li><b>A magnet has a field.</b> A compass needle turns to line up with it. Stronger magnet, stronger field. We will use magnetic fields, but everything works the same for electric ones.</li>
+        <li><b>A pile of coin flips tells you the probability.</b> One flip does not. From section 1.2.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="herofig">
+    <div class="cvwrap">
+      <canvas id="heroDial" width="330" height="330" aria-label="A qubit arrow seen from above, turning at a rate set by a field"></canvas>
+      <div class="herohint" id="heroCap">seen from above, the arrow is a clock hand</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="s1" data-title="3.1 The clock">
+  <div class="shead">
+    <div class="snum">3.1</div>
+    <div>
+      <h2>A field turns the arrow, like a clock hand</h2>
+      <p class="sdek">A compass needle swings to point along a field and stops. A qubit's arrow does something different. It keeps turning around the field, and the stronger the field, the faster it turns.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Seen from above, a sideways arrow is a clock hand. The field sets how fast it goes round.</p>
+      <p>The dial below is the sphere seen from the top, so you are watching the hidden direction directly. Turn up the field and the hand speeds up. Double the field and it goes round twice as fast. Every qubit does this, and the rate for a given field is a fixed number for each kind of qubit. That number is what turns a qubit into a ruler for fields.</p>
+    </div>
+    <aside class="analogy"><div class="lab">An analogy</div><p><b>A spinning top.</b> Tilt a spinning top and gravity tries to pull it over. It does not fall. Its axis circles slowly around the vertical instead, a motion called precession. A qubit's arrow does the same in a magnetic field. The field tries to line the arrow up, and the arrow circles around the field direction instead.</p><p class="breaks"><b>Where it breaks.</b> A top precesses faster as its spin slows, and friction soon stops it. The rate at which a qubit's arrow turns is set only by the field and the kind of particle. What eventually spoils the turning is noise, the subject of chapter 14.</p></aside>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The clock hand</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap" style="flex:0 0 auto">
+            <canvas id="ckDial" width="260" height="260" aria-label="The arrow seen from above, turning at a rate set by the field"></canvas>
+            <div class="cvcap">the sphere from above</div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="ckB">Field strength <span class="v" id="ckBV"></span></label><input type="range" id="ckB" min="0" max="100" value="40" step="1"></div>
+            <div class="btnrow"><button class="btn" id="ckPlay">Pause</button><button class="btn ghost" id="ckReset">Back to start</button></div>
+            <div class="bigread" id="ckread"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>The number physicists use.</b> For an electron, the hand goes round about 28 billion times per second in a field of one tesla, which is a strong laboratory magnet. In the Earth's field, about fifty millionths of a tesla, it still goes round more than a million times a second. Qubits are very fast clocks.</div>
+    </div>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">Larmor precession. The Bloch vector rotates about the field axis at ω = γB, with γ/2π ≈ 28 GHz/T for a free electron and about 42.6 MHz/T for a proton. The dial is the equatorial plane of the Bloch sphere, so its angle is the phase φ from chapter 1. Precession, not alignment, is the point students most often miss, since a compass needle is the only field-following object they have handled.</div></details>
+    <div class="quiz" data-q="q1"></div>
+  </div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" data-title="3.2 Stopwatch">
+  <div class="shead">
+    <div class="snum">3.2</div>
+    <div>
+      <h2>Start the clock, wait, read it</h2>
+      <p class="sdek">You cannot see the hand turn. You can only look, and looking reads height. So tip the hand back up before you look, and the height tells you how far it turned.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Tip sideways, wait, tip back, look. The probability of reading 0 goes up and down as the wait gets longer, and the field sets how fast.</p>
+      <div class="eq">angle turned = rate × field × wait<br>probability of 0<br>&nbsp;&nbsp;= (1 + cos(angle turned)) / 2<span class="eqn">(3.1)</span></div>
+      <p>This four-step recipe is the same fork-in-the-road from chapter 2, with the delay set by the world instead of by you. Slide the wait time. The probability swings between 100 percent and 0 percent, one full swing for every full turn of the hand. Now change the field. The swings get faster or slower. If you know the wait and count the swings, you know the field.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The stopwatch experiment</div>
+      <div class="bbody">
+        <div class="circ" id="rmCirc" style="margin-bottom:14px"></div>
+        <div class="row" style="align-items:center">
+          <div class="cvwrap" style="flex:0 0 auto">
+            <canvas id="rmDial" width="230" height="230" aria-label="The clock hand at the end of the wait"></canvas>
+            <div class="cvcap">the hand at the end of the wait</div>
+          </div>
+          <div class="cvwrap grow" style="flex:1 1 320px">
+            <canvas id="rmChart" width="420" height="220" aria-label="Probability of reading 0 versus the wait time"></canvas>
+          </div>
+        </div>
+        <div class="ctrls" style="margin-top:14px">
+          <div class="ctrl"><label for="rmB">Field strength <span class="v" id="rmBV"></span></label><input type="range" id="rmB" min="10" max="100" value="40" step="1"></div>
+          <div class="ctrl"><label for="rmT">Wait time <span class="v" id="rmTV"></span></label><input type="range" id="rmT" min="0" max="100" value="30" step="1"></div>
+        </div>
+        <div class="row" style="margin-top:14px;align-items:center;gap:14px">
+          <button class="btn big" id="rmLook">Run it once and look</button><div class="outcome" id="rmOut">·</div>
+          <div class="bigread grow" id="rmread" style="flex:1 1 260px"></div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Why this is a sensor.</b> The probability depends on the field through the angle turned. If you can measure the probability, you can work backwards to the field. And measuring a probability is what the next section is about.</div>
+    </div>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">This is the Ramsey sequence, a π/2 pulse, free evolution for τ, a second π/2 pulse, and a measurement. P(0) = cos²(γBτ/2) = (1 + cos γBτ)/2. It is the H · R<sub>z</sub>(φ) · H circuit of chapter 2, with a phase of size γBτ set by the environment. Its sign depends on conventions and does not change P. The cesium fountain clocks that define the second run exactly this sequence and adjust their oscillator until the fringe sits at its steepest point. Field units on the bench are relative. The footer of section 3.1 gives the real scale.</div></details>
+    <aside class="history"><div class="yr">1967</div><div><div class="lab">From the history of physics</div><p>Since 1967 the second has been defined by atoms. One second is the time of 9,192,631,770 turns of the hidden direction of a cesium-133 atom, and clocks count those turns with the start, wait, read sequence of this section. Norman Ramsey invented the sequence in 1949 and shared the 1989 Nobel Prize in Physics for it.</p></div></aside>
+    <div class="quiz" data-q="q2"></div>
+  </div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" data-title="3.3 Counting">
+  <div class="shead">
+    <div class="snum">3.3</div>
+    <div>
+      <h2>Beating randomness by counting</h2>
+      <p class="sdek">One look gives a 0 or a 1, which says almost nothing about the probability. A thousand looks pin the probability down to a few percent, and that pins down the field.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A hundred times more looks makes the answer ten times better. The error shrinks with the square root of the count.</p>
+      <p>We have hidden a field strength in the figure below. Choose how many times to run the stopwatch experiment. The figure counts the zeros, works out the probability, and turns that into a field estimate with an error bar. Watch the error bar shrink as you add looks, and notice that it shrinks slowly. Ten times the looks buys only about three times the precision.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Estimate a hidden field</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="grow stack" style="flex:1 1 260px">
+            <h4>Number of looks</h4>
+            <div class="btnrow" id="esN"></div>
+            <div class="btnrow"><button class="btn big" id="esRun">Run and count</button><button class="btn ghost" id="esNew">New hidden field</button></div>
+            <div class="bigread" id="esread"></div>
+          </div>
+          <div class="cvwrap grow" style="flex:1 1 340px">
+            <canvas id="esChart" width="420" height="230" aria-label="Estimated field with error bars for each run, against the hidden true value"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>The square-root rule.</b> With N looks the probability is known to about 1/(2√N). For N = 100 that is 5 percent. For N = 10,000 it is half a percent. Real quantum sensors run the experiment millions of times a second, which is how they reach such precision.</div>
+    </div>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">Binomial statistics. The standard error of an estimated probability is √(p(1−p)/N), at most 1/(2√N). Propagated through the fringe at its steepest point, the phase uncertainty is 1/√N radians, which is the standard quantum limit. The bench biases the hidden field so the operating point sits on a steep part of the fringe. A real sensor does this deliberately. Entangled sensors can beat 1/√N, but that is beyond this chapter.</div></details>
+    <div class="quiz" data-q="q3"></div>
+  </div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" data-title="3.4 Forgetting">
+  <div class="shead">
+    <div class="snum">3.4</div>
+    <div>
+      <h2>The hand forgets</h2>
+      <p class="sdek">A longer wait means a bigger angle and a more sensitive measurement. But stray fields from everything nearby jiggle the hand, and after a while its direction is scrambled.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Wait longer for more sensitivity, but not too long, since the swings fade away. There is a best waiting time.</p>
+      <p>Every atom near the qubit makes its own tiny field, and they all wobble. The hand picks up a little random extra turn each moment. Average over many runs and the swings in the probability get shallower and shallower. Physicists call the time it takes for them to fade the coherence time. Turn up the noise and watch the swings die.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Noise kills the swings</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap grow" style="flex:1 1 360px">
+            <canvas id="dcChart" width="460" height="230" aria-label="Probability of reading 0 versus wait time, with swings that fade as noise increases"></canvas>
+          </div>
+          <div class="grow stack" style="flex:1 1 240px">
+            <div class="ctrl"><label for="dcNz">Noise from the surroundings <span class="v" id="dcNzV"></span></label><input type="range" id="dcNz" min="0" max="100" value="35" step="1"></div>
+            <div class="bigread" id="dcread"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>The materials problem.</b> Making the hand remember longer is a question of what surrounds the qubit. Fewer nearby atoms with their own little magnets, purer crystals, and colder temperatures all help. A large part of quantum research is exactly this, chemistry and materials science in the service of a longer memory.</div>
+    </div>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">Dephasing. Without an echo the decay time of the fringes is called T<sub>2</sub>*. If the fringe contrast decays as e<sup>−τ/T₂*</sup>, the best interrogation time for sensitivity is τ = T<sub>2</sub>*/2, and the same holds for a Gaussian decay e<sup>−(τ/T₂*)²</sup>. Chapter 14, <em>Why a Qubit Forgets</em>, develops this fully, including why fast-moving surroundings are less harmful than slow ones and how a spin echo undoes slow noise.</div></details>
+    <div class="quiz" data-q="q4"></div>
+  </div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" data-title="3.5 In use">
+  <div class="shead">
+    <div class="snum">3.5</div>
+    <div>
+      <h2>Where this is already in use</h2>
+      <p class="sdek">Quantum sensors are not a future technology. Some of them have been running for decades, and one of them is in orbit above you right now.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="uses">
+      <div class="use"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="15" width="10" height="10" rx="1.5"/><rect x="2" y="16" width="11" height="8"/><rect x="27" y="16" width="11" height="8"/><path d="M20,25 V31 M15,34 Q20,29 25,34"/></svg><span class="n">Atomic clocks</span><b>GPS</b><small>Every GPS satellite carries atomic clocks. Their atoms are qubits whose clock hand turns billions of times a second, and the clock counts those turns. Your phone's location comes from comparing those clocks. An error of a millionth of a second would put you 300 meters off.</small></div>
+      <div class="use"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="18" r="13"/><circle cx="20" cy="18" r="6"/><path d="M4,34 H36 M14,24 V34 M26,24 V34"/></svg><span class="n">MRI</span><b>Medical imaging</b><small>The hydrogen nuclei in your body are qubits. An MRI scanner tips them sideways, lets them turn in a strong field, and listens to the signal as they lose their direction. Different tissues forget at different rates, and that is the contrast in the picture.</small></div>
+      <div class="use"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8,14 L14,7 H26 L32,14 L20,34 Z"/><path d="M8,14 H32 M14,7 L20,14 L26,7 M20,14 V34"/></svg><span class="n">Diamond</span><b>Magnetometers</b><small>Electrons trapped at defects in diamond are qubits that work at room temperature. Sensors that use large numbers of them together have picked up the magnetic field of a firing nerve and of a beating heart.</small></div>
+      <div class="use"><svg class="ic" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="20" r="15"/><path d="M20,8 L24,20 L20,32 L16,20 Z"/><path d="M20,8 L24,20 L16,20 Z" fill="currentColor"/></svg><span class="n">Navigation</span><b>Where GPS cannot reach</b><small>Submarines, and aircraft when GPS is jammed, are starting to navigate by measuring tiny changes in gravity and in the Earth's magnetic field with atom-based sensors.</small></div>
+    </div>
+    <div class="hook">
+      <div class="hk">Why this matters</div>
+      <p><b>The same fragility that makes quantum computers hard to build makes quantum sensors easy to make sensitive.</b> A qubit forgets its direction since it feels every field around it. A sensor is a qubit whose forgetting you have learned to read. Which is why the people who build better qubits for computing and the people who build better sensors are often the same people, working on the same materials.</p>
+    </div>
+    <div class="home">
+      <div class="hh"><b>Try this at home</b> &nbsp;a field turns a needle, and a phone can measure it</div>
+      <div class="hb">
+        <div><h5>You need</h5><ul><li>A compass, or a compass app</li><li>A fridge magnet</li><li>A phone with a magnetometer app. Most phones have one, under names like "magnetometer" or "tesla meter".</li><li>A ruler</li></ul></div>
+        <div>
+          <h5>Steps</h5>
+          <ol><li>Open the magnetometer app. Away from anything magnetic it reads the Earth's field, roughly 25 to 65 microtesla depending on where you live.</li><li>Bring the fridge magnet toward the phone from 30 cm away, 2 cm at a time, and write down the reading at each distance.</li><li>Plot reading against distance. The field of a small magnet falls off very fast, roughly as one over the distance cubed. Halving the distance gives about eight times the field.</li><li>Now hold the compass near the magnet. The needle swings and stops. A qubit's arrow would not stop. It would keep turning, faster the closer you got.</li></ol>
+        </div>
+        <div class="why"><b>Why this one.</b> The phone's magnetometer is a real field sensor, and the one-over-distance-cubed rule is why a qubit only feels its nearest neighbors, which is the whole story of section 3.4.</div>
+      </div>
+    </div>
+    <div class="verdict" id="quizTally" style="margin-top:22px"></div>
+    <div class="prose" style="margin-top:22px">
+      <p>That is the end of part 1. A bit is a switch. A qubit is an arrow with a hidden direction. Turn the direction on purpose and you can make wrong answers cancel, which is computing. Let the world turn it and read how far it went, which is sensing.</p>
+    </div>
+    <aside class="nextup"><div class="lab">Coming up in chapter 4 · part 2 begins</div><p class="q">How do you write a qubit down with numbers?</p><p>In the next chapter, <em>The Qubit and Measurement</em>, we start part 2 and describe the same arrow with numbers, using single particles of light as our qubits.</p><a class="go" href="FY1_The_Qubit_and_Measurement.html">Read chapter 4</a></aside>
+  </div></div>
+</section>

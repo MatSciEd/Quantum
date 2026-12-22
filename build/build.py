@@ -1,7 +1,7 @@
-"""Assemble the first-year pages from a body template, the SVG figures, a page script and a glossary.
+"""Assemble all fourteen chapters from a body file, the SVG figures, a chapter script and a glossary.
 Usage: python3 build.py [repo|artifact] [map-json]
-  repo      writes site/FY*.html with plain relative links (for GitHub Pages)
-  artifact  writes art/FY*.html whose menu links point at the live site, or at the URLs in map-json
+  repo      writes the chapters with plain relative links (into ../docs in the repo, site/ in a scratch folder)
+  artifact  writes art/*.html whose menu links point at the live site, or at the URLs in map-json
 """
 import json, re, sys, html
 import figs, figs_qf
@@ -168,6 +168,48 @@ GLOSS = {
 }
 
 PAGES = {
+ "hs1": dict(
+   file="HS1_From_a_Bit_to_a_Qubit.html", title="From a Bit to a Qubit",
+   desc="Chapter 1 of 14, part 1: switches, coins, the qubit as an arrow with a height rule, why looking changes it, turning it, and the hidden direction.",
+   body="hs1_body.html", js="hs1.js", core=False, extra="<link rel=\"stylesheet\" href=\"assets/quantum-highschool.css\">\n",
+   note="All figures are computed live in the browser.",
+   search="An interactive chapter of MatSciEd Quantum, From a Bit to a Qubit.",
+   figs={},),
+ "hs2": dict(
+   file="HS2_Finding_an_Answer_with_Waves.html", title="Finding an Answer with Waves",
+   desc="Chapter 2 of 14, part 1: waves add and cancel, the hidden direction is a phase, two roads to one detector, scores for every pattern, and the four-box search in one try.",
+   body="hs2_body.html", js="hs2.js", core=False, extra="<link rel=\"stylesheet\" href=\"assets/quantum-highschool.css\">\n",
+   note="All figures are computed live in the browser. The four-box search reaches 100% for every choice of prize box, checked against a direct calculation.",
+   search="An interactive chapter of MatSciEd Quantum, Finding an Answer with Waves.",
+   figs={},),
+ "hs3": dict(
+   file="HS3_A_Qubit_as_a_Sensor.html", title="A Qubit as a Sensor",
+   desc="Chapter 3 of 14, part 1: a field turns the arrow like a clock hand, the stopwatch experiment, beating randomness by counting, why the hand forgets, and where quantum sensors are already in use.",
+   body="hs3_body.html", js="hs3.js", core=False, extra="<link rel=\"stylesheet\" href=\"assets/quantum-highschool.css\">\n",
+   note="All figures are computed live in the browser.",
+   search="An interactive chapter of MatSciEd Quantum, A Qubit as a Sensor.",
+   figs={},),
+ "howmany": dict(
+   file="How_Many_Bits_Fit_in_a_Qubit.html", title="How Many Bits Fit in a Qubit?",
+   desc="Chapter 6 of 14, part 2: starts from binary, walks a dial from two positions to a continuum, and answers how much information one qubit really holds.",
+   body="howmany_body.html", js="howmany.js", core=False, extra="",
+   note="All figures are computed live in the browser. The 2/k guessing limit, the one-bit ceiling, the Helstrom formula, and the superdense coding table were each verified against a direct calculation.",
+   search="An interactive chapter of MatSciEd Quantum, How Many Bits Fit in a Qubit?.",
+   figs={},),
+ "bits": dict(
+   file="Bits_Qubits_and_Phase.html", title="Bits, Qubits, and Phase",
+   desc="Chapter 13 of 14, part 4: builds quantum computing and quantum sensing from phasors, polarization, and truth tables, in the language of engineering.",
+   body="bits_body.html", js="bits.js", core=False, extra="",
+   note="All figures are computed live in the browser. Every numerical claim here was verified against a direct linear algebra calculation.",
+   search="An interactive chapter of MatSciEd Quantum, Bits, Qubits, and Phase.",
+   figs={},),
+ "forgets": dict(
+   file="Why_a_Qubit_Forgets.html", title="Why a Qubit Forgets",
+   desc="Chapter 14 of 14, part 4, decoherence. How fluctuating fields from nearby charges and magnetic dipoles blur a qubit's phase, why fast noise is gentler than slow noise, and what echoes and sweet spots can do about it.",
+   body="forgets_body.html", js="forgets.js", core=False, extra="@forgets_head.html",
+   note="All figures are computed live in the browser. The telegraph, Gaussian, and echo decay formulas were each checked against direct Monte Carlo simulation before use.",
+   search="An interactive chapter of MatSciEd Quantum, Why a Qubit Forgets.",
+   figs={},),
  "fy1": dict(
    file="FY1_The_Qubit_and_Measurement.html", title="The Qubit and Measurement",
    desc="Chapter 4 of 14, part 2: bits, probability, polarized light, single photons, the qubit as a state vector, measurement and collapse, complex amplitudes and phase, and the Bloch sphere. Worked examples and check-up questions throughout.",
@@ -222,21 +264,22 @@ PAGES = {
    figs={"FIG_COULOMB": figs_qf.fig_coulomb, "FIG_H_LEVELS": figs_qf.fig_h_levels, "FIG_SHELL": figs_qf.fig_shell},)
 }
 
-NUM = {"fy1": 4, "fy2": 5, "qf1": 7, "qf2": 8, "qf3": 9, "qf4": 10, "qf5": 11, "qf6": 12}
-PART = {4: "part 2, The qubit in detail", 5: "part 2, The qubit in detail"}
-PART.update({n: "part 3, Quantum foundations" for n in range(7, 13)})
-SERIES = {4: "Part 2 · The qubit in detail", 5: "Part 2 · The qubit in detail"}
-SERIES.update({n: "Part 3 · Quantum foundations" for n in range(7, 13)})
+NUM = {"hs1": 1, "hs2": 2, "hs3": 3, "fy1": 4, "fy2": 5, "howmany": 6, "qf1": 7, "qf2": 8, "qf3": 9, "qf4": 10,
+       "qf5": 11, "qf6": 12, "bits": 13, "forgets": 14}
+PARTNAME = {1: "A first look", 2: "The qubit in detail", 3: "Quantum foundations", 4: "Quantum technology"}
+PARTOF = {n: (1 if n <= 3 else 2 if n <= 6 else 3 if n <= 12 else 4) for n in range(1, 15)}
+PART = {n: f"part {PARTOF[n]}, {PARTNAME[PARTOF[n]]}" for n in range(1, 15)}
+SERIES = {n: f"Part {PARTOF[n]} · {PARTNAME[PARTOF[n]]}" for n in range(1, 15)}
 
 def strip_tags(s):
     return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
 
-def glossary(body):
+def glossary(body, cnum):
     # each dfn: id, text, the section it sits in
     out = []
     for sec in re.finditer(r'<section id="(s\d+)"[^>]*>(.*?)</section>', body, re.S):
         sid, inner = sec.group(1), sec.group(2)
-        num = sid[1:].zfill(2)
+        num = f"{cnum}.{int(sid[1:])}"
         for m in re.finditer(r'<dfn id="([^"]+)">(.*?)</dfn>', inner, re.S):
             did, word = m.group(1), strip_tags(m.group(2))
             if did not in GLOSS:
@@ -266,7 +309,7 @@ HEAD = """<!doctype html>
 <link rel="stylesheet" href="assets/quantum.css">
 <link rel="stylesheet" href="assets/quantum-student.css">
 <link rel="stylesheet" href="assets/quantum-firstyear.css">
-<div class="ufbar">
+{extra}<div class="ufbar">
   <div class="ufbar-in">
     <a class="college" href="https://www.eng.ufl.edu/">
       <img class="logo-light" src="assets/hwcoe-logo.png" width="298" height="72" alt="UF Herbert Wertheim College of Engineering, University of Florida">
@@ -297,7 +340,7 @@ FOOT = """
 
 <footer>
   {foot}<br>
-  The interactive figures are computed live in the browser.
+  {note}
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026, <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>.</p>
     <nav aria-label="Affiliations and source">
@@ -310,8 +353,7 @@ FOOT = """
 </footer>
 </div>
 {navtag}
-<script src="assets/quantum-core.js"></script>
-<script>
+{core}<script>
 {js}
 </script>
 
@@ -326,7 +368,8 @@ def build(pid):
         if "{{" + k + "}}" not in body:
             raise SystemExit("missing placeholder " + k)
         body = body.replace("{{" + k + "}}", f())
-    body = body.replace("{{GLOSSARY}}", glossary(body))
+    if "{{GLOSSARY}}" in body:
+        body = body.replace("{{GLOSSARY}}", glossary(body, NUM[pid]))
     left = re.findall(r"\{\{[A-Z_]+\}\}", body)
     if left:
         raise SystemExit("unfilled " + str(left))
@@ -345,15 +388,47 @@ def build(pid):
         navtag = (f'<script src="assets/quantum-nav.js" data-page="{pid}" data-base="https://matscied.github.io/Quantum/" '
                   f'data-target="_blank" data-map="{m}"></script>')
     num = NUM[pid]
-    head = HEAD.format(desc=P["desc"], title=P["title"], num=num)
+    extra = P.get("extra", "")
+    if extra.startswith("@"):
+        extra = open(os.path.join(HERE, extra[1:])).read()
+    head = HEAD.format(desc=P["desc"], title=P["title"], num=num, extra=extra)
     if MODE != "repo":
         head = head.replace(f'<title>{P["title"]}</title>', f'<title>{P["title"]}</title>\n<meta name="claude:search" content="{P["search"]}">')
     foot = f"MatSciEd Quantum · chapter {num} of 14 · {PART[num]}."
     body = re.sub(r'<div class="series">.*?</div>', f'<div class="series"><b>{SERIES[num]}</b> · chapter {num} of 14</div>', body, count=1)
-    page = (head + body + FOOT.format(foot=foot, navtag=navtag, js=open(os.path.join(HERE, P["js"])).read()))
+    core = '<script src="assets/quantum-core.js"></script>\n' if P.get("core", True) else ""
+    note = P.get("note", "The interactive figures are computed live in the browser.")
+    page = (head + body + FOOT.format(foot=foot, note=note, navtag=navtag, core=core, js=open(os.path.join(HERE, P["js"])).read()))
     os.makedirs(OUT, exist_ok=True)
     open(os.path.join(OUT, P["file"]), "w").write(page)
     print("wrote", os.path.relpath(os.path.join(OUT, P["file"])), len(page))
 
+def check_refs():
+    """Every "section N.K", "Example N.m", "Figure N.m" and "Eq. (N.m)" must name a real label,
+    and no reference in the old chapter-relative form may remain."""
+    labels = {"section": set(), "Example": set(), "Figure": set(), "Eq.": set()}
+    texts = {}
+    for pid, P in PAGES.items():
+        n = NUM[pid]
+        b = open(os.path.join(HERE, P["body"])).read()
+        j = open(os.path.join(HERE, P["js"])).read()
+        texts[pid] = b + "\n" + j
+        labels["section"] |= {f"{n}.{k}" for k in re.findall(rf'<div class="snum">{n}\.(\d+)</div>', b)}
+        labels["Example"] |= set(re.findall(r'<b>Example (\d+\.\d+)</b>', b))
+        labels["Figure"] |= set(re.findall(r'<figcaption><b>Figure (\d+\.\d+) ·', b))
+        labels["Eq."] |= set(re.findall(r'<span class="eqn">\((\d+\.\d+)\)</span>', b))
+    bad = []
+    for pid, t in texts.items():
+        t = re.sub(r"<[^>]+>", " ", t)
+        for kind, pat in [("section", r"\b[Ss]ections? (\d+\.\d+)"), ("Example", r"\bExamples? (\d+\.\d+)"),
+                          ("Figure", r"\bFigures? (\d+\.\d+)"), ("Eq.", r"\bEqs?\. \((\d+\.\d+)\)")]:
+            bad += [f"{pid}: {kind} {x}" for x in re.findall(pat, t) if x not in labels[kind]]
+        for pat in [r"\b[Ss]ection 0\d\b", r"\b[Ww]orked example \d", r"\b[Cc]hapter \d+, section"]:
+            bad += [f"{pid}: old form '{x}'" for x in re.findall(pat, t)]
+    if bad:
+        raise SystemExit("broken references:\n  " + "\n  ".join(bad))
+    print("references ok:", {k: len(v) for k, v in labels.items()})
+
+check_refs()
 for pid in PAGES:
     build(pid)

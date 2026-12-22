@@ -70,9 +70,9 @@
 </header>
 
 <!-- ============ 1 ============ -->
-<section id="s1" data-title="01 Bits">
+<section id="s1" data-title="4.1 Bits">
   <div class="shead">
-    <div class="snum">01</div>
+    <div class="snum">4.1</div>
     <div>
       <h2>A bit has two states</h2>
       <p class="sdek">Start with the ordinary computer. Everything it stores is made of bits, and a bit is about the simplest thing there is.</p>
@@ -83,15 +83,15 @@
       <p class="msg">A bit is anything that can be in exactly one of two clearly different states, written 0 and 1.</p>
       <p>The word <dfn id="d-state">state</dfn> means the condition a system is in at a given moment. A light switch has two states, off and on. A <dfn id="d-bit">bit</dfn>, short for binary digit, is any system with exactly two states that we can tell apart reliably. We label them 0 and 1. Inside a computer a bit might be a small voltage that is either low or high, or a tiny patch of a hard drive magnetized one way or the other.</p>
       <p>A row of bits is called a <dfn id="d-register">register</dfn>. With more bits there are more possible <em>patterns</em>, and the count grows fast. Each new bit can be 0 or 1 for every pattern you already had, so adding one bit doubles the number of patterns.</p>
-      <div class="eq">n bits give 2 × 2 × … × 2 = 2<sup>n</sup></div>
+      <div class="eq">n bits give 2 × 2 × … × 2 = 2<sup>n</sup><span class="eqn">(4.1)</span></div>
       <p>Two facts about bits will matter later, since qubits break both of them. First, a register is always in exactly one pattern at a time. Second, you can read a bit as often as you like, and reading it never changes it.</p>
     </div>
     <figure class="fig">
       <svg viewBox="0 0 660 268" role="img" aria-label="A tree that doubles at each bit: 2 paths, then 4, then 8 patterns from 000 to 111"><text class="small" x="34.0" y="108.0" text-anchor="middle" dominant-baseline="middle">start</text><circle class="fill-ink" cx="40" cy="130.0" r="5"/><line class="zero" x1="40.0" y1="130.0" x2="190.0" y2="70.0" stroke-width="2"/><text class="t-zero small" x="111.0" y="89.0" text-anchor="middle" dominant-baseline="middle">0</text><circle class="fill-ink" cx="190" cy="70.0" r="4"/><line class="one" x1="40.0" y1="130.0" x2="190.0" y2="190.0" stroke-width="2"/><text class="t-one small" x="119.0" y="173.0" text-anchor="middle" dominant-baseline="middle">1</text><circle class="fill-ink" cx="190" cy="190.0" r="4"/><line class="zero" x1="190.0" y1="70.0" x2="340.0" y2="40.0" stroke-width="2"/><text class="t-zero small" x="261.0" y="44.0" text-anchor="middle" dominant-baseline="middle">0</text><circle class="fill-ink" cx="340" cy="40.0" r="4"/><line class="one" x1="190.0" y1="70.0" x2="340.0" y2="100.0" stroke-width="2"/><text class="t-one small" x="269.0" y="98.0" text-anchor="middle" dominant-baseline="middle">1</text><circle class="fill-ink" cx="340" cy="100.0" r="4"/><line class="zero" x1="190.0" y1="190.0" x2="340.0" y2="160.0" stroke-width="2"/><text class="t-zero small" x="261.0" y="164.0" text-anchor="middle" dominant-baseline="middle">0</text><circle class="fill-ink" cx="340" cy="160.0" r="4"/><line class="one" x1="190.0" y1="190.0" x2="340.0" y2="220.0" stroke-width="2"/><text class="t-one small" x="269.0" y="218.0" text-anchor="middle" dominant-baseline="middle">1</text><circle class="fill-ink" cx="340" cy="220.0" r="4"/><line class="zero" x1="340.0" y1="40.0" x2="490.0" y2="25.0" stroke-width="2"/><text class="t-zero small" x="411.0" y="21.5" text-anchor="middle" dominant-baseline="middle">0</text><circle class="fill-ink" cx="490" cy="25" r="4"/><text x="506.0" y="25.0" text-anchor="start" dominant-baseline="middle">000</text><line class="one" x1="340.0" y1="40.0" x2="490.0" y2="55.0" stroke-width="2"/><text class="t-one small" x="419.0" y="60.5" text-anchor="middle" dominant-baseline="middle">1</text><circle class="fill-ink" cx="490" cy="55" r="4"/><text x="506.0" y="55.0" text-anchor="start" dominant-baseline="middle">001</text><line class="zero" x1="340.0" y1="100.0" x2="490.0" y2="85.0" stroke-width="2"/><text class="t-zero small" x="411.0" y="81.5" text-anchor="middle" dominant-baseline="middle">0</text><circle class="fill-ink" cx="490" cy="85" r="4"/><text x="506.0" y="85.0" text-anchor="start" dominant-baseline="middle">010</text><line class="one" x1="340.0" y1="100.0" x2="490.0" y2="115.0" stroke-width="2"/><text class="t-one small" x="419.0" y="120.5" text-anchor="middle" dominant-baseline="middle">1</text><circle class="fill-ink" cx="490" cy="115" r="4"/><text x="506.0" y="115.0" text-anchor="start" dominant-baseline="middle">011</text><line class="zero" x1="340.0" y1="160.0" x2="490.0" y2="145.0" stroke-width="2"/><text class="t-zero small" x="411.0" y="141.5" text-anchor="middle" dominant-baseline="middle">0</text><circle class="fill-ink" cx="490" cy="145" r="4"/><text x="506.0" y="145.0" text-anchor="start" dominant-baseline="middle">100</text><line class="one" x1="340.0" y1="160.0" x2="490.0" y2="175.0" stroke-width="2"/><text class="t-one small" x="419.0" y="180.5" text-anchor="middle" dominant-baseline="middle">1</text><circle class="fill-ink" cx="490" cy="175" r="4"/><text x="506.0" y="175.0" text-anchor="start" dominant-baseline="middle">101</text><line class="zero" x1="340.0" y1="220.0" x2="490.0" y2="205.0" stroke-width="2"/><text class="t-zero small" x="411.0" y="201.5" text-anchor="middle" dominant-baseline="middle">0</text><circle class="fill-ink" cx="490" cy="205" r="4"/><text x="506.0" y="205.0" text-anchor="start" dominant-baseline="middle">110</text><line class="one" x1="340.0" y1="220.0" x2="490.0" y2="235.0" stroke-width="2"/><text class="t-one small" x="419.0" y="240.5" text-anchor="middle" dominant-baseline="middle">1</text><circle class="fill-ink" cx="490" cy="235" r="4"/><text x="506.0" y="235.0" text-anchor="start" dominant-baseline="middle">111</text><text class="small" x="190.0" y="254.0" text-anchor="middle" dominant-baseline="middle">first bit</text><text class="small" x="340.0" y="254.0" text-anchor="middle" dominant-baseline="middle">second bit</text><text class="small" x="490.0" y="254.0" text-anchor="middle" dominant-baseline="middle">third bit</text><text class="t-zero" x="600.0" y="130.0" text-anchor="middle" dominant-baseline="middle">8 patterns</text></svg>
-      <figcaption><b>Figure 1.1 · Each bit doubles the count.</b> Read from left to right. The first bit splits the possibilities into two branches, the second bit splits each branch again, and the third bit once more. The three bits give 2 × 2 × 2 = 8 patterns, listed on the right.</figcaption>
+      <figcaption><b>Figure 4.1 · Each bit doubles the count.</b> Read from left to right. The first bit splits the possibilities into two branches, the second bit splits each branch again, and the third bit once more. The three bits give 2 × 2 × 2 = 8 patterns, listed on the right.</figcaption>
     </figure>
     <div class="worked">
-      <div class="wh"><b>Worked example 1.1</b> Counting patterns</div>
+      <div class="wh"><b>Example 4.1</b> Counting patterns</div>
       <div class="wq"><p>How many different patterns can a register of 3 bits hold? List them.</p></div>
       <ol class="steps">
         <li>The first bit has <b>2</b> choices, 0 or 1.</li>
@@ -107,9 +107,9 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="s2" data-title="02 Probability">
+<section id="s2" data-title="4.2 Probability">
   <div class="shead">
-    <div class="snum">02</div>
+    <div class="snum">4.2</div>
     <div>
       <h2>Probability, the language of measurement</h2>
       <p class="sdek">Quantum physics predicts the probability of each result, not the result itself. So we need a clear idea of what a probability means before we meet the qubit.</p>
@@ -146,7 +146,7 @@
       <div class="bfoot"><b>What to look for.</b> After a few flips the fraction of heads jumps around. After a thousand it sits close to the dashed line at p. The shaded band shows the typical spread of the fraction, which narrows as the number of flips grows.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 2.1</b> Expected count and spread</div>
+      <div class="wh"><b>Example 4.2</b> Expected count and spread</div>
       <div class="wq"><p>A coin lands heads with probability p = 0.7. You flip it N = 200 times. How many heads do you expect? Would 135 heads be surprising?</p></div>
       <ol class="steps">
         <li>Expected count: N × p = 200 × 0.7 = <b>140</b> heads. Tails are expected 200 × 0.3 = 60 times.</li>
@@ -162,9 +162,9 @@
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="s3" data-title="03 Light">
+<section id="s3" data-title="4.3 Light">
   <div class="shead">
-    <div class="snum">03</div>
+    <div class="snum">4.3</div>
     <div>
       <h2>Polarized light and the polarizer</h2>
       <p class="sdek">Our running example is light. Before we look at single particles of light, we need two ideas about ordinary light, polarization and the polarizing filter.</p>
@@ -186,14 +186,14 @@
     </div>
     <div class="prose">
       <p>A polarizer at angle α to the field keeps the component E cos α. How bright is that? Brightness is measured by <dfn id="d-intensity">intensity</dfn>, the energy the light delivers per second per unit area. For any wave, intensity is proportional to the <em>square</em> of the wave's <dfn id="d-amplitude-wave">amplitude</dfn>, its largest swing. You have met this before. The energy stored in a stretched spring is ½kA<sup>2</sup>, proportional to the square of the stretch A. So if the field is multiplied by cos α, the intensity is multiplied by cos<sup>2</sup>α.</p>
-      <div class="eq">I = I<sub>0</sub> cos<sup>2</sup>α</div>
+      <div class="eq">I = I<sub>0</sub> cos<sup>2</sup>α<span class="eqn">(4.2)</span></div>
       <p>Here I<sub>0</sub> is the intensity arriving and I is the intensity that gets through. This is Malus's law, found by experiment in 1809. Its cos<sup>2</sup> is the most important function in this chapter.</p>
     </div>
     <figure class="fig">
       <svg viewBox="0 0 600 268" role="img" aria-label="The incoming field E, the polarizer axis at angle alpha, and the part of the field along the axis, E cos alpha"><line class="grid" x1="80.0" y1="236.0" x2="550.0" y2="236.0" stroke-width="1.5"/><line class="phase" x1="77.2" y1="258.9" x2="437.7" y2="6.6" stroke-width="2" stroke-dasharray="8 6"/><text class="t-phase" x="444.2" y="-12.0" text-anchor="end" dominant-baseline="middle">polarizer axis</text><line class="ink" x1="110.0" y1="236.0" x2="403.0" y2="236.0" stroke-width="3"/><path class="fill-ink" d="M410.0,236.0 L399.9,240.3 L399.9,231.7 Z"/><text x="260.0" y="260.0" text-anchor="middle" dominant-baseline="middle">E  (incoming field)</text><line class="rule" x1="410.0" y1="236.0" x2="311.3" y2="95.0" stroke-width="1.5" stroke-dasharray="4 4"/><path class="rule" stroke-width="1.3" d="M301.5,101.9 L308.4,111.8 L318.2,104.9"/><line class="zero" x1="110.0" y1="236.0" x2="305.6" y2="99.1" stroke-width="4"/><path class="fill-zero" d="M311.3,95.0 L305.5,104.4 L300.5,97.3 Z"/><text class="t-zero big" x="198.7" y="134.5" text-anchor="end" dominant-baseline="middle">E cos α</text><text class="small" x="198.7" y="156.5" text-anchor="end" dominant-baseline="middle">(what gets through)</text><path class="phase" stroke-width="2" d="M180.0,236.0 A70,70 0 0 0 167.3,195.8"/><text class="t-phase big" x="192.0" y="210.1" text-anchor="middle" dominant-baseline="middle">α</text><circle class="fill-ink" cx="110" cy="236" r="4"/></svg>
-      <figcaption><b>Figure 3.1 · What a polarizer keeps.</b> The incoming field E is horizontal. The polarizer axis makes an angle α with it. The dashed line drops straight from the tip of E onto the axis. The thick arrow along the axis, of length E cos α, is the part that gets through. Squaring gives the intensity, I<sub>0</sub> cos<sup>2</sup>α.</figcaption>
+      <figcaption><b>Figure 4.2 · What a polarizer keeps.</b> The incoming field E is horizontal. The polarizer axis makes an angle α with it. The dashed line drops straight from the tip of E onto the axis. The thick arrow along the axis, of length E cos α, is the part that gets through. Squaring gives the intensity, I<sub>0</sub> cos<sup>2</sup>α.</figcaption>
     </figure>
-    <aside class="analogy"><div class="lab">An analogy</div><p><b>A rope through a picket fence.</b> Shake a rope that passes through a gap in a picket fence. Up-and-down waves slip through the vertical gap. Side-to-side waves hit the pickets and stop. A polarizer sorts light in a similar way, by the direction in which its electric field shakes.</p><p class="breaks"><b>Where it breaks.</b> The picture gets one real polarizer backwards. A grid of fine metal wires absorbs the light whose field shakes along the wires, since that field drives electrons along them, and it passes the light that shakes across them. And no fence explains what a single photon does. It passes whole or not at all, as section 04 shows.</p></aside>
+    <aside class="analogy"><div class="lab">An analogy</div><p><b>A rope through a picket fence.</b> Shake a rope that passes through a gap in a picket fence. Up-and-down waves slip through the vertical gap. Side-to-side waves hit the pickets and stop. A polarizer sorts light in a similar way, by the direction in which its electric field shakes.</p><p class="breaks"><b>Where it breaks.</b> The picture gets one real polarizer backwards. A grid of fine metal wires absorbs the light whose field shakes along the wires, since that field drives electrons along them, and it passes the light that shakes across them. And no fence explains what a single photon does. It passes whole or not at all, as section 4.4 shows.</p></aside>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Turn the polarizer</div>
       <div class="bbody">
@@ -212,7 +212,7 @@
       <div class="bfoot"><b>Check two special angles.</b> At 0° the axis matches the field and everything passes. At 90° the axis is perpendicular to the field, the component along it is zero, and nothing passes. These are called crossed polarizers.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 3.1</b> Light through a tilted filter</div>
+      <div class="wh"><b>Example 4.3</b> Light through a tilted filter</div>
       <div class="wq"><p>A horizontally polarized laser beam carries 5.0 mW. It meets a polarizer whose axis is 30° from horizontal. How much power gets through?</p></div>
       <ol class="steps">
         <li>The angle between the field and the axis is α = 30°.</li>
@@ -222,7 +222,7 @@
       <p class="wa">3.75 mW, three quarters of the beam.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 3.2</b> Finding the angle</div>
+      <div class="wh"><b>Example 4.4</b> Finding the angle</div>
       <div class="wq"><p>At what angle does a polarizer pass exactly half of the intensity of polarized light?</p></div>
       <ol class="steps">
         <li>We need cos<sup>2</sup>α = 1/2.</li>
@@ -239,9 +239,9 @@
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="s4" data-title="04 Photons">
+<section id="s4" data-title="4.4 Photons">
   <div class="shead">
-    <div class="snum">04</div>
+    <div class="snum">4.4</div>
     <div>
       <h2>One photon at a time</h2>
       <p class="sdek">Now dim the light so much that it arrives in single lumps. This is where ordinary physics turns into quantum physics.</p>
@@ -269,10 +269,10 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Try this.</b> Set α to 60° and send one photon at a time. Each one is a click or nothing. Then send 1000. The fraction that passed lands near cos<sup>2</sup>60° = 0.25, give or take the spread from section 02.</div>
+      <div class="bfoot"><b>Try this.</b> Set α to 60° and send one photon at a time. Each one is a click or nothing. Then send 1000. The fraction that passed lands near cos<sup>2</sup>60° = 0.25, give or take the spread from section 4.2.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 4.1</b> Counting photons</div>
+      <div class="wh"><b>Example 4.5</b> Counting photons</div>
       <div class="wq"><p>Photons polarized at 20° from horizontal meet a horizontal polarizer, one at a time. What is the probability that a single photon passes? If you send 500 such photons, about how many pass?</p></div>
       <ol class="steps">
         <li>The angle between the polarization and the axis is α = 20°.</li>
@@ -288,9 +288,9 @@
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="s5" data-title="05 State">
+<section id="s5" data-title="4.5 State">
   <div class="shead">
-    <div class="snum">05</div>
+    <div class="snum">4.5</div>
     <div>
       <h2>The qubit as an arrow</h2>
       <p class="sdek">The polarization of one photon is a qubit. Here are the words and the notation physicists use for it, and the rule that turns the arrow into probabilities.</p>
@@ -308,8 +308,8 @@
     </div>
     <div class="prose">
       <p>Physicists write the two special states with a symbol called a <dfn id="d-ket">ket</dfn>. |0⟩, read "ket zero", is the state that gives outcome 0 for certain. For a photon that is horizontal polarization. |1⟩ is the state that gives 1 for certain, vertical polarization. The bars and the angle bracket are just a way of saying "this is a state". The two states |0⟩ and |1⟩ are called the <dfn id="d-basis">basis states</dfn>, since every other state is built from them.</p>
-      <p>A photon polarized at angle α is an arrow of length 1 at angle α. Split it into components along |0⟩ and |1⟩, exactly as in section 03.</p>
-      <div class="eq">|ψ⟩ = a|0⟩ + b|1⟩<br>a = cos α &nbsp;&nbsp; b = sin α</div>
+      <p>A photon polarized at angle α is an arrow of length 1 at angle α. Split it into components along |0⟩ and |1⟩, exactly as in section 4.3.</p>
+      <div class="eq">|ψ⟩ = a|0⟩ + b|1⟩<br>a = cos α &nbsp;&nbsp; b = sin α<span class="eqn">(4.3)</span></div>
       <p>The Greek letter ψ (psi) is the usual name for a state, nothing more. The whole arrow is called the <dfn id="d-statevector">state vector</dfn>. Its two components a and b are called <dfn id="d-amplitude">amplitudes</dfn>. A state with both amplitudes different from zero is called a <dfn id="d-superposition">superposition</dfn> of |0⟩ and |1⟩. It is not "partly 0 and partly 1". It is a single definite state, an arrow pointing in a direction between the two axes.</p>
     </div>
     <div class="define">
@@ -322,7 +322,7 @@
     </div>
     <figure class="fig">
       <svg viewBox="0 0 640 330" role="img" aria-label="A unit circle with the state arrow psi at 53 degrees, its horizontal component a = 0.6 and vertical component b = 0.8"><circle class="grid" cx="220" cy="210" r="160" stroke-width="1.5"/><line class="ink" x1="200.0" y1="210.0" x2="413.0" y2="210.0" stroke-width="1.6"/><path class="fill-ink" d="M420.0,210.0 L409.9,214.3 L409.9,205.7 Z"/><line class="ink" x1="220.0" y1="230.0" x2="220.0" y2="17.0" stroke-width="1.6"/><path class="fill-ink" d="M220.0,10.0 L224.3,20.1 L215.7,20.1 Z"/><text x="430.0" y="210.0" text-anchor="start" dominant-baseline="middle">|0⟩  horizontal</text><text x="232.0" y="8.0" text-anchor="start" dominant-baseline="middle">|1⟩  vertical</text><line class="zero" x1="316.0" y1="82.0" x2="316.0" y2="210.0" stroke-width="1.6" stroke-dasharray="5 4"/><line class="one" x1="316.0" y1="82.0" x2="220.0" y2="82.0" stroke-width="1.6" stroke-dasharray="5 4"/><line class="phase" x1="220.0" y1="210.0" x2="311.8" y2="87.6" stroke-width="4"/><path class="fill-phase" d="M316.0,82.0 L313.3,92.7 L306.5,87.5 Z"/><text class="t-phase big" x="330.0" y="70.0" text-anchor="start" dominant-baseline="middle">|ψ⟩</text><line class="zero" x1="220" y1="210" x2="316.0" y2="210" stroke-width="6" stroke-linecap="round"/><line class="one" x1="220" y1="210" x2="220" y2="82.0" stroke-width="6" stroke-linecap="round"/><text class="t-zero" x="268.0" y="234.0" text-anchor="middle" dominant-baseline="middle">a = 0.6</text><text class="t-one" x="208.0" y="146.0" text-anchor="end" dominant-baseline="middle">b = 0.8</text><path class="phase" stroke-width="2" d="M266.0,210.0 A46,46 0 0 0 247.6,173.2"/><text class="t-phase" x="284.0" y="180.0" text-anchor="middle" dominant-baseline="middle">α</text><text class="small" x="70.0" y="70.0" text-anchor="start" dominant-baseline="middle">radius 1</text><text x="470.0" y="300.0" text-anchor="middle" dominant-baseline="middle">a² + b² = 0.36 + 0.64 = 1</text></svg>
-      <figcaption><b>Figure 5.1 · A state as an arrow.</b> The state |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ is an arrow of length 1. Its horizontal component is the amplitude a = 0.6 and its vertical component is b = 0.8. Measuring gives 0 with probability 0.6<sup>2</sup> = 0.36 and 1 with probability 0.8<sup>2</sup> = 0.64.</figcaption>
+      <figcaption><b>Figure 4.3 · A state as an arrow.</b> The state |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ is an arrow of length 1. Its horizontal component is the amplitude a = 0.6 and its vertical component is b = 0.8. Measuring gives 0 with probability 0.6<sup>2</sup> = 0.36 and 1 with probability 0.8<sup>2</sup> = 0.64.</figcaption>
     </figure>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Prepare, measure, measure again</div>
@@ -344,10 +344,10 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Notice two things.</b> Measuring again after the first measurement always repeats the same answer, since the arrow now lies on an axis. And for angles past 90°, the amplitude a turns negative while a<sup>2</sup> stays positive. Section 07 shows that the sign matters.</div>
+      <div class="bfoot"><b>Notice two things.</b> Measuring again after the first measurement always repeats the same answer, since the arrow now lies on an axis. And for angles past 90°, the amplitude a turns negative while a<sup>2</sup> stays positive. Section 4.7 shows that the sign matters.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 5.1</b> Probabilities from amplitudes</div>
+      <div class="wh"><b>Example 4.6</b> Probabilities from amplitudes</div>
       <div class="wq"><p>A qubit is in the state |ψ⟩ = 0.6|0⟩ + 0.8|1⟩. Check that it is normalized. Find the probability of each outcome and the polarization angle.</p></div>
       <ol class="steps">
         <li>Normalized means a<sup>2</sup> + b<sup>2</sup> = 1. Here 0.6<sup>2</sup> + 0.8<sup>2</sup> = 0.36 + 0.64 = <b>1</b>. Yes.</li>
@@ -357,7 +357,7 @@
       <p class="wa">P(0) = 36%, P(1) = 64%, polarization at 53.1° from horizontal.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 5.2</b> Finding a missing amplitude</div>
+      <div class="wh"><b>Example 4.7</b> Finding a missing amplitude</div>
       <div class="wq"><p>The state a|0⟩ + 0.5|1⟩ is normalized and a is positive. What is a?</p></div>
       <ol class="steps">
         <li>Normalization says a<sup>2</sup> + 0.5<sup>2</sup> = 1, so a<sup>2</sup> = 1 − 0.25 = 0.75.</li>
@@ -372,9 +372,9 @@
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="s6" data-title="06 Measuring">
+<section id="s6" data-title="4.6 Measuring">
   <div class="shead">
-    <div class="snum">06</div>
+    <div class="snum">4.6</div>
     <div>
       <h2>Measuring along any direction</h2>
       <p class="sdek">Nothing forces us to hold the polarizer horizontal. Turning it lets us ask a different question, and that leads to one of the most surprising experiments you can do with three pairs of sunglasses.</p>
@@ -385,12 +385,12 @@
       <p class="msg">You can measure along any pair of perpendicular directions. The probability is the squared component along the measuring direction, and the state afterwards points along that direction.</p>
       <p>A polarizer at angle β asks "are you polarized at β?" Its two outcomes are "yes, at β" and "no, at β + 90°". Any pair of perpendicular directions used this way is called a <dfn id="d-mbasis">measurement basis</dfn>. The horizontal polarizer measures in the basis |0⟩, |1⟩. A polarizer at 45° measures in a basis whose two states are called |+⟩ (polarized at +45°) and |−⟩ (polarized at −45°).</p>
       <p>The rule is the same as before. The probability of "yes" is the square of the component of the state along the polarizer axis. For a photon at α and a polarizer at β, that component is cos(α − β), so</p>
-      <div class="eq">P(yes) = cos<sup>2</sup>(α − β)</div>
+      <div class="eq">P(yes) = cos<sup>2</sup>(α − β)<span class="eqn">(4.4)</span></div>
       <p>If the answer is yes, the photon afterwards is polarized at β.</p>
     </div>
     <figure class="fig">
       <svg viewBox="0 0 640 268" role="img" aria-label="Top row: filters at 0 and 90 degrees pass nothing. Bottom row: adding a 45 degree filter between them lets one quarter through"><text class="t-muted" x="20.0" y="24.0" text-anchor="start" dominant-baseline="middle">two filters only</text><text class="small" x="48.0" y="70.0" text-anchor="middle" dominant-baseline="middle">photon</text><circle class="fill-zero" cx="48" cy="52" r="6"/><line class="ink" x1="70.0" y1="70.0" x2="99.0" y2="70.0" stroke-width="2"/><path class="fill-ink" d="M106.0,70.0 L95.9,74.3 L95.9,65.7 Z"/><circle class="fill-surface" cx="140" cy="70" r="28" stroke-width="1.5"/><line class="phase" x1="120.6" y1="51.5" x2="159.4" y2="51.5" stroke-width="1.1"/><line class="phase" x1="115.7" y1="60.8" x2="164.3" y2="60.8" stroke-width="1.1"/><line class="phase" x1="114.2" y1="70.0" x2="165.8" y2="70.0" stroke-width="2.2"/><line class="phase" x1="115.7" y1="79.2" x2="164.3" y2="79.2" stroke-width="1.1"/><line class="phase" x1="120.6" y1="88.5" x2="159.4" y2="88.5" stroke-width="1.1"/><text class="small" x="140.0" y="116.0" text-anchor="middle" dominant-baseline="middle">0°</text><circle class="fill-surface" cx="460" cy="70" r="28" stroke-width="1.5"/><line class="phase" x1="441.5" y1="89.4" x2="441.5" y2="50.6" stroke-width="1.1"/><line class="phase" x1="450.8" y1="94.3" x2="450.8" y2="45.7" stroke-width="1.1"/><line class="phase" x1="460.0" y1="95.8" x2="460.0" y2="44.2" stroke-width="2.2"/><line class="phase" x1="469.2" y1="94.3" x2="469.2" y2="45.7" stroke-width="1.1"/><line class="phase" x1="478.5" y1="89.4" x2="478.5" y2="50.6" stroke-width="1.1"/><text class="small" x="460.0" y="116.0" text-anchor="middle" dominant-baseline="middle">90°</text><line class="zero" x1="174.0" y1="70.0" x2="419.0" y2="70.0" stroke-width="2"/><path class="fill-zero" d="M426.0,70.0 L415.9,74.3 L415.9,65.7 Z"/><text class="t-zero small" x="300.0" y="54.0" text-anchor="middle" dominant-baseline="middle">P = 1</text><line class="rule" x1="494.0" y1="70.0" x2="553.0" y2="70.0" stroke-width="2"/><path class="fill-ink" d="M560.0,70.0 L549.9,74.3 L549.9,65.7 Z"/><text class="t-one small" x="527.0" y="54.0" text-anchor="middle" dominant-baseline="middle">P = 0</text><rect class="fill-surface" x="566" y="50" width="40" height="40" rx="4" stroke-width="1.5"/><text class="small" x="586.0" y="104.0" text-anchor="middle" dominant-baseline="middle">detector</text><text class="t-one" x="586.0" y="70.0" text-anchor="middle" dominant-baseline="middle">✗</text><text class="t-muted" x="20.0" y="164.0" text-anchor="start" dominant-baseline="middle">with a middle filter at 45°</text><text class="small" x="48.0" y="210.0" text-anchor="middle" dominant-baseline="middle">photon</text><circle class="fill-zero" cx="48" cy="192" r="6"/><line class="ink" x1="70.0" y1="210.0" x2="99.0" y2="210.0" stroke-width="2"/><path class="fill-ink" d="M106.0,210.0 L95.9,214.3 L95.9,205.7 Z"/><circle class="fill-surface" cx="140" cy="210" r="28" stroke-width="1.5"/><line class="phase" x1="120.6" y1="191.5" x2="159.4" y2="191.5" stroke-width="1.1"/><line class="phase" x1="115.7" y1="200.8" x2="164.3" y2="200.8" stroke-width="1.1"/><line class="phase" x1="114.2" y1="210.0" x2="165.8" y2="210.0" stroke-width="2.2"/><line class="phase" x1="115.7" y1="219.2" x2="164.3" y2="219.2" stroke-width="1.1"/><line class="phase" x1="120.6" y1="228.5" x2="159.4" y2="228.5" stroke-width="1.1"/><text class="small" x="140.0" y="256.0" text-anchor="middle" dominant-baseline="middle">0°</text><circle class="fill-surface" cx="300" cy="210" r="28" stroke-width="1.5"/><line class="phase" x1="273.2" y1="210.6" x2="300.6" y2="183.2" stroke-width="1.1"/><line class="phase" x1="276.3" y1="220.7" x2="310.7" y2="186.3" stroke-width="1.1"/><line class="phase" x1="281.8" y1="228.2" x2="318.2" y2="191.8" stroke-width="2.2"/><line class="phase" x1="289.3" y1="233.7" x2="323.7" y2="199.3" stroke-width="1.1"/><line class="phase" x1="299.4" y1="236.8" x2="326.8" y2="209.4" stroke-width="1.1"/><text class="small" x="300.0" y="256.0" text-anchor="middle" dominant-baseline="middle">45°</text><circle class="fill-surface" cx="460" cy="210" r="28" stroke-width="1.5"/><line class="phase" x1="441.5" y1="229.4" x2="441.5" y2="190.6" stroke-width="1.1"/><line class="phase" x1="450.8" y1="234.3" x2="450.8" y2="185.7" stroke-width="1.1"/><line class="phase" x1="460.0" y1="235.8" x2="460.0" y2="184.2" stroke-width="2.2"/><line class="phase" x1="469.2" y1="234.3" x2="469.2" y2="185.7" stroke-width="1.1"/><line class="phase" x1="478.5" y1="229.4" x2="478.5" y2="190.6" stroke-width="1.1"/><text class="small" x="460.0" y="256.0" text-anchor="middle" dominant-baseline="middle">90°</text><line class="zero" x1="174.0" y1="210.0" x2="259.0" y2="210.0" stroke-width="2"/><path class="fill-zero" d="M266.0,210.0 L255.9,214.3 L255.9,205.7 Z"/><text class="t-zero small" x="220.0" y="194.0" text-anchor="middle" dominant-baseline="middle">P = 1</text><line class="zero" x1="334.0" y1="210.0" x2="419.0" y2="210.0" stroke-width="2"/><path class="fill-zero" d="M426.0,210.0 L415.9,214.3 L415.9,205.7 Z"/><text class="t-zero small" x="380.0" y="194.0" text-anchor="middle" dominant-baseline="middle">P = ½</text><line class="zero" x1="494.0" y1="210.0" x2="553.0" y2="210.0" stroke-width="2"/><path class="fill-zero" d="M560.0,210.0 L549.9,214.3 L549.9,205.7 Z"/><text class="t-zero small" x="527.0" y="194.0" text-anchor="middle" dominant-baseline="middle">P = ¼</text><rect class="fill-surface" x="566" y="190" width="40" height="40" rx="4" stroke-width="1.5"/><text class="small" x="586.0" y="244.0" text-anchor="middle" dominant-baseline="middle">detector</text><text class="t-zero" x="586.0" y="210.0" text-anchor="middle" dominant-baseline="middle">✓</text></svg>
-      <figcaption><b>Figure 6.1 · The three-polarizer surprise.</b> A horizontal photon meets two filters at 0° and 90°. Nothing reaches the detector. Now slide a third filter at 45° between them. One photon in four gets through. Adding a filter let more light pass.</figcaption>
+      <figcaption><b>Figure 4.4 · The three-polarizer surprise.</b> A horizontal photon meets two filters at 0° and 90°. Nothing reaches the detector. Now slide a third filter at 45° between them. One photon in four gets through. Adding a filter let more light pass.</figcaption>
     </figure>
     <div class="prose">
       <p>How can adding a filter let light through? Follow one photon. It leaves the first filter horizontal. At the 45° filter it passes with probability cos<sup>2</sup>45° = ½, and if it passes it is now polarized at 45°. It has completely forgotten that it used to be horizontal. At the last filter, 45° away from its new direction, it passes with probability ½ again. Altogether ½ × ½ = ¼. The middle measurement changed the state, and that is what let it through.</p>
@@ -414,7 +414,7 @@
       <div class="bfoot"><b>Find the best angle.</b> Move β and watch the percentage. It peaks at β = 45°. Turn the middle polarizer off and the detector goes dark.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 6.1</b> Three polarizers at 0°, 30°, 90°</div>
+      <div class="wh"><b>Example 4.8</b> Three polarizers at 0°, 30°, 90°</div>
       <div class="wq"><p>A horizontal photon meets polarizers at 30° and then at 90°. What is the probability that it passes both?</p></div>
       <ol class="steps">
         <li>First filter, 30° away from the photon: P = cos<sup>2</sup>30° = <b>0.75</b>. If it passes, it is now at 30°.</li>
@@ -431,9 +431,9 @@
 </section>
 
 <!-- ============ 7 ============ -->
-<section id="s7" data-title="07 Phase">
+<section id="s7" data-title="4.7 Phase">
   <div class="shead">
-    <div class="snum">07</div>
+    <div class="snum">4.7</div>
     <div>
       <h2>Signs, complex numbers, and phase</h2>
       <p class="sdek">Two states can give identical probabilities in one measurement and still be different states. The difference is carried by the signs of the amplitudes, and in general by their phases.</p>
@@ -442,14 +442,14 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">An amplitude has a size and a direction. The size sets the probabilities of 0 and 1. The direction, called the phase, is invisible to that measurement but matters for others.</p>
-      <p>Compare the two diagonal states from section 06.</p>
-      <div class="eq">|+⟩ = 0.71|0⟩ + 0.71|1⟩<br>|−⟩ = 0.71|0⟩ − 0.71|1⟩</div>
+      <p>Compare the two diagonal states from section 4.6.</p>
+      <div class="eq">|+⟩ = 0.71|0⟩ + 0.71|1⟩<br>|−⟩ = 0.71|0⟩ − 0.71|1⟩<span class="eqn">(4.5)</span></div>
       <p>The number 0.71 is 1/√2, rounded. It is cos 45° and sin 45°.</p>
       <p>Measured with a horizontal polarizer, both give 0 with probability 0.71<sup>2</sup> = 0.5. No number of horizontal measurements can tell them apart. Measured with a 45° polarizer, |+⟩ passes every time and |−⟩ never does. So the minus sign is real physics. It is the difference between polarization at +45° and at −45°.</p>
     </div>
     <figure class="fig">
       <svg viewBox="0 0 640 310" role="img" aria-label="Two states at plus and minus 45 degrees. Both have horizontal component 0.71, but one lies along the 45 degree filter and the other is perpendicular to it"><circle class="grid" cx="170" cy="150" r="110" stroke-width="1.2"/><line class="rule" x1="50.0" y1="150.0" x2="294.0" y2="150.0" stroke-width="1.2"/><line class="rule" x1="170.0" y1="270.0" x2="170.0" y2="26.0" stroke-width="1.2"/><text class="small" x="298.0" y="150.0" text-anchor="start" dominant-baseline="middle">|0⟩</text><text class="small" x="170.0" y="16.0" text-anchor="middle" dominant-baseline="middle">|1⟩</text><line class="phase" x1="85.1" y1="234.9" x2="254.9" y2="65.1" stroke-width="1.6" stroke-dasharray="6 5"/><text class="t-phase small" x="258.9" y="55.1" text-anchor="start" dominant-baseline="middle">45° filter</text><line class="zero" x1="247.8" y1="72.2" x2="247.8" y2="150.0" stroke-width="1.4" stroke-dasharray="4 4"/><line class="phase" x1="170.0" y1="150.0" x2="242.8" y2="77.2" stroke-width="3.5"/><path class="fill-phase" d="M247.8,72.2 L243.6,82.4 L237.6,76.4 Z"/><text class="big" x="170.0" y="294.0" text-anchor="middle" dominant-baseline="middle">|+⟩ = 0.71|0⟩ + 0.71|1⟩</text><text class="t-zero small" x="247.8" y="168.0" text-anchor="middle" dominant-baseline="middle">a = 0.71</text><circle class="grid" cx="470" cy="150" r="110" stroke-width="1.2"/><line class="rule" x1="350.0" y1="150.0" x2="594.0" y2="150.0" stroke-width="1.2"/><line class="rule" x1="470.0" y1="270.0" x2="470.0" y2="26.0" stroke-width="1.2"/><text class="small" x="598.0" y="150.0" text-anchor="start" dominant-baseline="middle">|0⟩</text><text class="small" x="470.0" y="16.0" text-anchor="middle" dominant-baseline="middle">|1⟩</text><line class="phase" x1="385.1" y1="234.9" x2="554.9" y2="65.1" stroke-width="1.6" stroke-dasharray="6 5"/><text class="t-phase small" x="558.9" y="55.1" text-anchor="start" dominant-baseline="middle">45° filter</text><line class="zero" x1="547.8" y1="227.8" x2="547.8" y2="150.0" stroke-width="1.4" stroke-dasharray="4 4"/><line class="one" x1="470.0" y1="150.0" x2="542.8" y2="222.8" stroke-width="3.5"/><path class="fill-one" d="M547.8,227.8 L537.6,223.6 L543.6,217.6 Z"/><text class="big" x="470.0" y="294.0" text-anchor="middle" dominant-baseline="middle">|−⟩ = 0.71|0⟩ − 0.71|1⟩</text><text class="t-zero small" x="547.8" y="168.0" text-anchor="middle" dominant-baseline="middle">a = 0.71</text></svg>
-      <figcaption><b>Figure 7.1 · Same probabilities, different states.</b> Both arrows have the same horizontal component, 0.71, so a horizontal polarizer passes each half the time. Measured along the dashed 45° direction, |+⟩ lies on the axis and always passes. |−⟩ is perpendicular to it and never passes.</figcaption>
+      <figcaption><b>Figure 4.5 · Same probabilities, different states.</b> Both arrows have the same horizontal component, 0.71, so a horizontal polarizer passes each half the time. Measured along the dashed 45° direction, |+⟩ lies on the axis and always passes. |−⟩ is perpendicular to it and never passes.</figcaption>
     </figure>
     <div class="prose">
       <p>Plus and minus are only two choices. Light can also be circularly polarized, with the field arrow turning in a circle instead of swinging along a line. That happens when the vertical swing runs a quarter of a cycle behind the horizontal one. A quarter-cycle delay cannot be written with a plus or minus sign. It needs complex numbers.</p>
@@ -466,18 +466,18 @@
     </div>
     <figure class="fig">
       <svg viewBox="0 0 560 300" role="img" aria-label="The complex number z = 3 + 4i drawn as an arrow from the origin to the point (3, 4), with length 5 and angle phi"><line class="ink" x1="100.0" y1="250.0" x2="395.8" y2="250.0" stroke-width="1.6"/><path class="fill-ink" d="M402.8,250.0 L392.7,254.3 L392.7,245.7 Z"/><line class="ink" x1="130.0" y1="280.0" x2="130.0" y2="28.2" stroke-width="1.6"/><path class="fill-ink" d="M130.0,21.2 L134.3,31.3 L125.7,31.3 Z"/><text x="410.8" y="250.0" text-anchor="start" dominant-baseline="middle">real part</text><text x="142.0" y="15.2" text-anchor="start" dominant-baseline="middle">imaginary part</text><line class="ink" x1="174.0" y1="245.0" x2="174.0" y2="255.0" stroke-width="1.2"/><text class="small" x="174.0" y="268.0" text-anchor="middle" dominant-baseline="middle">1</text><line class="ink" x1="125.0" y1="206.0" x2="135.0" y2="206.0" stroke-width="1.2"/><text class="small" x="116.0" y="206.0" text-anchor="end" dominant-baseline="middle">1</text><line class="ink" x1="218.0" y1="245.0" x2="218.0" y2="255.0" stroke-width="1.2"/><text class="small" x="218.0" y="268.0" text-anchor="middle" dominant-baseline="middle">2</text><line class="ink" x1="125.0" y1="162.0" x2="135.0" y2="162.0" stroke-width="1.2"/><text class="small" x="116.0" y="162.0" text-anchor="end" dominant-baseline="middle">2</text><line class="ink" x1="262.0" y1="245.0" x2="262.0" y2="255.0" stroke-width="1.2"/><text class="small" x="262.0" y="268.0" text-anchor="middle" dominant-baseline="middle">3</text><line class="ink" x1="125.0" y1="118.0" x2="135.0" y2="118.0" stroke-width="1.2"/><text class="small" x="116.0" y="118.0" text-anchor="end" dominant-baseline="middle">3</text><line class="ink" x1="306.0" y1="245.0" x2="306.0" y2="255.0" stroke-width="1.2"/><text class="small" x="306.0" y="268.0" text-anchor="middle" dominant-baseline="middle">4</text><line class="ink" x1="125.0" y1="74.0" x2="135.0" y2="74.0" stroke-width="1.2"/><text class="small" x="116.0" y="74.0" text-anchor="end" dominant-baseline="middle">4</text><line class="ink" x1="350.0" y1="245.0" x2="350.0" y2="255.0" stroke-width="1.2"/><text class="small" x="350.0" y="268.0" text-anchor="middle" dominant-baseline="middle">5</text><line class="ink" x1="125.0" y1="30.0" x2="135.0" y2="30.0" stroke-width="1.2"/><text class="small" x="116.0" y="30.0" text-anchor="end" dominant-baseline="middle">5</text><line class="zero" x1="262.0" y1="74.0" x2="262.0" y2="250.0" stroke-width="1.5" stroke-dasharray="5 4"/><line class="one" x1="262.0" y1="74.0" x2="130.0" y2="74.0" stroke-width="1.5" stroke-dasharray="5 4"/><line class="phase" x1="130.0" y1="250.0" x2="257.8" y2="79.6" stroke-width="3.5"/><path class="fill-phase" d="M262.0,74.0 L259.3,84.7 L252.5,79.5 Z"/><text class="t-phase big" x="276.0" y="70.0" text-anchor="start" dominant-baseline="middle">z = 3 + 4i</text><text class="t-phase" x="188.8" y="193.6" text-anchor="start" dominant-baseline="middle">|z| = 5</text><path class="phase" stroke-width="2" d="M182.0,250.0 A52,52 0 0 0 161.2,208.4"/><text class="t-phase big" x="200.0" y="224.0" text-anchor="middle" dominant-baseline="middle">φ</text><text class="t-zero small" x="262.0" y="288.0" text-anchor="middle" dominant-baseline="middle">x = 3</text><text class="t-one small" x="196.0" y="62.0" text-anchor="middle" dominant-baseline="middle">y = 4</text></svg>
-      <figcaption><b>Figure 7.2 · A complex number is an arrow.</b> z = 3 + 4i sits at the point (3, 4). Its magnitude is |z| = √(9 + 16) = 5, and its phase is the angle φ = 53.1°.</figcaption>
+      <figcaption><b>Figure 4.6 · A complex number is an arrow.</b> z = 3 + 4i sits at the point (3, 4). Its magnitude is |z| = √(9 + 16) = 5, and its phase is the angle φ = 53.1°.</figcaption>
     </figure>
     <div class="prose">
       <p>Now the full rule for a qubit. The amplitudes a and b may be complex numbers. The probabilities use their magnitudes.</p>
-      <div class="eq">|ψ⟩ = a|0⟩ + b|1⟩<br>P(0) = |a|<sup>2</sup> &nbsp;&nbsp; P(1) = |b|<sup>2</sup><br>|a|<sup>2</sup> + |b|<sup>2</sup> = 1</div>
+      <div class="eq">|ψ⟩ = a|0⟩ + b|1⟩<br>P(0) = |a|<sup>2</sup> &nbsp;&nbsp; P(1) = |b|<sup>2</sup><br>|a|<sup>2</sup> + |b|<sup>2</sup> = 1<span class="eqn">(4.6)</span></div>
       <p>One more fact simplifies everything. Multiplying <em>both</em> amplitudes by the same e<sup>iχ</sup> turns both arrows by the same angle and changes no probability in any measurement. Such an overall factor is called a <dfn id="d-globalphase">global phase</dfn>, and it has no physical meaning. What matters is the angle between the two arrows, the <dfn id="d-relphase">relative phase</dfn> φ. So we can always make a a positive real number and put all of the phase on b. That leaves exactly two angles to describe any qubit.</p>
-      <div class="eq">|ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩</div>
-      <p>The angle is written θ/2 rather than θ for a reason that section 08 explains. For a photon polarized along a line, φ is 0 (a plus sign) or 180° (a minus sign). Circular polarization has φ = ±90°.</p>
+      <div class="eq">|ψ⟩ = cos(θ/2)|0⟩ + e<sup>iφ</sup> sin(θ/2)|1⟩<span class="eqn">(4.7)</span></div>
+      <p>The angle is written θ/2 rather than θ for a reason that section 4.8 explains. For a photon polarized along a line, φ is 0 (a plus sign) or 180° (a minus sign). Circular polarization has φ = ±90°.</p>
     </div>
     <div class="refresh">
       <span class="lab">How to measure along 45° with complex amplitudes</span>
-      <p>The 45° polarizer asks "are you |+⟩?" The amplitude for "yes" is the component of the state along the 45° direction. For real amplitudes this is the component rule from section 03. The arrow (a, b) projected onto the 45° direction gives a cos 45° + b sin 45° = (a + b)/√2. The same formula holds for complex amplitudes, so</p>
+      <p>The 45° polarizer asks "are you |+⟩?" The amplitude for "yes" is the component of the state along the 45° direction. For real amplitudes this is the component rule from section 4.3. The arrow (a, b) projected onto the 45° direction gives a cos 45° + b sin 45° = (a + b)/√2. The same formula holds for complex amplitudes, so</p>
       <div class="eq">P(+) = |a + b|<sup>2</sup> / 2<br>P(−) = |a − b|<sup>2</sup> / 2</div>
     </div>
     <div class="bench">
@@ -501,7 +501,7 @@
       <div class="bfoot"><b>Turn only the phase φ.</b> The arrow for b spins, its length stays the same, and the horizontal-polarizer bars do not move at all. The 45° bars swing from all "+" to all "−" and back. The phase is invisible to one measurement and decisive for another.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 7.1</b> Magnitude and phase</div>
+      <div class="wh"><b>Example 4.9</b> Magnitude and phase</div>
       <div class="wq"><p>Find the magnitude and phase of z = 3 + 4i.</p></div>
       <ol class="steps">
         <li>|z| = √(3<sup>2</sup> + 4<sup>2</sup>) = √25 = <b>5</b>, so |z|<sup>2</sup> = 25.</li>
@@ -510,7 +510,7 @@
       <p class="wa">|z| = 5 and φ = 53.1°.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 7.2</b> Three states, one measurement that tells them apart</div>
+      <div class="wh"><b>Example 4.10</b> Three states, one measurement that tells them apart</div>
       <div class="wq"><p>Compare |+⟩ = (|0⟩ + |1⟩)/√2, |−⟩ = (|0⟩ − |1⟩)/√2 and the circular state (|0⟩ + i|1⟩)/√2. Find P(0) for each, then P(+) for each.</p></div>
       <ol class="steps">
         <li>In all three, |a| = |b| = 1/√2, so P(0) = |a|<sup>2</sup> = <b>½</b> for every one of them.</li>
@@ -527,9 +527,9 @@
 </section>
 
 <!-- ============ 8 ============ -->
-<section id="s8" data-title="08 Sphere">
+<section id="s8" data-title="4.8 Sphere">
   <div class="shead">
-    <div class="snum">08</div>
+    <div class="snum">4.8</div>
     <div>
       <h2>The Bloch sphere</h2>
       <p class="sdek">Two angles describe any qubit. Two angles also describe any point on the surface of a ball. That match gives the most useful picture in the subject.</p>
@@ -538,7 +538,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Every qubit state a|0⟩ + b|1⟩ is a point on a sphere. The height of the point sets the probabilities of 0 and 1. The angle around the vertical axis is the phase.</p>
-      <p>A point on the surface of a sphere needs two angles, like latitude and longitude on Earth. The <dfn id="d-polarangle">polar angle</dfn> θ (theta) is measured down from the north pole, from 0° at the top to 180° at the bottom. The <dfn id="d-azimuth">azimuthal angle</dfn> φ is measured around the vertical axis, like longitude. Use the θ and φ of the state from section 07 as these two angles, and you have the <dfn id="d-bloch">Bloch sphere</dfn>, named after the physicist Felix Bloch. The arrow from the center of the sphere to the point is called the Bloch vector.</p>
+      <p>A point on the surface of a sphere needs two angles, like latitude and longitude on Earth. The <dfn id="d-polarangle">polar angle</dfn> θ (theta) is measured down from the north pole, from 0° at the top to 180° at the bottom. The <dfn id="d-azimuth">azimuthal angle</dfn> φ is measured around the vertical axis, like longitude. Use the θ and φ of the state from section 4.7 as these two angles, and you have the <dfn id="d-bloch">Bloch sphere</dfn>, named after the physicist Felix Bloch. The arrow from the center of the sphere to the point is called the Bloch vector.</p>
       <ul>
         <li>The north pole, θ = 0, is |0⟩. The south pole, θ = 180°, is |1⟩.</li>
         <li>The equator, θ = 90°, holds all the states with equal probabilities. |+⟩ is at φ = 0 and |−⟩ at φ = 180°, on opposite sides. The two circular states sit at φ = +90° and φ = −90°. We call them |+i⟩ and |−i⟩, since their states are (|0⟩ ± i|1⟩)/√2.</li>
@@ -557,7 +557,7 @@
     </div>
     <figure class="fig">
       <svg viewBox="0 0 700 320" role="img" aria-label="Left: H, D, V and A polarizations at 0, 45, 90 and 135 degrees. Right: on the Bloch sphere the angles double, so H and V become opposite poles"><text class="t-muted" x="150.0" y="22.0" text-anchor="middle" dominant-baseline="middle">polarization angle α</text><circle class="grid" cx="150" cy="178" r="96" stroke-width="1.2"/><line class="zero" x1="150.0" y1="178.0" x2="239.0" y2="178.0" stroke-width="2.6"/><path class="fill-zero" d="M246.0,178.0 L235.9,182.3 L235.9,173.7 Z"/><text class="t-zero small" x="256.0" y="178.0" text-anchor="start" dominant-baseline="middle">H 0°</text><line class="phase" x1="150.0" y1="178.0" x2="212.9" y2="115.1" stroke-width="2.6"/><path class="fill-phase" d="M217.9,110.1 L213.7,120.3 L207.7,114.3 Z"/><text class="t-phase small" x="227.9" y="94.1" text-anchor="start" dominant-baseline="middle">D 45°</text><line class="one" x1="150.0" y1="178.0" x2="150.0" y2="89.0" stroke-width="2.6"/><path class="fill-one" d="M150.0,82.0 L154.3,92.1 L145.7,92.1 Z"/><text class="t-one small" x="150.0" y="66.0" text-anchor="middle" dominant-baseline="middle">V 90°</text><line class="phase" x1="150.0" y1="178.0" x2="87.1" y2="115.1" stroke-width="2.6"/><path class="fill-phase" d="M82.1,110.1 L92.3,114.3 L86.3,120.3 Z"/><text class="t-phase small" x="72.1" y="94.1" text-anchor="end" dominant-baseline="middle">A 135°</text><text class="t-muted" x="530.0" y="22.0" text-anchor="middle" dominant-baseline="middle">Bloch sphere angle θ = 2α</text><circle class="grid" cx="530" cy="178" r="96" stroke-width="1.2"/><line class="zero" x1="530.0" y1="178.0" x2="530.0" y2="89.0" stroke-width="2.6"/><path class="fill-zero" d="M530.0,82.0 L534.3,92.1 L525.7,92.1 Z"/><text class="t-zero small" x="530.0" y="66.0" text-anchor="middle" dominant-baseline="middle">H 0°</text><line class="phase" x1="530.0" y1="178.0" x2="619.0" y2="178.0" stroke-width="2.6"/><path class="fill-phase" d="M626.0,178.0 L615.9,182.3 L615.9,173.7 Z"/><text class="t-phase small" x="636.0" y="178.0" text-anchor="start" dominant-baseline="middle">D 90°</text><line class="one" x1="530.0" y1="178.0" x2="530.0" y2="267.0" stroke-width="2.6"/><path class="fill-one" d="M530.0,274.0 L525.7,263.9 L534.3,263.9 Z"/><text class="t-one small" x="530.0" y="292.0" text-anchor="middle" dominant-baseline="middle">V 180°</text><line class="phase" x1="530.0" y1="178.0" x2="441.0" y2="178.0" stroke-width="2.6"/><path class="fill-phase" d="M434.0,178.0 L444.1,173.7 L444.1,182.3 Z"/><text class="t-phase small" x="424.0" y="178.0" text-anchor="end" dominant-baseline="middle">A 270°</text><line class="ink" x1="300.0" y1="178.0" x2="345.0" y2="178.0" stroke-width="2"/><path class="fill-ink" d="M352.0,178.0 L341.9,182.3 L341.9,173.7 Z"/><text class="small" x="326.0" y="160.0" text-anchor="middle" dominant-baseline="middle">double</text></svg>
-      <figcaption><b>Figure 8.1 · Angles double on the sphere.</b> Left, four polarization directions. Horizontal (H) and vertical (V) are 90° apart, and the two diagonals (D at 45°, A at 135°) lie between them. Right, the same four states on a vertical slice of the Bloch sphere. Every angle has doubled, so H and V are now opposite poles and D and A are opposite points on the equator.</figcaption>
+      <figcaption><b>Figure 4.7 · Angles double on the sphere.</b> Left, four polarization directions. Horizontal (H) and vertical (V) are 90° apart, and the two diagonals (D at 45°, A at 135°) lie between them. Right, the same four states on a vertical slice of the Bloch sphere. Every angle has doubled, so H and V are now opposite poles and D and A are opposite points on the equator.</figcaption>
     </figure>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Any qubit on the sphere</div>
@@ -579,7 +579,7 @@
       <div class="bfoot"><b>Two checks.</b> Change only φ and the bars stay still, since the height does not change. Change only θ and watch P(0) follow (1 + cos θ)/2.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 8.1</b> Probabilities from the sphere</div>
+      <div class="wh"><b>Example 4.11</b> Probabilities from the sphere</div>
       <div class="wq"><p>A state sits at θ = 60° on the Bloch sphere. Find P(0) in two ways.</p></div>
       <ol class="steps">
         <li>From the amplitude: P(0) = cos<sup>2</sup>(60°/2) = cos<sup>2</sup>30° = 0.866<sup>2</sup> = <b>0.75</b>.</li>
@@ -588,8 +588,8 @@
       <p class="wa">P(0) = 0.75 both ways, as the half-angle identity promises.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 8.2</b> Placing a state on the sphere</div>
-      <div class="wq"><p>Where on the Bloch sphere is |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ from worked example 5.1?</p></div>
+      <div class="wh"><b>Example 4.12</b> Placing a state on the sphere</div>
+      <div class="wq"><p>Where on the Bloch sphere is |ψ⟩ = 0.6|0⟩ + 0.8|1⟩ from Example 4.6?</p></div>
       <ol class="steps">
         <li>Both amplitudes are positive real numbers, so the relative phase is φ = <b>0</b>.</li>
         <li>cos(θ/2) = 0.6, so θ/2 = 53.1° and θ = <b>106.3°</b>. That is a little below the equator.</li>
@@ -604,9 +604,9 @@
 </section>
 
 <!-- ============ 9 ============ -->
-<section id="s9" data-title="09 Summary">
+<section id="s9" data-title="4.9 Summary">
   <div class="shead">
-    <div class="snum">09</div>
+    <div class="snum">4.9</div>
     <div>
       <h2>The rules on one card</h2>
       <p class="sdek">Everything in this chapter, in five lines. We use all of them in chapter 5.</p>
@@ -625,45 +625,45 @@
     <h3 style="margin-top:34px">Glossary</h3>
     <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
     <dl class="glossary" id="glossary">
-      <dt>amplitude (of a state)</dt><dd>One of the numbers a and b in a|0⟩ + b|1⟩. Its squared magnitude is a probability. <a href="#d-amplitude">section 05</a></dd>
-      <dt>amplitude (of a wave)</dt><dd>The largest swing of a wave. <a href="#d-amplitude-wave">section 03</a></dd>
-      <dt>azimuthal angle φ</dt><dd>The angle on the Bloch sphere measured around the vertical axis. <a href="#d-azimuth">section 08</a></dd>
-      <dt>basis states</dt><dd>The two states |0⟩ and |1⟩ from which every other qubit state is built. <a href="#d-basis">section 05</a></dd>
-      <dt>bit</dt><dd>A system with exactly two states that can be told apart reliably, labeled 0 and 1. <a href="#d-bit">section 01</a></dd>
-      <dt>Bloch sphere</dt><dd>A sphere on which every qubit state is one point, set by the angles θ and φ. <a href="#d-bloch">section 08</a></dd>
-      <dt>collapse</dt><dd>The change of a state into the outcome just measured. <a href="#d-collapse">section 05</a></dd>
-      <dt>complex number</dt><dd>A number x + iy, where i² = −1. It is drawn as an arrow in a plane. <a href="#d-complex">section 07</a></dd>
-      <dt>component</dt><dd>The part of a vector along a chosen direction. Its length times the cosine of the angle to that direction. <a href="#d-component">section 03</a></dd>
-      <dt>detector</dt><dd>A device that clicks when a photon reaches it. <a href="#d-detector">section 04</a></dd>
-      <dt>electric field</dt><dd>An arrow at each point in space that says how a charge there would be pushed. In light it swings back and forth across the beam. <a href="#d-field">section 03</a></dd>
-      <dt>expected count</dt><dd>The number of times an outcome is expected in N trials, N × p. <a href="#d-expected">section 02</a></dd>
-      <dt>global phase</dt><dd>A phase factor that multiplies the whole state. It changes no probability and has no physical meaning. <a href="#d-globalphase">section 07</a></dd>
-      <dt>intensity</dt><dd>The energy light delivers per second per unit area. It is proportional to the square of the field's amplitude. <a href="#d-intensity">section 03</a></dd>
-      <dt>ket</dt><dd>The symbol | ⟩ used to write a state, as in |0⟩ or |ψ⟩. <a href="#d-ket">section 05</a></dd>
-      <dt>magnitude</dt><dd>The length of a complex number's arrow, |z| = √(x² + y²). <a href="#d-magnitude">section 07</a></dd>
-      <dt>measurement</dt><dd>Asking a system a question that has a fixed set of possible outcomes. For a qubit there are two. <a href="#d-measurement">section 05</a></dd>
-      <dt>measurement basis</dt><dd>The pair of perpendicular directions a measurement asks about, such as |0⟩ and |1⟩, or |+⟩ and |−⟩. <a href="#d-mbasis">section 06</a></dd>
-      <dt>normalized</dt><dd>Having total probability 1, so |a|² + |b|² = 1. <a href="#d-normalized">section 05</a></dd>
-      <dt>outcome</dt><dd>The result of one trial. <a href="#d-outcome">section 02</a></dd>
-      <dt>phase</dt><dd>The angle of a complex number's arrow, measured from the positive real axis. <a href="#d-phase">section 07</a></dd>
-      <dt>photon</dt><dd>An indivisible lump of light energy. <a href="#d-photon">section 04</a></dd>
-      <dt>polar angle θ</dt><dd>The angle on the Bloch sphere measured down from the north pole. <a href="#d-polarangle">section 08</a></dd>
-      <dt>polarization</dt><dd>The direction along which the electric field of light swings. <a href="#d-polarization">section 03</a></dd>
-      <dt>polarizer</dt><dd>A filter that passes only the part of the electric field along its transmission axis. <a href="#d-polarizer">section 03</a></dd>
-      <dt>polarizing beam splitter</dt><dd>A glass cube that sends horizontally polarized light straight through and vertically polarized light out to the side. <a href="#d-pbs">section 05</a></dd>
-      <dt>probability</dt><dd>The fraction of trials that give an outcome when the number of trials is very large. A number from 0 to 1. <a href="#d-probability">section 02</a></dd>
-      <dt>qubit</dt><dd>A quantum system that gives one of exactly two outcomes, 0 or 1, when measured. <a href="#d-qubit">section 05</a></dd>
-      <dt>random</dt><dd>Unpredictable in a single trial, but with a regular pattern over many trials. <a href="#d-random">section 02</a></dd>
-      <dt>register</dt><dd>A row of bits, or of qubits, used together. <a href="#d-register">section 01</a></dd>
-      <dt>relative phase</dt><dd>The angle between the arrows of the two amplitudes. It changes the results of some measurements. <a href="#d-relphase">section 07</a></dd>
-      <dt>spread (standard deviation)</dt><dd>The typical distance between a real count and the expected count. For counts it is √(N p (1 − p)). <a href="#d-spread">section 02</a></dd>
-      <dt>state</dt><dd>The condition a system is in at a given moment. <a href="#d-state">section 01</a></dd>
-      <dt>state vector</dt><dd>The arrow that describes a qubit, a|0⟩ + b|1⟩. <a href="#d-statevector">section 05</a></dd>
-      <dt>superposition</dt><dd>A state with both amplitudes different from zero. It is one definite state, between |0⟩ and |1⟩. <a href="#d-superposition">section 05</a></dd>
-      <dt>transmission axis</dt><dd>The direction a polarizer lets through. <a href="#d-axis">section 03</a></dd>
-      <dt>trial</dt><dd>One run of an experiment. <a href="#d-trial">section 02</a></dd>
-      <dt>vector</dt><dd>A quantity with a size and a direction, drawn as an arrow. <a href="#d-vector">section 03</a></dd>
-      <dt>wave</dt><dd>A pattern that repeats in space and time while it travels. <a href="#d-wave">section 03</a></dd>
+      <dt>amplitude (of a state)</dt><dd>One of the numbers a and b in a|0⟩ + b|1⟩. Its squared magnitude is a probability. <a href="#d-amplitude">section 4.5</a></dd>
+      <dt>amplitude (of a wave)</dt><dd>The largest swing of a wave. <a href="#d-amplitude-wave">section 4.3</a></dd>
+      <dt>azimuthal angle φ</dt><dd>The angle on the Bloch sphere measured around the vertical axis. <a href="#d-azimuth">section 4.8</a></dd>
+      <dt>basis states</dt><dd>The two states |0⟩ and |1⟩ from which every other qubit state is built. <a href="#d-basis">section 4.5</a></dd>
+      <dt>bit</dt><dd>A system with exactly two states that can be told apart reliably, labeled 0 and 1. <a href="#d-bit">section 4.1</a></dd>
+      <dt>Bloch sphere</dt><dd>A sphere on which every qubit state is one point, set by the angles θ and φ. <a href="#d-bloch">section 4.8</a></dd>
+      <dt>collapse</dt><dd>The change of a state into the outcome just measured. <a href="#d-collapse">section 4.5</a></dd>
+      <dt>complex number</dt><dd>A number x + iy, where i² = −1. It is drawn as an arrow in a plane. <a href="#d-complex">section 4.7</a></dd>
+      <dt>component</dt><dd>The part of a vector along a chosen direction. Its length times the cosine of the angle to that direction. <a href="#d-component">section 4.3</a></dd>
+      <dt>detector</dt><dd>A device that clicks when a photon reaches it. <a href="#d-detector">section 4.4</a></dd>
+      <dt>electric field</dt><dd>An arrow at each point in space that says how a charge there would be pushed. In light it swings back and forth across the beam. <a href="#d-field">section 4.3</a></dd>
+      <dt>expected count</dt><dd>The number of times an outcome is expected in N trials, N × p. <a href="#d-expected">section 4.2</a></dd>
+      <dt>global phase</dt><dd>A phase factor that multiplies the whole state. It changes no probability and has no physical meaning. <a href="#d-globalphase">section 4.7</a></dd>
+      <dt>intensity</dt><dd>The energy light delivers per second per unit area. It is proportional to the square of the field's amplitude. <a href="#d-intensity">section 4.3</a></dd>
+      <dt>ket</dt><dd>The symbol | ⟩ used to write a state, as in |0⟩ or |ψ⟩. <a href="#d-ket">section 4.5</a></dd>
+      <dt>magnitude</dt><dd>The length of a complex number's arrow, |z| = √(x² + y²). <a href="#d-magnitude">section 4.7</a></dd>
+      <dt>measurement</dt><dd>Asking a system a question that has a fixed set of possible outcomes. For a qubit there are two. <a href="#d-measurement">section 4.5</a></dd>
+      <dt>measurement basis</dt><dd>The pair of perpendicular directions a measurement asks about, such as |0⟩ and |1⟩, or |+⟩ and |−⟩. <a href="#d-mbasis">section 4.6</a></dd>
+      <dt>normalized</dt><dd>Having total probability 1, so |a|² + |b|² = 1. <a href="#d-normalized">section 4.5</a></dd>
+      <dt>outcome</dt><dd>The result of one trial. <a href="#d-outcome">section 4.2</a></dd>
+      <dt>phase</dt><dd>The angle of a complex number's arrow, measured from the positive real axis. <a href="#d-phase">section 4.7</a></dd>
+      <dt>photon</dt><dd>An indivisible lump of light energy. <a href="#d-photon">section 4.4</a></dd>
+      <dt>polar angle θ</dt><dd>The angle on the Bloch sphere measured down from the north pole. <a href="#d-polarangle">section 4.8</a></dd>
+      <dt>polarization</dt><dd>The direction along which the electric field of light swings. <a href="#d-polarization">section 4.3</a></dd>
+      <dt>polarizer</dt><dd>A filter that passes only the part of the electric field along its transmission axis. <a href="#d-polarizer">section 4.3</a></dd>
+      <dt>polarizing beam splitter</dt><dd>A glass cube that sends horizontally polarized light straight through and vertically polarized light out to the side. <a href="#d-pbs">section 4.5</a></dd>
+      <dt>probability</dt><dd>The fraction of trials that give an outcome when the number of trials is very large. A number from 0 to 1. <a href="#d-probability">section 4.2</a></dd>
+      <dt>qubit</dt><dd>A quantum system that gives one of exactly two outcomes, 0 or 1, when measured. <a href="#d-qubit">section 4.5</a></dd>
+      <dt>random</dt><dd>Unpredictable in a single trial, but with a regular pattern over many trials. <a href="#d-random">section 4.2</a></dd>
+      <dt>register</dt><dd>A row of bits, or of qubits, used together. <a href="#d-register">section 4.1</a></dd>
+      <dt>relative phase</dt><dd>The angle between the arrows of the two amplitudes. It changes the results of some measurements. <a href="#d-relphase">section 4.7</a></dd>
+      <dt>spread (standard deviation)</dt><dd>The typical distance between a real count and the expected count. For counts it is √(N p (1 − p)). <a href="#d-spread">section 4.2</a></dd>
+      <dt>state</dt><dd>The condition a system is in at a given moment. <a href="#d-state">section 4.1</a></dd>
+      <dt>state vector</dt><dd>The arrow that describes a qubit, a|0⟩ + b|1⟩. <a href="#d-statevector">section 4.5</a></dd>
+      <dt>superposition</dt><dd>A state with both amplitudes different from zero. It is one definite state, between |0⟩ and |1⟩. <a href="#d-superposition">section 4.5</a></dd>
+      <dt>transmission axis</dt><dd>The direction a polarizer lets through. <a href="#d-axis">section 4.3</a></dd>
+      <dt>trial</dt><dd>One run of an experiment. <a href="#d-trial">section 4.2</a></dd>
+      <dt>vector</dt><dd>A quantity with a size and a direction, drawn as an arrow. <a href="#d-vector">section 4.3</a></dd>
+      <dt>wave</dt><dd>A pattern that repeats in space and time while it travels. <a href="#d-wave">section 4.3</a></dd>
     </dl>
   </div></div>
 </section>
@@ -1053,77 +1053,77 @@ function txt(g,s,x,y,col,size,align,base,weight){mono(g,size||9.5,weight||400);g
 /* ================= check-ups ================= */
 const near=(v,x,tol)=>Math.abs(v-x)<=tol;
 quizEngine([
-  {id:"q1",sec:"01",type:"num",unit:"patterns",q:"How many different patterns can a register of 10 bits hold?",
+  {id:"q1",sec:"4.1",type:"num",unit:"patterns",q:"How many different patterns can a register of 10 bits hold?",
    ok:v=>v===1024,
    hint:v=>v===20?"That is 2 × 10. Each bit doubles the count, so multiply 2 by itself 10 times.":v===100?"That is 10². The rule is 2 to the power 10, not 10 squared.":"Each bit doubles the count. Multiply 2 by itself 10 times. You can type 2^10.",
    sol:"2<sup>10</sup> = 1024. Each extra bit doubles the count, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024."},
-  {id:"q2",sec:"02",type:"mc",q:"A fair coin gives 7 heads in 10 flips. What does this tell you?",
+  {id:"q2",sec:"4.2",type:"mc",q:"A fair coin gives 7 heads in 10 flips. What does this tell you?",
    opts:[["The coin must be unfair","For 10 flips of a fair coin the spread is √(10 × 0.5 × 0.5) ≈ 1.6 heads. Seven is less than two spreads from 5, and that happens often."],
          ["Not much. With only 10 flips, a result this far from 5 is common",null],
          ["The next flip is more likely to be tails","A coin has no memory. Each flip has the same probability whatever came before."],
          ["The probability of heads is 0.7","0.7 is the fraction in this short run. The probability is the fraction over very many flips, and 10 flips is too few to pin it down."]],
    ans:1,
    sol:"Expected 5 heads, with spread √(10 × 0.5 × 0.5) ≈ 1.6. Seven is less than two spreads away, so it is not surprising. To test a coin you need many more flips."},
-  {id:"q3",sec:"02",type:"num",unit:"times",q:"An outcome has probability 0.25. How many times do you expect it in 400 trials?",
+  {id:"q3",sec:"4.2",type:"num",unit:"times",q:"An outcome has probability 0.25. How many times do you expect it in 400 trials?",
    ok:v=>near(v,100,0.5),
    hint:v=>near(v,25,0.5)?"25 is the probability written as a percentage. Multiply the probability by the number of trials.":"Expected count = N × p.",
    sol:"400 × 0.25 = 100. The spread is √(400 × 0.25 × 0.75) ≈ 8.7, so a real run usually gives between about 91 and 109."},
-  {id:"q4",sec:"03",type:"num",unit:"%",q:"Polarized light meets a polarizer whose axis is 60° from the polarization. What percentage of the intensity gets through?",
+  {id:"q4",sec:"4.3",type:"num",unit:"%",q:"Polarized light meets a polarizer whose axis is 60° from the polarization. What percentage of the intensity gets through?",
    ok:v=>near(v,25,0.6),near:v=>near(v,0.25,0.005),nearMsg:"That is the right value as a fraction. As a percentage it is 25%.",
    hint:v=>near(v,50,1)?"50% is cos 60°, the part of the field. Intensity goes as the square of the field, cos²60°.":"Use I / I₀ = cos²α with α = 60°.",
    sol:"cos 60° = 0.5, so cos²60° = 0.25. One quarter, 25%, of the intensity gets through. Half of the field survives, but intensity goes as the square of the field."},
-  {id:"q5",sec:"03",type:"mc",q:"Two polarizers are crossed, with their axes at 90° to each other. Polarized light passes the first one fully. What fraction of the intensity leaves the second?",
+  {id:"q5",sec:"4.3",type:"mc",q:"Two polarizers are crossed, with their axes at 90° to each other. Polarized light passes the first one fully. What fraction of the intensity leaves the second?",
    opts:[["Half","Half would be at 45°. At 90° the part of the field along the axis is E cos 90° = 0."],
          ["None",null],
          ["All of it, since the first one already let it through","The second filter has its own axis. The light leaving the first is polarized along the first axis, which is at 90° to the second."],
          ["A quarter","A quarter is cos²60°. Here the angle is 90°."]],
    ans:1,
    sol:"cos 90° = 0, so the part of the field along the second axis is zero and nothing passes. This is why crossed polarizers look black."},
-  {id:"q6",sec:"04",type:"mc",q:"A single photon polarized at 60° from a polarizer's axis arrives. What happens?",
+  {id:"q6",sec:"4.4",type:"mc",q:"A single photon polarized at 60° from a polarizer's axis arrives. What happens?",
    opts:[["A quarter of the photon passes","Photons never split. Each one passes whole or is absorbed whole."],
          ["It passes with probability 0.25. Otherwise it is absorbed",null],
          ["It always passes, but with a quarter of its energy","A photon's energy is set by its color, and it cannot lose three quarters of it and keep going. It passes whole or not at all."],
          ["It is always absorbed, since 60° is more than 45°","There is no cut-off angle. Any angle short of 90° gives some probability of passing."]],
    ans:1,
    sol:"P(pass) = cos²60° = 0.25. One photon gives one click or none. Only a pile of many photons shows the 25%."},
-  {id:"q7",sec:"05",type:"num",unit:"%",q:"A qubit is in the state 0.8|0⟩ + 0.6|1⟩. What is the probability, in percent, of measuring 1?",
+  {id:"q7",sec:"4.5",type:"num",unit:"%",q:"A qubit is in the state 0.8|0⟩ + 0.6|1⟩. What is the probability, in percent, of measuring 1?",
    ok:v=>near(v,36,0.6),near:v=>near(v,0.36,0.005),nearMsg:"That is the right value as a fraction. As a percentage it is 36%.",
    hint:v=>near(v,60,1)?"0.6 is the amplitude. The probability is the amplitude squared.":near(v,64,1)?"64% is the probability of 0, from 0.8². The question asks for 1.":"P(1) = b², where b is the number in front of |1⟩.",
    sol:"b = 0.6, so P(1) = 0.6² = 0.36, which is 36%. Check: P(0) = 0.8² = 0.64, and 0.64 + 0.36 = 1."},
-  {id:"q8",sec:"05",type:"mc",q:"You measure a qubit and get 1. Right away you measure it again in the same way. What do you get?",
+  {id:"q8",sec:"4.5",type:"mc",q:"You measure a qubit and get 1. Right away you measure it again in the same way. What do you get?",
    opts:[["1, for certain",null],
          ["0 or 1 with the original probabilities","The first measurement changed the state to |1⟩. The original probabilities no longer apply."],
          ["0, since the state flips","Nothing flips it. After the measurement the state is |1⟩, which gives 1 with probability 1."],
          ["It cannot be predicted","It can. After the first measurement the state is |1⟩, so b = 1 and P(1) = 1."]],
    ans:0,
    sol:"The first measurement collapsed the state to |1⟩. Now a = 0 and b = 1, so P(1) = 1² = 1. Photons do the same. A photon that leaves the side exit of a polarizing beam splitter leaves a second beam splitter by the side exit every time."},
-  {id:"q9",sec:"06",type:"num",unit:"%",q:"A horizontal photon meets a polarizer at 60° and then one at 90°. What is the probability, in percent, that it passes both?",
+  {id:"q9",sec:"4.6",type:"num",unit:"%",q:"A horizontal photon meets a polarizer at 60° and then one at 90°. What is the probability, in percent, that it passes both?",
    ok:v=>v>=18&&v<=19.5,near:v=>near(v,0.1875,0.004),nearMsg:"That is the right value as a fraction. As a percentage it is 18.75%.",
    hint:v=>near(v,25,0.6)?"25% is the probability at the first filter alone, cos²60°. The photon then has to pass the second filter too.":near(v,75,1)?"75% is cos²30°, the probability at the second filter. Multiply the two stages.":near(v,6.25,0.3)?"That is 0.25 × 0.25. After the first filter the photon is at 60°, so the second filter is only 30° away.":"Multiply the probability at each filter. After the first filter the photon is polarized at 60°.",
-   sol:"First filter, 60° away: cos²60° = 0.25. The photon is now at 60°. Second filter at 90°, which is 30° away: cos²30° = 0.75. Both: 0.25 × 0.75 = 0.1875, about 18.75%. This is the same as worked example 6.1, with the two stages in the other order."},
-  {id:"q10",sec:"06",type:"mc",q:"Why does a 45° filter placed between crossed polarizers let light through?",
+   sol:"First filter, 60° away: cos²60° = 0.25. The photon is now at 60°. Second filter at 90°, which is 30° away: cos²30° = 0.75. Both: 0.25 × 0.75 = 0.1875, about 18.75%. This is the same as Example 4.8, with the two stages in the other order."},
+  {id:"q10",sec:"4.6",type:"mc",q:"Why does a 45° filter placed between crossed polarizers let light through?",
    opts:[["The middle filter adds light","A polarizer only absorbs. It never adds light."],
          ["The middle measurement turns the photon's polarization to 45°, and 45° is not perpendicular to the last filter",null],
          ["The middle filter bends the light around the last filter","Polarizers do not bend light. The beam goes straight through."],
          ["Some photons were vertical all along, and the middle filter reveals them","Every photon left the first filter horizontal. Without the middle filter none pass. The measurements themselves change the polarization."]],
    ans:1,
    sol:"Each measurement sets the state to the direction measured. After the 45° filter the photon is at 45°, and from there it passes the 90° filter with probability ½. Without the middle filter it reaches the last filter horizontal, at 90° to the axis, and never passes."},
-  {id:"q11",sec:"07",type:"num",unit:"",q:"What is |1 + i|², the squared magnitude of the complex number 1 + i?",
+  {id:"q11",sec:"4.7",type:"num",unit:"",q:"What is |1 + i|², the squared magnitude of the complex number 1 + i?",
    ok:v=>near(v,2,0.01),
    hint:v=>near(v,1.414,0.01)?"That is |1 + i| = √2. The question asks for its square.":v===0?"Do not square i itself here. The real part and the imaginary part are the two sides of a right triangle, 1 and 1.":"Use |x + iy|² = x² + y² with x = 1 and y = 1.",
    sol:"x = 1 and y = 1, so |1 + i|² = 1² + 1² = 2. The magnitude is √2 ≈ 1.41 and the phase is 45°."},
-  {id:"q12",sec:"07",type:"mc",q:"The states (|0⟩ + i|1⟩)/√2 and (|0⟩ − i|1⟩)/√2 differ only in the sign in front of i. Which statement is true?",
+  {id:"q12",sec:"4.7",type:"mc",q:"The states (|0⟩ + i|1⟩)/√2 and (|0⟩ − i|1⟩)/√2 differ only in the sign in front of i. Which statement is true?",
    opts:[["They are the same state, since P(0) = P(1) = ½ for both","Equal probabilities in one measurement do not make two states the same. Their relative phases, +90° and −90°, are different."],
          ["A 0-or-1 measurement cannot tell them apart, but another measurement can",null],
          ["No measurement can tell them apart","They are the two circular polarizations, which turn in opposite senses. A filter for one circular polarization blocks the other."],
          ["A 0-or-1 measurement tells them apart every time","Both have |a|² = |b|² = ½, so a 0-or-1 measurement gives the same probabilities for both."]],
    ans:1,
-   sol:"Both give 0 half the time, so a 0-or-1 measurement sees no difference. Even the 45° measurement gives ½ for both. A filter for circular polarization, built from a polarizer and a thin crystal plate, passes one of them every time and blocks the other every time. On the sphere of section 08 they sit at opposite points."},
-  {id:"q13",sec:"08",type:"num",unit:"%",q:"A state sits at θ = 135° on the Bloch sphere. What is P(0), in percent?",
+   sol:"Both give 0 half the time, so a 0-or-1 measurement sees no difference. Even the 45° measurement gives ½ for both. A filter for circular polarization, built from a polarizer and a thin crystal plate, passes one of them every time and blocks the other every time. On the sphere of section 4.8 they sit at opposite points."},
+  {id:"q13",sec:"4.8",type:"num",unit:"%",q:"A state sits at θ = 135° on the Bloch sphere. What is P(0), in percent?",
    ok:v=>v>=14&&v<=15.2,near:v=>near(v,0.146,0.003),nearMsg:"That is the right value as a fraction. As a percentage it is about 14.6%.",
    hint:v=>near(v,50,1)?"That is cos²135°. On the sphere the amplitude uses half the angle, cos(θ/2). Or use the height rule.":near(v,85.4,1)?"That is P(1). θ = 135° is below the equator, so 0 is the less likely outcome.":"Use P(0) = (1 + cos θ)/2.",
    sol:"cos 135° = −0.707, so P(0) = (1 − 0.707)/2 = 0.146, about 14.6%. The amplitude gives the same, cos²(67.5°) = 0.383² = 0.146."},
-  {id:"q14",sec:"08",type:"num",unit:"°",q:"A photon is polarized at α = 30° from horizontal. What is its polar angle θ on the Bloch sphere, in degrees?",
+  {id:"q14",sec:"4.8",type:"num",unit:"°",q:"A photon is polarized at α = 30° from horizontal. What is its polar angle θ on the Bloch sphere, in degrees?",
    ok:v=>near(v,60,0.5),
    hint:v=>near(v,30,0.5)?"30° is the polarization angle. On the sphere every angle doubles.":near(v,15,0.5)?"Halving goes the wrong way. Polarization angles double on the sphere.":"Use θ = 2α.",
    sol:"θ = 2 × 30° = 60°. As a check, from the polarization picture P(0) = cos²30° = 0.75, and from the sphere (1 + cos 60°)/2 = 0.75."}

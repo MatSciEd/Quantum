@@ -59,7 +59,7 @@
       <ol>
         <li><b>Binary.</b> You know that <span class="inl">n</span> bits can hold <span class="inl">2<sup>n</sup></span> patterns, and you have seen a truth table.</li>
         <li><b>A measurement returns one bit.</b> Whatever a qubit is doing, when you look at it you get a 0 or a 1. Nothing in between.</li>
-        <li><b>One rule for the probabilities.</b> A qubit pointing at angle <span class="inl">&theta;</span> on its dial gives 0 with probability <span class="inl">cos<sup>2</sup>(&theta;/2)</span>. We derived it in chapter 4, section 08.</li>
+        <li><b>One rule for the probabilities.</b> A qubit pointing at angle <span class="inl">&theta;</span> on its dial gives 0 with probability <span class="inl">cos<sup>2</sup>(&theta;/2)</span>. We derived it in section 4.8.</li>
       </ol>
     </div>
   </div>
@@ -72,9 +72,9 @@
 </header>
 
 <!-- ============ 1 ============ -->
-<section id="s1" data-title="01 Switches">
+<section id="s1" data-title="6.1 Switches">
   <div class="shead">
-    <div class="snum">01</div>
+    <div class="snum">6.1</div>
     <div>
       <h2>A bit is a switch</h2>
       <p class="sdek">Two positions, one bit. A row of switches is a register. This is the whole of classical computing, and it is worth one minute before we change it.</p>
@@ -103,9 +103,9 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="s2" data-title="02 Dials">
+<section id="s2" data-title="6.2 Dials">
   <div class="shead">
-    <div class="snum">02</div>
+    <div class="snum">6.2</div>
     <div>
       <h2>A dial with k positions</h2>
       <p class="sdek">Why stop at two? A symbol that can sit in any one of k positions carries log<sub>2</sub>k bits. Communications engineers do this every day.</p>
@@ -137,9 +137,9 @@
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="s3" data-title="03 Analog">
+<section id="s3" data-title="6.3 Analog">
   <div class="shead">
-    <div class="snum">03</div>
+    <div class="snum">6.3</div>
     <div>
       <h2>Let k go to infinity. The analog dial.</h2>
       <p class="sdek">A pointer that can rest anywhere on the circle has infinitely many positions. It does not hold infinitely many bits, and the reason is one every engineer already knows.</p>
@@ -171,9 +171,9 @@
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="s4" data-title="04 Qubit">
+<section id="s4" data-title="6.4 Qubit">
   <div class="shead">
-    <div class="snum">04</div>
+    <div class="snum">6.4</div>
     <div>
       <h2>The quantum dial</h2>
       <p class="sdek">A qubit is a dial too. Its pointer can rest anywhere. The difference is the reading rule, item 3 in the box at the top of this chapter.</p>
@@ -183,7 +183,7 @@
     <div class="prose">
       <p class="msg">The pointer can be anywhere. The reading is always a single 0 or 1.</p>
       <p>Twelve o'clock is <span class="inl">|0&#10217;</span>. Six o'clock is <span class="inl">|1&#10217;</span>. Everything in between is a superposition, and the label means nothing more than "the pointer is there". When you measure, you do not get the angle. You get one bit, with the probabilities set by the angle.</p>
-      <div class="eq">P(0) = cos<sup>2</sup>(&theta;/2)<span class="c">&nbsp;&nbsp;&nbsp;</span>P(1) = sin<sup>2</sup>(&theta;/2)</div>
+      <div class="eq">P(0) = cos<sup>2</sup>(&theta;/2)<span class="c">&nbsp;&nbsp;&nbsp;</span>P(1) = sin<sup>2</sup>(&theta;/2)<span class="eqn">(6.1)</span></div>
       <p>Start discrete. Snap the dial to 2, 4, or 8 positions and measure. Then let it go anywhere. Notice what does not change.</p>
     </div>
     <div class="bench">
@@ -215,9 +215,9 @@
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="s5" data-title="05 The game">
+<section id="s5" data-title="6.5 The game">
   <div class="shead">
-    <div class="snum">05</div>
+    <div class="snum">6.5</div>
     <div>
       <h2>The guessing game</h2>
       <p class="sdek">Now ask the storage question properly. Alice sets the dial to one of k positions. Bob measures once and guesses. How often is he right, and how many bits did he get?</p>
@@ -273,9 +273,9 @@
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="s6" data-title="06 Copies">
+<section id="s6" data-title="6.6 Copies">
   <div class="shead">
-    <div class="snum">06</div>
+    <div class="snum">6.6</div>
     <div>
       <h2>Where the rest of the angle went</h2>
       <p class="sdek">The angle is real. You can recover it, but not from one copy. Statistics gives it back one square root at a time.</p>
@@ -286,7 +286,7 @@
       <p class="msg">Measure N identical copies and the angle comes back, with an error of 1/&radic;N radians, which is 57.3&deg;/&radic;N.</p>
       <p>We have hidden a pointer angle in the figure below. Choose how many copies to measure. The figure counts the zeros, works out <span class="inl">cos<sup>2</sup>(&theta;/2)</span>, and reports an estimate with an error bar. Four times the copies, half the error. The continuum is there, and you pay for it in copies.</p>
     </div>
-    <aside class="history"><div class="yr">1973</div><div><div class="lab">From the history of physics</div><p>In 1973 the mathematician Alexander Holevo proved the limit this section describes. However n qubits are prepared, a reader who receives them can get at most n bits of information out of them, unless sender and reader already share entangled pairs, the trick of section 09. The rest of the description stays inside, where gates can use it and no measurement can read it out.</p></div></aside>
+    <aside class="history"><div class="yr">1973</div><div><div class="lab">From the history of physics</div><p>In 1973 the mathematician Alexander Holevo proved the limit this section describes. However n qubits are prepared, a reader who receives them can get at most n bits of information out of them, unless sender and reader already share entangled pairs, the trick of section 6.9. The rest of the description stays inside, where gates can use it and no measurement can read it out.</p></div></aside>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Recovering the angle from many copies</div>
       <div class="bbody">
@@ -312,9 +312,9 @@
 </section>
 
 <!-- ============ 7 ============ -->
-<section id="s7" data-title="07 Sphere">
+<section id="s7" data-title="6.7 Sphere">
   <div class="shead">
-    <div class="snum">07</div>
+    <div class="snum">6.7</div>
     <div>
       <h2>A second angle turns the dial into a sphere</h2>
       <p class="sdek">A real qubit has two angles, not one. The circle becomes a sphere. The count of what you can read does not change at all.</p>
@@ -347,9 +347,9 @@
 </section>
 
 <!-- ============ 8 ============ -->
-<section id="s8" data-title="08 Registers">
+<section id="s8" data-title="6.8 Registers">
   <div class="shead">
-    <div class="snum">08</div>
+    <div class="snum">6.8</div>
     <div>
       <h2>Many qubits, many numbers, still n bits</h2>
       <p class="sdek">This is the count from section one, finished. Compare how many numbers it takes to write a register down against how many bits you can read out of it.</p>
@@ -358,7 +358,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">n qubits need 2<sup>n</sup> amplitudes to describe and give back n bits when read.</p>
-      <p>If every qubit kept to its own dial, n qubits would need 2n numbers, which is a lot but not alarming. Real qubits can be correlated in ways no separate dials can capture. The word for that is entanglement. A general state of n qubits has <span class="inl">2<sup>n</sup></span> complex amplitudes, which is <span class="inl">2<sup>n+1</sup></span> real numbers. Two of them are fixed, one by the total probability of 1 and one by the global phase, which changes nothing (chapter 4, section 07). That leaves <span class="inl">2<sup>n+1</sup> &minus; 2</span>, which is thirty for four qubits and over a hundred thousand for sixteen. The readout stays at n bits the whole way.</p>
+      <p>If every qubit kept to its own dial, n qubits would need 2n numbers, which is a lot but not alarming. Real qubits can be correlated in ways no separate dials can capture. The word for that is entanglement. A general state of n qubits has <span class="inl">2<sup>n</sup></span> complex amplitudes, which is <span class="inl">2<sup>n+1</sup></span> real numbers. Two of them are fixed, one by the total probability of 1 and one by the global phase, which changes nothing (section 4.7). That leaves <span class="inl">2<sup>n+1</sup> &minus; 2</span>, which is thirty for four qubits and over a hundred thousand for sixteen. The readout stays at n bits the whole way.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Numbers to describe versus bits to read</div>
@@ -380,9 +380,9 @@
 </section>
 
 <!-- ============ 9 ============ -->
-<section id="s9" data-title="09 Two bits">
+<section id="s9" data-title="6.9 Two bits">
   <div class="shead">
-    <div class="snum">09</div>
+    <div class="snum">6.9</div>
     <div>
       <h2>Two bits per qubit, with a shared pair</h2>
       <p class="sdek">There is one way to get more than a bit out of a sent qubit. Share an entangled pair first. Then one qubit carries two bits, and a lookup table shows how.</p>
@@ -391,7 +391,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Sending one qubit delivers two bits, if Alice and Bob already share one entangled pair.</p>
-      <p>An entangled pair is two qubits in the state (|00⟩ + |11⟩)/&radic;2. Measured one at a time, each gives a fair coin flip, yet the two results always agree. Chapter 13, section 06 shows how to make one. Alice and Bob each hold half of such a pair. Alice wants to send two bits. She applies one of four operations to her half, chosen by the two bits, and sends that one qubit to Bob. Bob measures the pair together and reads both bits, every time. No probabilities anywhere in this table.</p>
+      <p>An entangled pair is two qubits in the state (|00⟩ + |11⟩)/&radic;2. Measured one at a time, each gives a fair coin flip, yet the two results always agree. Section 13.6 shows how to make one. Alice and Bob each hold half of such a pair. Alice wants to send two bits. She applies one of four operations to her half, chosen by the two bits, and sends that one qubit to Bob. Bob measures the pair together and reads both bits, every time. No probabilities anywhere in this table.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Superdense coding as a lookup table</div>
@@ -414,9 +414,9 @@
 </section>
 
 <!-- ============ 10 ============ -->
-<section id="s10" data-title="10 Answer">
+<section id="s10" data-title="6.10 Answer">
   <div class="shead">
-    <div class="snum">10</div>
+    <div class="snum">6.10</div>
     <div>
       <h2>So, how many bits fit in a qubit?</h2>
       <p class="sdek">Three answers, and all three are true at once.</p>
@@ -1281,21 +1281,21 @@ function quizEngine(QUIZ,KEY){
 }
 
 quizEngine([
-    {id:"q1",sec:"02",type:"num",unit:"positions",
+    {id:"q1",sec:"6.2",type:"num",unit:"positions",
      q:"How many positions does a dial need to hold 7 bits?",
      ok:v=>v===128,
      hint:v=>v===7?"That is the number of bits. The question asks for positions."
             :v===14?"Bits do not add up to positions. Each extra bit doubles the positions."
             :"Bits = log₂(positions), so positions = 2 to the power of the bits.",
      sol:"2<sup>7</sup> = 128. And 129 positions would still hold only 7 bits, since the extra position cannot be used without confusing it with a neighbor once noise is present. That is the next section."},
-    {id:"q2",sec:"03",type:"num",unit:"bits",
+    {id:"q2",sec:"6.3",type:"num",unit:"bits",
      q:"The reader noise is 5 degrees. How many bits does the dial hold?",
      ok:v=>v>=6&&v<=6.2,
      hint:v=>v===72?"72 is the number of positions the reader can tell apart. Take log₂ of it."
             :v===5?"That is the noise. Start from 360° / 5°."
             :"Usable positions = 360° / δ. Then bits = log₂ of that.",
      sol:"360 / 5 = 72 usable positions, and log<sub>2</sub> 72 = 6.17 bits. Rounding down to whole bits gives 6 bits, which is 64 positions. The other 8 positions go unused."},
-    {id:"q3",sec:"04",type:"mc",
+    {id:"q3",sec:"6.4",type:"mc",
      q:"The pointer is at 90 degrees, three o'clock. What do you get when you measure?",
      opts:[
        ["90 degrees","No measurement ever returns the angle. As item 2 in the box at the top of this chapter says, a reading is a 0 or a 1."],
@@ -1304,7 +1304,7 @@ quizEngine([
        ["Always 0, since the pointer is closer to |0⟩ than to |1⟩","At 90 degrees the pointer is exactly halfway between the poles. cos²(45°) = 0.5."]],
      ans:2,
      sol:"A 0 or a 1, each with probability cos<sup>2</sup>(45°) = 0.5. A fair coin. You do not get \"90 degrees\", and no single measurement ever will."},
-    {id:"q4",sec:"05",type:"mc",
+    {id:"q4",sec:"6.5",type:"mc",
      q:"Alice uses 4 positions on the quantum dial. Classically that is 2 bits. What does Bob get from one measurement?",
      opts:[
        ["2 bits, the same as the classical dial","The ceiling is one bit per qubit per measurement, however many positions Alice uses. That is the dashed line in the chart."],
@@ -1313,7 +1313,7 @@ quizEngine([
        ["4 bits, one for each position","Bits grow as log₂ of the positions, and even that only holds for a classical dial."]],
      ans:1,
      sol:"At most 1 bit, and with the best detector he guesses the position correctly half the time, which is 2/k with k = 4. The four positions are two opposite pairs, the two poles and two points on the equator. A detector can tell one opposite pair apart with certainty, but the other pair then gives coin flips."},
-    {id:"q5",sec:"06",type:"num",unit:"copies",
+    {id:"q5",sec:"6.6",type:"num",unit:"copies",
      q:"You want the angle to about one degree. Roughly how many copies do you need?",
      ok:v=>v>=2500&&v<=4500,
      near:v=>v>=1000&&v<=10000,
@@ -1321,7 +1321,7 @@ quizEngine([
             :v<100?"Far too few. The error shrinks only as the square root of the number of copies."
             :"The error is 57.3° / √N. Set that equal to 1° and solve for N.",
      sol:"The error is 57.3° / √N. For one degree, √N = 57.3, so N ≈ 3300. A quantum sensor is a device that prepares and measures that many copies every second."},
-    {id:"q6",sec:"08",type:"mc",
+    {id:"q6",sec:"6.8",type:"mc",
      q:"50 qubits. How many numbers does it take to describe the register, and how many bits can you read out?",
      opts:[
        ["50 and 50","That is the count for 50 switches. Entangled qubits need far more numbers to describe."],

@@ -30,9 +30,9 @@
 </header>
 
 <!-- ============ 1 ============ -->
-<section id="s1" data-title="01 Packets">
+<section id="s1" data-title="9.1 Packets">
   <div class="shead">
-    <div class="snum">01</div>
+    <div class="snum">9.1</div>
     <div>
       <h2>A particle that is somewhere</h2>
       <p class="sdek">A plane wave fills all of space evenly. To describe an electron that left a filament a moment ago and is now about here, we need something else.</p>
@@ -50,9 +50,9 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="s2" data-title="02 Adding waves">
+<section id="s2" data-title="9.2 Adding waves">
   <div class="shead">
-    <div class="snum">02</div>
+    <div class="snum">9.2</div>
     <div>
       <h2>Building a packet, one wave at a time</h2>
       <p class="sdek">Start with one wave and keep adding neighbors. Watch the stripes turn into a packet.</p>
@@ -78,7 +78,7 @@
       <div class="bfoot"><b>Try this.</b> With N = 1 you have a plane wave and a flat density. With 2 you get the stripes of chapter 8. Raise N and the repeats move off the edge until one packet is left. Then widen the spread of wave numbers and watch the packet get narrower.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 2.1</b> How far apart are the repeats?</div>
+      <div class="wh"><b>Example 9.1</b> How far apart are the repeats?</div>
       <div class="wq"><p>Waves with wave numbers spaced δk = 0.25 nm<sup>−1</sup> apart are added. How far apart are the repeated packets?</p></div>
       <ol class="steps">
         <li>Neighboring waves gain a relative phase δk · x. They are back in step when δk · x = 2π.</li>
@@ -92,9 +92,9 @@
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="s3" data-title="03 Fourier">
+<section id="s3" data-title="9.3 Fourier">
   <div class="shead">
-    <div class="snum">03</div>
+    <div class="snum">9.3</div>
     <div>
       <h2>From a sum to an integral</h2>
       <p class="sdek">When the spacing δk shrinks to nothing, the sum over waves becomes an integral. The weight of each wave becomes a function of k.</p>
@@ -104,7 +104,7 @@
     <div class="prose">
       <p class="msg">A packet is ψ(x) = ∫ A(k) e<sup>ikx</sup> dk. A Gaussian A(k) of width Δk, with all its waves in step at the center, gives a Gaussian packet of width Δx = 1/(2Δk).</p>
       <p>Each plane wave A e<sup>ikx</sup> of chapter 8 now gets its own amplitude. Write the amplitude of the wave with wave number k as A(k). Adding all the waves, now with a continuous range of k, gives</p>
-      <div class="eq">ψ(x) = (1/√(2π)) ∫ A(k) e<sup>ikx</sup> dk</div>
+      <div class="eq">ψ(x) = (1/√(2π)) ∫ A(k) e<sup>ikx</sup> dk<span class="eqn">(9.1)</span></div>
       <p>The function A(k) is the packet's <dfn id="d-spectrum">momentum spectrum</dfn>. It is the wave function written in terms of wave number instead of position, and |A(k)|² is the probability density for finding the wave number k, and so the momentum ħk. Turning A into ψ in this way is a <dfn id="d-fourier">Fourier transform</dfn>, after Joseph Fourier. The factor 1/√(2π) keeps both functions normalized.</p>
     </div>
     <div class="refresh">
@@ -115,15 +115,15 @@
     </div>
     <div class="prose">
       <p>Put the numbers in. Take A(k) = e<sup>−a(k − k₀)²</sup>, a real Gaussian, which means all the waves are in step at x = 0. Then |A(k)|² = e<sup>−2a(k − k₀)²</sup>, a Gaussian with standard deviation Δk = 1/(2√a). The integral above, shifted to k₀, gives |ψ(x)|² ∝ e<sup>−x²/(2a)</sup>, a Gaussian with standard deviation Δx = √a. Multiply the two and a drops out.</p>
-      <div class="eq">Δx = 1/(2Δk)</div>
-      <p>If the waves are not all in step at one place, the packet is wider than this. Section 06 shows an example. A packet that has spread for a while keeps its Δk but has a larger Δx.</p>
+      <div class="eq">Δx = 1/(2Δk)<span class="eqn">(9.2)</span></div>
+      <p>If the waves are not all in step at one place, the packet is wider than this. Section 9.6 shows an example. A packet that has spread for a while keeps its Δk but has a larger Δx.</p>
     </div>
     <figure class="fig">
       {{FIG_GAUSS_PAIR}}
-      <figcaption><b>Figure 3.1 · The two widths go opposite ways.</b> Top, a narrow packet in position needs a broad range of wave numbers. Bottom, a broad packet needs only a narrow range. For Gaussians whose waves are all in step at the center, the product of the two standard deviations is exactly ½.</figcaption>
+      <figcaption><b>Figure 9.1 · The two widths go opposite ways.</b> Top, a narrow packet in position needs a broad range of wave numbers. Bottom, a broad packet needs only a narrow range. For Gaussians whose waves are all in step at the center, the product of the two standard deviations is exactly ½.</figcaption>
     </figure>
     <div class="worked">
-      <div class="wh"><b>Worked example 3.1</b> How wide is the packet?</div>
+      <div class="wh"><b>Example 9.2</b> How wide is the packet?</div>
       <div class="wq"><p>An electron's wave numbers follow a Gaussian with Δk = 5.0 nm<sup>−1</sup>. How wide is its packet in position?</p></div>
       <ol class="steps">
         <li>Δx = 1/(2Δk) = 1/(2 × 5.0 nm<sup>−1</sup>) = <b>0.10 nm</b>.</li>
@@ -139,9 +139,9 @@
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="s4" data-title="04 Uncertainty">
+<section id="s4" data-title="9.4 Uncertainty">
   <div class="shead">
-    <div class="snum">04</div>
+    <div class="snum">9.4</div>
     <div>
       <h2>The uncertainty principle</h2>
       <p class="sdek">The Gaussian is the best case. Any other shape of packet has a larger product of the two widths. Multiply by ħ and you get Heisenberg's principle.</p>
@@ -151,9 +151,9 @@
     <div class="prose">
       <p class="msg">No wave function can have both a small Δx and a small Δp. Their product is always at least ħ/2.</p>
       <p>For every possible wave function, Δx Δk ≥ ½. Gaussians with all their waves in step reach exactly ½, and every other packet does worse. Since p = ħk, the spread in momentum is Δp = ħΔk, and so</p>
-      <div class="eq">Δx Δp ≥ ħ/2</div>
+      <div class="eq">Δx Δp ≥ ħ/2<span class="eqn">(9.3)</span></div>
       <p>This is the <dfn id="d-heisenberg">Heisenberg uncertainty principle</dfn>, stated by Werner Heisenberg in 1927 and put in this exact form by Earle Kennard the same year. It is not a statement about clumsy instruments. It follows from what a wave function is. A function that is narrow in x is made of many different k, and so has a wide spread of momentum, however carefully you measure.</p>
-      <p>Confining a particle therefore costs energy. Its momentum spread is at least ħ/(2Δx), and its kinetic energy is at least about (Δp)²/(2m). This is why electrons in atoms have energies of a few electron volts, as worked example 4.1 shows, and why atoms do not collapse. We return to that in chapter 12.</p>
+      <p>Confining a particle therefore costs energy. Its momentum spread is at least ħ/(2Δx), and its kinetic energy is at least about (Δp)²/(2m). This is why electrons in atoms have energies of a few electron volts, as Example 9.3 shows, and why atoms do not collapse. We return to that in chapter 12.</p>
     </div>
     <aside class="history"><div class="yr">1927</div><div><div class="lab">From the history of physics</div><p>Werner Heisenberg published the uncertainty principle in 1927. He argued from an imagined microscope. To see an electron sharply you must use light of short wavelength, and each photon of that light gives the electron a hard kick. Later the same year Earle Kennard proved the exact form, Δx Δp ≥ ħ/2, from the mathematics of wave packets alone.</p></div></aside>
     <div class="bench">
@@ -171,7 +171,7 @@
       <div class="bfoot"><b>Notice.</b> Squeeze the packet and the spectrum on the right spreads out. The product Δx Δk does not change with the width. It is 0.5 for the Gaussian and 0.71 for the sharper peak, which is never better than the Gaussian.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 4.1</b> An electron held to the size of an atom</div>
+      <div class="wh"><b>Example 9.3</b> An electron held to the size of an atom</div>
       <div class="wq"><p>An electron is confined to a region with Δx = 0.10 nm. What is the smallest possible spread in its momentum and speed, and about how much kinetic energy does that imply?</p></div>
       <ol class="steps">
         <li>Δp ≥ ħ/(2Δx) = (1.055 × 10<sup>−34</sup>)/(2 × 1.0 × 10<sup>−10</sup>) = <b>5.3 × 10<sup>−25</sup> kg·m/s</b>.</li>
@@ -181,7 +181,7 @@
       <p class="wa">At least 580 km/s of speed spread and about 1 eV of energy, the energy scale of chemistry.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 4.2</b> A dust grain held to a micrometer</div>
+      <div class="wh"><b>Example 9.4</b> A dust grain held to a micrometer</div>
       <div class="wq"><p>A dust grain of mass 1 µg (10<sup>−9</sup> kg) is located to within Δx = 1 µm. What is the smallest spread in its speed?</p></div>
       <ol class="steps">
         <li>Δp ≥ ħ/(2Δx) = (1.055 × 10<sup>−34</sup>)/(2 × 10<sup>−6</sup>) = 5.3 × 10<sup>−29</sup> kg·m/s.</li>
@@ -197,9 +197,9 @@
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="s5" data-title="05 Single slit">
+<section id="s5" data-title="9.5 Single slit">
   <div class="shead">
-    <div class="snum">05</div>
+    <div class="snum">9.5</div>
     <div>
       <h2>Single-slit diffraction is uncertainty</h2>
       <p class="sdek">Send particles through one narrow slit. Behind it they fan out. The narrower the slit, the wider the fan.</p>
@@ -209,15 +209,15 @@
     <div class="prose">
       <p class="msg">A slit of width a fixes the sideways position to about a, so the sideways momentum must spread. The beam fans out by an angle of about λ/a.</p>
       <p>Before the slit, every particle moves straight ahead, with no sideways momentum. Passing a slit of width a is a measurement of the sideways position y to within about a. The uncertainty principle then demands a sideways momentum spread Δp<sub>y</sub> of at least about ħ/a. The forward momentum is p = h/λ, so the beam tilts by an angle of about Δp<sub>y</sub>/p ≈ (ħ/a)/(h/λ) = λ/(2πa). Wave optics gives the exact pattern, with the first dark direction at</p>
-      <div class="eq">sin θ = λ / a</div>
+      <div class="eq">sin θ = λ / a<span class="eqn">(9.4)</span></div>
       <p>Both say the same thing about scaling. Halve the slit and the fan doubles. This works for light and for electrons alike, since both are described by waves of wavelength h/p.</p>
     </div>
     <figure class="fig">
       {{FIG_SINGLE_SLIT}}
-      <figcaption><b>Figure 5.1 · One slit.</b> Particles arrive straight on. Behind a slit of width a they spread into a fan of angle about λ/a, and the screen shows a broad central band with fainter bands beside it.</figcaption>
+      <figcaption><b>Figure 9.2 · One slit.</b> Particles arrive straight on. Behind a slit of width a they spread into a fan of angle about λ/a, and the screen shows a broad central band with fainter bands beside it.</figcaption>
     </figure>
     <div class="worked">
-      <div class="wh"><b>Worked example 5.1</b> Laser light through a slit</div>
+      <div class="wh"><b>Example 9.5</b> Laser light through a slit</div>
       <div class="wq"><p>Light of wavelength 633 nm passes a slit 0.10 mm wide. A screen is 2.0 m away. How far from the center is the first dark band?</p></div>
       <ol class="steps">
         <li>sin θ = λ/a = (6.33 × 10<sup>−7</sup>)/(1.0 × 10<sup>−4</sup>) = 6.3 × 10<sup>−3</sup>. The angle is small, so θ ≈ 6.3 × 10<sup>−3</sup> rad.</li>
@@ -232,9 +232,9 @@
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="s6" data-title="06 Spreading">
+<section id="s6" data-title="9.6 Spreading">
   <div class="shead">
-    <div class="snum">06</div>
+    <div class="snum">9.6</div>
     <div>
       <h2>A free packet spreads out</h2>
       <p class="sdek">A packet contains a range of momenta, so it contains a range of speeds. Left alone, the faster parts pull ahead and the slower parts fall behind.</p>
@@ -244,7 +244,7 @@
     <div class="prose">
       <p class="msg">A free packet moves at v = ħk₀/m and widens with time. The narrower it starts, the faster it spreads.</p>
       <p>The center of a packet moves at the particle's average velocity, ħk₀/m. This speed of the packet as a whole is called the <dfn id="d-groupvelocity">group velocity</dfn>. Its width does not stay fixed. A momentum spread Δp means a speed spread Δv = Δp/m, so after a time t the packet has spread by about Δv t. For a Gaussian the exact result is</p>
-      <div class="eq">Δx(t) = Δx₀ √(1 + (t/τ)²)<br>τ = 2mΔx₀²/ħ</div>
+      <div class="eq">Δx(t) = Δx₀ √(1 + (t/τ)²)<br>τ = 2mΔx₀²/ħ<span class="eqn">(9.5)</span></div>
       <p>For times much shorter than τ the packet keeps its shape. For longer times it grows steadily. A narrow start means a large momentum spread and a short τ, so it spreads quickly.</p>
     </div>
     <div class="bench">
@@ -263,7 +263,7 @@
       <div class="bfoot"><b>Compare two starts.</b> A 0.2 nm packet spreads to many times its width within a few femtoseconds. A 2 nm packet barely changes in the same time. One femtosecond, 1 fs, is 10<sup>−15</sup> s.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 6.1</b> How fast does an electron packet spread?</div>
+      <div class="wh"><b>Example 9.6</b> How fast does an electron packet spread?</div>
       <div class="wq"><p>An electron packet starts with Δx₀ = 0.10 nm. Find τ, and the width after 1.0 fs.</p></div>
       <ol class="steps">
         <li>τ = 2mΔx₀²/ħ = 2 × 9.11 × 10<sup>−31</sup> × (1.0 × 10<sup>−10</sup>)² / (1.055 × 10<sup>−34</sup>) = <b>1.7 × 10<sup>−16</sup> s</b>, or 0.17 fs.</li>
@@ -278,9 +278,9 @@
 </section>
 
 <!-- ============ 7 ============ -->
-<section id="s7" data-title="07 Summary">
+<section id="s7" data-title="9.7 Summary">
   <div class="shead">
-    <div class="snum">07</div>
+    <div class="snum">9.7</div>
     <div>
       <h2>The rules on one card</h2>
       <p class="sdek">Five lines.</p>

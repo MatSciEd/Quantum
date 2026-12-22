@@ -16,7 +16,7 @@
     <div class="goals">
       <h4>What you need to know</h4>
       <ol>
-        <li><b>Chapter 4.</b> The state a|0⟩ + b|1⟩, the measurement rule, phase, and the Bloch sphere. Section 01 below repeats the rules in brief.</li>
+        <li><b>Chapter 4.</b> The state a|0⟩ + b|1⟩, the measurement rule, phase, and the Bloch sphere. Section 5.1 below repeats the rules in brief.</li>
         <li><b>Trigonometry.</b> Sine, cosine, and the idea that a wave can be written as a sine curve. Refresher boxes cover anything more.</li>
       </ol>
     </div>
@@ -30,9 +30,9 @@
 </header>
 
 <!-- ============ 1 ============ -->
-<section id="s1" data-title="01 Recap">
+<section id="s1" data-title="5.1 Recap">
   <div class="shead">
-    <div class="snum">01</div>
+    <div class="snum">5.1</div>
     <div>
       <h2>Where chapter 4 left off</h2>
       <p class="sdek">Five rules from chapter 4. If any of them looks unfamiliar, the link after it goes back to where it was explained.</p>
@@ -40,11 +40,11 @@
   </div>
   <div class="body"><div></div><div class="col">
     <div class="answer">
-      <div class="line"><div class="q">The state</div><div class="v">|ψ⟩ = a|0⟩ + b|1⟩<small>An arrow of length 1. The amplitudes a and b are complex numbers with |a|<sup>2</sup> + |b|<sup>2</sup> = 1. For a photon, |0⟩ is horizontal polarization (H) and |1⟩ is vertical (V). <a href="FY1_The_Qubit_and_Measurement.html#s5">Chapter 4, section 05</a></small></div></div>
+      <div class="line"><div class="q">The state</div><div class="v">|ψ⟩ = a|0⟩ + b|1⟩<small>An arrow of length 1. The amplitudes a and b are complex numbers with |a|<sup>2</sup> + |b|<sup>2</sup> = 1. For a photon, |0⟩ is horizontal polarization (H) and |1⟩ is vertical (V). <a href="FY1_The_Qubit_and_Measurement.html#s5">Section 4.5</a></small></div></div>
       <div class="line"><div class="q">Measuring</div><div class="v">0 with probability |a|<sup>2</sup>, 1 with probability |b|<sup>2</sup><small>Afterwards the state is the outcome you got.</small></div></div>
-      <div class="line"><div class="q">Two more states</div><div class="v">|+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2<small>Polarization at +45° and −45°. A 0-or-1 measurement cannot tell them apart. A 45° measurement can. <a href="FY1_The_Qubit_and_Measurement.html#s6">Chapter 4, section 06</a></small></div></div>
-      <div class="line"><div class="q">Phase</div><div class="v">b can carry a phase φ, as in e<sup>iφ</sup><small>e<sup>iφ</sup> is the arrow of length 1 at angle φ. Multiplying by it turns an amplitude without changing its size. <a href="FY1_The_Qubit_and_Measurement.html#s7">Chapter 4, section 07</a></small></div></div>
-      <div class="line"><div class="q">The picture</div><div class="v">A point on the Bloch sphere<small>The height sets the probabilities, P(0) = (1 + cos θ)/2. The angle φ around the vertical axis is the phase. <a href="FY1_The_Qubit_and_Measurement.html#s8">Chapter 4, section 08</a></small></div></div>
+      <div class="line"><div class="q">Two more states</div><div class="v">|+⟩ = (|0⟩ + |1⟩)/√2 and |−⟩ = (|0⟩ − |1⟩)/√2<small>Polarization at +45° and −45°. A 0-or-1 measurement cannot tell them apart. A 45° measurement can. <a href="FY1_The_Qubit_and_Measurement.html#s6">Section 4.6</a></small></div></div>
+      <div class="line"><div class="q">Phase</div><div class="v">b can carry a phase φ, as in e<sup>iφ</sup><small>e<sup>iφ</sup> is the arrow of length 1 at angle φ. Multiplying by it turns an amplitude without changing its size. <a href="FY1_The_Qubit_and_Measurement.html#s7">Section 4.7</a></small></div></div>
+      <div class="line"><div class="q">The picture</div><div class="v">A point on the Bloch sphere<small>The height sets the probabilities, P(0) = (1 + cos θ)/2. The angle φ around the vertical axis is the phase. <a href="FY1_The_Qubit_and_Measurement.html#s8">Section 4.8</a></small></div></div>
     </div>
     <div class="prose" style="margin-top:24px">
       <p class="msg">A gate is any deliberate change to the state of a qubit. It changes the amplitudes but always keeps the arrow at length 1.</p>
@@ -55,9 +55,9 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="s2" data-title="02 Plates">
+<section id="s2" data-title="5.2 Plates">
   <div class="shead">
-    <div class="snum">02</div>
+    <div class="snum">5.2</div>
     <div>
       <h2>A gate for light, the wave plate</h2>
       <p class="sdek">For a photon, a gate is a thin slice of crystal. It does not absorb anything. It only delays one part of the field relative to the other.</p>
@@ -77,16 +77,16 @@
     </div>
     <figure class="fig">
       {{FIG_WAVEPLATE}}
-      <figcaption><b>Figure 2.1 · Inside a half-wave plate.</b> Split the field into the part along the plate axis and the part across it, as in chapter 4, section 03. The part along the axis passes unchanged. The part across the axis comes out half a cycle behind, so it has flipped sign.</figcaption>
+      <figcaption><b>Figure 5.1 · Inside a half-wave plate.</b> Split the field into the part along the plate axis and the part across it, as in section 4.3. The part along the axis passes unchanged. The part across the axis comes out half a cycle behind, so it has flipped sign.</figcaption>
     </figure>
     <div class="prose">
       <p>Flipping the sign of the part across the axis is the same as reflecting the field in a mirror lying along the axis. So <b>a half-wave plate mirrors the polarization across its axis</b>. Put the axis horizontal. Then the |0⟩ part is kept and the |1⟩ part flips sign.</p>
-      <div class="eq">a|0⟩ + b|1⟩ &nbsp;→&nbsp; a|0⟩ − b|1⟩</div>
-      <p>This is the gate called <dfn id="d-zgate">Z</dfn>. Turn the axis to 22.5° and the mirror line turns with it. Horizontal light, at 0°, is mirrored to 45°. Vertical light, at 90°, is mirrored to −45°. That is |0⟩ → |+⟩ and |1⟩ → |−⟩, the gate called H, which section 03 studies.</p>
+      <div class="eq">a|0⟩ + b|1⟩ &nbsp;→&nbsp; a|0⟩ − b|1⟩<span class="eqn">(5.1)</span></div>
+      <p>This is the gate called <dfn id="d-zgate">Z</dfn>. Turn the axis to 22.5° and the mirror line turns with it. Horizontal light, at 0°, is mirrored to 45°. Vertical light, at 90°, is mirrored to −45°. That is |0⟩ → |+⟩ and |1⟩ → |−⟩, the gate called H, which section 5.3 studies.</p>
     </div>
     <figure class="fig">
       {{FIG_MIRROR}}
-      <figcaption><b>Figure 2.2 · A half-wave plate is a mirror for polarization.</b> Solid arrows go in, dashed arrows come out. Left, with the axis horizontal, light at 53° leaves at −53°. That is the Z gate. Right, with the axis at 22.5°, horizontal light leaves at 45°. That is the H gate.</figcaption>
+      <figcaption><b>Figure 5.2 · A half-wave plate is a mirror for polarization.</b> Solid arrows go in, dashed arrows come out. Left, with the axis horizontal, light at 53° leaves at −53°. That is the Z gate. Right, with the axis at 22.5°, horizontal light leaves at 45°. That is the H gate.</figcaption>
     </figure>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A photon through a wave plate</div>
@@ -108,7 +108,7 @@
       <div class="bfoot"><b>Three things to try.</b> With a half-wave plate, check that the output is the input mirrored across the dashed axis. Set the axis to 22.5° and the input to 0° to see H turn |0⟩ into |+⟩. Then switch to a quarter-wave plate with its axis at 0° and an input of 45°. The output is no longer a line. The field traces a circle, the circular polarization of chapter 4.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 2.1</b> The Z gate on a tilted photon</div>
+      <div class="wh"><b>Example 5.1</b> The Z gate on a tilted photon</div>
       <div class="wq"><p>A photon in the state 0.6|0⟩ + 0.8|1⟩ passes a half-wave plate with its axis horizontal. What state comes out, and what is its polarization angle?</p></div>
       <ol class="steps">
         <li>The plate flips the sign of the part across its axis, which is the |1⟩ part. The new state is <b>0.6|0⟩ − 0.8|1⟩</b>.</li>
@@ -118,7 +118,7 @@
       <p class="wa">0.6|0⟩ − 0.8|1⟩, polarized at −53.1°. It is the mirror image of the input across the horizontal axis.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 2.2</b> A quarter-wave plate makes circular light</div>
+      <div class="wh"><b>Example 5.2</b> A quarter-wave plate makes circular light</div>
       <div class="wq"><p>The state |+⟩ = (|0⟩ + |1⟩)/√2 passes a quarter-wave plate with its axis horizontal. What comes out?</p></div>
       <ol class="steps">
         <li>The part across the axis, the |1⟩ part, is delayed by a quarter cycle. That multiplies its amplitude by i.</li>
@@ -134,9 +134,9 @@
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="s3" data-title="03 Gates">
+<section id="s3" data-title="5.3 Gates">
   <div class="shead">
-    <div class="snum">03</div>
+    <div class="snum">5.3</div>
     <div>
       <h2>Four gates, three ways to see them</h2>
       <p class="sdek">Each gate can be written as a recipe for the new amplitudes, built as a wave plate, or pictured as a turn of the Bloch sphere. All three describe the same thing.</p>
@@ -164,7 +164,7 @@
     </div>
     <figure class="fig">
       {{FIG_HRECIPE}}
-      <figcaption><b>Figure 3.1 · The Hadamard recipe.</b> Each new amplitude collects a share of both old ones. Every line carries a factor 1/√2. Only one line carries a minus sign, the one from b to the new bottom amplitude.</figcaption>
+      <figcaption><b>Figure 5.3 · The Hadamard recipe.</b> Each new amplitude collects a share of both old ones. Every line carries a factor 1/√2. Only one line carries a minus sign, the one from b to the new bottom amplitude.</figcaption>
     </figure>
     <div class="refresh">
       <span class="lab">Refresher · matrices, the shorthand you will meet in other books</span>
@@ -196,7 +196,7 @@
       <div class="bfoot"><b>Things to check.</b> Apply H twice and you are back where you started. Apply X to |0⟩ and the arrow turns from the north pole to the south pole. From |+⟩, apply S four times and the arrow goes once around the equator. Z twice, X twice and S four times all give back the start.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 3.1</b> The Hadamard gate on 0.6|0⟩ + 0.8|1⟩</div>
+      <div class="wh"><b>Example 5.3</b> The Hadamard gate on 0.6|0⟩ + 0.8|1⟩</div>
       <div class="wq"><p>Apply H to |ψ⟩ = 0.6|0⟩ + 0.8|1⟩. Find the new amplitudes, check that they are normalized, and find the new polarization angle.</p></div>
       <ol class="steps">
         <li>a′ = (a + b)/√2 = (0.6 + 0.8)/1.414 = 1.4/1.414 = <b>0.990</b>.</li>
@@ -207,7 +207,7 @@
       <p class="wa">0.990|0⟩ − 0.141|1⟩. P(0) went from 36% to 98%.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 3.2</b> X on the sphere and in the recipe</div>
+      <div class="wh"><b>Example 5.4</b> X on the sphere and in the recipe</div>
       <div class="wq"><p>A qubit sits at θ = 60° on the Bloch sphere, with φ = 0. Apply X. What are P(0) before and after?</p></div>
       <ol class="steps">
         <li>Before: a = cos 30° = 0.866 and b = sin 30° = 0.5. P(0) = 0.866<sup>2</sup> = <b>0.75</b>.</li>
@@ -224,9 +224,9 @@
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="s4" data-title="04 Two H's">
+<section id="s4" data-title="5.4 Two H's">
   <div class="shead">
-    <div class="snum">04</div>
+    <div class="snum">5.4</div>
     <div>
       <h2>Two Hadamards, and amplitudes that cancel</h2>
       <p class="sdek">Apply H once and the probabilities become fifty-fifty. Apply it again and the result is certain again. Following the amplitudes shows why.</p>
@@ -240,11 +240,11 @@
     </div>
     <figure class="fig">
       {{FIG_PATHS}}
-      <figcaption><b>Figure 4.1 · Two Hadamards as paths.</b> Read from left to right. The first H splits the amplitude 1 into two branches, each carrying 1/√2. The second H splits each branch again. Two paths end at |0⟩, each carrying +½, and they add to 1. Two paths end at |1⟩, one carrying +½ and one carrying −½, and they cancel.</figcaption>
+      <figcaption><b>Figure 5.4 · Two Hadamards as paths.</b> Read from left to right. The first H splits the amplitude 1 into two branches, each carrying 1/√2. The second H splits each branch again. Two paths end at |0⟩, each carrying +½, and they add to 1. Two paths end at |1⟩, one carrying +½ and one carrying −½, and they cancel.</figcaption>
     </figure>
     <aside class="analogy"><div class="lab">An analogy</div><p><b>Mixing paint.</b> Mix red paint with white and you get pink. Mix the pink with more paint of any color and you never get pure red back. Random mixing works like this for probabilities too. Shuffle a sorted deck of cards twice and it does not come back in order.</p><p class="breaks"><b>Where it breaks.</b> Amplitudes are not paint. A first Hadamard turns |0⟩ into an equal mix of |0⟩ and |1⟩, and a second one turns it back into pure |0⟩. The two paths that lead to |1⟩ carry opposite signs and cancel, which paint and probabilities can never do.</p></aside>
     <div class="worked">
-      <div class="wh"><b>Worked example 4.1</b> H twice on |0⟩</div>
+      <div class="wh"><b>Example 5.5</b> H twice on |0⟩</div>
       <div class="wq"><p>Start with |0⟩, so a = 1 and b = 0. Apply H twice and follow the amplitudes.</p></div>
       <ol class="steps">
         <li>First H: a′ = (1 + 0)/√2 = 0.707 and b′ = (1 − 0)/√2 = 0.707. This is |+⟩.</li>
@@ -254,7 +254,7 @@
       <p class="wa">Back to |0⟩. P(0) = 1, not ½.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 4.2</b> H twice on |1⟩</div>
+      <div class="wh"><b>Example 5.6</b> H twice on |1⟩</div>
       <div class="wq"><p>Start with |1⟩, so a = 0 and b = 1. Apply H twice.</p></div>
       <ol class="steps">
         <li>First H: a′ = (0 + 1)/√2 = 0.707 and b′ = (0 − 1)/√2 = −0.707. This is |−⟩.</li>
@@ -270,9 +270,9 @@
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="s5" data-title="05 Waves">
+<section id="s5" data-title="5.5 Waves">
   <div class="shead">
-    <div class="snum">05</div>
+    <div class="snum">5.5</div>
     <div>
       <h2>Interference of ordinary waves</h2>
       <p class="sdek">Cancelling amplitudes are new for probabilities but old for waves. Water waves, sound and light all add up or cancel in the same way.</p>
@@ -287,11 +287,11 @@
       <span class="lab">Refresher · adding two sine waves</span>
       <p>The sum-to-product identity of trigonometry says sin P + sin Q = 2 cos((P − Q)/2) sin((P + Q)/2). Use P = u + φ and Q = u.</p>
       <div class="eq">A sin(u) + A sin(u + φ)<br>= 2A cos(φ/2) · sin(u + φ/2)</div>
-      <p>The right side is again a sine wave, with amplitude <b>2A cos(φ/2)</b>. Intensity goes as the square of the amplitude, as in chapter 4, section 03. So the intensity of the sum is 4A<sup>2</sup> cos<sup>2</sup>(φ/2). Check the two extremes. φ = 0 gives 2A, double the amplitude and four times the intensity of one wave. φ = 180° gives cos 90° = 0, so nothing at all.</p>
+      <p>The right side is again a sine wave, with amplitude <b>2A cos(φ/2)</b>. Intensity goes as the square of the amplitude, as in section 4.3. So the intensity of the sum is 4A<sup>2</sup> cos<sup>2</sup>(φ/2). Check the two extremes. φ = 0 gives 2A, double the amplitude and four times the intensity of one wave. φ = 180° gives cos 90° = 0, so nothing at all.</p>
     </div>
     <figure class="fig">
       {{FIG_INTERFERENCE}}
-      <figcaption><b>Figure 5.1 · Two equal waves, added.</b> In step (φ = 0) the sum has twice the amplitude and four times the intensity of one wave. A quarter cycle apart (φ = 90°) the amplitude is √2 ≈ 1.41 and the intensity is doubled. Half a cycle apart (φ = 180°) they cancel.</figcaption>
+      <figcaption><b>Figure 5.5 · Two equal waves, added.</b> In step (φ = 0) the sum has twice the amplitude and four times the intensity of one wave. A quarter cycle apart (φ = 90°) the amplitude is √2 ≈ 1.41 and the intensity is doubled. Half a cycle apart (φ = 180°) they cancel.</figcaption>
     </figure>
     <div class="prose">
       <p>How do you get a phase difference? Make one wave travel farther. The <dfn id="d-wavelength">wavelength</dfn> λ (lambda) is the distance over which a wave repeats, one full cycle. An extra distance d adds a phase of 360° × d / λ. Red laser light has a wavelength of about 633 nm, so moving a mirror by a fraction of a micrometer changes the phase by a lot.</p>
@@ -310,7 +310,7 @@
       <div class="bfoot"><b>Find the two extremes.</b> At 0° and 360° the waves add to double height. At 180° the purple sum is a flat line.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 5.1</b> Waves a third of a cycle apart</div>
+      <div class="wh"><b>Example 5.7</b> Waves a third of a cycle apart</div>
       <div class="wq"><p>Two equal waves, each of amplitude A, have a phase difference of 120°. Find the amplitude and the intensity of the sum, compared with one wave alone.</p></div>
       <ol class="steps">
         <li>Amplitude: 2A cos(120°/2) = 2A cos 60° = 2A × 0.5 = <b>A</b>.</li>
@@ -319,7 +319,7 @@
       <p class="wa">The sum is as strong as one wave alone.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 5.2</b> From extra path to phase</div>
+      <div class="wh"><b>Example 5.8</b> From extra path to phase</div>
       <div class="wq"><p>Light of wavelength 600 nm is split into two beams. One beam travels 150 nm farther before they meet again. What is the phase difference, and what fraction of the brightest possible intensity results?</p></div>
       <ol class="steps">
         <li>Phase difference: 360° × 150/600 = 360° × 0.25 = <b>90°</b>.</li>
@@ -334,9 +334,9 @@
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="s6" data-title="06 Interferometer">
+<section id="s6" data-title="5.6 Interferometer">
   <div class="shead">
-    <div class="snum">06</div>
+    <div class="snum">5.6</div>
     <div>
       <h2>An interferometer, one photon at a time</h2>
       <p class="sdek">Send single photons through a device with two paths. Each photon is detected whole at one detector, yet the probabilities depend on both paths.</p>
@@ -345,26 +345,26 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">A single photon's amplitude goes along both paths and interferes with itself. The probabilities at the two detectors are cos<sup>2</sup>(φ/2) and sin<sup>2</sup>(φ/2).</p>
-      <p>A <dfn id="d-bs">beam splitter</dfn> is a glass plate with a thin coating that reflects half of the light and lets the other half through. An <dfn id="d-interferometer">interferometer</dfn> splits light into two paths and then brings the paths back together. The layout in Figure 6.1 is called a <dfn id="d-mz">Mach-Zehnder interferometer</dfn>. Mirrors steer the two paths to a second beam splitter, and two detectors, D0 and D1, wait at its exits. A small delay on the upper path sets the phase difference φ.</p>
+      <p>A <dfn id="d-bs">beam splitter</dfn> is a glass plate with a thin coating that reflects half of the light and lets the other half through. An <dfn id="d-interferometer">interferometer</dfn> splits light into two paths and then brings the paths back together. The layout in Figure 5.6 is called a <dfn id="d-mz">Mach-Zehnder interferometer</dfn>. Mirrors steer the two paths to a second beam splitter, and two detectors, D0 and D1, wait at its exits. A small delay on the upper path sets the phase difference φ.</p>
     </div>
     <figure class="fig">
       {{FIG_MZ}}
-      <figcaption><b>Figure 6.1 · A Mach-Zehnder interferometer.</b> A photon enters at the bottom left. The first beam splitter sends its amplitude both up and to the right. Mirrors bring the two paths to the second beam splitter. The delay on the upper path adds the phase φ. Detector D0 sits to the right and detector D1 at the top.</figcaption>
+      <figcaption><b>Figure 5.6 · A Mach-Zehnder interferometer.</b> A photon enters at the bottom left. The first beam splitter sends its amplitude both up and to the right. Mirrors bring the two paths to the second beam splitter. The delay on the upper path adds the phase φ. Detector D0 sits to the right and detector D1 at the top.</figcaption>
     </figure>
     <div class="prose">
       <p>Now think of the photon's <em>path</em> as a qubit. Call the lower path 0 and the upper path 1. A beam splitter acts on the path qubit like H. Real beam splitters can add fixed phases of their own, but these only shift where φ = 0 sits. The photon enters in path 0, so the first beam splitter gives (|0⟩ + |1⟩)/√2. The delay multiplies the path-1 amplitude by e<sup>iφ</sup>. The second beam splitter is another H. Then D0 measures "path 0" and D1 measures "path 1".</p>
-      <div class="eq">|0⟩ → H → (|0⟩ + |1⟩)/√2<br>&nbsp;&nbsp;→ delay → (|0⟩ + e<sup>iφ</sup>|1⟩)/√2<br>&nbsp;&nbsp;→ H → detectors</div>
+      <div class="eq">|0⟩ → H → (|0⟩ + |1⟩)/√2<br>&nbsp;&nbsp;→ delay → (|0⟩ + e<sup>iφ</sup>|1⟩)/√2<br>&nbsp;&nbsp;→ H → detectors<span class="eqn">(5.2)</span></div>
       <p>The amplitude at D0 after the second H is (a + b)/√2 = (1 + e<sup>iφ</sup>)/2. Its squared magnitude is a short calculation.</p>
     </div>
     <div class="refresh">
       <span class="lab">The calculation, step by step</span>
       <p>Write e<sup>iφ</sup> = cos φ + i sin φ. Then 1 + e<sup>iφ</sup> has real part 1 + cos φ and imaginary part sin φ.</p>
       <div class="eq">|1 + e<sup>iφ</sup>|<sup>2</sup> = (1 + cos φ)<sup>2</sup> + sin<sup>2</sup>φ<br>= 2 + 2 cos φ</div>
-      <p>Divide by 4 for the probability, which gives (1 + cos φ)/2. The half-angle identity from chapter 4, section 08, turns this into cos<sup>2</sup>(φ/2).</p>
+      <p>Divide by 4 for the probability, which gives (1 + cos φ)/2. The half-angle identity from section 4.8 turns this into cos<sup>2</sup>(φ/2).</p>
       <div class="eq">P(D0) = cos<sup>2</sup>(φ/2)<br>P(D1) = sin<sup>2</sup>(φ/2)</div>
     </div>
     <div class="prose">
-      <p>This is the same cos<sup>2</sup>(φ/2) as the intensity of two added waves in section 05. Bright light follows it smoothly. A single photon follows it as a probability. Each photon clicks one detector, whole. Which one depends on both paths, so in a sense each photon's amplitude takes both.</p>
+      <p>This is the same cos<sup>2</sup>(φ/2) as the intensity of two added waves in section 5.5. Bright light follows it smoothly. A single photon follows it as a probability. Each photon clicks one detector, whole. Which one depends on both paths, so in a sense each photon's amplitude takes both.</p>
       <p>Now block the upper path with a card. Then the photon either hits the card or takes the lower path. On the lower path its amplitude reaches the second beam splitter alone, with nothing to interfere with, and it goes to each detector with probability ½. The dependence on φ disappears. Knowing which path the photon took, or being able to know it, destroys the interference.</p>
     </div>
     <aside class="history"><div class="yr">1986</div><div><div class="lab">From the history of physics</div><p>Interference had been seen with very faint light since 1909, but faint light can still contain two photons at once. In 1986 Philippe Grangier, Gérard Roger and Alain Aspect in France built a source that gives one photon at a time, and checked that each photon triggered only one detector. Sent through an interferometer, those single photons still built up the fringes of this section.</p></div></aside>
@@ -388,7 +388,7 @@
       <div class="bfoot"><b>Try this.</b> Set φ to 0. Every photon goes to D0. Set it to 180° and every photon goes to D1. Now block the upper path. Half the photons hit the block, and the rest split evenly between D0 and D1 whatever φ is.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 6.1</b> Counting photons at the detectors</div>
+      <div class="wh"><b>Example 5.9</b> Counting photons at the detectors</div>
       <div class="wq"><p>The delay is set to φ = 60°. You send 300 photons. About how many arrive at each detector?</p></div>
       <ol class="steps">
         <li>P(D0) = cos<sup>2</sup>(30°) = 0.866<sup>2</sup> = <b>0.75</b> and P(D1) = sin<sup>2</sup>(30°) = <b>0.25</b>.</li>
@@ -398,7 +398,7 @@
       <p class="wa">About 225 ± 7.5 at D0 and 75 ± 7.5 at D1.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 6.2</b> Blocking one path</div>
+      <div class="wh"><b>Example 5.10</b> Blocking one path</div>
       <div class="wq"><p>The upper path is blocked. What fraction of the photons reaches each detector?</p></div>
       <ol class="steps">
         <li>At the first beam splitter each path has probability ½. Half of the photons take the upper path and are absorbed by the block.</li>
@@ -415,9 +415,9 @@
 </section>
 
 <!-- ============ 7 ============ -->
-<section id="s7" data-title="07 Reading phase">
+<section id="s7" data-title="5.7 Reading phase">
   <div class="shead">
-    <div class="snum">07</div>
+    <div class="snum">5.7</div>
     <div>
       <h2>Turning a phase into probabilities</h2>
       <p class="sdek">In chapter 4 we found that a phase is invisible to a 0-or-1 measurement. The interferometer reads it anyway. The Bloch sphere shows how.</p>
@@ -447,7 +447,7 @@
       <div class="bfoot"><b>Step through.</b> Watch P(0) stay at 50% through the first H and the delay. Only the second H changes it. Then try φ = 0°, 90° and 180°.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 7.1</b> H, then Z, then H</div>
+      <div class="wh"><b>Example 5.11</b> H, then Z, then H</div>
       <div class="wq"><p>Start with |0⟩. Apply H, then Z, then H. What comes out?</p></div>
       <ol class="steps">
         <li>H: |0⟩ → (|0⟩ + |1⟩)/√2 = |+⟩.</li>
@@ -464,9 +464,9 @@
 </section>
 
 <!-- ============ 8 ============ -->
-<section id="s8" data-title="08 Summary">
+<section id="s8" data-title="5.8 Summary">
   <div class="shead">
-    <div class="snum">08</div>
+    <div class="snum">5.8</div>
     <div>
       <h2>The rules on one card</h2>
       <p class="sdek">In chapter 4 we described a qubit and learned to read it. In this chapter we added what you can do to it.</p>

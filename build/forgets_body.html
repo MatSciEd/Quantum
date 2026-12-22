@@ -1,0 +1,390 @@
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div>
+    <div class="series"><b>Part 4 · Quantum technology</b> · chapter 14 of 14</div>
+    <div class="kicker">Decoherence, starting from the shrinking arrow</div>
+    <h1>Why a qubit forgets</h1>
+    <p class="stand">In the previous chapter we used a qubit's phase to compute and to sense. In this chapter we ask why that phase is so hard to keep. A qubit is a clock, and a clock is only as good as the field it sits in. Every charge and every little magnet nearby pushes on that field, and none of them hold still. We show how those pushes turn a sharp pointer into a blur, why fast noise is gentler than slow noise, and what you can do about each.</p>
+    <div class="goals">
+      <h4>By the end of this chapter you can</h4>
+      <ol>
+        <li>Explain why the field at a qubit wanders, and how that blurs its phase.</li>
+        <li>Tell fast noise from slow noise, and say why fast noise does less harm.</li>
+        <li>Tell T<sub>1</sub> from T<sub>2</sub>, and use 1/T<sub>2</sub> = 1/(2T<sub>1</sub>) + 1/T<sub>φ</sub>.</li>
+        <li>Explain how an echo and a sweet spot protect a qubit.</li>
+      </ol>
+    </div>
+    <div class="goals">
+      <h4>What you need to know</h4>
+      <ol>
+        <li><b>The equator seen from above.</b> In this chapter we look at the Bloch sphere from the top, as in section 3.1. The circle you see is the equator, and the angle of the pointer is the phase φ, the second angle of section 6.7.</li>
+        <li><b>A qubit is a clock.</b> From chapter 3. Its pointer turns at a rate set by the field where it sits. Stronger field, faster turning. A spin does this in a magnetic field, and a molecule with an electric dipole does it in an electric field.</li>
+        <li><b>Small pushes add up like coin flips.</b> Many independent little shifts make a bell-shaped total, and its width grows as the square root of how many there are.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="herofig">
+    <div class="cvwrap">
+      <canvas id="heroDial" width="330" height="330" aria-label="Forty copies of a qubit pointer spreading out under noise while their average shrinks"></canvas>
+      <div class="herohint" id="heroCap">forty copies, one noisy field</div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 ============ -->
+<section id="s1" data-title="14.1 Neighbors">
+  <div class="shead">
+    <div class="snum">14.1</div>
+    <div>
+      <h2>A qubit is never alone</h2>
+      <p class="sdek">Around any real qubit there are charges and there are little magnets. Each one makes a field at the qubit, and each one moves.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">The field at the qubit is the sum of everything nearby, and nearby things never hold still.</p>
+      <p>Charges make electric fields that fall off as 1/r&sup2;. Magnetic dipoles, which is what a nuclear spin or an unpaired electron looks like from a distance, make magnetic fields that fall off as 1/r&sup3;. A spin qubit mostly feels the magnetic field. A qubit built on an electric dipole mostly feels the electric one. Both fields wander as the neighbors jiggle, hop, and flip.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The neighborhood</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap" style="flex:0 0 auto">
+            <canvas id="nbCanvas" width="320" height="320" aria-label="A qubit at the center with charges and magnetic dipoles scattered around it, and the field arrows they produce"></canvas>
+            <div class="cvcap">qubit at the center, field arrows at its position</div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="nbQ">Charges nearby <span class="v" id="nbQV"></span></label><input type="range" id="nbQ" min="0" max="12" value="4" step="1"></div>
+            <div class="ctrl"><label for="nbM">Little magnets nearby <span class="v" id="nbMV"></span></label><input type="range" id="nbM" min="0" max="12" value="5" step="1"></div>
+            <div class="ctrl"><label for="nbT">How much they jiggle <span class="v" id="nbTV"></span></label><input type="range" id="nbT" min="0" max="100" value="45" step="1"></div>
+            <div class="btnrow"><button class="btn" id="nbPlay">Pause</button><button class="btn ghost" id="nbNew">New neighborhood</button></div>
+            <div class="bigread" id="nbread"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Watch the arrows, not the dots.</b> The neighbors move a little. The field arrows at the qubit swing a lot, since the nearest neighbor dominates and the field of a dipole grows as 1/r&sup3; on the way in. Distance is the cheapest protection there is.</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2" data-title="14.2 Clock">
+  <div class="shead">
+    <div class="snum">14.2</div>
+    <div>
+      <h2>The field sets the clock rate</h2>
+      <p class="sdek">A qubit's pointer turns at a rate that follows the field. A wobbling field is a clock with a wobbling tick.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Same qubit, slightly different field, and the two pointers drift apart. That drift is a phase error, and it never stops growing.</p>
+      <p>The gray pointer is a perfect reference clock. The colored pointer is a qubit whose field is off by a little, or wobbling. Watch the gap between them. With a steady offset the gap grows in a straight line. With a wobbling field it wanders back and forth at random, and the wandering is the whole story of this chapter.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A clock in a wobbling field</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap" style="flex:0 0 auto">
+            <canvas id="ckDial" width="250" height="250" aria-label="A reference pointer and a qubit pointer drifting apart"></canvas>
+            <div class="cvcap">gray is the reference, colored is the qubit</div>
+          </div>
+          <div class="grow stack" style="flex:1 1 250px">
+            <div class="ctrl"><label for="ckOff">Steady field offset <span class="v" id="ckOffV"></span></label><input type="range" id="ckOff" min="-50" max="50" value="10" step="1"></div>
+            <div class="ctrl"><label for="ckNz">Field wobble <span class="v" id="ckNzV"></span></label><input type="range" id="ckNz" min="0" max="100" value="35" step="1"></div>
+            <div class="btnrow"><button class="btn" id="ckPlay">Pause</button><button class="btn ghost" id="ckReset">Reset</button></div>
+            <div class="bigread" id="ckread"></div>
+          </div>
+          <div class="cvwrap grow" style="flex:1 1 280px">
+            <canvas id="ckChart" width="360" height="200" aria-label="Phase error versus time for the qubit clock"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Why the wandering matters more than the offset.</b> A steady offset is just a clock that runs fast. You can measure it once and correct for it forever. A wobble is different every time you run the experiment, so no single correction fixes it. Everything from here on is about the wobble.</div>
+    </div>
+    <div class="quiz" data-q="q1"></div>
+  </div></div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3" data-title="14.3 One neighbor">
+  <div class="shead">
+    <div class="snum">14.3</div>
+    <div>
+      <h2>One flipping neighbor</h2>
+      <p class="sdek">Start discrete. A single charge hops between two sites next to the qubit, or a single spin flips. The clock rate jumps between two values.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Run the experiment many times and the pointers fan into two groups. Their average shrinks. If the neighbor is slow, the average even comes back.</p>
+      <p>Each thin pointer is one run of the experiment with its own copy of the neighbor. The thick arrow is their average, and its length is what any real measurement sees. A slow neighbor splits the runs into two clean branches that meet again half a turn later. A fast neighbor never lets either branch form, and the average just fades, slowly.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Random telegraph noise</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap" style="flex:0 0 auto">
+            <canvas id="rtDial" width="250" height="250" aria-label="Twenty-four qubit copies each with a flipping neighbor, and their average arrow"></canvas>
+            <div class="cvcap">24 runs and their average</div>
+          </div>
+          <div class="grow stack" style="flex:1 1 250px">
+            <div class="ctrl"><label for="rtD">Kick size, how much the rate jumps <span class="v" id="rtDV"></span></label><input type="range" id="rtD" min="20" max="200" value="100" step="5"></div>
+            <div class="ctrl"><label for="rtG">Flip rate of the neighbor <span class="v" id="rtGV"></span></label><input type="range" id="rtG" min="0" max="100" value="5" step="1"></div>
+            <div class="btnrow"><button class="btn" id="rtPlay">Restart</button></div>
+            <div class="bigread" id="rtread"></div>
+          </div>
+          <div class="cvwrap grow" style="flex:1 1 280px">
+            <canvas id="rtChart" width="360" height="200" aria-label="Average arrow length versus time, simulation against the exact formula"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Two regimes, one picture.</b> With a slow neighbor the phase error is large but organized, so the average oscillates. With a fast neighbor the kicks cancel before they add up, so the error grows only as a random walk. The second case is called motional narrowing, and section 14.5 makes it quantitative.</div>
+    </div>
+    <div class="quiz" data-q="q2"></div>
+  </div></div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4" data-title="14.4 Many">
+  <div class="shead">
+    <div class="snum">14.4</div>
+    <div>
+      <h2>Many neighbors, and the bell curve</h2>
+      <p class="sdek">Now let the number of neighbors grow. The two-branch picture melts into a smooth blur, and only two numbers about the noise survive.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">With many neighbors the field wobble is bell-shaped. All that matters is how big it is and how fast it changes.</p>
+      <p>Add neighbors. The histogram of the field goes from two spikes to a bell. The pointers stop forming branches and simply spread. The average arrow now shrinks smoothly, and its shape depends on one comparison, whether the field changes faster or slower than the pointer can respond.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;From spikes to a bell</div>
+      <div class="bbody">
+        <div class="row" style="align-items:flex-start">
+          <div class="grow stack" style="flex:1 1 220px">
+            <h4>Number of neighbors</h4>
+            <div class="btnrow" id="mnN"></div>
+            <h4 style="margin-top:6px">Field at the qubit, sampled 2000 times</h4>
+            <div class="hist" id="mnHist" aria-label="Histogram of the total field from N neighbors"></div>
+            <div class="bigread" id="mnread"></div>
+          </div>
+          <div class="cvwrap" style="flex:0 0 auto">
+            <canvas id="mnDial" width="230" height="230" aria-label="Forty qubit copies with many neighbors each, and their average arrow"></canvas>
+            <div class="cvcap">40 runs and their average</div>
+          </div>
+          <div class="cvwrap grow" style="flex:1 1 260px">
+            <canvas id="mnChart" width="340" height="230" aria-label="Average arrow length versus time as the number of neighbors grows"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>This is why physicists talk about noise and not about neighbors.</b> Past a handful of them, the individual neighbors stop mattering. The bell curve has a width, called &sigma;, and a memory time, called &tau;<sub>c</sub>, and those two numbers set the fate of the qubit.</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5" data-title="14.5 Fast is kind">
+  <div class="shead">
+    <div class="snum">14.5</div>
+    <div>
+      <h2>Fast noise is kinder than slow noise</h2>
+      <p class="sdek">Two sliders, one surprise. At the same size, noise that changes faster does less damage.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Slow noise adds up. Fast noise cancels. The damage rate is the size squared times the memory time.</p>
+      <div class="eq"><span class="c">slow field</span>&nbsp; arrow &prop; e<sup>&minus;(&sigma;t)<sup>2</sup>/2</sup><br><span class="c">fast field</span>&nbsp;&nbsp; arrow &prop; e<sup>&minus;t/T<sub>2</sub></sup><br><span class="c">with</span>&nbsp;1/T<sub>2</sub> = &sigma;<sup>2</sup>&tau;<sub>c</sub><span class="eqn">(14.1)</span></div>
+      <p>Hold the size fixed and shorten the memory time. The arrow lasts longer. This is why a molecule in a warm liquid, surrounded by solvent dipoles that reorient in picoseconds, can keep its phase far longer than the size of those fields would suggest. The solvent jiggles so fast that the qubit only feels the average.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Motional narrowing</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="grow stack" style="flex:1 1 240px">
+            <div class="ctrl"><label for="mwS">Noise size &sigma; <span class="v" id="mwSV"></span></label><input type="range" id="mwS" min="20" max="300" value="100" step="5"></div>
+            <div class="ctrl"><label for="mwT">Memory time &tau;<sub>c</sub> <span class="v" id="mwTV"></span></label><input type="range" id="mwT" min="0" max="100" value="55" step="1"></div>
+            <div class="bigread" id="mwread"></div>
+          </div>
+          <div class="cvwrap grow" style="flex:1 1 320px">
+            <canvas id="mwChart" width="420" height="240" aria-label="Average arrow length versus time for the chosen noise size and memory time, with the slow and fast limits"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>The rule of thumb.</b> Compare the memory time &tau;<sub>c</sub> with 1/&sigma;, the time it takes the noise to push the pointer by one radian. If &tau;<sub>c</sub> is longer, the noise is slow and the damage goes as t&sup2;. If it is shorter, the noise is fast, the damage goes as t, and the qubit lasts about 1/(&sigma;&sup2;&tau;<sub>c</sub>).</div>
+    </div>
+    <div class="quiz" data-q="q3"></div>
+  </div></div>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6" data-title="14.6 T1 and T2">
+  <div class="shead">
+    <div class="snum">14.6</div>
+    <div>
+      <h2>Two ways to lose, wobbling the rate or kicking the pointer</h2>
+      <p class="sdek">Everything so far changed how fast the pointer turns. Noise can also knock it off the equator. That is a different loss with a different name.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Noise along the axis blurs the phase. Noise across the axis, at the right frequency, flips the qubit. The pure dephasing time T<sub>φ</sub> counts the first and T<sub>1</sub> the second. Together they set T<sub>2</sub>, which can never exceed 2T<sub>1</sub>.</p>
+      <p>Below is the whole sphere, with a cloud of possible states on it. Pure phase noise squashes the cloud into a line along the axis. The poles survive, the equator is lost. Flipping noise pulls the whole cloud toward the ground state instead, poles included. Real qubits get some of each.</p>
+      <div class="eq">1/T<sub>2</sub> = 1/(2T<sub>1</sub>) + 1/T<sub>&phi;</sub><span class="eqn">(14.2)</span></div>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The Bloch ball deforms</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap" style="flex:0 0 auto">
+            <canvas id="t1Sphere" width="290" height="290" aria-label="The Bloch sphere with a cloud of states deforming under dephasing and relaxation"></canvas>
+            <div class="cvcap">drag to rotate</div>
+          </div>
+          <div class="grow stack" style="flex:1 1 260px">
+            <div class="ctrl"><label for="t1Mix">Kind of noise <span class="v" id="t1MixV"></span></label><input type="range" id="t1Mix" min="0" max="100" value="15" step="1"></div>
+            <div class="ctrl"><label for="t1T">Elapsed time <span class="v" id="t1TV"></span></label><input type="range" id="t1T" min="0" max="100" value="40" step="1"></div>
+            <div class="btnrow"><button class="btn" id="t1Play">Play</button></div>
+            <div class="bigread" id="t1read"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Which noise does which.</b> A field wobbling <em>along</em> the qubit's axis changes the tick rate and only the tick rate. A field wobbling <em>across</em> the axis, at exactly the qubit's own frequency, can drive it from |1&#10217; to |0&#10217;. Slow noise almost never has that frequency in it, which is why T<sub>1</sub> is usually the longer of the two.</div>
+    </div>
+    <aside class="real"><div class="pic drawn"><svg viewBox="0 0 320 190" role="img" aria-label="Signal against time for two tissues. Fluid keeps its signal much longer than muscle"><line x1="46" y1="24" x2="46" y2="164" style="stroke:var(--ink-2)"/><line x1="46" y1="164" x2="308" y2="164" style="stroke:var(--ink-2)"/><path d="M46.0,35.2 L47.6,36.2 L49.3,37.1 L50.9,38.1 L52.6,39.0 L54.2,39.9 L55.9,40.9 L57.5,41.8 L59.2,42.7 L60.8,43.6 L62.5,44.5 L64.1,45.4 L65.8,46.3 L67.4,47.2 L69.1,48.0 L70.7,48.9 L72.4,49.7 L74.0,50.6 L75.7,51.4 L77.3,52.3 L79.0,53.1 L80.6,53.9 L82.3,54.8 L83.9,55.6 L85.5,56.4 L87.2,57.2 L88.8,58.0 L90.5,58.8 L92.1,59.6 L93.8,60.3 L95.4,61.1 L97.1,61.9 L98.7,62.6 L100.4,63.4 L102.0,64.2 L103.7,64.9 L105.3,65.6 L107.0,66.4 L108.6,67.1 L110.3,67.8 L111.9,68.5 L113.6,69.3 L115.2,70.0 L116.9,70.7 L118.5,71.4 L120.2,72.1 L121.8,72.7 L123.4,73.4 L125.1,74.1 L126.7,74.8 L128.4,75.4 L130.0,76.1 L131.7,76.7 L133.3,77.4 L135.0,78.0 L136.6,78.7 L138.3,79.3 L139.9,80.0 L141.6,80.6 L143.2,81.2 L144.9,81.8 L146.5,82.4 L148.2,83.0 L149.8,83.7 L151.5,84.2 L153.1,84.8 L154.8,85.4 L156.4,86.0 L158.1,86.6 L159.7,87.2 L161.3,87.8 L163.0,88.3 L164.6,88.9 L166.3,89.4 L167.9,90.0 L169.6,90.6 L171.2,91.1 L172.9,91.6 L174.5,92.2 L176.2,92.7 L177.8,93.3 L179.5,93.8 L181.1,94.3 L182.8,94.8 L184.4,95.3 L186.1,95.9 L187.7,96.4 L189.4,96.9 L191.0,97.4 L192.7,97.9 L194.3,98.4 L195.9,98.9 L197.6,99.3 L199.2,99.8 L200.9,100.3 L202.5,100.8 L204.2,101.2 L205.8,101.7 L207.5,102.2 L209.1,102.6 L210.8,103.1 L212.4,103.6 L214.1,104.0 L215.7,104.5 L217.4,104.9 L219.0,105.3 L220.7,105.8 L222.3,106.2 L224.0,106.6 L225.6,107.1 L227.3,107.5 L228.9,107.9 L230.6,108.3 L232.2,108.7 L233.8,109.2 L235.5,109.6 L237.1,110.0 L238.8,110.4 L240.4,110.8 L242.1,111.2 L243.7,111.6 L245.4,112.0 L247.0,112.4 L248.7,112.7 L250.3,113.1 L252.0,113.5 L253.6,113.9 L255.3,114.2 L256.9,114.6 L258.6,115.0 L260.2,115.4 L261.9,115.7 L263.5,116.1 L265.2,116.4 L266.8,116.8 L268.5,117.1 L270.1,117.5 L271.7,117.8 L273.4,118.2 L275.0,118.5 L276.7,118.9 L278.3,119.2 L280.0,119.5 L281.6,119.9 L283.3,120.2 L284.9,120.5 L286.6,120.8 L288.2,121.2 L289.9,121.5 L291.5,121.8 L293.2,122.1 L294.8,122.4 L296.5,122.7 L298.1,123.1 L299.8,123.4 L301.4,123.7 L303.1,124.0 L304.7,124.3 L306.4,124.6 L308.0,124.9" style="fill:none;stroke:var(--zero);stroke-width:2.4"/><path d="M46.0,35.2 L47.6,41.7 L49.3,47.8 L50.9,53.6 L52.6,59.2 L54.2,64.4 L55.9,69.4 L57.5,74.2 L59.2,78.7 L60.8,83.0 L62.5,87.0 L64.1,90.9 L65.8,94.6 L67.4,98.1 L69.1,101.4 L70.7,104.5 L72.4,107.5 L74.0,110.3 L75.7,113.0 L77.3,115.6 L79.0,118.0 L80.6,120.3 L82.3,122.5 L83.9,124.6 L85.5,126.6 L87.2,128.5 L88.8,130.2 L90.5,131.9 L92.1,133.5 L93.8,135.1 L95.4,136.5 L97.1,137.9 L98.7,139.2 L100.4,140.5 L102.0,141.6 L103.7,142.8 L105.3,143.8 L107.0,144.8 L108.6,145.8 L110.3,146.7 L111.9,147.6 L113.6,148.4 L115.2,149.2 L116.9,149.9 L118.5,150.6 L120.2,151.3 L121.8,151.9 L123.4,152.5 L125.1,153.1 L126.7,153.7 L128.4,154.2 L130.0,154.7 L131.7,155.1 L133.3,155.6 L135.0,156.0 L136.6,156.4 L138.3,156.8 L139.9,157.2 L141.6,157.5 L143.2,157.8 L144.9,158.1 L146.5,158.4 L148.2,158.7 L149.8,159.0 L151.5,159.2 L153.1,159.5 L154.8,159.7 L156.4,159.9 L158.1,160.1 L159.7,160.3 L161.3,160.5 L163.0,160.7 L164.6,160.8 L166.3,161.0 L167.9,161.1 L169.6,161.3 L171.2,161.4 L172.9,161.6 L174.5,161.7 L176.2,161.8 L177.8,161.9 L179.5,162.0 L181.1,162.1 L182.8,162.2 L184.4,162.3 L186.1,162.4 L187.7,162.5 L189.4,162.5 L191.0,162.6 L192.7,162.7 L194.3,162.7 L195.9,162.8 L197.6,162.9 L199.2,162.9 L200.9,163.0 L202.5,163.0 L204.2,163.1 L205.8,163.1 L207.5,163.2 L209.1,163.2 L210.8,163.3 L212.4,163.3 L214.1,163.3 L215.7,163.4 L217.4,163.4 L219.0,163.4 L220.7,163.5 L222.3,163.5 L224.0,163.5 L225.6,163.5 L227.3,163.6 L228.9,163.6 L230.6,163.6 L232.2,163.6 L233.8,163.6 L235.5,163.7 L237.1,163.7 L238.8,163.7 L240.4,163.7 L242.1,163.7 L243.7,163.7 L245.4,163.7 L247.0,163.8 L248.7,163.8 L250.3,163.8 L252.0,163.8 L253.6,163.8 L255.3,163.8 L256.9,163.8 L258.6,163.8 L260.2,163.8 L261.9,163.8 L263.5,163.9 L265.2,163.9 L266.8,163.9 L268.5,163.9 L270.1,163.9 L271.7,163.9 L273.4,163.9 L275.0,163.9 L276.7,163.9 L278.3,163.9 L280.0,163.9 L281.6,163.9 L283.3,163.9 L284.9,163.9 L286.6,163.9 L288.2,163.9 L289.9,163.9 L291.5,163.9 L293.2,163.9 L294.8,163.9 L296.5,163.9 L298.1,164.0 L299.8,164.0 L301.4,164.0 L303.1,164.0 L304.7,164.0 L306.4,164.0 L308.0,164.0" style="fill:none;stroke:var(--one);stroke-width:2.4"/><line x1="156" y1="24" x2="156" y2="164" style="stroke:var(--phase);stroke-dasharray:4 4"/><text x="162" y="36">read here</text><text x="308" y="76" text-anchor="end">fluid, long T₂</text><text x="96" y="120">muscle, short T₂</text><text x="308" y="182" text-anchor="end">time</text><text x="50" y="16">signal</text></svg></div><div class="txt"><div class="lab">In the real world</div><h4>Forgetting makes the picture</h4><p>An MRI scanner reads the protons in the water of your body, and much of the contrast in its images comes from how fast their arrows forget, the times T<sub>1</sub> and T<sub>2</sub> of this section. Water in a fluid, such as the fluid around the brain, keeps its phase for a long time. In muscle the protons sit among large, slow molecules and lose their phase much sooner.</p><p>A T<sub>2</sub>-weighted image waits before it reads, so the fluid still gives a strong signal and shows up bright.</p></div></aside>
+    <div class="quiz" data-q="q4"></div>
+  </div></div>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7" data-title="14.7 Echo">
+  <div class="shead">
+    <div class="snum">14.7</div>
+    <div>
+      <h2>The echo undoes slow noise</h2>
+      <p class="sdek">If the field holds still long enough, you can run the clock error backwards. One flip in the middle, and the fan folds back into a pointer.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Flip every pointer across the dial at half time. Fast runners become slow runners, and they all meet again at the finish.</p>
+      <p>Each run has its own steady field error, so its pointer runs ahead or behind by its own amount. A flip at half time mirrors every pointer. The ones that were ahead are now behind by the same amount, and the same field error walks them back to the start line. It only works if the field error is the same in the second half as in the first. Turn the memory time down and watch it fail.</p>
+    </div>
+    <aside class="analogy"><div class="lab">An analogy</div><p><b>Runners who turn around.</b> Runners start together on a straight track, each at a slightly different but steady speed. Soon they are spread out, as the pointers of many qubits spread around the dial. Now blow a whistle at time t, and every runner turns around and runs back at the same speed. The fast runners have farther to go and the slow ones less, and at time 2t they all cross the start line together. That is the echo.</p><p class="breaks"><b>Where it breaks.</b> The trick works only if each runner keeps a steady speed. If speeds change at random during the race, the runners do not regroup. In the same way the echo undoes slow noise and cannot undo fast noise.</p></aside>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Spin echo</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap" style="flex:0 0 auto">
+            <canvas id="ecDial" width="250" height="250" aria-label="Forty qubit copies fanning out and refocusing after a flip"></canvas>
+            <div class="cvcap">40 runs, flipped at half time</div>
+          </div>
+          <div class="grow stack" style="flex:1 1 250px">
+            <div class="ctrl"><label for="ecT">Memory time of the noise <span class="v" id="ecTV"></span></label><input type="range" id="ecT" min="0" max="100" value="92" step="1"></div>
+            <label class="swrap"><input type="checkbox" id="ecOn" checked> flip at half time</label>
+            <div class="timeline"><span>start</span><div class="bar"><i id="ecBar"></i><b id="ecMark" style="left:50%"></b></div><span>end</span></div>
+            <div class="btnrow"><button class="btn" id="ecPlay">Run</button></div>
+            <div class="bigread" id="ecread"></div>
+          </div>
+          <div class="cvwrap grow" style="flex:1 1 280px">
+            <canvas id="ecChart" width="360" height="200" aria-label="Average arrow length versus time with and without the echo"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>What the echo cannot fix.</b> Anything that changed between the two halves. That includes fast noise and anything that flipped the qubit. The decay time without an echo is called T<sub>2</sub>*, and with an echo T<sub>2</sub>. In practice the echo turns a T<sub>2</sub>* of microseconds into a T<sub>2</sub> of milliseconds for a spin in diamond, since its noise comes from nuclear spins that barely move on that timescale.</div>
+    </div>
+    <aside class="history"><div class="yr">1950</div><div><div class="lab">From the history of physics</div><p>Erwin Hahn discovered the spin echo in 1950, at the University of Illinois. He tipped protons with a pulse of radio waves, waited, and sent a second pulse. Some time later a signal reappeared on its own, the echo. Echoes of this kind now undo slow noise every day, in MRI scanners and in quantum computers.</p></div></aside>
+    <div class="quiz" data-q="q5"></div>
+  </div></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8" data-title="14.8 Sweet spot">
+  <div class="shead">
+    <div class="snum">14.8</div>
+    <div>
+      <h2>Park where the slope is zero</h2>
+      <p class="sdek">The clock rate depends on the field through a curve. Bias the qubit at the top of that curve and small field wobbles stop mattering to first order.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">A wobble &delta;B shifts the rate by slope &times; &delta;B. At a stationary point the slope is zero, and the wobble is demoted to second order.</p>
+      <p>Drag the operating point along the curve. The vertical band is the field wobble, which does not change. The horizontal band is the rate wobble the qubit actually suffers, and it collapses as you approach the top. Engineers know this trick from bridge circuits and from biasing an amplifier at its most linear point. Physicists call it a sweet spot or a clock transition.</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The sweet spot</div>
+      <div class="bbody">
+        <div class="row" style="align-items:center">
+          <div class="cvwrap grow" style="flex:1 1 360px">
+            <canvas id="ssChart" width="460" height="280" aria-label="Qubit frequency versus bias field with the operating point, the field wobble band, and the resulting frequency wobble band"></canvas>
+          </div>
+          <div class="grow stack" style="flex:1 1 230px">
+            <div class="ctrl"><label for="ssB">Operating point, bias field <span class="v" id="ssBV"></span></label><input type="range" id="ssB" min="-100" max="100" value="-60" step="1"></div>
+            <div class="ctrl"><label for="ssN">Field wobble &delta;B <span class="v" id="ssNV"></span></label><input type="range" id="ssN" min="2" max="30" value="12" step="1"></div>
+            <div class="bigread" id="ssread"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>Not immunity, only a demotion.</b> At the sweet spot the shift goes as &delta;B&sup2;, which for a small wobble is far smaller than &delta;B, but not zero. The transmon, the workhorse superconducting qubit, is essentially a design that flattens this curve so hard against charge noise that the second order term is negligible too.</div>
+    </div>
+    <div class="quiz" data-q="q6"></div>
+  </div></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9" data-title="14.9 Platforms">
+  <div class="shead">
+    <div class="snum">14.9</div>
+    <div>
+      <h2>Three platforms, one model</h2>
+      <p class="sdek">Different hardware, different neighbors, same two numbers. Sort each platform by whether its noise is fast or slow and the right fix follows.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="prose">
+      <p class="msg">Ask two questions of any qubit. What is the nearest neighbor, and does it move faster or slower than the pointer?</p>
+    </div>
+    <div class="bench">
+      <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Pick a platform</div>
+      <div class="bbody">
+        <div class="plat" id="plat"></div>
+        <div class="row" style="margin-top:16px;align-items:flex-start">
+          <div class="cvwrap grow" style="flex:1 1 320px">
+            <canvas id="plChart" width="420" height="230" aria-label="Average arrow length versus time for the chosen platform's dominant noise"></canvas>
+          </div>
+          <div class="grow" style="flex:1 1 300px">
+            <dl class="facts" id="plFacts"></dl>
+          </div>
+        </div>
+      </div>
+      <div class="bfoot"><b>The numbers are orders of magnitude.</b> Real values depend on temperature, purity, and design, and they change every year. The classification does not. Slow noise you undo with an echo or dodge with a sweet spot. Fast noise you can only shrink at the source, and it is already gentle.</div>
+    </div>
+    <div class="quiz" data-q="q7"></div>
+  </div></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10" data-title="14.10 Answer">
+  <div class="shead">
+    <div class="snum">14.10</div>
+    <div>
+      <h2>So, why does a qubit forget?</h2>
+      <p class="sdek">Four lines, in the order we found them.</p>
+    </div>
+  </div>
+  <div class="body"><div></div><div class="col">
+    <div class="answer">
+      <div class="line"><div class="q">The field</div><div class="v">It never holds still<small>Every charge and every little magnet nearby contributes, and the nearest one dominates.</small></div></div>
+      <div class="line"><div class="q">The clock</div><div class="v">Its rate follows the field<small>So a wobbling field is a wobbling tick, and the phase error random-walks.</small></div></div>
+      <div class="line"><div class="q">The arrow</div><div class="v">It is an average, and averages of disagreeing pointers are short<small>Slow noise shrinks it as e<sup>&minus;(&sigma;t)&sup2;/2</sup>. Fast noise shrinks it as e<sup>&minus;&sigma;&sup2;&tau;<sub>c</sub>t</sup>, which is gentler.</small></div></div>
+      <div class="line"><div class="q">The fixes</div><div class="v">Distance, echo, sweet spot, and speed<small>Move the neighbors away. Undo slow noise with a flip. Bias where the slope is zero. And a fast-moving environment is already doing you a favor.</small></div></div>
+    </div>
+    <div class="verdict" id="quizTally" style="margin-top:26px"></div>
+    <div class="prose" style="margin-top:22px">
+      <p>This is the last of the fourteen chapters. In chapters 3 and 13 we saw what the phase is good for in a sensor, and in section 13.6 we saw the shrinking arrow for an entangled qubit. In this chapter we saw why keeping the phase is hard, and what can be done about it.</p>
+    </div>
+    <aside class="nextup"><div class="lab">Where to go from here</div><p class="q">Run the ideas yourself.</p><p>The companion notebook works through the qubit, gates, interference and sensing of chapter 13 in Python, so you can change every number and watch what happens. The table of contents lists all fourteen chapters, if you want to go back to one.</p><a class="go" href="https://github.com/MatSciEd/Quantum/blob/main/notebooks/Qubits_Gates_and_Sensing.ipynb">Open the notebook</a><a class="go" href="index.html">Table of contents</a></aside>
+  </div></div>
+</section>

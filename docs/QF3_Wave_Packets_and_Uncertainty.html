@@ -70,9 +70,9 @@
 </header>
 
 <!-- ============ 1 ============ -->
-<section id="s1" data-title="01 Packets">
+<section id="s1" data-title="9.1 Packets">
   <div class="shead">
-    <div class="snum">01</div>
+    <div class="snum">9.1</div>
     <div>
       <h2>A particle that is somewhere</h2>
       <p class="sdek">A plane wave fills all of space evenly. To describe an electron that left a filament a moment ago and is now about here, we need something else.</p>
@@ -90,9 +90,9 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="s2" data-title="02 Adding waves">
+<section id="s2" data-title="9.2 Adding waves">
   <div class="shead">
-    <div class="snum">02</div>
+    <div class="snum">9.2</div>
     <div>
       <h2>Building a packet, one wave at a time</h2>
       <p class="sdek">Start with one wave and keep adding neighbors. Watch the stripes turn into a packet.</p>
@@ -118,7 +118,7 @@
       <div class="bfoot"><b>Try this.</b> With N = 1 you have a plane wave and a flat density. With 2 you get the stripes of chapter 8. Raise N and the repeats move off the edge until one packet is left. Then widen the spread of wave numbers and watch the packet get narrower.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 2.1</b> How far apart are the repeats?</div>
+      <div class="wh"><b>Example 9.1</b> How far apart are the repeats?</div>
       <div class="wq"><p>Waves with wave numbers spaced δk = 0.25 nm<sup>−1</sup> apart are added. How far apart are the repeated packets?</p></div>
       <ol class="steps">
         <li>Neighboring waves gain a relative phase δk · x. They are back in step when δk · x = 2π.</li>
@@ -132,9 +132,9 @@
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="s3" data-title="03 Fourier">
+<section id="s3" data-title="9.3 Fourier">
   <div class="shead">
-    <div class="snum">03</div>
+    <div class="snum">9.3</div>
     <div>
       <h2>From a sum to an integral</h2>
       <p class="sdek">When the spacing δk shrinks to nothing, the sum over waves becomes an integral. The weight of each wave becomes a function of k.</p>
@@ -144,7 +144,7 @@
     <div class="prose">
       <p class="msg">A packet is ψ(x) = ∫ A(k) e<sup>ikx</sup> dk. A Gaussian A(k) of width Δk, with all its waves in step at the center, gives a Gaussian packet of width Δx = 1/(2Δk).</p>
       <p>Each plane wave A e<sup>ikx</sup> of chapter 8 now gets its own amplitude. Write the amplitude of the wave with wave number k as A(k). Adding all the waves, now with a continuous range of k, gives</p>
-      <div class="eq">ψ(x) = (1/√(2π)) ∫ A(k) e<sup>ikx</sup> dk</div>
+      <div class="eq">ψ(x) = (1/√(2π)) ∫ A(k) e<sup>ikx</sup> dk<span class="eqn">(9.1)</span></div>
       <p>The function A(k) is the packet's <dfn id="d-spectrum">momentum spectrum</dfn>. It is the wave function written in terms of wave number instead of position, and |A(k)|² is the probability density for finding the wave number k, and so the momentum ħk. Turning A into ψ in this way is a <dfn id="d-fourier">Fourier transform</dfn>, after Joseph Fourier. The factor 1/√(2π) keeps both functions normalized.</p>
     </div>
     <div class="refresh">
@@ -155,15 +155,15 @@
     </div>
     <div class="prose">
       <p>Put the numbers in. Take A(k) = e<sup>−a(k − k₀)²</sup>, a real Gaussian, which means all the waves are in step at x = 0. Then |A(k)|² = e<sup>−2a(k − k₀)²</sup>, a Gaussian with standard deviation Δk = 1/(2√a). The integral above, shifted to k₀, gives |ψ(x)|² ∝ e<sup>−x²/(2a)</sup>, a Gaussian with standard deviation Δx = √a. Multiply the two and a drops out.</p>
-      <div class="eq">Δx = 1/(2Δk)</div>
-      <p>If the waves are not all in step at one place, the packet is wider than this. Section 06 shows an example. A packet that has spread for a while keeps its Δk but has a larger Δx.</p>
+      <div class="eq">Δx = 1/(2Δk)<span class="eqn">(9.2)</span></div>
+      <p>If the waves are not all in step at one place, the packet is wider than this. Section 9.6 shows an example. A packet that has spread for a while keeps its Δk but has a larger Δx.</p>
     </div>
     <figure class="fig">
       <svg viewBox="0 0 660 300" role="img" aria-label="Top: a narrow packet in position needs a wide spread of wave numbers. Bottom: a wide packet needs only a narrow spread"><text class="t-muted" x="20.0" y="20.0" text-anchor="start" dominant-baseline="middle">a narrow packet</text><line class="ink" x1="40.0" y1="124.0" x2="300.0" y2="124.0" stroke-width="1.2"/><path class="zero" stroke-width="2.4" d="M40.0,124.0 L41.6,124.0 L43.2,124.0 L44.9,124.0 L46.5,124.0 L48.1,124.0 L49.7,124.0 L51.4,124.0 L53.0,124.0 L54.6,124.0 L56.2,124.0 L57.9,124.0 L59.5,124.0 L61.1,124.0 L62.8,124.0 L64.4,124.0 L66.0,124.0 L67.6,124.0 L69.2,124.0 L70.9,124.0 L72.5,124.0 L74.1,124.0 L75.8,124.0 L77.4,124.0 L79.0,124.0 L80.6,124.0 L82.2,124.0 L83.9,124.0 L85.5,124.0 L87.1,124.0 L88.8,124.0 L90.4,124.0 L92.0,124.0 L93.6,124.0 L95.2,124.0 L96.9,124.0 L98.5,124.0 L100.1,124.0 L101.8,124.0 L103.4,124.0 L105.0,124.0 L106.6,124.0 L108.2,124.0 L109.9,124.0 L111.5,123.9 L113.1,123.9 L114.8,123.9 L116.4,123.8 L118.0,123.7 L119.6,123.6 L121.2,123.5 L122.9,123.3 L124.5,123.0 L126.1,122.7 L127.8,122.2 L129.4,121.6 L131.0,120.9 L132.6,120.0 L134.2,118.9 L135.9,117.6 L137.5,116.0 L139.1,114.1 L140.8,111.9 L142.4,109.4 L144.0,106.5 L145.6,103.3 L147.2,99.8 L148.9,96.0 L150.5,92.0 L152.1,87.7 L153.8,83.3 L155.4,78.9 L157.0,74.5 L158.6,70.3 L160.2,66.4 L161.9,62.9 L163.5,59.8 L165.1,57.3 L166.8,55.5 L168.4,54.4 L170.0,54.0 L171.6,54.4 L173.2,55.5 L174.9,57.3 L176.5,59.8 L178.1,62.9 L179.8,66.4 L181.4,70.3 L183.0,74.5 L184.6,78.9 L186.2,83.3 L187.9,87.7 L189.5,92.0 L191.1,96.0 L192.8,99.8 L194.4,103.3 L196.0,106.5 L197.6,109.4 L199.2,111.9 L200.9,114.1 L202.5,116.0 L204.1,117.6 L205.8,118.9 L207.4,120.0 L209.0,120.9 L210.6,121.6 L212.2,122.2 L213.9,122.7 L215.5,123.0 L217.1,123.3 L218.8,123.5 L220.4,123.6 L222.0,123.7 L223.6,123.8 L225.2,123.9 L226.9,123.9 L228.5,123.9 L230.1,124.0 L231.8,124.0 L233.4,124.0 L235.0,124.0 L236.6,124.0 L238.2,124.0 L239.9,124.0 L241.5,124.0 L243.1,124.0 L244.8,124.0 L246.4,124.0 L248.0,124.0 L249.6,124.0 L251.2,124.0 L252.9,124.0 L254.5,124.0 L256.1,124.0 L257.8,124.0 L259.4,124.0 L261.0,124.0 L262.6,124.0 L264.2,124.0 L265.9,124.0 L267.5,124.0 L269.1,124.0 L270.8,124.0 L272.4,124.0 L274.0,124.0 L275.6,124.0 L277.2,124.0 L278.9,124.0 L280.5,124.0 L282.1,124.0 L283.8,124.0 L285.4,124.0 L287.0,124.0 L288.6,124.0 L290.2,124.0 L291.9,124.0 L293.5,124.0 L295.1,124.0 L296.8,124.0 L298.4,124.0 L300.0,124.0"/><text class="small" x="170.0" y="140.0" text-anchor="middle" dominant-baseline="middle">position x</text><text class="t-zero small" x="170.0" y="42.0" text-anchor="middle" dominant-baseline="middle">|ψ(x)|²</text><line class="ink" x1="360.0" y1="124.0" x2="620.0" y2="124.0" stroke-width="1.2"/><path class="one" stroke-width="2.4" d="M360.0,114.5 L361.6,114.0 L363.2,113.5 L364.9,113.0 L366.5,112.5 L368.1,111.9 L369.8,111.4 L371.4,110.8 L373.0,110.1 L374.6,109.5 L376.2,108.9 L377.9,108.2 L379.5,107.5 L381.1,106.8 L382.8,106.1 L384.4,105.3 L386.0,104.5 L387.6,103.7 L389.2,102.9 L390.9,102.1 L392.5,101.3 L394.1,100.4 L395.8,99.5 L397.4,98.6 L399.0,97.7 L400.6,96.8 L402.2,95.9 L403.9,94.9 L405.5,93.9 L407.1,92.9 L408.8,92.0 L410.4,90.9 L412.0,89.9 L413.6,88.9 L415.2,87.9 L416.9,86.8 L418.5,85.8 L420.1,84.7 L421.8,83.7 L423.4,82.6 L425.0,81.5 L426.6,80.5 L428.2,79.4 L429.9,78.4 L431.5,77.3 L433.1,76.3 L434.8,75.2 L436.4,74.2 L438.0,73.2 L439.6,72.2 L441.2,71.2 L442.9,70.2 L444.5,69.2 L446.1,68.3 L447.8,67.3 L449.4,66.4 L451.0,65.5 L452.6,64.7 L454.2,63.8 L455.9,63.0 L457.5,62.2 L459.1,61.5 L460.8,60.7 L462.4,60.0 L464.0,59.4 L465.6,58.8 L467.2,58.2 L468.9,57.6 L470.5,57.1 L472.1,56.6 L473.8,56.2 L475.4,55.7 L477.0,55.4 L478.6,55.1 L480.2,54.8 L481.9,54.5 L483.5,54.3 L485.1,54.2 L486.8,54.1 L488.4,54.0 L490.0,54.0 L491.6,54.0 L493.2,54.1 L494.9,54.2 L496.5,54.3 L498.1,54.5 L499.8,54.8 L501.4,55.1 L503.0,55.4 L504.6,55.7 L506.2,56.2 L507.9,56.6 L509.5,57.1 L511.1,57.6 L512.8,58.2 L514.4,58.8 L516.0,59.4 L517.6,60.0 L519.2,60.7 L520.9,61.5 L522.5,62.2 L524.1,63.0 L525.8,63.8 L527.4,64.7 L529.0,65.5 L530.6,66.4 L532.2,67.3 L533.9,68.3 L535.5,69.2 L537.1,70.2 L538.8,71.2 L540.4,72.2 L542.0,73.2 L543.6,74.2 L545.2,75.2 L546.9,76.3 L548.5,77.3 L550.1,78.4 L551.8,79.4 L553.4,80.5 L555.0,81.5 L556.6,82.6 L558.2,83.7 L559.9,84.7 L561.5,85.8 L563.1,86.8 L564.8,87.9 L566.4,88.9 L568.0,89.9 L569.6,90.9 L571.2,92.0 L572.9,92.9 L574.5,93.9 L576.1,94.9 L577.8,95.9 L579.4,96.8 L581.0,97.7 L582.6,98.6 L584.2,99.5 L585.9,100.4 L587.5,101.3 L589.1,102.1 L590.8,102.9 L592.4,103.7 L594.0,104.5 L595.6,105.3 L597.2,106.1 L598.9,106.8 L600.5,107.5 L602.1,108.2 L603.8,108.9 L605.4,109.5 L607.0,110.1 L608.6,110.8 L610.2,111.4 L611.9,111.9 L613.5,112.5 L615.1,113.0 L616.8,113.5 L618.4,114.0 L620.0,114.5"/><text class="small" x="490.0" y="140.0" text-anchor="middle" dominant-baseline="middle">wave number k</text><text class="t-one small" x="490.0" y="42.0" text-anchor="middle" dominant-baseline="middle">|A(k)|²</text><line class="ink" x1="310.0" y1="94.0" x2="343.0" y2="94.0" stroke-width="1.6"/><path class="fill-ink" d="M350.0,94.0 L339.9,98.3 L339.9,89.7 Z"/><text class="t-muted" x="20.0" y="160.0" text-anchor="start" dominant-baseline="middle">a wide packet</text><line class="ink" x1="40.0" y1="264.0" x2="300.0" y2="264.0" stroke-width="1.2"/><path class="zero" stroke-width="2.4" d="M40.0,258.1 L41.6,257.7 L43.2,257.3 L44.9,256.9 L46.5,256.5 L48.1,256.0 L49.7,255.5 L51.4,255.0 L53.0,254.5 L54.6,254.0 L56.2,253.4 L57.9,252.8 L59.5,252.2 L61.1,251.6 L62.8,251.0 L64.4,250.3 L66.0,249.6 L67.6,248.9 L69.2,248.1 L70.9,247.3 L72.5,246.5 L74.1,245.7 L75.8,244.9 L77.4,244.0 L79.0,243.1 L80.6,242.2 L82.2,241.3 L83.9,240.3 L85.5,239.3 L87.1,238.3 L88.8,237.3 L90.4,236.3 L92.0,235.2 L93.6,234.1 L95.2,233.1 L96.9,232.0 L98.5,230.8 L100.1,229.7 L101.8,228.6 L103.4,227.4 L105.0,226.2 L106.6,225.1 L108.2,223.9 L109.9,222.7 L111.5,221.5 L113.1,220.4 L114.8,219.2 L116.4,218.0 L118.0,216.8 L119.6,215.7 L121.2,214.5 L122.9,213.4 L124.5,212.3 L126.1,211.2 L127.8,210.1 L129.4,209.0 L131.0,207.9 L132.6,206.9 L134.2,205.9 L135.9,205.0 L137.5,204.0 L139.1,203.1 L140.8,202.2 L142.4,201.4 L144.0,200.6 L145.6,199.8 L147.2,199.1 L148.9,198.4 L150.5,197.8 L152.1,197.2 L153.8,196.6 L155.4,196.2 L157.0,195.7 L158.6,195.3 L160.2,195.0 L161.9,194.7 L163.5,194.4 L165.1,194.2 L166.8,194.1 L168.4,194.0 L170.0,194.0 L171.6,194.0 L173.2,194.1 L174.9,194.2 L176.5,194.4 L178.1,194.7 L179.8,195.0 L181.4,195.3 L183.0,195.7 L184.6,196.2 L186.2,196.6 L187.9,197.2 L189.5,197.8 L191.1,198.4 L192.8,199.1 L194.4,199.8 L196.0,200.6 L197.6,201.4 L199.2,202.2 L200.9,203.1 L202.5,204.0 L204.1,205.0 L205.8,205.9 L207.4,206.9 L209.0,207.9 L210.6,209.0 L212.2,210.1 L213.9,211.2 L215.5,212.3 L217.1,213.4 L218.8,214.5 L220.4,215.7 L222.0,216.8 L223.6,218.0 L225.2,219.2 L226.9,220.4 L228.5,221.5 L230.1,222.7 L231.8,223.9 L233.4,225.1 L235.0,226.2 L236.6,227.4 L238.2,228.6 L239.9,229.7 L241.5,230.8 L243.1,232.0 L244.8,233.1 L246.4,234.1 L248.0,235.2 L249.6,236.3 L251.2,237.3 L252.9,238.3 L254.5,239.3 L256.1,240.3 L257.8,241.3 L259.4,242.2 L261.0,243.1 L262.6,244.0 L264.2,244.9 L265.9,245.7 L267.5,246.5 L269.1,247.3 L270.8,248.1 L272.4,248.9 L274.0,249.6 L275.6,250.3 L277.2,251.0 L278.9,251.6 L280.5,252.2 L282.1,252.8 L283.8,253.4 L285.4,254.0 L287.0,254.5 L288.6,255.0 L290.2,255.5 L291.9,256.0 L293.5,256.5 L295.1,256.9 L296.8,257.3 L298.4,257.7 L300.0,258.1"/><text class="small" x="170.0" y="280.0" text-anchor="middle" dominant-baseline="middle">position x</text><text class="t-zero small" x="170.0" y="182.0" text-anchor="middle" dominant-baseline="middle">|ψ(x)|²</text><line class="ink" x1="360.0" y1="264.0" x2="620.0" y2="264.0" stroke-width="1.2"/><path class="one" stroke-width="2.4" d="M360.0,264.0 L361.6,264.0 L363.2,264.0 L364.9,264.0 L366.5,264.0 L368.1,264.0 L369.8,264.0 L371.4,264.0 L373.0,264.0 L374.6,264.0 L376.2,264.0 L377.9,264.0 L379.5,264.0 L381.1,264.0 L382.8,264.0 L384.4,264.0 L386.0,264.0 L387.6,264.0 L389.2,264.0 L390.9,264.0 L392.5,264.0 L394.1,264.0 L395.8,264.0 L397.4,264.0 L399.0,264.0 L400.6,264.0 L402.2,264.0 L403.9,264.0 L405.5,264.0 L407.1,264.0 L408.8,264.0 L410.4,264.0 L412.0,264.0 L413.6,264.0 L415.2,264.0 L416.9,264.0 L418.5,264.0 L420.1,264.0 L421.8,264.0 L423.4,264.0 L425.0,264.0 L426.6,263.9 L428.2,263.9 L429.9,263.9 L431.5,263.8 L433.1,263.8 L434.8,263.7 L436.4,263.5 L438.0,263.4 L439.6,263.2 L441.2,262.9 L442.9,262.6 L444.5,262.1 L446.1,261.6 L447.8,260.9 L449.4,260.1 L451.0,259.1 L452.6,257.9 L454.2,256.5 L455.9,254.9 L457.5,253.0 L459.1,250.8 L460.8,248.3 L462.4,245.6 L464.0,242.6 L465.6,239.3 L467.2,235.7 L468.9,232.0 L470.5,228.0 L472.1,224.0 L473.8,219.9 L475.4,215.9 L477.0,211.9 L478.6,208.2 L480.2,204.7 L481.9,201.6 L483.5,199.0 L485.1,196.9 L486.8,195.3 L488.4,194.3 L490.0,194.0 L491.6,194.3 L493.2,195.3 L494.9,196.9 L496.5,199.0 L498.1,201.6 L499.8,204.7 L501.4,208.2 L503.0,211.9 L504.6,215.9 L506.2,219.9 L507.9,224.0 L509.5,228.0 L511.1,232.0 L512.8,235.7 L514.4,239.3 L516.0,242.6 L517.6,245.6 L519.2,248.3 L520.9,250.8 L522.5,253.0 L524.1,254.9 L525.8,256.5 L527.4,257.9 L529.0,259.1 L530.6,260.1 L532.2,260.9 L533.9,261.6 L535.5,262.1 L537.1,262.6 L538.8,262.9 L540.4,263.2 L542.0,263.4 L543.6,263.5 L545.2,263.7 L546.9,263.8 L548.5,263.8 L550.1,263.9 L551.8,263.9 L553.4,263.9 L555.0,264.0 L556.6,264.0 L558.2,264.0 L559.9,264.0 L561.5,264.0 L563.1,264.0 L564.8,264.0 L566.4,264.0 L568.0,264.0 L569.6,264.0 L571.2,264.0 L572.9,264.0 L574.5,264.0 L576.1,264.0 L577.8,264.0 L579.4,264.0 L581.0,264.0 L582.6,264.0 L584.2,264.0 L585.9,264.0 L587.5,264.0 L589.1,264.0 L590.8,264.0 L592.4,264.0 L594.0,264.0 L595.6,264.0 L597.2,264.0 L598.9,264.0 L600.5,264.0 L602.1,264.0 L603.8,264.0 L605.4,264.0 L607.0,264.0 L608.6,264.0 L610.2,264.0 L611.9,264.0 L613.5,264.0 L615.1,264.0 L616.8,264.0 L618.4,264.0 L620.0,264.0"/><text class="small" x="490.0" y="280.0" text-anchor="middle" dominant-baseline="middle">wave number k</text><text class="t-one small" x="490.0" y="182.0" text-anchor="middle" dominant-baseline="middle">|A(k)|²</text><line class="ink" x1="310.0" y1="234.0" x2="343.0" y2="234.0" stroke-width="1.6"/><path class="fill-ink" d="M350.0,234.0 L339.9,238.3 L339.9,229.7 Z"/></svg>
-      <figcaption><b>Figure 3.1 · The two widths go opposite ways.</b> Top, a narrow packet in position needs a broad range of wave numbers. Bottom, a broad packet needs only a narrow range. For Gaussians whose waves are all in step at the center, the product of the two standard deviations is exactly ½.</figcaption>
+      <figcaption><b>Figure 9.1 · The two widths go opposite ways.</b> Top, a narrow packet in position needs a broad range of wave numbers. Bottom, a broad packet needs only a narrow range. For Gaussians whose waves are all in step at the center, the product of the two standard deviations is exactly ½.</figcaption>
     </figure>
     <div class="worked">
-      <div class="wh"><b>Worked example 3.1</b> How wide is the packet?</div>
+      <div class="wh"><b>Example 9.2</b> How wide is the packet?</div>
       <div class="wq"><p>An electron's wave numbers follow a Gaussian with Δk = 5.0 nm<sup>−1</sup>. How wide is its packet in position?</p></div>
       <ol class="steps">
         <li>Δx = 1/(2Δk) = 1/(2 × 5.0 nm<sup>−1</sup>) = <b>0.10 nm</b>.</li>
@@ -179,9 +179,9 @@
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="s4" data-title="04 Uncertainty">
+<section id="s4" data-title="9.4 Uncertainty">
   <div class="shead">
-    <div class="snum">04</div>
+    <div class="snum">9.4</div>
     <div>
       <h2>The uncertainty principle</h2>
       <p class="sdek">The Gaussian is the best case. Any other shape of packet has a larger product of the two widths. Multiply by ħ and you get Heisenberg's principle.</p>
@@ -191,9 +191,9 @@
     <div class="prose">
       <p class="msg">No wave function can have both a small Δx and a small Δp. Their product is always at least ħ/2.</p>
       <p>For every possible wave function, Δx Δk ≥ ½. Gaussians with all their waves in step reach exactly ½, and every other packet does worse. Since p = ħk, the spread in momentum is Δp = ħΔk, and so</p>
-      <div class="eq">Δx Δp ≥ ħ/2</div>
+      <div class="eq">Δx Δp ≥ ħ/2<span class="eqn">(9.3)</span></div>
       <p>This is the <dfn id="d-heisenberg">Heisenberg uncertainty principle</dfn>, stated by Werner Heisenberg in 1927 and put in this exact form by Earle Kennard the same year. It is not a statement about clumsy instruments. It follows from what a wave function is. A function that is narrow in x is made of many different k, and so has a wide spread of momentum, however carefully you measure.</p>
-      <p>Confining a particle therefore costs energy. Its momentum spread is at least ħ/(2Δx), and its kinetic energy is at least about (Δp)²/(2m). This is why electrons in atoms have energies of a few electron volts, as worked example 4.1 shows, and why atoms do not collapse. We return to that in chapter 12.</p>
+      <p>Confining a particle therefore costs energy. Its momentum spread is at least ħ/(2Δx), and its kinetic energy is at least about (Δp)²/(2m). This is why electrons in atoms have energies of a few electron volts, as Example 9.3 shows, and why atoms do not collapse. We return to that in chapter 12.</p>
     </div>
     <aside class="history"><div class="yr">1927</div><div><div class="lab">From the history of physics</div><p>Werner Heisenberg published the uncertainty principle in 1927. He argued from an imagined microscope. To see an electron sharply you must use light of short wavelength, and each photon of that light gives the electron a hard kick. Later the same year Earle Kennard proved the exact form, Δx Δp ≥ ħ/2, from the mathematics of wave packets alone.</p></div></aside>
     <div class="bench">
@@ -211,7 +211,7 @@
       <div class="bfoot"><b>Notice.</b> Squeeze the packet and the spectrum on the right spreads out. The product Δx Δk does not change with the width. It is 0.5 for the Gaussian and 0.71 for the sharper peak, which is never better than the Gaussian.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 4.1</b> An electron held to the size of an atom</div>
+      <div class="wh"><b>Example 9.3</b> An electron held to the size of an atom</div>
       <div class="wq"><p>An electron is confined to a region with Δx = 0.10 nm. What is the smallest possible spread in its momentum and speed, and about how much kinetic energy does that imply?</p></div>
       <ol class="steps">
         <li>Δp ≥ ħ/(2Δx) = (1.055 × 10<sup>−34</sup>)/(2 × 1.0 × 10<sup>−10</sup>) = <b>5.3 × 10<sup>−25</sup> kg·m/s</b>.</li>
@@ -221,7 +221,7 @@
       <p class="wa">At least 580 km/s of speed spread and about 1 eV of energy, the energy scale of chemistry.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 4.2</b> A dust grain held to a micrometer</div>
+      <div class="wh"><b>Example 9.4</b> A dust grain held to a micrometer</div>
       <div class="wq"><p>A dust grain of mass 1 µg (10<sup>−9</sup> kg) is located to within Δx = 1 µm. What is the smallest spread in its speed?</p></div>
       <ol class="steps">
         <li>Δp ≥ ħ/(2Δx) = (1.055 × 10<sup>−34</sup>)/(2 × 10<sup>−6</sup>) = 5.3 × 10<sup>−29</sup> kg·m/s.</li>
@@ -237,9 +237,9 @@
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="s5" data-title="05 Single slit">
+<section id="s5" data-title="9.5 Single slit">
   <div class="shead">
-    <div class="snum">05</div>
+    <div class="snum">9.5</div>
     <div>
       <h2>Single-slit diffraction is uncertainty</h2>
       <p class="sdek">Send particles through one narrow slit. Behind it they fan out. The narrower the slit, the wider the fan.</p>
@@ -249,15 +249,15 @@
     <div class="prose">
       <p class="msg">A slit of width a fixes the sideways position to about a, so the sideways momentum must spread. The beam fans out by an angle of about λ/a.</p>
       <p>Before the slit, every particle moves straight ahead, with no sideways momentum. Passing a slit of width a is a measurement of the sideways position y to within about a. The uncertainty principle then demands a sideways momentum spread Δp<sub>y</sub> of at least about ħ/a. The forward momentum is p = h/λ, so the beam tilts by an angle of about Δp<sub>y</sub>/p ≈ (ħ/a)/(h/λ) = λ/(2πa). Wave optics gives the exact pattern, with the first dark direction at</p>
-      <div class="eq">sin θ = λ / a</div>
+      <div class="eq">sin θ = λ / a<span class="eqn">(9.4)</span></div>
       <p>Both say the same thing about scaling. Halve the slit and the fan doubles. This works for light and for electrons alike, since both are described by waves of wavelength h/p.</p>
     </div>
     <figure class="fig">
       <svg viewBox="0 0 680 304" role="img" aria-label="Particles pass a single slit of width a. Behind it the beam spreads by an angle of about lambda over a, and the screen shows a central bright band"><text class="small" x="40.0" y="40.0" text-anchor="start" dominant-baseline="middle">particles arrive</text><line class="phase" x1="40.0" y1="90.0" x2="173.0" y2="90.0" stroke-width="1.4"/><path class="fill-phase" d="M180.0,90.0 L169.9,94.3 L169.9,85.7 Z"/><line class="phase" x1="40.0" y1="120.0" x2="173.0" y2="120.0" stroke-width="1.4"/><path class="fill-phase" d="M180.0,120.0 L169.9,124.3 L169.9,115.7 Z"/><line class="phase" x1="40.0" y1="150.0" x2="173.0" y2="150.0" stroke-width="1.4"/><path class="fill-phase" d="M180.0,150.0 L169.9,154.3 L169.9,145.7 Z"/><line class="phase" x1="40.0" y1="180.0" x2="173.0" y2="180.0" stroke-width="1.4"/><path class="fill-phase" d="M180.0,180.0 L169.9,184.3 L169.9,175.7 Z"/><line class="phase" x1="40.0" y1="210.0" x2="173.0" y2="210.0" stroke-width="1.4"/><path class="fill-phase" d="M180.0,210.0 L169.9,214.3 L169.9,205.7 Z"/><rect class="fill-ink" x="216" y="20" width="8" height="122"/><rect class="fill-ink" x="216" y="178" width="8" height="122"/><line class="ink" x1="204.0" y1="142.0" x2="204.0" y2="178.0" stroke-width="1.2"/><line class="ink" x1="198.0" y1="142.0" x2="210.0" y2="142.0" stroke-width="1.2"/><line class="ink" x1="198.0" y1="178.0" x2="210.0" y2="178.0" stroke-width="1.2"/><text x="194.0" y="160.0" text-anchor="end" dominant-baseline="middle">a</text><line class="zero" x1="224.0" y1="160.0" x2="544.2" y2="239.8" stroke-width="1.2" stroke-dasharray="4 4"/><line class="zero" x1="224.0" y1="160.0" x2="551.5" y2="200.2" stroke-width="1.2" stroke-dasharray="4 4"/><line class="zero" x1="224.0" y1="160.0" x2="554.0" y2="160.0" stroke-width="1.2" stroke-dasharray="4 4"/><line class="zero" x1="224.0" y1="160.0" x2="551.5" y2="119.8" stroke-width="1.2" stroke-dasharray="4 4"/><line class="zero" x1="224.0" y1="160.0" x2="544.2" y2="80.2" stroke-width="1.2" stroke-dasharray="4 4"/><rect class="fill-surface" x="560" y="20" width="14" height="280" stroke-width="1.4"/><path class="one" stroke-width="2" d="M578.3,20.0 L578.4,22.0 L578.4,24.0 L578.5,26.0 L578.5,28.0 L578.5,30.0 L578.4,32.0 L578.4,34.0 L578.3,36.0 L578.2,38.0 L578.1,40.0 L578.1,42.0 L578.0,44.0 L578.0,46.0 L578.0,48.0 L578.1,50.0 L578.2,52.0 L578.3,54.0 L578.4,56.0 L578.6,58.0 L578.7,60.0 L578.8,62.0 L578.9,64.0 L578.9,66.0 L578.9,68.0 L578.8,70.0 L578.7,72.0 L578.6,74.0 L578.4,76.0 L578.3,78.0 L578.1,80.0 L578.0,82.0 L578.0,84.0 L578.0,86.0 L578.2,88.0 L578.4,90.0 L578.7,92.0 L579.0,94.0 L579.4,96.0 L579.8,98.0 L580.1,100.0 L580.4,102.0 L580.6,104.0 L580.6,106.0 L580.5,108.0 L580.3,110.0 L579.9,112.0 L579.5,114.0 L579.0,116.0 L578.5,118.0 L578.1,120.0 L578.0,122.0 L578.2,124.0 L578.7,126.0 L579.8,128.0 L581.4,130.0 L583.7,132.0 L586.5,134.0 L589.9,136.0 L593.9,138.0 L598.3,140.0 L603.1,142.0 L608.1,144.0 L613.1,146.0 L617.9,148.0 L622.3,150.0 L626.3,152.0 L629.6,154.0 L632.0,156.0 L633.5,158.0 L634.0,160.0 L633.5,162.0 L632.0,164.0 L629.6,166.0 L626.3,168.0 L622.3,170.0 L617.9,172.0 L613.1,174.0 L608.1,176.0 L603.1,178.0 L598.3,180.0 L593.9,182.0 L589.9,184.0 L586.5,186.0 L583.7,188.0 L581.4,190.0 L579.8,192.0 L578.7,194.0 L578.2,196.0 L578.0,198.0 L578.1,200.0 L578.5,202.0 L579.0,204.0 L579.5,206.0 L579.9,208.0 L580.3,210.0 L580.5,212.0 L580.6,214.0 L580.6,216.0 L580.4,218.0 L580.1,220.0 L579.8,222.0 L579.4,224.0 L579.0,226.0 L578.7,228.0 L578.4,230.0 L578.2,232.0 L578.0,234.0 L578.0,236.0 L578.0,238.0 L578.1,240.0 L578.3,242.0 L578.4,244.0 L578.6,246.0 L578.7,248.0 L578.8,250.0 L578.9,252.0 L578.9,254.0 L578.9,256.0 L578.8,258.0 L578.7,260.0 L578.6,262.0 L578.4,264.0 L578.3,266.0 L578.2,268.0 L578.1,270.0 L578.0,272.0 L578.0,274.0 L578.0,276.0 L578.1,278.0 L578.1,280.0 L578.2,282.0 L578.3,284.0 L578.4,286.0 L578.4,288.0 L578.5,290.0 L578.5,292.0 L578.5,294.0 L578.4,296.0 L578.4,298.0 L578.3,300.0"/><text class="small" x="567.0" y="12.0" text-anchor="middle" dominant-baseline="middle">screen</text><path class="phase" stroke-width="1.6" d="M344.0,160.0 A120,120 0 0 0 340.4,131.0"/><text class="t-phase" x="356.0" y="136.0" text-anchor="start" dominant-baseline="middle">θ ≈ λ/a</text></svg>
-      <figcaption><b>Figure 5.1 · One slit.</b> Particles arrive straight on. Behind a slit of width a they spread into a fan of angle about λ/a, and the screen shows a broad central band with fainter bands beside it.</figcaption>
+      <figcaption><b>Figure 9.2 · One slit.</b> Particles arrive straight on. Behind a slit of width a they spread into a fan of angle about λ/a, and the screen shows a broad central band with fainter bands beside it.</figcaption>
     </figure>
     <div class="worked">
-      <div class="wh"><b>Worked example 5.1</b> Laser light through a slit</div>
+      <div class="wh"><b>Example 9.5</b> Laser light through a slit</div>
       <div class="wq"><p>Light of wavelength 633 nm passes a slit 0.10 mm wide. A screen is 2.0 m away. How far from the center is the first dark band?</p></div>
       <ol class="steps">
         <li>sin θ = λ/a = (6.33 × 10<sup>−7</sup>)/(1.0 × 10<sup>−4</sup>) = 6.3 × 10<sup>−3</sup>. The angle is small, so θ ≈ 6.3 × 10<sup>−3</sup> rad.</li>
@@ -272,9 +272,9 @@
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="s6" data-title="06 Spreading">
+<section id="s6" data-title="9.6 Spreading">
   <div class="shead">
-    <div class="snum">06</div>
+    <div class="snum">9.6</div>
     <div>
       <h2>A free packet spreads out</h2>
       <p class="sdek">A packet contains a range of momenta, so it contains a range of speeds. Left alone, the faster parts pull ahead and the slower parts fall behind.</p>
@@ -284,7 +284,7 @@
     <div class="prose">
       <p class="msg">A free packet moves at v = ħk₀/m and widens with time. The narrower it starts, the faster it spreads.</p>
       <p>The center of a packet moves at the particle's average velocity, ħk₀/m. This speed of the packet as a whole is called the <dfn id="d-groupvelocity">group velocity</dfn>. Its width does not stay fixed. A momentum spread Δp means a speed spread Δv = Δp/m, so after a time t the packet has spread by about Δv t. For a Gaussian the exact result is</p>
-      <div class="eq">Δx(t) = Δx₀ √(1 + (t/τ)²)<br>τ = 2mΔx₀²/ħ</div>
+      <div class="eq">Δx(t) = Δx₀ √(1 + (t/τ)²)<br>τ = 2mΔx₀²/ħ<span class="eqn">(9.5)</span></div>
       <p>For times much shorter than τ the packet keeps its shape. For longer times it grows steadily. A narrow start means a large momentum spread and a short τ, so it spreads quickly.</p>
     </div>
     <div class="bench">
@@ -303,7 +303,7 @@
       <div class="bfoot"><b>Compare two starts.</b> A 0.2 nm packet spreads to many times its width within a few femtoseconds. A 2 nm packet barely changes in the same time. One femtosecond, 1 fs, is 10<sup>−15</sup> s.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 6.1</b> How fast does an electron packet spread?</div>
+      <div class="wh"><b>Example 9.6</b> How fast does an electron packet spread?</div>
       <div class="wq"><p>An electron packet starts with Δx₀ = 0.10 nm. Find τ, and the width after 1.0 fs.</p></div>
       <ol class="steps">
         <li>τ = 2mΔx₀²/ħ = 2 × 9.11 × 10<sup>−31</sup> × (1.0 × 10<sup>−10</sup>)² / (1.055 × 10<sup>−34</sup>) = <b>1.7 × 10<sup>−16</sup> s</b>, or 0.17 fs.</li>
@@ -318,9 +318,9 @@
 </section>
 
 <!-- ============ 7 ============ -->
-<section id="s7" data-title="07 Summary">
+<section id="s7" data-title="9.7 Summary">
   <div class="shead">
-    <div class="snum">07</div>
+    <div class="snum">9.7</div>
     <div>
       <h2>The rules on one card</h2>
       <p class="sdek">Five lines.</p>
@@ -339,12 +339,12 @@
     <h3 style="margin-top:34px">Glossary</h3>
     <p class="prose" style="color:var(--muted);font-size:1rem">Every term defined in this chapter, in alphabetical order. The link after each one jumps to where it is first explained.</p>
     <dl class="glossary" id="glossary">
-      <dt>Fourier transform</dt><dd>The rule that builds ψ(x) from A(k) by adding plane waves, ψ(x) = (1/√(2π)) ∫ A(k) e<sup>ikx</sup> dk. <a href="#d-fourier">section 03</a></dd>
-      <dt>Gaussian</dt><dd>The bell-shaped curve e<sup>−u²/(2σ²)</sup> with standard deviation σ. <a href="#d-gaussian">section 03</a></dd>
-      <dt>group velocity</dt><dd>The speed at which a wave packet as a whole moves, ħk₀/m for a free particle. <a href="#d-groupvelocity">section 06</a></dd>
-      <dt>Heisenberg uncertainty principle</dt><dd>No wave function has both a small position spread and a small momentum spread, Δx Δp ≥ ħ/2. <a href="#d-heisenberg">section 04</a></dd>
-      <dt>momentum spectrum</dt><dd>The amplitude A(k) of each wave number in a packet. |A(k)|² is the probability density for the momentum ħk. <a href="#d-spectrum">section 03</a></dd>
-      <dt>wave packet</dt><dd>A wave function that is large in one region and small elsewhere, built from plane waves with nearby wave numbers. <a href="#d-packet">section 01</a></dd>
+      <dt>Fourier transform</dt><dd>The rule that builds ψ(x) from A(k) by adding plane waves, ψ(x) = (1/√(2π)) ∫ A(k) e<sup>ikx</sup> dk. <a href="#d-fourier">section 9.3</a></dd>
+      <dt>Gaussian</dt><dd>The bell-shaped curve e<sup>−u²/(2σ²)</sup> with standard deviation σ. <a href="#d-gaussian">section 9.3</a></dd>
+      <dt>group velocity</dt><dd>The speed at which a wave packet as a whole moves, ħk₀/m for a free particle. <a href="#d-groupvelocity">section 9.6</a></dd>
+      <dt>Heisenberg uncertainty principle</dt><dd>No wave function has both a small position spread and a small momentum spread, Δx Δp ≥ ħ/2. <a href="#d-heisenberg">section 9.4</a></dd>
+      <dt>momentum spectrum</dt><dd>The amplitude A(k) of each wave number in a packet. |A(k)|² is the probability density for the momentum ħk. <a href="#d-spectrum">section 9.3</a></dd>
+      <dt>wave packet</dt><dd>A wave function that is large in one region and small elsewhere, built from plane waves with nearby wave numbers. <a href="#d-packet">section 9.1</a></dd>
     </dl>
   </div></div>
 </section>
@@ -507,48 +507,48 @@ function plotCurve(g,f,x0,x1,X,Y,n){g.beginPath();for(let i=0;i<=n;i++){const x=
 /* ================= check-ups ================= */
 const near=(v,x,tol)=>Math.abs(v-x)<=tol;
 quizEngine([
-  {id:"q1",sec:"01",type:"mc",q:"Why can a single plane wave e^(ikx) not describe an electron that is known to be in a small region?",
+  {id:"q1",sec:"9.1",type:"mc",q:"Why can a single plane wave e^(ikx) not describe an electron that is known to be in a small region?",
    opts:[["Its wavelength is too short","Any wavelength gives the same problem. The issue is where the density is large."],
          ["Its density |ψ|² is the same everywhere, so it puts the electron nowhere in particular",null],
          ["It has no momentum","It has a definite momentum, ħk. What it lacks is a position."],
          ["It cannot be complex","Wave functions can be complex. That is not the issue."]],
    ans:1,
    sol:"|e^(ikx)|² = 1 at every x. To make the density large in one region and small elsewhere you need many waves that reinforce there and cancel elsewhere, which is a wave packet."},
-  {id:"q2",sec:"02",type:"num",unit:"nm",q:"Waves with wave numbers spaced δk = 0.50 nm⁻¹ apart are added. How far apart are the repeated packets, in nm?",
+  {id:"q2",sec:"9.2",type:"num",unit:"nm",q:"Waves with wave numbers spaced δk = 0.50 nm⁻¹ apart are added. How far apart are the repeated packets, in nm?",
    ok:v=>near(v,12.57,0.1),
    hint:v=>near(v,2,0.01)?"2 nm is 1/δk. The repeat distance is 2π/δk.":"The waves are back in step when δk · x = 2π.",
    sol:"x = 2π/δk = 2π/0.50 = 12.6 nm."},
-  {id:"q3",sec:"03",type:"num",unit:"nm",q:"An electron's wave numbers follow a Gaussian with Δk = 2.0 nm⁻¹. What is the width Δx of its packet, in nm?",
+  {id:"q3",sec:"9.3",type:"num",unit:"nm",q:"An electron's wave numbers follow a Gaussian with Δk = 2.0 nm⁻¹. What is the width Δx of its packet, in nm?",
    ok:v=>near(v,0.25,0.005),
    hint:v=>near(v,0.5,0.005)?"0.5 nm is 1/Δk. For Gaussians Δx = 1/(2Δk).":near(v,4,0.05)?"The widths go opposite ways. A wider Δk means a narrower packet.":"Use Δx = 1/(2Δk).",
    sol:"Δx = 1/(2 × 2.0 nm⁻¹) = 0.25 nm."},
-  {id:"q4",sec:"04",type:"num",unit:"km/s",q:"An electron is confined to Δx = 1.0 nm. What is the smallest possible spread in its speed, in km/s?",
+  {id:"q4",sec:"9.4",type:"num",unit:"km/s",q:"An electron is confined to Δx = 1.0 nm. What is the smallest possible spread in its speed, in km/s?",
    ok:v=>v>=57&&v<=59,
    hint:v=>near(v,115.8,2)?"You used ħ/Δx. The bound is ħ/(2Δx).":near(v,57900,600)?"That is in m/s. Convert to km/s.":"Δv = ħ/(2 m Δx), with m = 9.11 × 10⁻³¹ kg.",
-   sol:"Δp ≥ ħ/(2Δx) = 1.055 × 10⁻³⁴/(2 × 10⁻⁹) = 5.3 × 10⁻²⁶ kg·m/s. Δv = Δp/m = 5.8 × 10⁴ m/s = 58 km/s. Ten times wider than in worked example 4.1, so ten times slower."},
-  {id:"q5",sec:"04",type:"mc",q:"What is the origin of the uncertainty principle?",
+   sol:"Δp ≥ ħ/(2Δx) = 1.055 × 10⁻³⁴/(2 × 10⁻⁹) = 5.3 × 10⁻²⁶ kg·m/s. Δv = Δp/m = 5.8 × 10⁴ m/s = 58 km/s. Ten times wider than in Example 9.3, so ten times slower."},
+  {id:"q5",sec:"9.4",type:"mc",q:"What is the origin of the uncertainty principle?",
    opts:[["Measuring instruments always disturb what they measure","Disturbance by measurement is real, but the principle holds for the wave function itself, before anything is measured."],
          ["A narrow wave function must be built from many wave numbers, so it has a wide spread of momentum",null],
          ["Particles move too fast to be located","Even a packet at rest on average has Δx Δp ≥ ħ/2."],
          ["Our instruments are not yet precise enough","No improvement in instruments can beat it. It is a property of waves."]],
    ans:1,
    sol:"Position and wave number are linked by the Fourier transform. A function narrow in x is wide in k. With p = ħk this gives Δx Δp ≥ ħ/2, whatever the apparatus."},
-  {id:"q6",sec:"04",type:"mc",q:"Electron A is confined to 0.1 nm and electron B to 1 nm. How do their least kinetic energies compare?",
+  {id:"q6",sec:"9.4",type:"mc",q:"Electron A is confined to 0.1 nm and electron B to 1 nm. How do their least kinetic energies compare?",
    opts:[["A has about 10 times more","Δp scales as 1/Δx, but the energy goes as Δp², so as 1/Δx²."],
          ["A has about 100 times more",null],
          ["They are the same","Confinement costs more energy the tighter it is."],
          ["B has more, since it has more room","More room means a smaller momentum spread and less energy."]],
    ans:1,
    sol:"Δp ≥ ħ/(2Δx), and kinetic energy is about Δp²/(2m), so it scales as 1/Δx². Ten times tighter costs a hundred times more energy, about 1 eV against 0.01 eV."},
-  {id:"q7",sec:"05",type:"num",unit:"mm",q:"Light of wavelength 500 nm passes a slit 0.050 mm wide. How far from the center is the first dark band on a screen 1.0 m away, in mm?",
+  {id:"q7",sec:"9.5",type:"num",unit:"mm",q:"Light of wavelength 500 nm passes a slit 0.050 mm wide. How far from the center is the first dark band on a screen 1.0 m away, in mm?",
    ok:v=>near(v,10,0.15),
    hint:v=>near(v,0.01,0.0002)?"That is the answer in meters, or the angle in radians. Multiply the angle by the distance and convert to mm.":"Use sin θ ≈ θ = λ/a, then distance = L θ.",
    sol:"θ = λ/a = 5.0 × 10⁻⁷/5.0 × 10⁻⁵ = 0.010 rad. On the screen, 1.0 m × 0.010 = 0.010 m = 10 mm."},
-  {id:"q8",sec:"06",type:"num",unit:"fs",q:"An electron packet starts with Δx₀ = 1.0 nm. What is its spreading time τ, in femtoseconds?",
+  {id:"q8",sec:"9.6",type:"num",unit:"fs",q:"An electron packet starts with Δx₀ = 1.0 nm. What is its spreading time τ, in femtoseconds?",
    ok:v=>v>=16.5&&v<=18,
    hint:v=>near(v,0.173,0.01)?"0.17 fs is τ for 0.1 nm. τ grows as Δx₀², so ten times wider means a hundred times longer.":near(v,1.73,0.05)?"τ grows as the square of Δx₀.":"Use τ = 2mΔx₀²/ħ.",
    sol:"τ = 2 × 9.11 × 10⁻³¹ × (10⁻⁹)²/(1.055 × 10⁻³⁴) = 1.73 × 10⁻¹⁴ s = 17 fs, a hundred times longer than for a 0.1 nm packet."},
-  {id:"q9",sec:"06",type:"mc",q:"Two free electron packets start with widths 0.2 nm and 2 nm. Which one spreads faster?",
+  {id:"q9",sec:"9.6",type:"mc",q:"Two free electron packets start with widths 0.2 nm and 2 nm. Which one spreads faster?",
    opts:[["The 0.2 nm packet",null],
          ["The 2 nm packet","A wider packet has a smaller momentum spread, so a smaller speed spread."],
          ["Both spread at the same rate","τ = 2mΔx₀²/ħ depends strongly on the starting width."],

@@ -30,9 +30,9 @@
 </header>
 
 <!-- ============ 1 ============ -->
-<section id="s1" data-title="01 Equation">
+<section id="s1" data-title="10.1 Equation">
   <div class="shead">
-    <div class="snum">01</div>
+    <div class="snum">10.1</div>
     <div>
       <h2>Energy, written for a wave</h2>
       <p class="sdek">Kinetic energy plus potential energy equals total energy. For a wave function, kinetic energy shows up as how sharply ψ bends.</p>
@@ -42,10 +42,10 @@
     <div class="prose">
       <p class="msg">The Schrödinger equation says −(ħ²/2m) ψ″ + V ψ = E ψ. The first term is kinetic energy, measured by the curvature of ψ.</p>
       <p>Start from a plane wave, ψ = e<sup>ikx</sup>. Each derivative brings down a factor ik, so the second derivative, written ψ″ = d²ψ/dx², is ψ″ = (ik)²ψ = −k²ψ. Here the double prime means the second derivative, not a new state as in the gate recipes of chapter 5. Its kinetic energy is p²/(2m) = ħ²k²/(2m). Put these together and the kinetic energy can be read off the wave function itself.</p>
-      <div class="eq">KE · ψ = −(ħ²/2m) ψ″</div>
+      <div class="eq">KE · ψ = −(ħ²/2m) ψ″<span class="eqn">(10.1)</span></div>
       <p>The second derivative measures how sharply a curve bends, its <dfn id="d-curvature">curvature</dfn>. A wave function that wiggles quickly bends sharply and carries a lot of kinetic energy.</p>
       <p>Now add a <dfn id="d-potential">potential energy</dfn> V(x), the energy a particle has from where it is, like mgh for a ball or the electric energy of an electron near a nucleus. Total energy E is kinetic plus potential. Written for a wave function, that is the <dfn id="d-schrodinger">Schrödinger equation</dfn>, found by Erwin Schrödinger in 1926.</p>
-      <div class="eq">−(ħ²/2m) ψ″(x) + V(x) ψ(x) = E ψ(x)</div>
+      <div class="eq">−(ħ²/2m) ψ″(x) + V(x) ψ(x) = E ψ(x)<span class="eqn">(10.2)</span></div>
       <p>A wave function that solves it, with a definite energy E, is called an <dfn id="d-eigenstate">energy eigenstate</dfn>, or a stationary state. "Eigen" is German for "own". Each such state has its own energy.</p>
     </div>
     <div class="refresh">
@@ -53,7 +53,7 @@
       <p>For sin(kx) and cos(kx), the second derivative is −k² times the function. For e<sup>κx</sup> and e<sup>−κx</sup> it is +κ² times the function. The first kind oscillates and the second kind grows or decays. Which one ψ looks like in a region depends on the sign of E − V there.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 1.1</b> Checking a plane wave</div>
+      <div class="wh"><b>Example 10.1</b> Checking a plane wave</div>
       <div class="wq"><p>Show that ψ = e<sup>ikx</sup> solves the Schrödinger equation with V = 0, and find E.</p></div>
       <ol class="steps">
         <li>ψ″ = −k² e<sup>ikx</sup> = −k²ψ.</li>
@@ -69,9 +69,9 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="s2" data-title="02 Bending">
+<section id="s2" data-title="10.2 Bending">
   <div class="shead">
-    <div class="snum">02</div>
+    <div class="snum">10.2</div>
     <div>
       <h2>How ψ bends</h2>
       <p class="sdek">Rearranged, the equation says ψ″ = −(2m/ħ²)(E − V) ψ. The sign of E − V decides everything.</p>
@@ -84,7 +84,7 @@
     </div>
     <figure class="fig">
       {{FIG_CURVATURE}}
-      <figcaption><b>Figure 2.1 · The sign of E − V.</b> Left, where the particle has positive kinetic energy, ψ bends back toward the axis and oscillates. Right, where it would need negative kinetic energy, ψ bends away and decays.</figcaption>
+      <figcaption><b>Figure 10.1 · The sign of E − V.</b> Left, where the particle has positive kinetic energy, ψ bends back toward the axis and oscillates. Right, where it would need negative kinetic energy, ψ bends away and decays.</figcaption>
     </figure>
     <div class="quiz" data-q="q2"></div>
     <p class="takeaway">ψ oscillates where the particle's energy is above the potential and decays where it is below.</p>
@@ -92,9 +92,9 @@
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="s3" data-title="03 Box">
+<section id="s3" data-title="10.3 Box">
   <div class="shead">
-    <div class="snum">03</div>
+    <div class="snum">10.3</div>
     <div>
       <h2>A particle in a box</h2>
       <p class="sdek">The simplest trap. A particle moves freely between two walls it cannot pass. Only a whole number of half-waves fits, and so only certain energies are allowed.</p>
@@ -105,13 +105,13 @@
       <p class="msg">In a box of length L the allowed wave functions are sin(nπx/L), and the allowed energies are E<sub>n</sub> = n²h²/(8mL²). Energy comes in steps.</p>
       <p>Let V = 0 inside 0 &lt; x &lt; L and let the walls be so high that the particle never gets out. This model is called the <dfn id="d-box">particle in a box</dfn>. Outside, ψ = 0. Since ψ cannot jump, it must also be zero at the walls, ψ(0) = ψ(L) = 0. Such conditions at the edges are called <dfn id="d-boundary">boundary conditions</dfn>.</p>
       <p>Inside, E &gt; V = 0, so ψ oscillates. The sine starts at zero at x = 0. It must also be zero at x = L. That happens only when a whole number of half-wavelengths fits in the box, L = nλ/2 with n = 1, 2, 3 and so on. With λ = h/p and E = p²/(2m) this gives</p>
-      <div class="eq">ψ<sub>n</sub>(x) = √(2/L) sin(nπx/L)<br>E<sub>n</sub> = n² h² / (8 m L²)</div>
-      <p>The whole number n is a <dfn id="d-quantumnumber">quantum number</dfn>, and the allowed energies are <dfn id="d-quantized">quantized</dfn>, meaning they come in separate steps. The √(2/L) in front normalizes ψ, as in worked example 3.2 of chapter 8.</p>
+      <div class="eq">ψ<sub>n</sub>(x) = √(2/L) sin(nπx/L)<br>E<sub>n</sub> = n² h² / (8 m L²)<span class="eqn">(10.3)</span></div>
+      <p>The whole number n is a <dfn id="d-quantumnumber">quantum number</dfn>, and the allowed energies are <dfn id="d-quantized">quantized</dfn>, meaning they come in separate steps. The √(2/L) in front normalizes ψ, as in Example 8.5.</p>
       <p>Notice that n = 0 is not allowed, since sin(0) = 0 everywhere would mean no particle at all. So the lowest energy, the <dfn id="d-ground">ground state</dfn> energy E₁, is not zero. A confined particle can never be at rest. This leftover energy is the uncertainty principle of chapter 9 at work, since a particle squeezed into length L must have a momentum spread of about ħ/L.</p>
     </div>
     <figure class="fig">
       {{FIG_BOX_LEVELS}}
-      <figcaption><b>Figure 3.1 · The first four levels of a box.</b> Each wave function is drawn on the line of its energy. Level n fits n half-waves between the walls. The energies grow as n², so the steps get wider going up.</figcaption>
+      <figcaption><b>Figure 10.2 · The first four levels of a box.</b> Each wave function is drawn on the line of its energy. Level n fits n half-waves between the walls. The energies grow as n², so the steps get wider going up.</figcaption>
     </figure>
     <aside class="analogy"><div class="lab">An analogy</div><p><b>A guitar string.</b> A string held at both ends can vibrate only in waves that fit, with a whole number of half wavelengths between the ends. That is why a string has a fundamental note and overtones at two, three and four times its frequency. An electron in a box obeys the same rule, λ = 2L/n, and since its momentum is set by λ, so is its energy.</p><p class="breaks"><b>Where it breaks.</b> A string vibrating in one pattern can be played loud or soft, with any energy at all. An electron in state n has exactly the energy E<sub>n</sub>. For the electron the shape of the wave fixes the energy, while for the string it fixes only the pitch.</p></aside>
     <div class="bench">
@@ -129,7 +129,7 @@
       <div class="bfoot"><b>How this works.</b> The trial wave function starts at zero at the left wall and bends as the Schrödinger equation says for the energy you choose. Most energies leave it nonzero at the right wall, which is not allowed. Slide slowly and find the energies where it lands exactly on zero. They are 1, 4, 9 and 16 times E₁.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 3.1</b> An electron in a 1 nm box</div>
+      <div class="wh"><b>Example 10.2</b> An electron in a 1 nm box</div>
       <div class="wq"><p>An electron is trapped in a box of length L = 1.0 nm. Find E₁, E₂ and E₃.</p></div>
       <ol class="steps">
         <li>E₁ = h²/(8mL²) = (6.626 × 10<sup>−34</sup>)²/(8 × 9.11 × 10<sup>−31</sup> × (1.0 × 10<sup>−9</sup>)²) = 6.02 × 10<sup>−20</sup> J = <b>0.376 eV</b>.</li>
@@ -138,8 +138,8 @@
       <p class="wa">0.376, 1.50 and 3.38 eV. Electron volts again, the energy scale of chemistry.</p>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 3.2</b> Light from a jump between levels</div>
-      <div class="wq"><p>The electron of worked example 3.1 drops from n = 2 to n = 1 and gives the energy to a photon. What is the photon's wavelength?</p></div>
+      <div class="wh"><b>Example 10.3</b> Light from a jump between levels</div>
+      <div class="wq"><p>The electron of Example 10.2 drops from n = 2 to n = 1 and gives the energy to a photon. What is the photon's wavelength?</p></div>
       <ol class="steps">
         <li>Photon energy: E₂ − E₁ = 1.50 − 0.376 = 1.13 eV.</li>
         <li>λ = 1240/1.13 = <b>1100 nm</b>, in the near infrared.</li>
@@ -154,9 +154,9 @@
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="s4" data-title="04 Quantum dots">
+<section id="s4" data-title="10.4 Quantum dots">
   <div class="shead">
-    <div class="snum">04</div>
+    <div class="snum">10.4</div>
     <div>
       <h2>Quantum dots, color from size</h2>
       <p class="sdek">Make a crystal only a few nanometers across, and its electrons are in a box. The color it glows then depends on its size, not only on what it is made of.</p>
@@ -166,8 +166,8 @@
     <div class="prose">
       <p class="msg">Shrinking a semiconductor crystal raises its electrons' confinement energy as 1/L². Smaller dots emit higher-energy, bluer light.</p>
       <p>A <dfn id="d-semiconductor">semiconductor</dfn> such as silicon or cadmium selenide (CdSe) has an energy gap. Its electrons need at least the <dfn id="d-bandgap">band gap</dfn> energy E<sub>g</sub> to jump into a state where they can move freely. When an electron makes that jump it leaves a vacancy behind, which moves through the crystal like a positive particle and is called a <dfn id="d-hole">hole</dfn>. When the electron falls back into the hole, a photon of energy about E<sub>g</sub> comes out. For bulk CdSe, E<sub>g</sub> = 1.74 eV, which is deep red light.</p>
-      <p>A <dfn id="d-quantumdot">quantum dot</dfn> is a crystal only a few nanometers across. The electron and the hole are now trapped in a box, so each gains a confinement energy like E₁ of section 03. Inside a crystal, electrons respond to forces as if they had a different mass, called the <dfn id="d-effmass">effective mass</dfn>. In CdSe it is about 0.13 m<sub>e</sub> for the electron and 0.45 m<sub>e</sub> for the hole. A rough box model, with the dot's diameter L as the box length, gives the photon energy</p>
-      <div class="eq">E<sub>photon</sub> ≈ E<sub>g</sub><br>&nbsp;&nbsp;+ (h²/8L²)(1/m<sub>e</sub>* + 1/m<sub>h</sub>*)</div>
+      <p>A <dfn id="d-quantumdot">quantum dot</dfn> is a crystal only a few nanometers across. The electron and the hole are now trapped in a box, so each gains a confinement energy like E₁ of section 10.3. Inside a crystal, electrons respond to forces as if they had a different mass, called the <dfn id="d-effmass">effective mass</dfn>. In CdSe it is about 0.13 m<sub>e</sub> for the electron and 0.45 m<sub>e</sub> for the hole. A rough box model, with the dot's diameter L as the box length, gives the photon energy</p>
+      <div class="eq">E<sub>photon</sub> ≈ E<sub>g</sub><br>&nbsp;&nbsp;+ (h²/8L²)(1/m<sub>e</sub>* + 1/m<sub>h</sub>*)<span class="eqn">(10.4)</span></div>
       <p>This simple model gets the trend and roughly the right colors. Careful models treat the dot as a sphere and include the attraction between electron and hole. Quantum dots now color the pixels of some television screens. Moungi Bawendi, Louis Brus and Alexei Ekimov shared the 2023 Nobel Prize in Chemistry for discovering and making them.</p>
     </div>
     <div class="bench">
@@ -184,7 +184,7 @@
       <div class="bfoot"><b>Watch the color.</b> Around 2 nm the model gives blue light. Above about 4 nm it is red, approaching the bulk value of 1.74 eV (713 nm) for very large dots.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 4.1</b> A 3 nm CdSe dot</div>
+      <div class="wh"><b>Example 10.4</b> A 3 nm CdSe dot</div>
       <div class="wq"><p>Use the box model to estimate the color of a CdSe dot 3.0 nm across.</p></div>
       <ol class="steps">
         <li>h²/(8L²) = (6.626 × 10<sup>−34</sup>)²/(8 × (3.0 × 10<sup>−9</sup>)²) = 6.10 × 10<sup>−51</sup> J·kg.</li>
@@ -202,9 +202,9 @@
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="s5" data-title="05 Time">
+<section id="s5" data-title="10.5 Time">
   <div class="shead">
-    <div class="snum">05</div>
+    <div class="snum">10.5</div>
     <div>
       <h2>How a wave function changes in time</h2>
       <p class="sdek">An energy eigenstate only turns its phase, so nothing measurable changes. A superposition of two levels is different. Its density sloshes back and forth.</p>
@@ -214,11 +214,11 @@
     <div class="prose">
       <p class="msg">Each energy eigenstate turns its phase at the rate E/ħ. Superpose two of them and the density oscillates with period h/(E₂ − E₁).</p>
       <p>A wave function also changes in time, so ψ depends on both x and t. Its rate of change in time, with x held fixed, is written ∂ψ/∂t and called a <dfn id="d-partial">partial derivative</dfn>. In the same spirit ψ″ now means the second derivative with respect to x, with t held fixed. The full, time-dependent Schrödinger equation is</p>
-      <div class="eq">iħ ∂ψ/∂t = −(ħ²/2m) ψ″ + Vψ</div>
+      <div class="eq">iħ ∂ψ/∂t = −(ħ²/2m) ψ″ + Vψ<span class="eqn">(10.5)</span></div>
       <p>For an energy eigenstate the right side is just E<sub>n</sub>ψ. Try ψ = ψ<sub>n</sub>(x) e<sup>−iE<sub>n</sub>t/ħ</sup>. Its time derivative is (−iE<sub>n</sub>/ħ)ψ, so the left side is iħ(−iE<sub>n</sub>/ħ)ψ = E<sub>n</sub>ψ, which matches. The extra factor is an arrow of length 1 turning by E<sub>n</sub>/ħ radians each second, its angular frequency. It changes no probability, so |ψ|² stays fixed. That is why these states are called stationary.</p>
-      <p>An equal superposition of two levels is ψ = (ψ₁ e<sup>−iE₁t/ħ</sup> + ψ₂ e<sup>−iE₂t/ħ</sup>)/√2. Its two parts turn at different rates. Squaring it, with ψ₁ and ψ₂ real, gives the cross term of chapter 8, section 05, which now changes in time.</p>
-      <div class="eq">|ψ|² = ½ψ₁² + ½ψ₂²<br>&nbsp;&nbsp;+ ψ₁ψ₂ cos((E₂ − E₁)t/ħ)</div>
-      <p>The density swings from one side of the box to the other and back, with period T = h/(E₂ − E₁). A charge that swings back and forth at frequency (E₂ − E₁)/h emits or absorbs light of that frequency, the same photon energy as worked example 3.2. This is why the energy steps of an atom or a quantum dot set the colors it emits and absorbs. The density swings from side to side only when the two levels have opposite symmetry about the middle of the box, as n = 1 and n = 2 do. Why a single excited level eventually gives off light on its own needs the quantum theory of light, which is beyond these chapters.</p>
+      <p>An equal superposition of two levels is ψ = (ψ₁ e<sup>−iE₁t/ħ</sup> + ψ₂ e<sup>−iE₂t/ħ</sup>)/√2. Its two parts turn at different rates. Squaring it, with ψ₁ and ψ₂ real, gives the cross term of section 8.5, which now changes in time.</p>
+      <div class="eq">|ψ|² = ½ψ₁² + ½ψ₂²<br>&nbsp;&nbsp;+ ψ₁ψ₂ cos((E₂ − E₁)t/ħ)<span class="eqn">(10.6)</span></div>
+      <p>The density swings from one side of the box to the other and back, with period T = h/(E₂ − E₁). A charge that swings back and forth at frequency (E₂ − E₁)/h emits or absorbs light of that frequency, the same photon energy as Example 10.3. This is why the energy steps of an atom or a quantum dot set the colors it emits and absorbs. The density swings from side to side only when the two levels have opposite symmetry about the middle of the box, as n = 1 and n = 2 do. Why a single excited level eventually gives off light on its own needs the quantum theory of light, which is beyond these chapters.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;A superposition of two levels</div>
@@ -235,10 +235,10 @@
       <div class="bfoot"><b>Try the ends.</b> At 0% or 100% the electron is in a single level and its density does not move at all. In between, it sloshes. The swing is largest at 50%.</div>
     </div>
     <div class="worked">
-      <div class="wh"><b>Worked example 5.1</b> How fast does it slosh?</div>
+      <div class="wh"><b>Example 10.5</b> How fast does it slosh?</div>
       <div class="wq"><p>The electron in the 1.0 nm box is put in an equal superposition of n = 1 and n = 2. What is the sloshing period?</p></div>
       <ol class="steps">
-        <li>E₂ − E₁ = 1.13 eV, from worked example 3.2.</li>
+        <li>E₂ − E₁ = 1.13 eV, from Example 10.3.</li>
         <li>T = h/(E₂ − E₁) = (4.136 × 10<sup>−15</sup> eV·s)/(1.13 eV) = <b>3.7 × 10<sup>−15</sup> s</b>, or 3.7 fs.</li>
       </ol>
       <p class="wa">3.7 fs, one period of the 1100 nm light it would emit.</p>
@@ -250,9 +250,9 @@
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="s6" data-title="06 Summary">
+<section id="s6" data-title="10.6 Summary">
   <div class="shead">
-    <div class="snum">06</div>
+    <div class="snum">10.6</div>
     <div>
       <h2>The rules on one card</h2>
       <p class="sdek">Five lines.</p>

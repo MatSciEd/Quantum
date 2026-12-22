@@ -44,7 +44,7 @@ in the MatSciEd house style. It runs on numpy and matplotlib and falls back grac
 
 ```
 docs/          the 14 chapters, one web page each, and index.html, served by GitHub Pages
-build/         sources for chapters 4, 5 and 7 to 12 (python3 build.py repo writes them into docs/)
+build/         sources for all 14 chapters (python3 build.py repo writes them into docs/)
 notebooks/     Jupyter notebooks
 ```
 

@@ -79,7 +79,7 @@
     <div class="goals">
       <h4>What you need to know</h4>
       <ol>
-        <li><b>The equator seen from above.</b> In this chapter we look at the Bloch sphere from the top, as in chapter 3, section 01. The circle you see is the equator, and the angle of the pointer is the phase φ, the second angle of chapter 6, section 07.</li>
+        <li><b>The equator seen from above.</b> In this chapter we look at the Bloch sphere from the top, as in section 3.1. The circle you see is the equator, and the angle of the pointer is the phase φ, the second angle of section 6.7.</li>
         <li><b>A qubit is a clock.</b> From chapter 3. Its pointer turns at a rate set by the field where it sits. Stronger field, faster turning. A spin does this in a magnetic field, and a molecule with an electric dipole does it in an electric field.</li>
         <li><b>Small pushes add up like coin flips.</b> Many independent little shifts make a bell-shaped total, and its width grows as the square root of how many there are.</li>
       </ol>
@@ -94,9 +94,9 @@
 </header>
 
 <!-- ============ 1 ============ -->
-<section id="s1" data-title="01 Neighbors">
+<section id="s1" data-title="14.1 Neighbors">
   <div class="shead">
-    <div class="snum">01</div>
+    <div class="snum">14.1</div>
     <div>
       <h2>A qubit is never alone</h2>
       <p class="sdek">Around any real qubit there are charges and there are little magnets. Each one makes a field at the qubit, and each one moves.</p>
@@ -130,9 +130,9 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="s2" data-title="02 Clock">
+<section id="s2" data-title="14.2 Clock">
   <div class="shead">
-    <div class="snum">02</div>
+    <div class="snum">14.2</div>
     <div>
       <h2>The field sets the clock rate</h2>
       <p class="sdek">A qubit's pointer turns at a rate that follows the field. A wobbling field is a clock with a wobbling tick.</p>
@@ -169,9 +169,9 @@
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="s3" data-title="03 One neighbor">
+<section id="s3" data-title="14.3 One neighbor">
   <div class="shead">
-    <div class="snum">03</div>
+    <div class="snum">14.3</div>
     <div>
       <h2>One flipping neighbor</h2>
       <p class="sdek">Start discrete. A single charge hops between two sites next to the qubit, or a single spin flips. The clock rate jumps between two values.</p>
@@ -201,16 +201,16 @@
           </div>
         </div>
       </div>
-      <div class="bfoot"><b>Two regimes, one picture.</b> With a slow neighbor the phase error is large but organized, so the average oscillates. With a fast neighbor the kicks cancel before they add up, so the error grows only as a random walk. The second case is called motional narrowing, and section 05 makes it quantitative.</div>
+      <div class="bfoot"><b>Two regimes, one picture.</b> With a slow neighbor the phase error is large but organized, so the average oscillates. With a fast neighbor the kicks cancel before they add up, so the error grows only as a random walk. The second case is called motional narrowing, and section 14.5 makes it quantitative.</div>
     </div>
     <div class="quiz" data-q="q2"></div>
   </div></div>
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="s4" data-title="04 Many">
+<section id="s4" data-title="14.4 Many">
   <div class="shead">
-    <div class="snum">04</div>
+    <div class="snum">14.4</div>
     <div>
       <h2>Many neighbors, and the bell curve</h2>
       <p class="sdek">Now let the number of neighbors grow. The two-branch picture melts into a smooth blur, and only two numbers about the noise survive.</p>
@@ -247,9 +247,9 @@
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="s5" data-title="05 Fast is kind">
+<section id="s5" data-title="14.5 Fast is kind">
   <div class="shead">
-    <div class="snum">05</div>
+    <div class="snum">14.5</div>
     <div>
       <h2>Fast noise is kinder than slow noise</h2>
       <p class="sdek">Two sliders, one surprise. At the same size, noise that changes faster does less damage.</p>
@@ -258,7 +258,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Slow noise adds up. Fast noise cancels. The damage rate is the size squared times the memory time.</p>
-      <div class="eq"><span class="c">slow field</span>&nbsp; arrow &prop; e<sup>&minus;(&sigma;t)<sup>2</sup>/2</sup><br><span class="c">fast field</span>&nbsp;&nbsp; arrow &prop; e<sup>&minus;t/T<sub>2</sub></sup><br><span class="c">with</span>&nbsp;1/T<sub>2</sub> = &sigma;<sup>2</sup>&tau;<sub>c</sub></div>
+      <div class="eq"><span class="c">slow field</span>&nbsp; arrow &prop; e<sup>&minus;(&sigma;t)<sup>2</sup>/2</sup><br><span class="c">fast field</span>&nbsp;&nbsp; arrow &prop; e<sup>&minus;t/T<sub>2</sub></sup><br><span class="c">with</span>&nbsp;1/T<sub>2</sub> = &sigma;<sup>2</sup>&tau;<sub>c</sub><span class="eqn">(14.1)</span></div>
       <p>Hold the size fixed and shorten the memory time. The arrow lasts longer. This is why a molecule in a warm liquid, surrounded by solvent dipoles that reorient in picoseconds, can keep its phase far longer than the size of those fields would suggest. The solvent jiggles so fast that the qubit only feels the average.</p>
     </div>
     <div class="bench">
@@ -282,9 +282,9 @@
 </section>
 
 <!-- ============ 6 ============ -->
-<section id="s6" data-title="06 T1 and T2">
+<section id="s6" data-title="14.6 T1 and T2">
   <div class="shead">
-    <div class="snum">06</div>
+    <div class="snum">14.6</div>
     <div>
       <h2>Two ways to lose, wobbling the rate or kicking the pointer</h2>
       <p class="sdek">Everything so far changed how fast the pointer turns. Noise can also knock it off the equator. That is a different loss with a different name.</p>
@@ -294,7 +294,7 @@
     <div class="prose">
       <p class="msg">Noise along the axis blurs the phase. Noise across the axis, at the right frequency, flips the qubit. The pure dephasing time T<sub>φ</sub> counts the first and T<sub>1</sub> the second. Together they set T<sub>2</sub>, which can never exceed 2T<sub>1</sub>.</p>
       <p>Below is the whole sphere, with a cloud of possible states on it. Pure phase noise squashes the cloud into a line along the axis. The poles survive, the equator is lost. Flipping noise pulls the whole cloud toward the ground state instead, poles included. Real qubits get some of each.</p>
-      <div class="eq">1/T<sub>2</sub> = 1/(2T<sub>1</sub>) + 1/T<sub>&phi;</sub></div>
+      <div class="eq">1/T<sub>2</sub> = 1/(2T<sub>1</sub>) + 1/T<sub>&phi;</sub><span class="eqn">(14.2)</span></div>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;The Bloch ball deforms</div>
@@ -320,9 +320,9 @@
 </section>
 
 <!-- ============ 7 ============ -->
-<section id="s7" data-title="07 Echo">
+<section id="s7" data-title="14.7 Echo">
   <div class="shead">
-    <div class="snum">07</div>
+    <div class="snum">14.7</div>
     <div>
       <h2>The echo undoes slow noise</h2>
       <p class="sdek">If the field holds still long enough, you can run the clock error backwards. One flip in the middle, and the fan folds back into a pointer.</p>
@@ -362,9 +362,9 @@
 </section>
 
 <!-- ============ 8 ============ -->
-<section id="s8" data-title="08 Sweet spot">
+<section id="s8" data-title="14.8 Sweet spot">
   <div class="shead">
-    <div class="snum">08</div>
+    <div class="snum">14.8</div>
     <div>
       <h2>Park where the slope is zero</h2>
       <p class="sdek">The clock rate depends on the field through a curve. Bias the qubit at the top of that curve and small field wobbles stop mattering to first order.</p>
@@ -396,9 +396,9 @@
 </section>
 
 <!-- ============ 9 ============ -->
-<section id="s9" data-title="09 Platforms">
+<section id="s9" data-title="14.9 Platforms">
   <div class="shead">
-    <div class="snum">09</div>
+    <div class="snum">14.9</div>
     <div>
       <h2>Three platforms, one model</h2>
       <p class="sdek">Different hardware, different neighbors, same two numbers. Sort each platform by whether its noise is fast or slow and the right fix follows.</p>
@@ -428,9 +428,9 @@
 </section>
 
 <!-- ============ 10 ============ -->
-<section id="s10" data-title="10 Answer">
+<section id="s10" data-title="14.10 Answer">
   <div class="shead">
-    <div class="snum">10</div>
+    <div class="snum">14.10</div>
     <div>
       <h2>So, why does a qubit forget?</h2>
       <p class="sdek">Four lines, in the order we found them.</p>
@@ -445,7 +445,7 @@
     </div>
     <div class="verdict" id="quizTally" style="margin-top:26px"></div>
     <div class="prose" style="margin-top:22px">
-      <p>This is the last of the fourteen chapters. In chapters 3 and 13 we saw what the phase is good for in a sensor, and in chapter 13, section 06 we saw the shrinking arrow for an entangled qubit. In this chapter we saw why keeping the phase is hard, and what can be done about it.</p>
+      <p>This is the last of the fourteen chapters. In chapters 3 and 13 we saw what the phase is good for in a sensor, and in section 13.6 we saw the shrinking arrow for an entangled qubit. In this chapter we saw why keeping the phase is hard, and what can be done about it.</p>
     </div>
     <aside class="nextup"><div class="lab">Where to go from here</div><p class="q">Run the ideas yourself.</p><p>The companion notebook works through the qubit, gates, interference and sensing of chapter 13 in Python, so you can change every number and watch what happens. The table of contents lists all fourteen chapters, if you want to go back to one.</p><a class="go" href="https://github.com/MatSciEd/Quantum/blob/main/notebooks/Qubits_Gates_and_Sensing.ipynb">Open the notebook</a><a class="go" href="index.html">Table of contents</a></aside>
   </div></div>
@@ -1363,7 +1363,7 @@ function quizEngine(QUIZ,KEY){
 }
 
 quizEngine([
-  {id:"q1",sec:"02",type:"num",unit:"ns",
+  {id:"q1",sec:"14.2",type:"num",unit:"ns",
    q:"A qubit ticks at 1 GHz. Its field is 1% too high. How long until its pointer is a quarter turn ahead of a perfect reference?",
    ok:v=>v>=22&&v<=28,
    hint:v=>Math.abs(v-250)<=10?"250 ns would be right for a 1 MHz error. Here the error is 1% of 1 GHz, which is 10 MHz."
@@ -1371,7 +1371,7 @@ quizEngine([
           :Math.abs(v-0.25)<0.05?"A quarter of a cycle, yes, but of the 10 MHz error, not of the 1 GHz clock. Convert to time."
           :"The extra rate is 1% × 1 GHz = 10 MHz. A quarter turn is a quarter of one cycle at that extra rate.",
    sol:"The extra rate is 10 MHz, so the qubit gains one full cycle on the reference every 100 ns. A quarter turn takes a quarter of that, <b>25 ns</b>. A one percent field error costs you the phase in a few tens of nanoseconds. That is why nobody tolerates a steady offset and everybody calibrates it away."},
-  {id:"q2",sec:"03",type:"mc",
+  {id:"q2",sec:"14.3",type:"mc",
    q:"A single slow neighbor. The average arrow has just shrunk to zero. What happens next?",
    opts:[
      ["It stays at zero. The phase is gone.","With one slow neighbor the runs are in two clean branches, not a blur. Watch the dial: the branches keep turning and meet again on the far side."],
@@ -1380,7 +1380,7 @@ quizEngine([
      ["The qubit relaxes to |0⟩.","Nothing here kicks the pointer off the equator. A rate wobble changes only the phase, never the latitude."]],
    ans:1,
    sol:"<b>It grows back.</b> One slow neighbor splits the runs into a fast branch and a slow branch. When they are a half turn apart the average is zero. When they are a full turn apart it is back to full length. The average oscillates. Only with many neighbors, or a fast one, does the fan turn into a blur that never returns."},
-  {id:"q3",sec:"05",type:"mc",
+  {id:"q3",sec:"14.5",type:"mc",
    q:"Warming the solvent around a molecular qubit makes its dipoles reorient faster, with the same size of field. What happens to T₂ from that noise?",
    opts:[
      ["It gets shorter. More motion, more noise.","The size of the field did not change. Only its memory time did, and a shorter memory time means the kicks cancel before they add up."],
@@ -1389,7 +1389,7 @@ quizEngine([
      ["It drops to zero. Fast noise destroys phase instantly.","The opposite. Noise that changes faster than the pointer can respond averages out. That is motional narrowing."]],
    ans:1,
    sol:"<b>It gets longer.</b> The damage rate for fast noise is σ²τ<sub>c</sub>. Keep σ and shrink τ<sub>c</sub> and the rate falls. This is why a molecule in a warm, mobile solvent can hold its phase despite sitting in enormous fluctuating electric fields, and why freezing the solvent can make things worse, since the same fields are now slow."},
-  {id:"q4",sec:"06",type:"num",unit:"µs",
+  {id:"q4",sec:"14.6",type:"num",unit:"µs",
    q:"A qubit has T₁ = 100 µs and pure dephasing time T_φ = 50 µs. What is T₂?",
    ok:v=>v>=38&&v<=42,
    hint:v=>Math.abs(v-33.3)<1?"That is 1/(1/T₁ + 1/T_φ). The relaxation term enters as 1/(2T₁), not 1/T₁."
@@ -1398,7 +1398,7 @@ quizEngine([
           :Math.abs(v-66.7)<1?"Close to 1/(1/T₁ + 1/(2T_φ)). The factor of two goes on T₁, not on T_φ."
           :"Rates add. 1/T₂ = 1/(2T₁) + 1/T_φ. Then invert.",
    sol:"1/T₂ = 1/(2 × 100) + 1/50 = 0.005 + 0.020 = 0.025 per µs, so <b>T₂ = 40 µs</b>. Even with no rate wobble at all, T₂ could never exceed 2T₁ = 200 µs, since every flip also scrambles the phase."},
-  {id:"q5",sec:"07",type:"mc",
+  {id:"q5",sec:"14.7",type:"mc",
    q:"Which noise does the echo remove?",
    opts:[
      ["Noise that holds still for the whole sequence",null],
@@ -1407,7 +1407,7 @@ quizEngine([
      ["Only magnetic noise, never electric","The echo does not care what makes the field. It cares only whether the field error is the same before and after the flip."]],
    ans:0,
    sol:"<b>Noise that holds still for the whole sequence.</b> The flip mirrors every pointer. The same field error that pushed a pointer ahead in the first half pushes it back in the second half. If the field error changed in between, the two halves no longer cancel. Slow noise is undone. Fast noise is not, but fast noise was already the gentler kind."},
-  {id:"q6",sec:"08",type:"mc",
+  {id:"q6",sec:"14.8",type:"mc",
    q:"At the sweet spot the slope of the rate-versus-field curve is zero. Is the qubit now immune to field wobble?",
    opts:[
      ["Yes, completely. Zero slope means zero sensitivity.","Zero slope kills the first-order shift. The curve is still curved, so a wobble δB still shifts the rate by curvature × δB²."],
@@ -1416,7 +1416,7 @@ quizEngine([
      ["No. At the sweet spot T₁ becomes zero.","The sweet spot is about the rate, which is a T₂ matter. It does nothing to flips one way or the other."]],
    ans:1,
    sol:"<b>No, a second-order shift remains.</b> At the top of the curve the shift goes as δB², which for a small wobble is far smaller than δB but is not zero. The bench shows the horizontal band shrinking to a sliver, not vanishing. The transmon design flattens the curve so hard that even the second-order term is negligible, which is why it can ignore charge noise almost entirely."},
-  {id:"q7",sec:"09",type:"mc",
+  {id:"q7",sec:"14.9",type:"mc",
    q:"Which platform's dominant field noise is already motionally narrowed, so that a large field does little harm?",
    opts:[
      ["The spin in diamond, from carbon-13 nuclear spins","Those nuclear spins flip on millisecond timescales, far slower than the pointer turns. That is slow noise, and it is why the echo helps so much there."],

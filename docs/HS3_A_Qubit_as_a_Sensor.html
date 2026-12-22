@@ -59,7 +59,7 @@
       <ol>
         <li><b>The arrow and its hidden direction.</b> From chapter 1. Looking reads the height. Tipping sideways turns the hidden direction into height.</li>
         <li><b>A magnet has a field.</b> A compass needle turns to line up with it. Stronger magnet, stronger field. We will use magnetic fields, but everything works the same for electric ones.</li>
-        <li><b>A pile of coin flips tells you the probability.</b> One flip does not. From chapter 1, section 02.</li>
+        <li><b>A pile of coin flips tells you the probability.</b> One flip does not. From section 1.2.</li>
       </ol>
     </div>
   </div>
@@ -72,9 +72,9 @@
 </header>
 
 <!-- ============ 1 ============ -->
-<section id="s1" data-title="01 The clock">
+<section id="s1" data-title="3.1 The clock">
   <div class="shead">
-    <div class="snum">01</div>
+    <div class="snum">3.1</div>
     <div>
       <h2>A field turns the arrow, like a clock hand</h2>
       <p class="sdek">A compass needle swings to point along a field and stops. A qubit's arrow does something different. It keeps turning around the field, and the stronger the field, the faster it turns.</p>
@@ -109,9 +109,9 @@
 </section>
 
 <!-- ============ 2 ============ -->
-<section id="s2" data-title="02 Stopwatch">
+<section id="s2" data-title="3.2 Stopwatch">
   <div class="shead">
-    <div class="snum">02</div>
+    <div class="snum">3.2</div>
     <div>
       <h2>Start the clock, wait, read it</h2>
       <p class="sdek">You cannot see the hand turn. You can only look, and looking reads height. So tip the hand back up before you look, and the height tells you how far it turned.</p>
@@ -120,7 +120,7 @@
   <div class="body"><div></div><div class="col">
     <div class="prose">
       <p class="msg">Tip sideways, wait, tip back, look. The probability of reading 0 goes up and down as the wait gets longer, and the field sets how fast.</p>
-      <div class="eq">angle turned = rate × field × wait<br>probability of 0<br>&nbsp;&nbsp;= (1 + cos(angle turned)) / 2</div>
+      <div class="eq">angle turned = rate × field × wait<br>probability of 0<br>&nbsp;&nbsp;= (1 + cos(angle turned)) / 2<span class="eqn">(3.1)</span></div>
       <p>This four-step recipe is the same fork-in-the-road from chapter 2, with the delay set by the world instead of by you. Slide the wait time. The probability swings between 100 percent and 0 percent, one full swing for every full turn of the hand. Now change the field. The swings get faster or slower. If you know the wait and count the swings, you know the field.</p>
     </div>
     <div class="bench">
@@ -147,16 +147,16 @@
       </div>
       <div class="bfoot"><b>Why this is a sensor.</b> The probability depends on the field through the angle turned. If you can measure the probability, you can work backwards to the field. And measuring a probability is what the next section is about.</div>
     </div>
-    <details class="teacher"><summary>For teachers</summary><div class="tb">This is the Ramsey sequence, a π/2 pulse, free evolution for τ, a second π/2 pulse, and a measurement. P(0) = cos²(γBτ/2) = (1 + cos γBτ)/2. It is the H · R<sub>z</sub>(φ) · H circuit of chapter 2, with a phase of size γBτ set by the environment. Its sign depends on conventions and does not change P. The cesium fountain clocks that define the second run exactly this sequence and adjust their oscillator until the fringe sits at its steepest point. Field units on the bench are relative. The footer of section 01 gives the real scale.</div></details>
+    <details class="teacher"><summary>For teachers</summary><div class="tb">This is the Ramsey sequence, a π/2 pulse, free evolution for τ, a second π/2 pulse, and a measurement. P(0) = cos²(γBτ/2) = (1 + cos γBτ)/2. It is the H · R<sub>z</sub>(φ) · H circuit of chapter 2, with a phase of size γBτ set by the environment. Its sign depends on conventions and does not change P. The cesium fountain clocks that define the second run exactly this sequence and adjust their oscillator until the fringe sits at its steepest point. Field units on the bench are relative. The footer of section 3.1 gives the real scale.</div></details>
     <aside class="history"><div class="yr">1967</div><div><div class="lab">From the history of physics</div><p>Since 1967 the second has been defined by atoms. One second is the time of 9,192,631,770 turns of the hidden direction of a cesium-133 atom, and clocks count those turns with the start, wait, read sequence of this section. Norman Ramsey invented the sequence in 1949 and shared the 1989 Nobel Prize in Physics for it.</p></div></aside>
     <div class="quiz" data-q="q2"></div>
   </div></div>
 </section>
 
 <!-- ============ 3 ============ -->
-<section id="s3" data-title="03 Counting">
+<section id="s3" data-title="3.3 Counting">
   <div class="shead">
-    <div class="snum">03</div>
+    <div class="snum">3.3</div>
     <div>
       <h2>Beating randomness by counting</h2>
       <p class="sdek">One look gives a 0 or a 1, which says almost nothing about the probability. A thousand looks pin the probability down to a few percent, and that pins down the field.</p>
@@ -190,9 +190,9 @@
 </section>
 
 <!-- ============ 4 ============ -->
-<section id="s4" data-title="04 Forgetting">
+<section id="s4" data-title="3.4 Forgetting">
   <div class="shead">
-    <div class="snum">04</div>
+    <div class="snum">3.4</div>
     <div>
       <h2>The hand forgets</h2>
       <p class="sdek">A longer wait means a bigger angle and a more sensitive measurement. But stray fields from everything nearby jiggle the hand, and after a while its direction is scrambled.</p>
@@ -224,9 +224,9 @@
 </section>
 
 <!-- ============ 5 ============ -->
-<section id="s5" data-title="05 In use">
+<section id="s5" data-title="3.5 In use">
   <div class="shead">
-    <div class="snum">05</div>
+    <div class="snum">3.5</div>
     <div>
       <h2>Where this is already in use</h2>
       <p class="sdek">Quantum sensors are not a future technology. Some of them have been running for decades, and one of them is in orbit above you right now.</p>
@@ -251,7 +251,7 @@
           <h5>Steps</h5>
           <ol><li>Open the magnetometer app. Away from anything magnetic it reads the Earth's field, roughly 25 to 65 microtesla depending on where you live.</li><li>Bring the fridge magnet toward the phone from 30 cm away, 2 cm at a time, and write down the reading at each distance.</li><li>Plot reading against distance. The field of a small magnet falls off very fast, roughly as one over the distance cubed. Halving the distance gives about eight times the field.</li><li>Now hold the compass near the magnet. The needle swings and stops. A qubit's arrow would not stop. It would keep turning, faster the closer you got.</li></ol>
         </div>
-        <div class="why"><b>Why this one.</b> The phone's magnetometer is a real field sensor, and the one-over-distance-cubed rule is why a qubit only feels its nearest neighbors, which is the whole story of section 04.</div>
+        <div class="why"><b>Why this one.</b> The phone's magnetometer is a real field sensor, and the one-over-distance-cubed rule is why a qubit only feels its nearest neighbors, which is the whole story of section 3.4.</div>
       </div>
     </div>
     <div class="verdict" id="quizTally" style="margin-top:22px"></div>
@@ -858,22 +858,22 @@ function clockDial(g,cv,angDeg,o){
 
 /* ================= quick checks ================= */
 quizEngine([
-  {id:"q1",sec:"01",type:"mc",q:"You double the field around a qubit. What happens to its clock hand?",
+  {id:"q1",sec:"3.1",type:"mc",q:"You double the field around a qubit. What happens to its clock hand?",
    opts:[["It turns twice as fast",null],["It swings to line up with the field and stops","That is a compass needle. A qubit's arrow does not settle. It keeps going round."],["It turns at the same speed, but points somewhere else","The field sets the speed of turning. Where the hand points is set by how long it has been turning."],["It stops turning","A field is what makes it turn. More field, more turning."]],
    ans:0,sol:"<b>Twice as fast.</b> The turning rate is a fixed number times the field. Doubling the field doubles the rate. This is the rule that makes a qubit a ruler for fields."},
-  {id:"q2",sec:"02",type:"num",unit:"percent",q:"You wait exactly long enough for the hand to make half a turn, 180 degrees. Then tip back and look. What is the probability, in units of percent, of reading 0?",
+  {id:"q2",sec:"3.2",type:"num",unit:"percent",q:"You wait exactly long enough for the hand to make half a turn, 180 degrees. Then tip back and look. What is the probability, in units of percent, of reading 0?",
    ok:v=>v<=1,
    hint:v=>v===50?"50% is a quarter turn, 90 degrees, where cos is zero. Half a turn is 180 degrees."
           :v===100?"100% is for no turn at all, or a full turn. Half a turn is the opposite case."
           :"Use (1 + cos 180°) / 2. What is cos 180°?",
    sol:"cos 180° = −1, so (1 + (−1)) / 2 = <b>0%</b>. After half a turn the hand points opposite to where it started, and tipping back sends it straight down. You read 1 every time."},
-  {id:"q3",sec:"03",type:"num",unit:"times better",q:"You had 100 looks. Now you take 10,000. How many times smaller is the error on the probability?",
+  {id:"q3",sec:"3.3",type:"num",unit:"times better",q:"You had 100 looks. Now you take 10,000. How many times smaller is the error on the probability?",
    ok:v=>v>=9.5&&v<=10.5,
    hint:v=>v===100?"That would be true if the error shrank in proportion to the looks. It shrinks with the square root."
           :v===2?"More than that. 10,000 is a hundred times 100. Take the square root of a hundred."
           :"The error shrinks with the square root of the number of looks. 10,000 / 100 = 100, and √100 = ?",
    sol:"A hundred times the looks, and the square root of a hundred is <b>10</b>. So ten times better. This is why quantum sensors run the experiment millions of times a second. Every factor of 100 in speed buys only a factor of 10 in precision."},
-  {id:"q4",sec:"04",type:"mc",q:"The surroundings get noisier, so the swings fade sooner. What should a sensor designer do to the waiting time?",
+  {id:"q4",sec:"3.4",type:"mc",q:"The surroundings get noisier, so the swings fade sooner. What should a sensor designer do to the waiting time?",
    opts:[["Make it shorter",null],["Make it longer, to collect more angle","More angle helps only while the swings are still visible. With more noise they fade sooner, so a long wait reads a flat line."],["Leave it the same","The best wait is half the fade time. If the fade time drops, so does the best wait."],["Wait until the swings have completely faded","At that point the probability is 50% no matter what the field is, and the sensor reads nothing."]],
    ans:0,sol:"<b>Shorter.</b> The best waiting time is about half the time it takes the swings to fade. More noise means faster fading, so a shorter wait. The real fix is to make the surroundings quieter, which is a materials problem."}
 ],"hs3-quiz-v1");

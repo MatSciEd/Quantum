@@ -1,6 +1,6 @@
-# Build sources for the first-year and foundations chapters
+# Build sources for the fourteen chapters
 
-Each of the fourteen chapters is one web page in `docs/`. Chapters 4, 5 and 7 to 12 (`FY1_…`, `FY2_…` and `QF1_…` to `QF6_…`) are generated from the files here. The other chapters (HS1–HS3, How Many Bits, Bits Qubits and Phase, Why a Qubit Forgets) are hand-written and are not built from this folder.
+Each of the fourteen chapters is one web page in `docs/`, and every one of them is generated from the files here. Edit the sources, not the pages in `docs/`.
 
 ## Files
 
@@ -8,8 +8,10 @@ Each of the fourteen chapters is one web page in `docs/`. Chapters 4, 5 and 7 to
 |---|---|
 | `build.py` | Assembles each chapter: the shared head and branding strip, the chapter body, the SVG figures, the glossary, the footer and the chapter script. |
 | `figs.py`, `figs_qf.py` | The static SVG figures, drawn in Python. Colours come from CSS classes, so they follow light and dark mode. |
-| `fy1_body.html`, `fy2_body.html`, `qf1_body.html` to `qf6_body.html` | The text of each chapter, with `{{FIG_…}}` and `{{GLOSSARY}}` placeholders. |
-| `fy1.js`, `fy2.js`, `qf1.js` to `qf6.js` | The interactive benches and the check-up questions of each chapter. They use the shared helpers in `docs/assets/quantum-core.js`. |
+| `<id>_body.html` | The text of each chapter, with `{{FIG_…}}` and `{{GLOSSARY}}` placeholders where it has them. The ids are hs1, hs2, hs3, fy1, fy2, howmany, qf1 to qf6, bits and forgets, in reading order. |
+| `<id>.js` | The interactive benches and the check-up questions of each chapter. Chapters 4, 5 and 7 to 12 use the shared helpers in `docs/assets/quantum-core.js`, and the other six carry their own. |
+| `forgets_head.html` | Extra styles for chapter 14. |
+| `story_svg.py`, `gator_grid.py` | The drawings in the real-world cards. |
 
 The glossary entries and the list of chapters live in `build.py` (`GLOSS` and `PAGES`).
 
@@ -24,16 +26,21 @@ python3 build.py repo        # writes the chapters into ../docs
 
 ## The reading path
 
-All fourteen chapters form one numbered path in four parts. The order lives in three places that must agree: `MODULES` in `docs/assets/quantum-nav.js` (menu and previous/next links), `NUM` in `build.py` (the "chapter N of 14" lines of the built chapters), and the `<div class="series">` line at the top of each hand-written chapter. Cross-references in the text use the same chapter numbers.
+All fourteen chapters form one numbered path in four parts. The order lives in three places that must agree: `MODULES` in `docs/assets/quantum-nav.js` (menu and previous/next links), `NUM` in `build.py` (the "chapter N of 14" lines and all numbers inside a chapter), and the cards in `docs/index.html`.
+
+## Numbering
+
+Numbers run through each chapter, as in most physics textbooks. Sections of chapter 8 are 8.1, 8.2 and so on, and so are its examples (Example 8.5), figures (Figure 8.3) and the display equations of the main text, (8.9). Equations inside examples, refresher boxes and teacher notes are not numbered. A cross-reference names the label, "section 4.3" or "Example 10.3". Before writing any page, `build.py` checks that every "section", "Example", "Figure" and "Eq." reference names a real label, and it stops if one does not.
 
 ## Voice
 
-The chapters are written like a textbook. Each one opens by saying what we did in the previous chapter and what we do in this one, and ends by saying what the next chapter does. "We" is used when we reason or build something together, and "you" when the reader acts, for example when dragging a slider or answering a check-up. A cross-reference reads "chapter 4, section 03". The unit of the path is always a chapter, and the four groups are parts.
+The chapters are written like a textbook. Each one opens by saying what we did in the previous chapter and what we do in this one, and ends by saying what the next chapter does. "We" is used when we reason or build something together, and "you" when the reader acts, for example when dragging a slider or answering a check-up. The unit of the path is always a chapter, and the four groups are parts.
 
 Besides the worked examples and check-ups, each chapter carries four kinds of box. An "In the real world" card ties the physics to something the reader has met. An analogy card ends with a "Where it breaks" line, so the analogy is never mistaken for the physics. A note from the history of physics tells how the idea was found, and a "Coming up" card at the end asks the question the next chapter answers. Their styles are in `docs/assets/quantum-firstyear.css`. The drawings in the real-world cards were made with `story_svg.py` and are inline in the chapter sources. The four photos in `docs/assets/img/` are public domain, with a credit line under each one.
 
 ## Adding a chapter
 
 1. Write `<id>_body.html` and `<id>.js`, and any figures in `figs_qf.py`.
-2. Add the chapter to `PAGES` and its terms to `GLOSS` in `build.py`.
-3. Add it to `MODULES` in `docs/assets/quantum-nav.js`, renumber the chapters after it (see above), and add a card to `docs/index.html`.
+2. Add the chapter to `PAGES` and `NUM`, and its terms to `GLOSS`, in `build.py`.
+3. Add it to `MODULES` in `docs/assets/quantum-nav.js` and add a card to `docs/index.html`.
+4. A new chapter shifts the numbers of the chapters after it, and with them every section, example, figure and equation label and every reference to them. Change them together, then run `build.py`, whose reference check finds any that were missed.
