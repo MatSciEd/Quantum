@@ -53,7 +53,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1100px;margin:0 auto}
-.prose{max-width:66ch}
+.prose{max-width:var(--col)}
 h1,h2,h3,h4,.mono,.eyebrow,.btn,label,th,.tab{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
 code,kbd{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 h1{font-weight:700;letter-spacing:-.024em;margin:0;text-wrap:balance;font-size:clamp(2.1rem,4.6vw,2.9rem);line-height:1.08}
@@ -99,7 +99,7 @@ sub{vertical-align:-.22em}
 /* ---------- hero ---------- */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:44px;align-items:center;padding-block:64px 52px}
 .kicker{margin-bottom:20px;color:var(--book)}
-.stand{font-size:1.16rem;color:var(--ink-2);margin-top:22px;max-width:46ch}
+.stand{font-size:1.16rem;color:var(--ink-2);margin-top:22px;max-width:var(--col)}
 .herofig{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
 .herohint{color:var(--muted)}
 .claims{display:flex;flex-wrap:wrap;gap:0;margin-top:30px;border-top:1px solid var(--rule)}
@@ -112,7 +112,7 @@ sub{vertical-align:-.22em}
 section{padding-block:26px 46px;scroll-margin-top:60px}
 .shead{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0;align-items:baseline;margin-bottom:22px;padding-top:14px;border-top:1px solid var(--rule-strong)}
 .snum{font-family:var(--sans);font-size:1.5rem;line-height:1.2;font-weight:600;color:var(--book);padding-top:0;letter-spacing:-.02em}
-.sdek{color:var(--muted);font-size:1.02rem;margin-top:.5em;max-width:62ch}
+.sdek{color:var(--muted);font-size:1.02rem;margin-top:.5em;max-width:var(--col)}
 .body{display:grid;grid-template-columns:76px minmax(0,1fr);gap:0}
 .body > .col{min-width:0}
 
@@ -242,14 +242,16 @@ details.math > summary:hover{color:var(--ink)}
 .role .n{font-family:var(--sans);font-weight:600;font-size:.86rem;color:var(--zero);display:block;margin-bottom:7px}
 footer{border-top:2px solid var(--ink);margin-top:40px;padding:20px 0 60px;font-family:var(--sans);font-size:.837rem;color:var(--muted);line-height:1.8}
 
-@media (max-width:880px){
+/* Below 1060px there is no room for wide panels beside the text column, so everything takes its width */
+@media (max-width:1060px){
+  .wrap,.topin{max-width:var(--col)}
   .hero{grid-template-columns:1fr;gap:30px;padding-block:40px 34px}
   .shead,.body{grid-template-columns:1fr}
   .snum{margin-bottom:6px;padding-top:0}
   .claim{border-right:none;border-bottom:1px solid var(--rule);padding-right:0}
   .claim:last-child{border-bottom:none}
-  body{font-size:1.031rem}
 }
+@media (max-width:640px){body{font-size:1.031rem}}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
@@ -296,6 +298,7 @@ footer{border-top:2px solid var(--ink);margin-top:40px;padding:20px 0 60px;font-
 :root[data-theme="dark"] .ufbar .college .logo-light{display:none}
 :root[data-theme="dark"] .ufbar .college .logo-dark{display:block}
 :root[data-theme="dark"] .ufbar .qtp img{filter:invert(1)}
+@media (max-width:1060px){.ufbar-in{max-width:var(--col)}}
 @media (max-width:640px){.ufbar .qtp{display:none}}
 .credit{margin-top:18px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted)}
 .credit p{margin:0 0 6px}

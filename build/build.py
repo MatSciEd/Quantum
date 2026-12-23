@@ -3,7 +3,7 @@ Usage: python3 build.py [repo|artifact] [map-json]
   repo      writes the chapters with plain relative links (into ../docs in the repo, site/ in a scratch folder)
   artifact  writes art/*.html whose menu links point at the live site, or at the URLs in map-json
 """
-import json, re, sys, html
+import hashlib, json, re, sys, html
 import figs, figs_qf
 from problems import PROBLEMS
 import guide_notes
@@ -415,6 +415,16 @@ FOOT = """
 </html>
 """
 
+def versioned(page):
+    """Tag each style sheet and script link with a code made from the file's content. A browser that saved
+    an older copy then loads the new file as soon as it changes, and keeps its copy when it does not."""
+    if MODE != "repo":
+        return page
+    def tag(m):
+        with open(os.path.join(OUT, m.group(2)), "rb") as f:
+            return f'{m.group(1)}="{m.group(2)}?v={hashlib.md5(f.read()).hexdigest()[:8]}"'
+    return re.sub(r'\b(href|src)="(assets/[\w.-]+\.(?:css|js))(?:\?v=\w*)?"', tag, page)
+
 def build(pid):
     P = PAGES[pid]
     body = open(os.path.join(HERE, P["body"])).read()
@@ -472,6 +482,7 @@ def build(pid):
                                       symbols=f' data-symbols="{mathit.FIGCAPS[pid]}"' if mathit.FIGCAPS[pid] else ""))
     page = mathit.page(page, pid)          # variables in italic, curly quotes
     os.makedirs(OUT, exist_ok=True)
+    page = versioned(page)
     open(os.path.join(OUT, P["file"]), "w").write(page)
     print("wrote", os.path.relpath(os.path.join(OUT, P["file"])), len(page))
 
@@ -490,6 +501,7 @@ def write_extra(fname, pid, title, brand, desc, body, foot, note):
                                      core='<script src="assets/quantum-core.js"></script>\n', js="QC.tocBuild();", symbols="")
     if pid != "guide":                     # the guide sets each chapter with its own letters
         page = mathit.page(page, pid)
+    page = versioned(page)
     open(os.path.join(OUT, fname), "w").write(page)
     print("wrote", os.path.relpath(os.path.join(OUT, fname)), len(page))
 
@@ -831,3 +843,7 @@ build_preface()
 build_glossary()
 build_index()
 build_appendices()
+if MODE == "repo":                         # the contents page is written by hand, only its version tags are set here
+    path = os.path.join(OUT, "index.html")
+    page = open(path).read()
+    open(path, "w").write(versioned(page))

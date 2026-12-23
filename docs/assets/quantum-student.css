@@ -1,7 +1,7 @@
 /* MatSciEd Quantum: the five student modules (high school and undergraduate).
    Larger type, the dial and switch components, and the three-answer summary. */
 /* desktop only, so the one-column phone layout from quantum.css still applies */
-@media (min-width:881px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding-block:56px 40px}}
+@media (min-width:1061px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding-block:56px 40px}}
 .assume{padding:16px 20px;margin-top:26px;border:0;border-left:3px solid var(--book);background:var(--book-soft);border-radius:0}
 .assume h4{margin-bottom:10px}
 .assume ol{margin:0;padding-left:1.2em;font-size:1rem;color:var(--ink-2)}
@@ -34,7 +34,7 @@ details.quick>.a{padding:0 14px 12px;font-size:1rem;color:var(--ink-2)}
 .answer .q{color:var(--book)}
 .answer .v{font-family:Archivo,sans-serif;font-weight:600;font-size:1.15rem;color:var(--ink);letter-spacing:-.01em}
 .answer .v small{display:block;font-family:"Source Serif 4",serif;font-weight:400;font-size:1rem;color:var(--muted);margin-top:3px}
-@media (max-width:880px){.answer .line{grid-template-columns:1fr;gap:4px}}
+@media (max-width:1060px){.answer .line{grid-template-columns:1fr;gap:4px}}
 /* labels, as in quantum.css */
 .bigread .k,.answer .q{
   font-family:var(--sans);font-weight:600;font-size:.86rem;letter-spacing:.01em}

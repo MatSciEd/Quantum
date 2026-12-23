@@ -29,6 +29,8 @@ python3 build.py repo        # writes the chapters into ../docs
 
 `python3 build.py artifact '{"fy1": "<url>", ...}'` writes copies into `build/art/` for publishing as Claude artifacts. Their menus link to the live site, or to the artifact URLs given.
 
+Each page links its style sheets and scripts with a version tag, such as `quantum.css?v=1a2b3c4d`, that `build.py` makes from the content of the file. After an update a browser then loads the new file and not its saved copy. `docs/index.html` is written by hand, and `build.py` only refreshes its tags. Run `build.py` after any change in `docs/assets/`.
+
 ## The reading path
 
 All fourteen chapters form one numbered path in four parts. The order lives in three places that must agree: `MODULES` in `docs/assets/quantum-nav.js` (menu and previous/next links), `NUM` in `build.py` (the "chapter N of 14" lines and all numbers inside a chapter), and the cards in `docs/index.html`.
@@ -45,7 +47,7 @@ Text is Source Serif 4, headings and labels are Archivo, and mathematics is STIX
 
 The same script sizes the live figures. A figure starts with `figureSetup(canvas)` and reads its size from `canvas._w` and `canvas._h` each time it draws, never from the `width` attribute. A plot then fits a phone by itself and is drawn again when the phone is turned. A drawing with parts at fixed places needs a second, narrow layout. Give its canvas `data-tall`, the height of that layout, and draw it when `canvas._narrow` is true. It has to fit in 286 pixels. Check a new figure in a window 360 pixels wide.
 
-Teal, amber and violet mean 0, 1 and phase in the figures and are used for nothing else. Navy (`--book`) marks the parts every reader needs, which are definitions, worked examples and takeaways. Asides that a reader can skip share one gray panel. Text and boxes keep to one column of 40rem (`--col`), at most about 90 characters per line, and only live figures, real-world cards and home experiments use the full width. The preface explains the colors and boxes to readers.
+Teal, amber and violet mean 0, 1 and phase in the figures and are used for nothing else. Navy (`--book`) marks the parts every reader needs, which are definitions, worked examples and takeaways. Asides that a reader can skip share one gray panel. Text and boxes keep to one column of 40rem (`--col`), at most about 90 characters per line. In windows wider than 1060 pixels, live figures, real-world cards and home experiments use the full width of the page. In narrower windows they take the width of the column too, so everything on the page has one width. The preface explains the colors and boxes to readers.
 
 ## Voice
 
