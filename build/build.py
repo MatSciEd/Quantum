@@ -4,7 +4,7 @@ Usage: python3 build.py [repo|artifact] [map-json]
   artifact  writes art/*.html whose menu links point at the live site, or at the URLs in map-json
 """
 import hashlib, json, re, sys, html
-import figs, figs_qf
+import figs, figs_qf, figs_phone
 from problems import PROBLEMS
 import guide_notes
 import backmatter
@@ -431,7 +431,7 @@ def build(pid):
     for k, f in P["figs"].items():
         if "{{" + k + "}}" not in body:
             raise SystemExit("missing placeholder " + k)
-        body = body.replace("{{" + k + "}}", f())
+        body = body.replace("{{" + k + "}}", figs_phone.pair(f, f.__name__))      # the wide drawing and the one for phones
     if "{{GLOSSARY}}" in body:
         body = body.replace("{{GLOSSARY}}", glossary(body, NUM[pid]))
     if pid in PROBLEMS:

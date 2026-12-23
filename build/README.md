@@ -8,6 +8,7 @@ Each of the fourteen chapters is one web page in `docs/`, and so are the preface
 |---|---|
 | `build.py` | Assembles each chapter: the shared head and branding strip, the chapter body, the SVG figures, the glossary, the problems, the footer and the chapter script. It also writes the instructor guide, `docs/Instructor_Guide.html`. |
 | `figs.py`, `figs_qf.py` | The static SVG figures, drawn in Python. Colours come from CSS classes, so they follow light and dark mode. |
+| `figs_phone.py` | A second, narrow drawing of each static figure for phones, in a function of the same name. The page holds both drawings. The class `fw` marks what shows in wide windows and `fn` what shows up to 560 px, also for words in a caption such as Left and Top. |
 | `<id>_body.html` | The text of each chapter, with `{{FIG_…}}` and `{{GLOSSARY}}` placeholders where it has them. The ids are hs1, hs2, hs3, fy1, fy2, howmany, qf1 to qf6, bits and forgets, in reading order. |
 | `<id>.js` | The interactive benches and the check-up questions of each chapter. Chapters 4, 5 and 7 to 12 use the shared helpers in `docs/assets/quantum-core.js`, and the other six carry their own. |
 | `forgets_head.html` | Extra styles for chapter 14. |
@@ -57,7 +58,7 @@ Besides the worked examples and check-ups, each chapter carries four kinds of bo
 
 ## Adding a chapter
 
-1. Write `<id>_body.html` and `<id>.js`, and any figures in `figs_qf.py`.
+1. Write `<id>_body.html` and `<id>.js`, and any figures in `figs_qf.py`. Draw each figure again for phones in `figs_phone.py`, 350 units wide.
 2. Add the chapter to `PAGES` and `NUM`, and its terms to `GLOSS`, in `build.py`.
 3. Add it to `MODULES` in `docs/assets/quantum-nav.js` and add a card to `docs/index.html`.
 4. Add its problems to `problems.py` and its summary and section notes to `guide_notes.py`. The instructor guide picks them up.

@@ -51,6 +51,7 @@ def _decide(w, before, rest, caps, sub, eq, pid):
     if w == "d" and re.match(r"\s?[²2]?\s?[ψuf]?/d", rest): return False            # a derivative d/dx
     if sub and w == "n" and before.endswith("m"): return False                     # neutron mass
     if sub: return w not in SUBROMAN and not (w.isupper() and w not in caps)
+    if w == "A" and re.search(r"\b(?:amplitude|length) $", before): return True     # a wave of amplitude A
     if w.isupper() and w.isascii() and w not in caps: return False
     if eq:
         return not (w == "a" and rest.startswith(" cycle"))

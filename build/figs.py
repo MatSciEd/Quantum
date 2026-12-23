@@ -257,7 +257,7 @@ def fig_plus_minus():
         b.append(line(tip[0], tip[1], tip[0], cy, "zero", 1.4, "4 4"))
         b.append(arrow(cx, cy, tip[0], tip[1], "phase" if sign > 0 else "one", 3.5))
         b.append(text(cx, cy + R + 34, name, "big"))
-        b.append(text(tip[0], cy + 18, "a = 0.71", "t-zero small"))
+        b.append(text(tip[0], cy + (18 if ang > 0 else -14), "a = 0.71", "t-zero small"))
     panel(170, 150, 45, "|+⟩ = 0.71|0⟩ + 0.71|1⟩", 1)
     panel(470, 150, -45, "|−⟩ = 0.71|0⟩ − 0.71|1⟩", -1)
     return svg(640, 310, "".join(b), "Two states at plus and minus 45 degrees. Both have horizontal component 0.71, but one lies along the 45 degree filter and the other is perpendicular to it")
@@ -454,7 +454,8 @@ def fig_waveplate():
     b.append(f'<rect class="fill-soft" x="{xp0}" y="30" width="{xp1 - xp0}" height="220" rx="3"/>')
     b.append(f'<rect class="rule" x="{xp0}" y="30" width="{xp1 - xp0}" height="220" rx="3" fill="none" stroke-width="1.2"/>')
     b.append(text((xp0 + xp1) / 2, 268, "wave plate", "small"))
-    for y, cls, lab, shift in [(yA, "zero", "part along the plate axis", 0), (yB, "one", "part across the plate axis", 180)]:
+    go = 360 * 2.5 * (xp1 - 30) / (xp0 - 30)       # the phase the wave would have behind the plate without it
+    for y, cls, lab, shift in [(yA, "zero", "part along the plate axis", go), (yB, "one", "part across the plate axis", go + 180)]:
         b.append(line(30, y, 620, y, "grid", 1))
         b.append(f'<path class="{cls}" stroke-width="2.4" d="{sine_path(30, xp0, y, 34, 2.5)}"/>')
         b.append(f'<path class="{cls}" stroke-width="2.4" d="{sine_path(xp1, 620, y, 34, 2.5, shift + 0)}"/>')

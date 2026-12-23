@@ -1,5 +1,5 @@
 """SVG figures for the quantum-foundations pages (QF1 ...). Same helpers and CSS classes as figs.py."""
-from math import cos, sin, radians, sqrt, pi, exp
+from math import cos, sin, tan, radians, sqrt, pi, exp
 from figs import arrow, line, text, arc, svg, sine_path
 
 
@@ -202,7 +202,7 @@ def fig_phasor_wave():
     n, R = 17, 34
     k = 2 * pi / (W / 2.0)  # two wavelengths across
     b.append(line(X0, Y0, X0 + W + 10, Y0, "grid", 1.2))
-    for i in range(n):
+    for i in range(n - 1):                       # an arrow at the very end would leave the drawing
         x = X0 + W * i / (n - 1)
         th = k * (x - X0)
         b.append(f'<circle class="grid" cx="{x:.1f}" cy="{Y0}" r="{R}" stroke-width="0.8"/>')
@@ -214,7 +214,7 @@ def fig_phasor_wave():
     b.append(line(X0, Y0 + 90, X0 + W + 10, Y0 + 90, "grid", 1.2))
     b.append(f'<path class="zero" stroke-width="2.4" d="M{" L".join(pts)}"/>')
     b.append(text(X0, Y0 + 52, "real part, A cos(kx)", "t-zero small", "start"))
-    b.append(text(X0, 18, "ψ(x) = A e^{ikx}: an arrow of fixed length A that turns as x grows", "t-phase small", "start").replace("e^{ikx}", "e<tspan dy='-6' font-size='10'>ikx</tspan><tspan dy='6'></tspan>"))
+    b.append(text(X0, 18, "ψ(x) = A e^(ikx): an arrow of fixed length A that turns as x grows", "t-phase small", "start"))
     x1, x2 = X0, X0 + W / 2
     b.append(line(x1, Y0 + 134, x2, Y0 + 134, "ink", 1.2))
     b.append(line(x1, Y0 + 128, x1, Y0 + 140, "ink", 1.2))
@@ -281,13 +281,13 @@ def fig_single_slit():
     pts = []
     for i in range(141):
         y = 20 + 280 * i / 140
-        u = (y - 160) / 38.0
+        u = (y - 160) / ((xscr - xs - 4) * tan(radians(14)))    # the first dark band is where the ray at the angle lambda/a lands
         I = 1.0 if abs(u) < 1e-6 else (sin(pi * u) / (pi * u)) ** 2
         pts.append(f"{xscr + 18 + 56 * I:.1f},{y:.1f}")
     b.append(f'<path class="one" stroke-width="2" d="M{" L".join(pts)}"/>')
     b.append(text(xscr + 7, 12, "screen", "small"))
     b.append(arc(xs + 4, 160, 120, 0, 14, "phase", 1.6))
-    b.append(text(xs + 136, 136, "θ ≈ λ/a", "t-phase", "start"))
+    b.append(text(xs + 118, 102, "θ ≈ λ/a", "t-phase"))
     return svg(680, 304, "".join(b), "Particles pass a single slit of width a. Behind it the beam spreads by an angle of about lambda over a, and the screen shows a central bright band")
 
 
@@ -492,8 +492,7 @@ def fig_coulomb():
     b.append(text(xc, Y(-3.4) - 10, "E₂ = −3.4 eV", "t-one small"))
     b.append(text(xc, Y(-13.6 / 9) - 10, "E₃ = −1.5 eV", "t-phase small"))
     b.append(text(60, Y(-9), "V(r) = −ke²/r", "", "start"))
-    b.append(line(xc, Y(-13.6) + 22, xc + sx * 2, Y(-13.6) + 22, "ink", 1.2))
-    b.append(text(xc + sx + 2, Y(-13.6) + 36, "2a₀", "small"))
+    b.append(text(xc + sx * 2 + 8, Y(-13.6) + 18, "out to r = 2a₀", "small", "start"))
     return svg(680, 360, "".join(b), "The potential energy of an electron near a proton, minus k e squared over r, drawn on both sides of the proton. It plunges toward the proton without limit. The first three energy levels are drawn inside it, at minus 13.6, minus 3.4 and minus 1.5 electron volts, each reaching out to where it meets the curve")
 
 
@@ -505,9 +504,9 @@ def fig_h_levels():
         E = -13.6 / n ** 2
         b.append(line(xl, Y(E), xr, Y(E), "ink" if n <= 3 else "rule", 1.6 if n <= 3 else 1))
     b.append(line(xl, Y(0), xr, Y(0), "rule", 1.2, "5 4"))
-    for n, lab in ((1, "n = 1   −13.6 eV"), (2, "n = 2   −3.40 eV"), (3, "n = 3   −1.51 eV")):
+    for n, lab in ((1, "n = 1, −13.6 eV"), (2, "n = 2, −3.40 eV"), (3, "n = 3, −1.51 eV")):
         b.append(text(xl - 8, Y(-13.6 / n ** 2), lab, "small", "end"))
-    b.append(text(xl - 8, Y(0) - 10, "n → ∞   0 eV", "small", "end"))
+    b.append(text(xl - 8, Y(0) - 10, "n → ∞, 0 eV", "small", "end"))
     def drop(x, ni, nf, style):
         y1, y2 = Y(-13.6 / ni ** 2), Y(-13.6 / nf ** 2)
         b.append(f'<line x1="{x}" y1="{y1:.1f}" x2="{x}" y2="{y2 - 8:.1f}" stroke-width="2.2" style="{style}"/>')

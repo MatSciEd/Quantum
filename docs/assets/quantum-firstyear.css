@@ -56,6 +56,13 @@ dfn{font-style:normal;font-weight:600;scroll-margin-top:70px;color:var(--book)}
 /* static figures drawn in SVG; colours follow the page theme */
 figure.fig{margin:24px 0;padding:6px 0;max-width:var(--col)}
 figure.fig svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto;overflow:visible}
+/* each figure is drawn twice, .fw for a wide column and .fn for a phone; words of a caption that differ carry the same classes */
+.fn,figure.fig svg.fn{display:none}
+@media (max-width:560px){
+  .fw,figure.fig svg.fw{display:none}
+  .fn{display:inline}
+  figure.fig svg.fn{display:block;max-width:420px}
+}
 figure.fig figcaption{margin-top:10px;font-size:.98rem;line-height:1.5;color:var(--muted)}
 figure.fig figcaption b{color:var(--book);font-family:var(--sans);font-weight:600}
 .fig text{font-family:var(--sans);fill:var(--ink-2);font-size:16px}
