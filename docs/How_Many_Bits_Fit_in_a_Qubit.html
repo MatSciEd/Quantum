@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css?v=a4b8e888">
 <link rel="stylesheet" href="assets/quantum-student.css?v=b8c2ed4f">
-<link rel="stylesheet" href="assets/quantum-firstyear.css?v=2b423761">
+<link rel="stylesheet" href="assets/quantum-firstyear.css?v=191d278a">
 <div class="ufbar">
   <div class="ufbar-in">
     <a class="college" href="https://www.eng.ufl.edu/">
@@ -44,6 +44,7 @@
     <div class="series"><b>Part 2 · The qubit in detail</b> · chapter 6 of 14</div>
     <div class="kicker">Quantum, starting from the bit you already know</div>
     <h1>How many bits fit in a qubit?</h1>
+    <div class="opener" id="story"><p class="ow">A puzzle told by Martin Gardner, 1982</p><p class="ot">An encyclopedia in one scratch</p><p>A visitor from another planet wants to take an encyclopedia home, and all he has is a metal rod. He turns every letter into a three-digit number and writes the numbers one after another, as the digits of one very long decimal. Then he makes a single scratch on the rod, exactly that fraction of the way along. The whole encyclopedia sits in the place of one scratch. The arithmetic is right. The trouble starts when someone wants to read it. On a rod one meter long, the tenth decimal is already the size of an atom, so the rod can hold three letters.</p></div>
     <p class="bigq">An arrow can point anywhere. Does a qubit hold infinitely many bits?</p>
     <p class="stand">In the previous two chapters we described a qubit by two amplitudes and turned it with gates. In this chapter we ask how much a qubit can store. A switch holds one bit. A dial with sixteen positions holds four. A qubit looks like a dial with infinitely many positions. So does it hold infinitely many bits? We answer that question one step at a time, starting from binary and ending at the sphere.</p>
     <div class="goals">
@@ -878,7 +879,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     let a=ptr;
     if(k<=128)a=Math.round(ptr/(360/k))*(360/k);
     drawDial(g,cv,{ticks:k,pointer:a,pointerColor:C("zero")});
-    cap.textContent=k>128?"a continuum · how many bits?":k+" positions · "+Math.log2(k).toFixed(0)+" bits";
+    cap.textContent=k>128?"a continuum · how many bits?":k+" positions · "+Math.log2(k).toFixed(0)+(k===2?" bit":" bits");
   }
   if(REDUCED){idx=3;draw();return;}
   (function loop(){

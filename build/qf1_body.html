@@ -3,7 +3,8 @@
     <div class="series"><b>Part 3 · Quantum foundations</b> · chapter 7 of 14</div>
     <div class="kicker">Light comes in lumps, and matter makes waves</div>
     <h1>Particles that act like waves</h1>
-    <p class="stand">In the previous chapters we described a qubit by two amplitudes. In this chapter we begin part 3 and ask where amplitudes come from, starting with light and electrons. Around 1900 physics had two clean categories. Light was a wave and electrons were particles. Within thirty years both pictures broke. Light turned out to arrive in lumps, and electrons turned out to interfere like waves. We follow the experiments that forced the change and end with the idea that replaced both pictures. We define every new word where it first appears. Every section before the summary has a check-up, and most have a worked example.</p>
+    <div class="opener" id="story"><p class="ow">Cambridge, 1897, and Aberdeen, 1927</p><p class="ot">Father and son</p><p>In 1897 Joseph John Thomson showed that the rays in a vacuum tube are streams of tiny particles, much lighter than any atom. He had found the electron, and in 1906 he received the Nobel Prize in Physics. His son, George Paget Thomson, became a physicist too. In 1927 he sent electrons through thin films of metal and saw bright rings, a pattern that only waves make. He shared the Nobel Prize in Physics in 1937, and his father lived to see it. The father had shown that the electron is a particle, and the son had shown that it is a wave. Both were right.</p></div>
+    <p class="stand">In the previous chapters we described a qubit by two amplitudes. In this chapter we begin part 3 and ask where amplitudes come from, starting with light and electrons. Around 1900 physics had two clean categories. Light was a wave and electrons were particles. Within thirty years both pictures broke. Light turned out to arrive in lumps, and electrons turned out to interfere like waves. We follow the experiments that forced the change and end with the idea that replaced both pictures.</p>
     <div class="goals">
       <h4>By the end of this chapter you can</h4>
       <ol>
@@ -23,8 +24,9 @@
   </div>
   <div class="herofig">
     <div class="cvwrap">
-      <canvas id="heroDS" width="330" height="330" aria-label="Single particles landing one at a time on a screen. Slowly they build up bright and dark stripes."></canvas>
-      <div class="herohint">One particle at a time, stripes appear</div>
+      <canvas id="heroDS" width="330" height="410" aria-label="Single particles pass a wall and land one at a time on a screen. With one slit open in the wall they build up one broad hump. With both slits open they build up bright and dark stripes."></canvas>
+      <div class="seg" role="group" aria-label="Slits open in the wall"><button id="hs1" aria-pressed="false">One slit open</button><button id="hs2" class="on" aria-pressed="true">Both slits open</button></div>
+      <div class="herohint">Particles land one at a time. With both slits open, stripes appear</div>
     </div>
   </div>
 </header>
@@ -327,7 +329,15 @@
     </figure>
     <div class="prose">
       <p>Now replace the light with electrons, and turn the source down until only one electron is in the apparatus at a time. In 1989 Akira Tonomura and his team at Hitachi did this, using an electron biprism, a device that splits an electron wave in two just as two slits do. Each electron arrived as a single dot at one place on the detector. The first few hundred dots looked scattered at random. After tens of thousands, the dots formed the fringes of a wave that had gone through both slits. Since then the same pattern has been seen with neutrons, with atoms, and with molecules of more than 2000 atoms.</p>
-      <p>One more twist. Put a detector at the slits that tells you which slit each electron went through. Then the fringes vanish, and the dots fill in a single smooth hump. Information about the path is called <dfn id="d-whichpath">which-path information</dfn>. Having it destroys the interference, exactly as blocking one path did in the <a href="FY2_Gates_and_Interference.html#s6">interferometer of chapter 5</a>.</p>
+      <p>Now cover one of the slits. The electrons that pass the open slit make one broad hump on the screen, with no fringes. Cover the other slit instead, and they make the same hump. If each electron simply went through one slit or the other, two open slits would give the sum of the two humps. Figure 7.6 shows what is seen. At the center four times as many electrons land as with one slit open. At the dark fringes none land at all, although each slit alone sends electrons there.</p>
+    </div>
+    <figure class="fig">
+      {{FIG_ONE_OR_TWO}}
+      <figcaption><b>Figure 7.6 · One slit or two.</b> The amber block covers a slit. The dots are single particles on the screen, and each curve shows how many land at each place. All three panels use the same scale. With one slit open there is a single hump. With both open there are stripes, and they differ from the sum of the two humps, drawn dashed.</figcaption>
+    </figure>
+    <div class="prose">
+      <p>Amplitudes explain it, as in chapter 5. Each open slit gives an amplitude at every place on the screen. The two amplitudes add first, and the probability is the square of their sum. Where they are equal, the sum is twice as large and its square is four times as large. Where they are opposite, the sum is zero. In 2013 Roger Bach and colleagues at the University of Nebraska-Lincoln tested this with electrons. Their slits were 62 nm wide and 272 nm apart, and a movable mask covered one slit or the other. About one electron per second reached the detector, so each one was alone in the apparatus.</p>
+      <p>One more twist. Put a detector at the slits that tells you which slit each electron went through. Then the fringes vanish, and the dots fill in one smooth hump, the dashed curve of Figure 7.6. Information about the path is called <dfn id="d-whichpath">which-path information</dfn>. Having it destroys the interference, exactly as blocking one path did in the <a href="FY2_Gates_and_Interference.html#s6">interferometer of chapter 5</a>.</p>
     </div>
     <div class="bench">
       <div class="blab"><span class="dot"></span><b>Try it</b> &nbsp;Build the pattern one particle at a time</div>
@@ -336,13 +346,14 @@
         <div class="row" style="margin-top:12px;align-items:flex-start">
           <div class="grow stack" style="flex:1 1 260px">
             <div class="btnrow"><button class="btn" id="ds1">Send 1</button><button class="btn" id="ds10">Send 10</button><button class="btn" id="ds100">Send 100</button><button class="btn" id="ds1000">Send 1000</button><button class="btn ghost" id="dsReset">Clear screen</button></div>
+            <div class="ctrl"><span class="slits">Slits open</span> <div class="seg" id="dsSlits" role="group" aria-label="Slits open"><button data-s="upper" aria-pressed="false">Upper only</button><button data-s="lower" aria-pressed="false">Lower only</button><button data-s="both" class="on" aria-pressed="true">Both</button></div></div>
             <label class="swrap"><input type="checkbox" id="dsWatch"> Watch which slit each particle goes through</label>
             <div class="ctrl"><label for="dsD"><span>Slit separation</span> <span class="v" id="dsDV"></span></label><input type="range" id="dsD" min="2" max="8" value="4" step="0.5"></div>
           </div>
           <div class="grow stack" style="flex:1 1 260px"><div class="bigread" id="dsRead"></div></div>
         </div>
       </div>
-      <div class="bfoot"><b>Try this.</b> Send 1 a few times. Nothing looks like a wave. Then send 1000 and watch the fringes appear. Clear the screen, tick "watch which slit", and send 1000 again. The fringes are gone.</div>
+      <div class="bfoot"><b>Try this.</b> Send 1 a few times. Nothing looks like a wave. Then send 1000 and watch the fringes appear. Now open only the upper slit and send 1000, then only the lower one. Each slit alone fills the gaps between the fringes. Last, open both slits, tick "watch which slit", and send 1000 again. The fringes are gone.</div>
     </div>
     <div class="worked">
       <div class="wh"><b>Example 7.8</b> Fringe spacing for laser light</div>

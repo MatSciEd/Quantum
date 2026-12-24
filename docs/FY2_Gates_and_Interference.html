@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css?v=a4b8e888">
 <link rel="stylesheet" href="assets/quantum-student.css?v=b8c2ed4f">
-<link rel="stylesheet" href="assets/quantum-firstyear.css?v=2b423761">
+<link rel="stylesheet" href="assets/quantum-firstyear.css?v=191d278a">
 <div class="ufbar">
   <div class="ufbar-in">
     <a class="college" href="https://www.eng.ufl.edu/">
@@ -43,6 +43,7 @@
     <div class="series"><b>Part 2 · The qubit in detail</b> · chapter 5 of 14</div>
     <div class="kicker">What you can do to a qubit before you measure it</div>
     <h1>Gates and interference</h1>
+    <div class="opener" id="story"><p class="ow">A thought experiment, 1993</p><p class="ot">How to find a bomb without setting it off</p><p>A box may hold a bomb, and the bomb is so sensitive that a single photon sets it off. Can you find out whether it is there and still have it in one piece? In 1993 Avshalom Elitzur and Lev Vaidman showed that quantum physics allows it. Split the path of one photon in two, let one path run through the box, and bring the two paths together again. If there is a bomb, it goes off half of the time. But one time in four a detector clicks that always stays silent when the box is empty. That click says that the bomb is there, and the bomb is still whole. The experiment was done soon after, with a small mirror in place of the bomb.</p></div>
     <p class="bigq">What can you do to a qubit before you look at it?</p>
     <p class="stand">In the previous chapter we learned how to describe a qubit and how to read it. In this chapter we learn how to change it. A change made on purpose is called a gate. Gates move the state arrow, and moving it lets amplitudes add up or cancel. That adding and cancelling is called interference, and it is the main tool of every quantum computer. We keep using polarized photons, where each gate is a real piece of glass or crystal.</p>
     <div class="goals">
@@ -408,6 +409,7 @@
     <div class="prose">
       <p>This is the same cos<sup>2</sup>(<var>φ</var>/2) as the intensity of two added waves in section 5.5. Bright light follows it smoothly. A single photon follows it as a probability. Each photon clicks one detector, whole. Which one depends on both paths, so in a sense each photon’s amplitude takes both.</p>
       <p>Now block the upper path with a card. Then the photon either hits the card or takes the lower path. On the lower path its amplitude reaches the second beam splitter alone, with nothing to interfere with, and it goes to each detector with probability ½. The dependence on <var>φ</var> disappears. Knowing which path the photon took, or being able to know it, destroys the interference.</p>
+      <p>This is the bomb test from the opening of the chapter, with the card in place of the bomb. Set <var>φ</var> = 0. With both paths open, D1 never clicks. With the card in the way, half of the photons hit it, a quarter go to D0 and a quarter go to D1. So a click at D1 tells you that the upper path is blocked, by a photon that did not hit the card.</p>
     </div>
     <aside class="history"><div class="yr">1986</div><div><div class="lab">From the history of physics</div><p>Interference had been seen with very faint light since 1909, but faint light can still contain two photons at once. In 1986 Philippe Grangier, Gérard Roger and Alain Aspect in France built a source that gives one photon at a time, and checked that each photon triggered only one detector. Sent through an interferometer, those single photons still built up the fringes of this section.</p></div></aside>
     <div class="bench">

@@ -1,4 +1,5 @@
 """SVG figures for the quantum-foundations pages (QF1 ...). Same helpers and CSS classes as figs.py."""
+import random
 from math import cos, sin, tan, radians, sqrt, pi, exp
 from figs import arrow, line, text, arc, svg, sine_path
 
@@ -156,6 +157,43 @@ def fig_double_slit():
     b.append(text((xb + xs) / 2, 312, "distance to the screen L", "small"))
     b.append(text(xs + 7, 12, "screen", "small"))
     return svg(680, 322, "".join(b), "A source, a barrier with two slits a distance d apart, and a screen a distance L away. The pattern on the screen has bright bands spaced by delta y")
+
+
+def slit_panels(centers, hw):
+    """Slit 1 open, slit 2 open, both open. The dots on the screen, and how many land at each place."""
+    rnd = random.Random(7)
+    env = lambda v: 1.0 if abs(v) < 1e-9 else (sin(pi * v / 0.93) / (pi * v / 0.93)) ** 2      # v from -1 to 1 across the screen
+    both = lambda v: 4 * env(v) * cos(pi * v / 0.2) ** 2
+    b, y1, u = [], 262, 23                                                                     # baseline and height of one unit
+    for k, cx in enumerate(centers):
+        b.append(text(cx, 12, ("slit 1 open", "slit 2 open", "both open")[k], "small"))
+        x, gaps = cx - hw, [(-9, k != 1), (9, k != 0)]
+        for g, is_open in gaps:                                                                # the wall, seen from above
+            b.append(f'<rect class="fill-ink" x="{x:.1f}" y="28" width="{cx + g - 4 - x:.1f}" height="6"/>')
+            x = cx + g + 4
+            if not is_open:
+                b.append(f'<rect class="fill-one" x="{cx + g - 7:.1f}" y="21" width="14" height="6"/>')
+        b.append(f'<rect class="fill-ink" x="{x:.1f}" y="28" width="{cx + hw - x:.1f}" height="6"/>')
+        b.append(f'<rect class="fill-surface" x="{cx - hw:.1f}" y="62" width="{2 * hw}" height="70" stroke-width="1.2"/>')
+        f, top, d = (both, 4, []) if k == 2 else (env, 1, [])
+        while len(d) < (440 if k == 2 else 220):
+            v = rnd.uniform(-1, 1)
+            if rnd.uniform(0, top) < f(v):
+                d.append(f"M{cx + v * (hw - 3):.0f},{rnd.uniform(65, 128):.0f}h2v2h-2z")
+        b.append(f'<path class="fill-zero" d="{"".join(d)}"/>')
+        curve = lambda f, n: " L".join(f"{cx - hw + 2 * hw * i / n:.1f},{y1 - u * f(2 * i / n - 1):.1f}" for i in range(n + 1))
+        b.append(line(cx - hw, y1, cx + hw, y1, "rule", 1.2))
+        if k == 2:
+            b.append(f'<path class="ink" stroke-width="1.6" stroke-dasharray="5 4" d="M{curve(lambda v: 2 * env(v), 40)}"/>')
+        b.append(f'<path class="zero" stroke-width="2.2" d="M{curve(f, 160 if k == 2 else 40)}"/>')
+    b.append(text(centers[0] - hw, 50, "on the screen", "small", "start"))
+    b.append(text(centers[0] - hw, 156, "how many land at each place", "small", "start"))
+    b.append(line(centers[2] - hw - 6 if hw > 60 else centers[2] - hw - 62, 284, centers[2] - hw + 20 if hw > 60 else centers[2] - hw - 36, 284, "ink", 1.6, "5 4"))
+    b.append(text(centers[2] - hw + 27 if hw > 60 else centers[2] - hw - 29, 284, "the sum of 1 and 2", "small", "start"))
+    return b
+
+def fig_one_or_two():
+    return svg(680, 296, "".join(slit_panels((115, 340, 565), 98)), "Three panels. With slit 1 open, the dots on the screen form one broad hump. With slit 2 open, they form the same hump. With both slits open they form stripes. The stripes reach twice as high as the sum of the two humps at the center and fall to zero in between")
 
 
 # ---------------------------------------------------------------- QF2

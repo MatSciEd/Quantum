@@ -326,7 +326,7 @@ const p0of=thDeg=>Math.pow(Math.cos(thDeg*D2R/2),2);
     let a=ptr;
     if(k<=128)a=Math.round(ptr/(360/k))*(360/k);
     drawDial(g,cv,{ticks:k,pointer:a,pointerColor:C("zero")});
-    cap.textContent=k>128?"a continuum · how many bits?":k+" positions · "+Math.log2(k).toFixed(0)+" bits";
+    cap.textContent=k>128?"a continuum · how many bits?":k+" positions · "+Math.log2(k).toFixed(0)+(k===2?" bit":" bits");
   }
   if(REDUCED){idx=3;draw();return;}
   (function loop(){

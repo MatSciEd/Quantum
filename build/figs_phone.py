@@ -6,7 +6,7 @@ returns the height and the drawing. The description for screen readers is taken 
 import re
 from math import cos, sin, tan, radians, sqrt, atan2, degrees, pi, exp
 from figs import arrow, line, text, arc, sine_path, polarizer_disk
-from figs_qf import _curve, _barrier_psi
+from figs_qf import _curve, _barrier_psi, slit_panels
 
 W = 350
 
@@ -437,6 +437,10 @@ def fig_double_slit():
     b.append(text((xb + xs) / 2, 312, "distance to the screen L", "small"))
     b.append(text(xs + 6, 10, "screen", "small"))
     return 322, b
+
+
+def fig_one_or_two():
+    return 296, slit_panels((57, 175, 293), 55)
 
 
 # ---------------------------------------------------------------- chapter 8

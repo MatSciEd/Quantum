@@ -6,11 +6,19 @@ Patterns are case-sensitive.
 """
 # surname first, then the name as the chapters print it
 PEOPLE = {
-    "Agostini, Pierre": "Pierre Agostini", "Aspect, Alain": "Alain Aspect", "Balmer, Johann": "Johann Balmer",
+    "Agostini, Pierre": "Pierre Agostini", "Arago, François": "François Arago", "Aspect, Alain": "Alain Aspect",
+    "Babbage, Charles": "Charles Babbage", "Bach, Roger": "Roger Bach", "Balmer, Johann": "Johann Balmer",
     "Barish, Barry": "Barry Barish", "Bawendi, Moungi": "Moungi Bawendi", "Bell, John": "John Bell",
     "Bennett, Charles": "Charles Bennett", "Binnig, Gerd": "Gerd Binnig", "Bloch, Felix": "Felix Bloch",
     "Bohr, Niels": "Niels Bohr", "Born, Max": "Max Born", "Brassard, Gilles": "Gilles Brassard", "Broglie, Louis de": "Louis de Broglie",
-    "Brus, Louis": "Louis Brus", "Clauser, John": "John Clauser", "Condon, Edward": "Edward Condon",
+    "Brus, Louis": "Louis Brus", "Clarke, John": "John Clarke", "Clauser, John": "John Clauser", "Condon, Edward": "Edward Condon",
+    "Crommie, Michael": "Michael Crommie", "Debye, Peter": "Peter Debye", "Devoret, Michel": "Michel Devoret",
+    "Eigler, Donald": "Donald Eigler", "Elitzur, Avshalom": "Avshalom Elitzur", "Fresnel, Augustin": "Augustin Fresnel",
+    "Gardner, Martin": "Martin Gardner", "Harrison, John": "John Harrison", "Herapath, William": "William Herapath",
+    "Jacquard, Joseph-Marie": "Joseph-Marie Jacquard", "Land, Edwin": "Edwin Land", "Lutz, Christopher": "Christopher Lutz",
+    "Martinis, John": "John Martinis", "Payne, Cecilia": "Cecilia Payne", "Poisson, Siméon": "Siméon Poisson",
+    "Russell, Henry Norris": "Henry Norris Russell", "Thomson, Joseph John": "Joseph John Thomson", "Vaidman, Lev": "Lev Vaidman",
+    "Wien, Wilhelm": "Wilhelm Wien",
     "Davisson, Clinton": "Clinton Davisson", "Dirac, Paul": "Paul Dirac", "Einstein, Albert": "Albert Einstein",
     "Ekimov, Alexei": "Alexei Ekimov", "Fourier, Joseph": "Joseph Fourier", "Gamow, George": "George Gamow",
     "Germer, Lester": "Lester Germer", "Grangier, Philippe": "Philippe Grangier", "Grover, Lov": "Lov Grover",
@@ -25,7 +33,9 @@ PEOPLE = {
 }
 TOPICS = {
     "alpha decay": r"alpha (?:decay|particle)", "atomic clock": r"[Aa]tomic clock", "attosecond pulse": r"attosecond",
-    "baseball, wavelength of": r"baseball", "carbon dioxide": r"[Cc]arbon dioxide|CO₂",
+    "baseball, wavelength of": r"baseball", "bomb test": r"\bbomb\b", "CERN": r"CERN", "encyclopedia on a rod": r"encyclopedia",
+    "flash memory": r"flash memory", "loom, Jacquard's": r"\bloom\b", "longitude": r"longitude", "Polaroid": r"Polaroid",
+    "quantum corral": r"quantum corral", "bright spot in a shadow": r"the shadow of a round disk", "stars, hydrogen in": r"mostly hydrogen", "carbon dioxide": r"[Cc]arbon dioxide|CO₂",
     "CD, as a grating": r"\bCDs?\b", "coin, as a model of a random bit": r"\bcoins?\b", "crystal, diffraction from": r"from crystals|nickel crystal|crystallograph",
     "diamond sensor": r"[Dd]iamond", "DNA, structure of": r"DNA", "double slit": r"[Dd]ouble slit|two slits",
     "electron microscope": r"[Ee]lectron microscopes?", "fingerprint": r"fingerprint", "GPS": r"GPS", "greenhouse effect": r"[Gg]reenhouse|warms the Earth",

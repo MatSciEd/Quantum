@@ -46,15 +46,25 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 
 /* ================= hero: fringes from single dots ================= */
 (function(){
-  const cv=$("heroDS"),g=figureSetup(cv);let dots=[];
+  const cv=$("heroDS"),g=figureSetup(cv),b1=$("hs1"),b2=$("hs2");let dots=[],both=true;
   function draw(){
     const W=cv._w,H=cv._h;clear(g,cv,null);
-    g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;rr(g,24,24,W-48,H-48,6);g.fill();g.stroke();
+    /* the wall from above, with one or two gaps, and the screen from the front */
+    const x0=W/2,yw=62,ys=104,hs=H-ys-24,gap=both?[-14,14]:[-14];
+    g.fillStyle=C("zero");g.beginPath();g.arc(x0,16,5,0,7);g.fill();txt(g,"source",x0+12,16,C("muted"),9,"left");
+    g.strokeStyle=hex(C("zero"),0.55);g.lineWidth=1;dash(g,[4,4]);
+    gap.forEach(d=>{line(g,x0,22,x0+d,yw-5,hex(C("zero"),0.55),1);[-78,-26,26,78].forEach(e=>line(g,x0+d,yw+5,x0+e,ys-4,hex(C("zero"),0.55),1));});
+    dash(g);
+    g.fillStyle=C("ink-2");let a=48;gap.forEach(d=>{g.fillRect(a,yw-3,x0+d-4-a,6);a=x0+d+4;});g.fillRect(a,yw-3,W-48-a,6);
+    txt(g,both?"two slits":"one slit",W-44,yw-14,C("muted"),9,"right");
+    g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;rr(g,24,ys,W-48,hs,6);g.fill();g.stroke();
     g.fillStyle=hex(C("zero"),0.85);
-    dots.forEach(d=>g.fillRect(W/2+d[0]-1,H/2+d[1]-1,2.2,2.2));
-    txt(g,dots.length+" particles",W/2,H-12,C("faint"),9);
+    dots.forEach(d=>g.fillRect(x0+d[0]-1,ys+hs/2+d[1]-1,2.2,2.2));
+    txt(g,"the screen after "+dots.length+" particle"+(dots.length===1?"":"s"),x0,H-11,C("muted"),9);
   }
-  function add(n){for(let i=0;i<n;i++){const y=sampleY(26,false,140);dots.push([y,(Math.random()*2-1)*120]);}}
+  function add(n){for(let i=0;i<n;i++){const y=sampleY(26,!both,140);dots.push([y,(Math.random()*2-1)*120]);}}
+  function open(v){both=v;[[b1,!v],[b2,v]].forEach(q=>{q[0].classList.toggle("on",q[1]);q[0].setAttribute("aria-pressed",q[1]);});dots=[];if(REDUCED)add(2500);draw();}
+  b1.onclick=()=>open(false);b2.onclick=()=>open(true);
   if(REDUCED){add(2500);draw();redraws.push(draw);return;}
   let t=0;draw();redraws.push(draw);
   animWhenVisible(cv,dt=>{t+=dt;const n=dots.length<200?1:dots.length<1000?4:10;if(t>0.03){t=0;add(n);if(dots.length>3200)dots=[];draw();}});
@@ -194,18 +204,20 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
 /* ================= 06 double slit ================= */
 (function(){
   const cv=$("dsCv"),g=figureSetup(cv),D=$("dsD"),WT=$("dsWatch");
-  let hits=[],fly=null;
+  let hits=[],fly=null,open="both";
+  const both=()=>open==="both",smooth=()=>WT.checked||!both();      /* no fringes with one slit, or when the path is known */
   const YC=156,YM=136;let XS,XB,XS0,XS1,XH;
   function place(){const n=cv._narrow,W=cv._w;XS=n?20:36;XB=n?84:190;XS0=n?W*0.54:410;XS1=n?XS0+36:470;XH=XS1+(n?8:20);}
   const fringe=()=>120/(+D.value);
   function draw(){
     place();
-    const W=cv._w,nar=cv._narrow,sep=7*(+D.value),watch=WT.checked;
+    const W=cv._w,nar=cv._narrow,sep=7*(+D.value),watch=WT.checked&&both(),sm=smooth();
     clear(g,cv,C("bench"));
     g.fillStyle=C("zero");g.beginPath();g.arc(XS,YC,6,0,7);g.fill();txt(g,"source",XS,YC+20,C("muted"),9);
     /* barrier */
     g.fillStyle=C("ink-2");
     g.fillRect(XB-3,YC-YM,6,YM-sep/2-5);g.fillRect(XB-3,YC-sep/2+5,6,sep-10);g.fillRect(XB-3,YC+sep/2+5,6,YM-sep/2-5);
+    if(!both()){const y=YC+(open==="upper"?1:-1)*sep/2;g.fillRect(XB-3,y-6,6,12);g.fillStyle=C("one");g.fillRect(XB-9,y-9,5,18);}
     if(watch){[YC-sep/2,YC+sep/2].forEach(y=>{g.strokeStyle=C("one");g.lineWidth=1.5;g.beginPath();g.arc(XB+14,y,6,0,7);g.stroke();});if(nar){txt(g,"detectors",4,YC-YM+6,C("one"),9,"left");txt(g,"at the slits",4,YC-YM+21,C("one"),9,"left");}else txt(g,"detectors at the slits",XB+24,YC-YM+6,C("one"),9,"left");}
     /* screen strip */
     g.fillStyle=C("surface");g.strokeStyle=C("rule-strong");g.lineWidth=1;g.fillRect(XS0,YC-YM,XS1-XS0,2*YM);g.strokeRect(XS0,YC-YM,XS1-XS0,2*YM);
@@ -221,9 +233,9 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
     bins.forEach((c,k)=>g.fillRect(XH,YC-YM+k*bw,(W-XH-12)*c/mx,bw-0.6));
     /* the predicted curve, scaled to the tallest bin */
     if(hits.length>40){
-      let pm=0;for(let y=-YM;y<=YM;y+=0.5)pm=Math.max(pm,slitP(y,fringe(),watch));
+      let pm=0;for(let y=-YM;y<=YM;y+=0.5)pm=Math.max(pm,slitP(y,fringe(),sm));
       g.strokeStyle=C("phase");g.lineWidth=1.6;dash(g,[4,3]);g.beginPath();
-      for(let i=0;i<=200;i++){const y=-YM+2*YM*i/200,v=slitP(y,fringe(),watch)/pm;i?g.lineTo(XH+(W-XH-12)*v,YC+y):g.moveTo(XH+(W-XH-12)*v,YC+y);}
+      for(let i=0;i<=200;i++){const y=-YM+2*YM*i/200,v=slitP(y,fringe(),sm)/pm;i?g.lineTo(XH+(W-XH-12)*v,YC+y):g.moveTo(XH+(W-XH-12)*v,YC+y);}
       g.stroke();dash(g);
     }
     txt(g,"how many landed at each height",nar?W-6:XH,YC-YM-9,C("muted"),9,nar?"right":"left");
@@ -232,13 +244,13 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
   function paint(){
     $("dsDV").textContent=(+D.value).toFixed(1)+" units";
     $("dsRead").innerHTML='<span class="k">Particles on the screen</span>'+hits.length.toLocaleString()+
-      '<br><span class="k">What to expect</span>'+(WT.checked?'one smooth hump, no fringes':'bright fringes '+(fringe()/10).toFixed(1)+' mm apart on this screen. Δy = λL/d, so a larger d brings them closer')+
+      '<br><span class="k">What to expect</span>'+(!both()?'one smooth hump. A single slit makes no fringes':WT.checked?'one smooth hump, no fringes':'bright fringes '+(fringe()/10).toFixed(1)+' mm apart on this screen. Δy = λL/d, so a larger d brings them closer')+
       (hits.length&&hits.length<30?'<br><span class="k">So far</span>scattered dots, no visible pattern':'');
   }
-  function addN(n){const w=WT.checked,f=fringe();for(let i=0;i<n;i++)hits.push([sampleY(f,w,YM),Math.random()]);paint();draw();}
+  function addN(n){const w=smooth(),f=fringe();for(let i=0;i<n;i++)hits.push([sampleY(f,w,YM),Math.random()]);paint();draw();}
   function send1(){
     if(REDUCED||fly){addN(1);return;}
-    const y=sampleY(fringe(),WT.checked,YM),slit=WT.checked?(Math.random()<0.5?-1:1):0,sep=7*(+D.value),xr=Math.random();
+    const y=sampleY(fringe(),smooth(),YM),slit=!both()?(open==="upper"?-1:1):WT.checked?(Math.random()<0.5?-1:1):0,sep=7*(+D.value),xr=Math.random();
     const yb=YC+slit*sep/2,t0=performance.now();
     (function f(now){const u=Math.min(1,(now-t0)/700);
       if(u<0.5){const s=u/0.5;fly={x:XS+(XB-XS)*s,y:YC+(yb-YC)*s};}else{const s=(u-0.5)/0.5;fly={x:XB+(XS0+2+xr*(XS1-XS0-4)-XB)*s,y:yb+(YC+y-yb)*s};}
@@ -246,6 +258,8 @@ function sampleY(fringe,watch,Y){for(;;){const y=(Math.random()*2-1)*Y;if(Math.r
   }
   $("ds1").onclick=send1;$("ds10").onclick=()=>addN(10);$("ds100").onclick=()=>addN(100);$("ds1000").onclick=()=>addN(1000);
   $("dsReset").onclick=()=>{hits=[];paint();draw();};
+  const sb=[...$("dsSlits").querySelectorAll("button")];
+  sb.forEach(b=>b.onclick=()=>{open=b.dataset.s;WT.disabled=!both();sb.forEach(q=>{q.classList.toggle("on",q===b);q.setAttribute("aria-pressed",q===b);});hits=[];paint();draw();});
   WT.onchange=()=>{hits=[];paint();draw();};D.oninput=()=>{hits=[];paint();draw();};
   redraws.push(draw);paint();draw();
 })();

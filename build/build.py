@@ -268,7 +268,8 @@ PAGES = {
    body="qf1_body.html", js="qf1.js",
    search="An interactive chapter on wave-particle duality for first-year college students. Readers shine light on metals, compare de Broglie wavelengths, diffract electrons from a crystal and build up a double-slit pattern one particle at a time, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_WAVE_TERMS": figs_qf.fig_wave_terms, "FIG_PHOTOELECTRIC": figs_qf.fig_photoelectric, "FIG_KE_VS_F": figs_qf.fig_ke_vs_f,
-         "FIG_ROWS": figs_qf.fig_rows, "FIG_DOUBLE_SLIT": figs_qf.fig_double_slit},),
+         "FIG_ROWS": figs_qf.fig_rows, "FIG_DOUBLE_SLIT": figs_qf.fig_double_slit,
+         "FIG_ONE_OR_TWO": figs_qf.fig_one_or_two},),
  "qf2": dict(
    file="QF2_The_Wave_Function.html", title="The Wave Function",
    desc="Chapter 8 of 14, part 3, quantum foundations: the wave function and the Born rule, probabilities as areas, normalization, average position and spread, plane waves and momentum p = ħk, and superposition. Worked examples and check-up questions throughout.",
@@ -447,9 +448,11 @@ def build(pid):
     else:
         prev = open(os.path.join(HERE, PAGES[order[i - 1]]["body"])).read()
         q = re.search(r'<aside class="nextup">.*?<p class="q">(.*?)</p>', prev, re.S).group(1)
-    if body.count("</h1>") != 1:
-        raise SystemExit("no single h1 in " + pid)
-    body = body.replace("</h1>", f'</h1>\n    <p class="bigq">{q}</p>')
+    # a chapter opens with a short story, then the question it answers
+    story = re.findall(r'<div class="opener" id="story">.*?</div>', body, re.S)
+    if len(story) != 1:
+        raise SystemExit("no single opening story in " + pid)
+    body = body.replace(story[0], story[0] + f'\n    <p class="bigq">{q}</p>')
     left = re.findall(r"\{\{[A-Z_]+\}\}", body)
     if left:
         raise SystemExit("unfilled " + str(left))
@@ -627,6 +630,9 @@ def build_index():
     text, title, boxes = {}, {}, {"home": [], "analogy": [], "real": []}
     for pid, P in PAGES.items():
         body = open(os.path.join(HERE, P["body"])).read()
+        l = (NUM[pid], 0, P["file"])                              # the opening story counts as section 0
+        story = re.search(r'<div class="opener" id="story">(.*?)</div>', body, re.S).group(1)
+        text[l], title[l] = re.sub(r"\s+", " ", strip_tags(story.replace("</p>", " "))), "the opening story"
         for sec in re.finditer(r'<section id="s(\d+)"[^>]*>(.*?)</section>', body, re.S):
             l = (NUM[pid], int(sec.group(1)), P["file"])
             inner = re.sub(r"<svg.*?</svg>", " ", sec.group(2), flags=re.S)
@@ -641,6 +647,8 @@ def build_index():
     if sorted(f"{l[0]}.{l[1]}" for _, l in boxes["home"]) != sorted(indexdata.EXPERIMENT):
         raise SystemExit("index: experiments do not match the boxes")
     def link(l, bold=False):
+        if l[1] == 0:
+            return f'<a href="{l[2]}#story" title="{title[l]}">{l[0]} (opening)</a>'
         a = f'<a href="{l[2]}#s{l[1]}" title="{html.escape(title[l])}">{l[0]}.{l[1]}</a>'
         return f"<b>{a}</b>" if bold else a
     def links(ls, bold=()):
@@ -648,7 +656,7 @@ def build_index():
         ls, out, i = sorted(ls), [], 0
         while i < len(ls):
             j = i
-            while j + 1 < len(ls) and ls[j + 1][0] == ls[i][0] and ls[j + 1][1] == ls[j][1] + 1 and not {ls[j], ls[j + 1]} & set(bold):
+            while ls[i][1] and j + 1 < len(ls) and ls[j + 1][0] == ls[i][0] and ls[j + 1][1] == ls[j][1] + 1 and not {ls[j], ls[j + 1]} & set(bold):
                 j += 1
             if j - i >= 2:
                 a, b = ls[i], ls[j]
@@ -710,7 +718,7 @@ def build_index():
             out.append(f'      </ul></div>\n      <div class="ixl"><h3 class="letter" id="letter-{L}">{L}</h3><ul>')
         out.append(f'        <li id="{term_anchor(t, "i-")}">{t}{rows[t]}</li>')
     jump = " ".join(f'<a href="#letter-{L}">{L}</a>' for L in letters)
-    inner = (f'    <div class="prose"><p>Terms, people, experiments, materials and applications, with the sections that treat them. The numbers are links. A number in <b>bold</b> is the section that defines the term, and the <a href="{GLOSSARY_FILE}">glossary</a> gives the definition.</p></div>\n'
+    inner = (f'    <div class="prose"><p>Terms, people, experiments, materials and applications, with the sections that treat them. The numbers are links. A number in <b>bold</b> is the section that defines the term, and the <a href="{GLOSSARY_FILE}">glossary</a> gives the definition. An entry such as 7 (opening) means the story at the start of chapter 7.</p></div>\n'
              f'    <nav class="azbar" aria-label="Letters">{jump}</nav>\n    <div class="ix" id="index">\n' + "\n".join(out).split("</ul></div>\n", 1)[1] + '\n      </ul></div>\n    </div>')
     body = hero("Back of the book", "MatSciEd Quantum", "Index",
                 f"{len(rows)} entries, each linked to the sections that treat it.") + section("entries", "Index", "A–Z", "Index of all fourteen chapters", inner)

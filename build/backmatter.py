@@ -23,7 +23,7 @@ PREFACE = [
 <p>Chapters 1 to 3 and chapters 4 to 6 cover many of the same ideas at two levels. Chapter 4 starts afresh, so readers who begin there can follow the rest of the book.</p>
 """),
  ("anatomy", "How a chapter works", """
-<p>Every chapter opens with what you will be able to do by the end and what you need to know first. Each section opens with its main message and then explains it. Most sections have a live figure marked <b>Try it</b>, computed in your browser, where you can change the numbers and watch what happens. Worked examples show each step of a calculation. Check-up questions give hints when an answer is wrong and keep your answers in your own browser. A one-sentence takeaway closes each section.</p>
+<p>Every chapter opens with a short story and the question that the chapter answers. Then it says what you will be able to do by the end and what you need to know first. Each section opens with its main message and then explains it. Most sections have a live figure marked <b>Try it</b>, computed in your browser, where you can change the numbers and watch what happens. Worked examples show each step of a calculation. Check-up questions give hints when an answer is wrong and keep your answers in your own browser. A one-sentence takeaway closes each section.</p>
 <p>Along the way you will find real-world examples, analogies that say where they break, and notes from the history of physics. Every chapter also has an experiment to do at home or with friends, with everyday things such as a coin, a laser pointer, polarized sunglasses or a glass of water. Each chapter ends with problems and a glossary of the terms it defines.</p>
 """),
  ("key", "Colors and boxes", """
@@ -208,6 +208,23 @@ READING = [
   ("Philip Krantz and coauthors, \"A quantum engineer's guide to superconducting qubits\", <i>Applied Physics Reviews</i> 6, 021318 (2019).", "How superconducting qubits are built, controlled and protected from noise. Goes with chapter 14."),
   ("Charles P. Slichter, <i>Principles of Magnetic Resonance</i>, 3rd edition (Springer, 1990).", "The classic treatment of spins, relaxation and echoes behind chapters 3 and 14."),
  ]),
+ ("Where the opening stories come from", [
+  ("Robert P. Crease, \"Return to Helgoland\", <i>Physics World</i> (December 2024), and Ryan Dahn, \"What happened on Helgoland?\", American Institute of Physics (2025).", "The contents page. The second article explains why historians doubt parts of the story."),
+  ("\"The French connection\", <i>Distillations</i>, <a href=\"https://www.sciencehistory.org/stories/magazine/the-french-connection/\">Science History Institute</a>.", "Chapter 1, the woven portrait."),
+  ("\"This month in physics history\", <a href=\"https://www.aps.org/apsnews/2016/07/fresnel-wave-theory-light\">APS News</a> (July 2016).", "Chapter 2, Fresnel and the bright spot."),
+  ("\"English attack on the longitude problem\", <a href=\"https://mathshistory.st-andrews.ac.uk/HistTopics/Longitude2/\">MacTutor History of Mathematics Archive</a>, University of St Andrews.", "Chapter 3."),
+  ("Greg Gbur, \"Quinine, dog pee, and… optics? (1852)\", <a href=\"https://skullsinthestars.com/2025/02/26/quinine-dog-pee-and-optics-1852/\">Skulls in the Stars</a> (2025).", "Chapter 4. Herapath's own paper does not mention the dog, which comes from Edwin Land's account."),
+  ("A. C. Elitzur and L. Vaidman, \"Quantum mechanical interaction-free measurements\", <i>Foundations of Physics</i> 23, 987 (1993), and P. Kwiat and coauthors, \"Interaction-free measurement\", <i>Physical Review Letters</i> 74, 4763 (1995).", "Chapter 5, the bomb test and the first experiment."),
+  ("Martin Gardner, \"The amazing code\", in <i>aha! Gotcha</i> (W. H. Freeman, 1982).", "Chapter 6."),
+  ("\"The discovery of the electron\", <a href=\"https://history.aip.org/exhibits/electron/jjgpta.htm\">American Institute of Physics</a>.", "Chapter 7, the two Thomsons."),
+  ("M. F. Crommie, C. P. Lutz and D. M. Eigler, \"Confinement of electrons to quantum corrals on a metal surface\", <i>Science</i> 262, 218 (1993).", "Chapter 8."),
+  ("David C. Cassidy, \"The sad story of Heisenberg's doctoral oral exam\", <a href=\"https://history.aip.org/exhibits/heisenberg/sad-story.html\">American Institute of Physics</a>.", "Chapter 9."),
+  ("Felix Bloch, \"Heisenberg and the early days of quantum mechanics\", <i>Physics Today</i> 29(12), 23 (1976).", "Chapter 10, as Bloch remembered it."),
+  ("\"Chip hall of fame: Toshiba NAND flash memory\", <a href=\"https://spectrum.ieee.org/chip-hall-of-fame-toshiba-nand-flash-memory\">IEEE Spectrum</a>.", "Chapter 11."),
+  ("\"Cecilia Payne-Gaposchkin: the woman who found hydrogen in the stars\", <a href=\"https://physicsworld.com/a/cecilia-payne-gaposchkin-the-woman-who-found-hydrogen-in-the-stars/\"><i>Physics World</i></a>.", "Chapter 12."),
+  ("J. M. Martinis, M. H. Devoret and J. Clarke, \"Energy-level quantization in the zero-voltage state of a current-biased Josephson junction\", <i>Physical Review Letters</i> 55, 1543 (1985).", "Chapter 13."),
+  ("Steve Myers, \"The greatest lepton collider\", <a href=\"https://cerncourier.com/a/the-greatest-lepton-collider/\"><i>CERN Courier</i></a> (2019).", "Chapter 14."),
+ ]),
  ("Original papers met in the book", [
   ("C. Davisson and L. H. Germer, \"Diffraction of electrons by a crystal of nickel\", <i>Physical Review</i> 30, 705 (1927).", "Chapter 7."),
   ("E. L. Hahn, \"Spin echoes\", <i>Physical Review</i> 80, 580 (1950).", "Chapter 14."),
@@ -219,5 +236,6 @@ READING = [
   ("A. Tonomura, J. Endo, T. Matsuda, T. Kawasaki and H. Ezawa, \"Demonstration of single-electron buildup of an interference pattern\", <i>American Journal of Physics</i> 57, 117 (1989).", "Chapter 7."),
   ("C. H. Bennett and S. J. Wiesner, \"Communication via one- and two-particle operators on Einstein-Podolsky-Rosen states\", <i>Physical Review Letters</i> 69, 2881 (1992).", "Chapter 6."),
   ("L. K. Grover, \"Quantum mechanics helps in searching for a needle in a haystack\", <i>Physical Review Letters</i> 79, 325 (1997).", "Chapters 2 and 13."),
+  ("R. Bach, D. Pope, S.-H. Liou and H. Batelaan, \"Controlled double-slit electron diffraction\", <i>New Journal of Physics</i> 15, 033018 (2013).", "Chapter 7."),
  ]),
 ]

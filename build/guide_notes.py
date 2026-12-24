@@ -68,7 +68,7 @@ NOTES = {
  "qf1": [
   ("7.2", "hc = 1240 eV·nm is used through chapter 12. Students who keep it at hand save time on every photon calculation."),
   ("7.5", "The Davisson and Germer numbers are the historical ones, 54 V and nickel rows 0.215 nm apart. Example 7.7 compares the predicted 51° with the measured 50°."),
-  ("7.6", "The pattern building up one particle at a time is the center of the chapter. The which-path check-up links back to section 5.6."),
+  ("7.6", "The pattern building up one particle at a time is the center of the chapter. Figure 7.6 shows one slit and both slits on the same scale. Ask the class to predict the pattern for both slits before they see it, since most expect the sum. The which-path check-up links back to section 5.6."),
  ],
  "qf2": [
   ("8.2", "Normalization is the first use of integrals in the book. Problems 8.1 and 8.2 are a short drill on the same wave function."),
