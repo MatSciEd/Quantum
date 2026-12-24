@@ -1,11 +1,11 @@
 # Quantum
 
-Fourteen interactive chapters on qubits and quantum physics, in one reading path that starts
-from high-school math and physics. Everything runs in the browser. Nothing to install.
+An interactive textbook on qubits and quantum physics in fourteen chapters. It starts from
+high-school math and physics, and it is free to read in the browser.
 
 **Live site:** https://matscied.github.io/Quantum/
 
-## The reading path
+## The chapters
 
 | Chapter | Part | Title | What it covers |
 |---|---|---|---|
@@ -36,7 +36,7 @@ book. The back of the book has a [glossary](https://matscied.github.io/Quantum/G
 [index](https://matscied.github.io/Quantum/Book_Index.html) of terms, people, experiments and applications, and
 [appendices](https://matscied.github.io/Quantum/Appendices.html) with symbols, constants, a math toolkit and further reading. Every chapter also has real-world examples, analogies that say where they break, a note from the history
 of physics, and an end card that points to what comes next. Every numerical claim was checked against a direct calculation.
-The four photos in `docs/assets/img/` are public domain (NASA, ESA, NIST, Erwin Rossen), with credits under each photo.
+The photos and historical pictures in `docs/assets/img/` are public domain (NASA, ESA, NIST, Erwin Rossen, Library of Congress, Science Museum Group), with a credit under each one. The files there named `story-…` were computed for the book.
 
 ## Notebook
 

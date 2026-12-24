@@ -4,6 +4,7 @@ about the width of the text on a phone, so its labels keep their size. build.py 
 and quantum-firstyear.css shows the one that fits. A function here has the name of the wide figure and
 returns the height and the drawing. The description for screen readers is taken from the wide figure."""
 import re
+import story_pics
 from math import cos, sin, tan, radians, sqrt, atan2, degrees, pi, exp
 from figs import arrow, line, text, arc, sine_path, polarizer_disk
 from figs_qf import _curve, _barrier_psi, slit_panels
@@ -437,6 +438,10 @@ def fig_double_slit():
     b.append(text((xb + xs) / 2, 312, "distance to the screen L", "small"))
     b.append(text(xs + 6, 10, "screen", "small"))
     return 322, b
+
+
+def fig_apparatus():
+    return story_pics.apparatus_phone()
 
 
 def fig_one_or_two():

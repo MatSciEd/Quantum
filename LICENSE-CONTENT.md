@@ -16,5 +16,5 @@ You may copy, share and adapt this material for any purpose, including commercia
 ## What it does not cover
 
 - **Code.** The build scripts in `build/`, the scripts and style sheets in `docs/assets/`, the code in the chapter scripts and the notebooks are under the MIT License in [`LICENSE`](LICENSE).
-- **Photos.** The four photos in `docs/assets/img/` are in the public domain. Their sources are credited under each photo.
+- **Photos and historical pictures.** The photos, the color print of Helgoland, the woven portrait of Jacquard and the watercolor of Ada Lovelace in `docs/assets/img/` are in the public domain. Their sources are credited under each one. The pictures named `story-…` in the same folder were computed for this book and are covered by this license.
 - **Logos.** The University of Florida, Herbert Wertheim College of Engineering and Quantum Theory Project logos are marks of their owners. They are not licensed for reuse.

@@ -1,5 +1,6 @@
 """SVG figures for the quantum-foundations pages (QF1 ...). Same helpers and CSS classes as figs.py."""
 import random
+import story_pics
 from math import cos, sin, tan, radians, sqrt, pi, exp
 from figs import arrow, line, text, arc, svg, sine_path
 
@@ -191,6 +192,10 @@ def slit_panels(centers, hw):
     b.append(line(centers[2] - hw - 6 if hw > 60 else centers[2] - hw - 62, 284, centers[2] - hw + 20 if hw > 60 else centers[2] - hw - 36, 284, "ink", 1.6, "5 4"))
     b.append(text(centers[2] - hw + 27 if hw > 60 else centers[2] - hw - 29, 284, "the sum of 1 and 2", "small", "start"))
     return b
+
+def fig_apparatus():
+    """The electron biprism experiment of 1989, drawn like an old engraving. The drawing is in story_pics.py."""
+    return story_pics.apparatus()
 
 def fig_one_or_two():
     return svg(680, 296, "".join(slit_panels((115, 340, 565), 98)), "Three panels. With slit 1 open, the dots on the screen form one broad hump. With slit 2 open, they form the same hump. With both slits open they form stripes. The stripes reach twice as high as the sum of the two humps at the center and fall to zero in between")

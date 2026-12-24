@@ -4,7 +4,7 @@ Usage: python3 build.py [repo|artifact] [map-json]
   artifact  writes art/*.html whose menu links point at the live site, or at the URLs in map-json
 """
 import hashlib, json, re, sys, html
-import figs, figs_qf, figs_phone
+import figs, figs_qf, figs_phone, story_pics
 from problems import PROBLEMS
 import guide_notes
 import backmatter
@@ -269,7 +269,7 @@ PAGES = {
    search="An interactive chapter on wave-particle duality for first-year college students. Readers shine light on metals, compare de Broglie wavelengths, diffract electrons from a crystal and build up a double-slit pattern one particle at a time, with worked examples and check-up questions. It reads like an illustrated textbook chapter with a glossary.",
    figs={"FIG_WAVE_TERMS": figs_qf.fig_wave_terms, "FIG_PHOTOELECTRIC": figs_qf.fig_photoelectric, "FIG_KE_VS_F": figs_qf.fig_ke_vs_f,
          "FIG_ROWS": figs_qf.fig_rows, "FIG_DOUBLE_SLIT": figs_qf.fig_double_slit,
-         "FIG_ONE_OR_TWO": figs_qf.fig_one_or_two},),
+         "FIG_APPARATUS": figs_qf.fig_apparatus, "FIG_ONE_OR_TWO": figs_qf.fig_one_or_two},),
  "qf2": dict(
    file="QF2_The_Wave_Function.html", title="The Wave Function",
    desc="Chapter 8 of 14, part 3, quantum foundations: the wave function and the Born rule, probabilities as areas, normalization, average position and spread, plane waves and momentum p = ħk, and superposition. Worked examples and check-up questions throughout.",
@@ -453,6 +453,9 @@ def build(pid):
     if len(story) != 1:
         raise SystemExit("no single opening story in " + pid)
     body = body.replace(story[0], story[0] + f'\n    <p class="bigq">{q}</p>')
+    if body.count('  <div class="herofig">') != 1:
+        raise SystemExit("no single opening figure in " + pid)
+    body = body.replace('  <div class="herofig">', story_pics.picture(pid) + '  <div class="herofig">')
     left = re.findall(r"\{\{[A-Z_]+\}\}", body)
     if left:
         raise SystemExit("unfilled " + str(left))
@@ -527,7 +530,7 @@ def build_preface():
     out.append('<p class="prose" style="margin-top:28px"><a href="HS1_From_a_Bit_to_a_Qubit.html">Start with chapter 1</a>, or with <a href="FY1_The_Qubit_and_Measurement.html">chapter 4</a> if you already know trigonometry.</p>\n')
     write_extra("Preface.html", "preface", "Preface", "front matter",
                 "Preface to MatSciEd Quantum: who the book is for, its four parts, routes through the fourteen chapters, and its numbering.",
-                "\n".join(out), "MatSciEd Quantum · preface.", "Fourteen interactive chapters in one reading path.")
+                "\n".join(out), "MatSciEd Quantum · preface.", "An interactive textbook in fourteen chapters.")
 
 def gloss_data():
     """Every defined term in the book, with the sections that define it and those that mention it."""

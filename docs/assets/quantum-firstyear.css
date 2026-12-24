@@ -275,7 +275,30 @@ figure.fig figcaption b{color:var(--book);font-family:var(--sans);font-weight:60
 .herohint{text-align:center}
 .ctrl>.slits{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:.86rem;letter-spacing:.01em;color:var(--muted)}
 .ctrl>.seg{align-self:flex-start}
-@media (min-width:1061px){.hero:has(.opener) .herofig{align-self:start;margin-top:64px}}
+/* the picture that goes with the story. In a wide window it stands beside the story, above the live figure.
+   In a narrow one it comes between the story and the question. */
+.storypic{margin:0}
+.storypic img{display:block;width:100%;height:auto;border-radius:4px}
+.storypic .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.storypic.drawn svg{display:block;width:100%;height:auto;box-sizing:border-box;padding:14px 12px;border-radius:4px;background:var(--side)}
+.storypic svg text{font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-size:13px;fill:var(--ink-2)}
+.storypic svg .on{fill:var(--one)}.storypic svg .ze{fill:var(--zero)}.storypic svg .ph{fill:var(--phase)}
+.storypic figcaption{margin-top:8px;font-size:.95rem;line-height:1.45;color:var(--muted)}
+.fig svg .pl{font:italic 17px "STIX Two Text",Georgia,serif;fill:#3B2D20}
+@media (min-width:1061px){
+  .hero:has(.opener){grid-template-rows:auto 1fr;gap:34px 44px;align-items:start}
+  .hero:has(.opener)>:first-child{grid-row:1/3}
+  .storypic{width:100%;max-width:410px;margin-top:64px;justify-self:center}
+}
+@media (max-width:1060px){
+  .hero:has(.storypic){display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .hero:has(.storypic)>:first-child:not(.keep){display:contents}
+  .hero .storypic{order:1;width:100%;max-width:var(--col);margin-top:20px}
+  .hero:has(.storypic)>:first-child:not(.keep)>:is(.bigq,.stand,.goals,.claims),.hero .herofig{order:2}
+  .hero:has(.storypic) .herofig{margin-top:30px}
+}
+@media print{.hero .storypic{max-width:330px}}
+@media (max-width:560px){.storypic.drawn svg{padding:12px 5px}.storypic svg text{font-size:14px}}
 /* the question each chapter answers, carried over from the end of the previous chapter */
 .hero .bigq{margin:14px 0 4px;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.3rem;line-height:1.3;max-width:var(--col);color:var(--book)}
 .hero .bigq::before{content:"The question";display:block;margin-bottom:4px;color:var(--muted)}

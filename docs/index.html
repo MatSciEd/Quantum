@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Fourteen interactive chapters on qubits and quantum physics, in one reading path that starts from high-school math and physics. Everything runs in the browser.">
+<meta name="description" content="An interactive textbook on qubits and quantum physics. It starts from high-school math and physics, and it is free to read in the browser.">
 <style>:root{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -13,12 +13,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
 <link rel="stylesheet" href="assets/quantum.css?v=a4b8e888">
 <link rel="stylesheet" href="assets/quantum-student.css?v=b8c2ed4f">
-<link rel="stylesheet" href="assets/quantum-firstyear.css?v=191d278a">
+<link rel="stylesheet" href="assets/quantum-firstyear.css?v=db1237c7">
 <style>
 /* ---- index page only: the opening block and the module cards ---- */
 .hero.front{grid-template-columns:1fr;gap:0 44px;align-items:start;padding-block:56px 26px}
-.hero.front .stand{margin-top:26px;font-size:1.06rem}
-@media (min-width:1061px){.hero.front{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}.hero.front>:first-child{grid-column:1/-1}.hero.front .stand{margin-top:52px}}
+/* on a wide screen the story is on the left, with the picture and the place to start on the right */
+.hero.front .opener p+p:not(.ot){margin-top:12px}
+.hero.front .intro .ot{margin:0;font-family:Archivo,"Helvetica Neue",Arial,sans-serif;font-weight:600;font-size:1.19rem;color:var(--ink)}
+.hero.front .intro .need{margin-top:8px}
+.hero.front .intro{margin-top:26px}
+@media (min-width:1061px){.hero.front{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto auto 1fr}.hero.front>:first-child{grid-area:1/1/2/3}
+  .hero.front .opener{grid-area:2/1/4/2}.hero.front .storypic{grid-area:2/2;margin-top:34px;max-width:none}.hero.front .intro{grid-area:3/2}}
+@media (max-width:1060px){.hero.front .opener,.hero.front .intro{order:2}}
 .mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:6px}
 .mod{display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:inherit;text-decoration:none;transition:border-color .13s}
 .mod:hover{border-color:var(--ink-2)}
@@ -58,11 +64,16 @@
     <div class="kicker">MatSciEd · Quantum</div>
     <h1>Qubits and quantum physics, step by step</h1>
   </div>
-  <div class="opener"><p class="ow">Helgoland, June 1925</p><p class="ot">A sunrise on a rock in the sea</p><p>In June 1925 the physicist Werner Heisenberg, 23 years old, had such bad hay fever that he fled to Helgoland, a small rocky island in the North Sea. He took a puzzle with him that nobody could solve. Atoms give off light in a few sharp colors, and the physics of the time could explain them only for hydrogen. As he later told it, the answer came together one night at almost three in the morning. He was too excited to sleep, so he climbed a rock by the sea and waited for the sun to rise. Historians doubt some of the details, but the paper he wrote that summer began quantum mechanics. Lasers and computer chips depend on it today, and a new kind of computer is being built on it now.</p></div>
+  <figure class="storypic"><img src="assets/img/helgoland-1890s.jpg" width="960" height="714" alt="A color print of Helgoland, a red rock with steep cliffs in a green sea, under an orange sky, with a sailboat in front"><figcaption>Helgoland in a color print from the 1890s. Library of Congress, public domain.</figcaption></figure>
+  <div class="opener"><p class="ow">Göttingen and Helgoland, June 1925</p><p class="ot">A sunrise on a rock in the sea</p>
+    <p>In June 1925 Werner Heisenberg was 23 years old and worked for Max Born at the University of Göttingen. His hay fever was so bad that he asked Born for two weeks off and took the boat to Helgoland, a small rocky island in the North Sea with almost no pollen. He brought a puzzle along. Atoms give off light in a few sharp colors, and the physics of the time could explain them only for hydrogen. As he later told it, the answer came together one night at almost three in the morning. He was too excited to sleep, so he climbed a rock by the sea and waited for the sun to rise.</p>
+    <p>Historians doubt some of the details. But he did finish his paper back in Göttingen that July, and by November he, Born and Pascual Jordan had turned it into quantum mechanics.</p>
+    <p>This book is about what came of it. Lasers and computer chips would not exist without quantum mechanics, and people are now learning to build computers and sensors that use its strangest rules directly. We start with the smallest part of such a computer, the qubit, and with the math and physics of high school. Most of the figures can be moved. Turn an arrow or send off a photon, and see what happens.</p>
+  </div>
   <div class="intro">
-    <p class="stand">Fourteen interactive chapters in one reading path. The path starts from high-school math and physics and ends with quantum computers and sensors. Every figure is live, so you can drag it and change it, and nothing needs to be installed.</p>
-    <p class="need"><b>Start with chapter 1</b> if you are new to quantum physics. Each part says which math it uses, so you can also start later. The Chapters menu at the top of every chapter and the links at the bottom of every chapter follow the same order.</p>
-    <p class="need">The <a href="Preface.html">preface</a> suggests routes through the book for different readers. At the back are a <a href="Glossary_and_Index.html">glossary</a> of every defined term, an <a href="Book_Index.html">index</a>, and <a href="Appendices.html">appendices</a> with symbols, constants, a math toolkit and further reading.</p>
+    <p class="ot">Where to start</p>
+    <p class="need">If quantum physics is new to you, begin with <a href="HS1_From_a_Bit_to_a_Qubit.html">chapter 1</a>. If you know some already, look through the four parts below. Each one says how much math it needs, and the <a href="Preface.html">preface</a> suggests chapters for different readers.</p>
+    <p class="need">The back of the book has a <a href="Glossary_and_Index.html">glossary</a>, an <a href="Book_Index.html">index</a>, and <a href="Appendices.html">appendices</a> with constants, a review of the math and further reading.</p>
   </div>
 </header>
 
@@ -139,8 +150,8 @@
 </section>
 
 <footer>
-  Fourteen interactive chapters on qubits and quantum physics, in one reading path.<br>
-  All figures are computed live in the browser.
+  An interactive textbook on qubits and quantum physics in fourteen chapters.<br>
+  The figures are calculated in your browser.
   <div class="credit">
     <p>Richard G. Hennig, <a href="https://mse.ufl.edu/">Department of Materials Science and Engineering</a>. &copy; 2026. Text and figures under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, code under the <a href="https://github.com/MatSciEd/Quantum/blob/main/LICENSE">MIT License</a>. <a href="https://github.com/MatSciEd/Quantum/issues/new?template=erratum.md">Report an error</a>.</p>
     <nav aria-label="Affiliations and source">

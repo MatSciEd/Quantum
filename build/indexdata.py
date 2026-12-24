@@ -6,6 +6,12 @@ Patterns are case-sensitive.
 """
 # surname first, then the name as the chapters print it
 PEOPLE = {
+    "Blodgett, Katharine Burr": "Katharine Burr Blodgett", "Bose, Satyendra Nath": "Satyendra Nath Bose",
+    "Carruthers, George": "George Carruthers", "Franklin, Rosalind": "Rosalind Franklin",
+    "Gosling, Raymond": "Raymond Gosling", "Hodgkin, Dorothy": "Dorothy Hodgkin", "Imes, Elmer": "Elmer Imes",
+    "Kahng, Dawon": "Dawon Kahng", "Lovelace, Ada": "Ada Lovelace", "Noether, Emmy": "Emmy Noether",
+    "Shaknov, Irving": "Irving Shaknov", "Sze, Simon": "Simon Sze", "West, Gladys": "Gladys West",
+    "Wu, Chien-Shiung": "Chien-Shiung Wu",
     "Agostini, Pierre": "Pierre Agostini", "Arago, François": "François Arago", "Aspect, Alain": "Alain Aspect",
     "Babbage, Charles": "Charles Babbage", "Bach, Roger": "Roger Bach", "Balmer, Johann": "Johann Balmer",
     "Barish, Barry": "Barry Barish", "Bawendi, Moungi": "Moungi Bawendi", "Bell, John": "John Bell",
@@ -32,6 +38,7 @@ PEOPLE = {
     "Weiss, Rainer": "Rainer Weiss", "Wootters, William": "William Wootters", "Zeilinger, Anton": "Anton Zeilinger",
 }
 TOPICS = {
+    "antireflection coating": r"hardly reflects", "Apollo 16": r"Apollo 16", "Göttingen": r"Göttingen", "penicillin": r"penicillin",
     "alpha decay": r"alpha (?:decay|particle)", "atomic clock": r"[Aa]tomic clock", "attosecond pulse": r"attosecond",
     "baseball, wavelength of": r"baseball", "bomb test": r"\bbomb\b", "CERN": r"CERN", "encyclopedia on a rod": r"encyclopedia",
     "flash memory": r"flash memory", "loom, Jacquard's": r"\bloom\b", "longitude": r"longitude", "Polaroid": r"Polaroid",
